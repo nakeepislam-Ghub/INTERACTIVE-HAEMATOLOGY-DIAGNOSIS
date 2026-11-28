@@ -342,6 +342,5 @@ function kd(e){if(e.key==='Escape'||e.key==='Enter')end()}
 document.addEventListener('keydown',kd);sk.addEventListener('click',end);
 cur=end}
 window.playIntro=play;
-function auto(){if(!seen())play()}
-if(document.readyState==='loading')addEventListener('DOMContentLoaded',auto,{once:true});else setTimeout(auto,0);
+/* not shown automatically: the promo video opens the app. Play it from Credits with playIntro('en'|'ar'). */
 })();
