@@ -1803,7 +1803,7 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').c
 (function(){
   let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'||localStorage.getItem('introOff')==='1'}catch(e){}
   const h=location.hash.slice(1);
-  if(seen||(h&&h!=='home'))return;
+  if(window.playIntro||seen||(h&&h!=='home'))return; /* the cinematic intro (intro.js) opens first; this promo stays on the Home page */
   try{sessionStorage.setItem('introSeen','1')}catch(e){}
   const ov=document.createElement('div');ov.className='intro';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Introduction video');
   ov.innerHTML='<video playsinline autoplay preload="auto" poster="media/promo.jpg" src="media/promo.mp4"></video>'+
