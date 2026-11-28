@@ -1798,3 +1798,32 @@ W.lab3d=function(w){const sc=w.dataset.scene,m=L3META[sc]||['3D model',''];
 buildToc(0);route();
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 })();
+
+/* Intro: promo video plays full screen on first open of each visit, with Skip */
+(function(){
+  let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'||localStorage.getItem('introOff')==='1'}catch(e){}
+  const h=location.hash.slice(1);
+  if(seen||(h&&h!=='home'))return;
+  try{sessionStorage.setItem('introSeen','1')}catch(e){}
+  const ov=document.createElement('div');ov.className='intro';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Introduction video');
+  ov.innerHTML='<video playsinline autoplay preload="auto" poster="media/promo.jpg" src="media/promo.mp4"></video>'+
+    '<button type="button" class="intro-snd" hidden>🔊 Sound on · <bdi lang="ar">تشغيل الصوت</bdi></button>'+
+    '<div class="intro-bar"><label class="intro-off"><input type="checkbox"> Don\'t show again · <bdi lang="ar">لا تعرضه مرة أخرى</bdi></label>'+
+    '<button type="button" class="intro-skip">Skip · <bdi lang="ar">تخطي</bdi> ⏭</button></div><i class="intro-prog"><b></b></i>';
+  document.body.appendChild(ov);document.body.classList.add('intro-on');
+  const v=ov.querySelector('video'),snd=ov.querySelector('.intro-snd'),sk=ov.querySelector('.intro-skip'),pb=ov.querySelector('.intro-prog b');
+  let done=false;
+  function close(){if(done)return;done=true;try{v.pause()}catch(e){}
+    if(ov.querySelector('.intro-off input').checked){try{localStorage.setItem('introOff','1')}catch(e){}}
+    ov.classList.add('out');document.body.classList.remove('intro-on');setTimeout(()=>ov.remove(),400)}
+  sk.onclick=close;v.onended=close;v.onerror=close;
+  document.addEventListener('keydown',function k(e){if(e.key==='Escape'&&!done){close();document.removeEventListener('keydown',k)}});
+  v.ontimeupdate=()=>{if(v.duration)pb.style.width=(100*v.currentTime/v.duration)+'%'};
+  snd.onclick=()=>{v.muted=false;snd.hidden=true;v.play().catch(()=>{})};
+  v.onclick=()=>{if(v.muted){snd.onclick()}else if(v.paused){v.play().catch(()=>{})}else v.pause()};
+  v.muted=false;
+  const p=v.play();
+  if(p&&p.catch)p.catch(()=>{v.muted=true;snd.hidden=false;v.play().catch(()=>{snd.hidden=false})});
+  setTimeout(()=>{if(!done&&v.readyState<2&&!navigator.onLine)close()},4000);
+  sk.focus();
+})();
