@@ -260,7 +260,7 @@ function credits(){
   <div class="col lec">
   <section><h2>Authors</h2><p><b>Prof. Abeer Mohammed, MD PhD</b>, Professor of Clinical Pathology, Faculty of Medicine for Girls, Al-Azhar University: scientific content. <b>Ass. Prof. Islam Fathy Elnakeeb</b>, Assistant Professor of Clinical Pathology, Faculty of Medicine, Aswan University: concept, design, editing and the interactive edition, built with AI assistance (Claude). The authors offer this book free for public benefit.</p><p>All lecture content, criteria, algorithms, micrographs and laboratory images in Parts 1 to 8 come from her lecture notes and her teaching on the <a href="https://www.ecpatlas.com/hematology-atlas/hema-lectures" target="_blank" rel="noopener">Egyptian Clinical Pathology Atlas</a>. Lecture content © Prof. Abeer Mohammed. The Foundations part and the Practice page are supplementary and are described below.</p></section>
   <section><h2>Source notes</h2><div class="tbl"><table><thead><tr><th>Part</th><th>Dr Abeer's notes</th><th>Chapters</th></tr></thead><tbody>${src.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="note">Each chapter names the exact pages it draws on under its title.</p></section>
-  <section><h2>Permission and licence</h2><p>The six original books by Prof. Abeer Mohammed in the <a href="#book">Original books</a> reader (flow cytometry, myeloid neoplasms, lymphoid neoplasms, haemostasis, and the full and concise red cell notes), and the lecture content drawn from them, are used with her written permission.</p><p>The text, redrawn diagrams and software of this edition are shared under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0</a> licence. This licence does not cover third-party figures and photographs, which keep their own rights; an audit of image sources is in progress.</p><p class="note">Trial content pending Prof. Abeer's review: the Egyptian Arabic voice in the FlowEdu simulator and the newer FlowEdu guided lessons.</p></section>
+  <section><h2>Permission and licence</h2><p>The six original books by Prof. Abeer Mohammed in the <a href="#book">Original books</a> reader (flow cytometry, myeloid neoplasms, lymphoid neoplasms, haemostasis, and the full and concise red cell notes), and the lecture content drawn from them, are used with her written permission.</p><p>The text, redrawn diagrams and software of this edition are shared under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0</a> licence. This licence does not cover third-party figures and photographs, which keep their own rights; an audit of image sources is in progress.</p><p><button class="btn" type="button" onclick="playIntro('en')">&#9654; Cinematic trailer (English)</button> <button class="btn" type="button" onclick="playIntro('ar')">&#9654; المقطع السينمائي (العربية)</button></p><p class="note">Trial content pending Prof. Abeer's review: the Egyptian Arabic voice in the FlowEdu simulator and the newer FlowEdu guided lessons.</p></section>
   <section><h2>Supplementary material</h2><p><b>The Foundations part, normal blood and marrow (chapters F1–F7)</b> and the <a href="#practice">Practice</a> page (flashcards, questions, cases, algorithms and checklists) were not taken from Dr Abeer's notes. They were written by Ass. Prof. Islam Fathy Elnakeeb, with AI assistance, from standard references, and are labelled as supplementary wherever they appear:</p><ul><li>Dacie and Lewis Practical Haematology, 11th ed.</li><li>Bain, Blood Cells: A Practical Guide, 5th ed.; Bain et al., Bone Marrow Pathology, 4th ed.</li><li>Hoffbrand et al., Postgraduate Haematology, 7th ed.</li><li>Jaffe et al., Hematopathology, 2nd ed.</li><li>WHO Classification of Haematolymphoid Tumours, 5th ed. (2022) and the International Consensus Classification (2022); ELN 2022 AML recommendations; IMWG myeloma criteria</li><li>ISTH guidance and the ASH/ISTH/NHF/WFH 2021 von Willebrand disease guidelines</li></ul><p class="note">Each supplementary chapter lists its own references at the end.</p></section>
   <section><h2>Videos</h2><p>All videos are Dr Abeer's own lectures on her YouTube channel, <a href="https://www.youtube.com/@abeermohammed135" target="_blank" rel="noopener">@abeermohammed135</a>. They stream from YouTube and need an internet connection.</p></section>
   <section><h2>Images</h2><ul>
@@ -1809,19 +1809,28 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').c
   ov.innerHTML='<video playsinline autoplay preload="auto" poster="media/promo.jpg" src="media/promo.mp4"></video>'+
     '<button type="button" class="intro-snd" hidden>🔊 Sound on · <bdi lang="ar">تشغيل الصوت</bdi></button>'+
     '<div class="intro-bar"><label class="intro-off"><input type="checkbox"> Don\'t show again · <bdi lang="ar">لا تعرضه مرة أخرى</bdi></label>'+
-    '<button type="button" class="intro-skip">Skip · <bdi lang="ar">تخطي</bdi> ⏭</button></div><i class="intro-prog"><b></b></i>';
+    '<button type="button" class="intro-skip intro-lang" title="Voice language / لغة الصوت"></button><button type="button" class="intro-skip">Skip · <bdi lang="ar">تخطي</bdi> ⏭</button></div><i class="intro-prog"><b></b></i>';
   document.body.appendChild(ov);document.body.classList.add('intro-on');
-  const v=ov.querySelector('video'),snd=ov.querySelector('.intro-snd'),sk=ov.querySelector('.intro-skip'),pb=ov.querySelector('.intro-prog b');
+  const v=ov.querySelector('video'),snd=ov.querySelector('.intro-snd'),sk=ov.querySelector('.intro-skip:not(.intro-lang)'),lb=ov.querySelector('.intro-lang'),pb=ov.querySelector('.intro-prog b');
+  /* voice language: Arabic = the video's own sound; English = separate narration track (media/promo-en.mp3) kept in step with the video */
+  let lang='ar';try{lang=localStorage.getItem('introLang2')==='en'?'en':'ar'}catch(e){}
+  const au=new Audio('media/promo-en.mp3');au.preload='auto';
+  const lbl=()=>{lb.innerHTML=lang==='en'?'English · <bdi lang="ar">الصوت: إنجليزي</bdi>':'العربية · <bdi lang="ar">الصوت: عربي</bdi>'};
+  const syncAu=()=>{if(lang!=='en')return;if(Math.abs(au.currentTime-v.currentTime)>.3)try{au.currentTime=v.currentTime}catch(e){}};
+  const playAu=()=>{if(lang!=='en'||v.paused)return;syncAu();const q=au.play();if(q&&q.catch)q.catch(()=>{snd.hidden=false})};
+  const setLang=l=>{lang=l;try{localStorage.setItem('introLang2',l)}catch(e){}lbl();if(l==='en'){v.muted=true;try{au.currentTime=v.currentTime}catch(e){}playAu()}else{au.pause();v.muted=false}};
+  lb.onclick=()=>setLang(lang==='en'?'ar':'en');lbl();
+  v.addEventListener('play',playAu);v.addEventListener('pause',()=>au.pause());v.addEventListener('seeked',()=>{try{if(lang==='en')au.currentTime=v.currentTime}catch(e){}});
   let done=false;
-  function close(){if(done)return;done=true;try{v.pause()}catch(e){}
+  function close(){if(done)return;done=true;try{v.pause();au.pause()}catch(e){}
     if(ov.querySelector('.intro-off input').checked){try{localStorage.setItem('introOff','1')}catch(e){}}
     ov.classList.add('out');document.body.classList.remove('intro-on');setTimeout(()=>ov.remove(),400)}
   sk.onclick=close;v.onended=close;v.onerror=close;
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'&&!done){close();document.removeEventListener('keydown',k)}});
-  v.ontimeupdate=()=>{if(v.duration)pb.style.width=(100*v.currentTime/v.duration)+'%'};
-  snd.onclick=()=>{v.muted=false;snd.hidden=true;v.play().catch(()=>{})};
+  v.ontimeupdate=()=>{if(v.duration)pb.style.width=(100*v.currentTime/v.duration)+'%';syncAu()};
+  snd.onclick=()=>{snd.hidden=true;if(lang==='en'){v.muted=true;try{au.currentTime=v.currentTime}catch(e){}au.play().catch(()=>{});v.play().catch(()=>{})}else{v.muted=false;v.play().catch(()=>{})}};
   v.onclick=()=>{if(v.muted){snd.onclick()}else if(v.paused){v.play().catch(()=>{})}else v.pause()};
-  v.muted=false;
+  v.muted=lang==='en';
   const p=v.play();
   if(p&&p.catch)p.catch(()=>{v.muted=true;snd.hidden=false;v.play().catch(()=>{snd.hidden=false})});
   setTimeout(()=>{if(!done&&v.readyState<2&&!navigator.onLine)close()},4000);
