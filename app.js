@@ -1813,7 +1813,7 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').c
   document.body.appendChild(ov);document.body.classList.add('intro-on');
   const v=ov.querySelector('video'),snd=ov.querySelector('.intro-snd'),sk=ov.querySelector('.intro-skip:not(.intro-lang)'),lb=ov.querySelector('.intro-lang'),pb=ov.querySelector('.intro-prog b');
   /* voice language: Arabic = the video's own sound; English = separate narration track (media/promo-en.mp3) kept in step with the video */
-  let lang='ar';try{lang=localStorage.getItem('introLang2')==='en'?'en':'ar'}catch(e){}
+  let lang='en';try{lang=localStorage.getItem('introLang2')==='ar'?'ar':'en'}catch(e){}
   const au=new Audio('media/promo-en.mp3');au.preload='auto';
   const lbl=()=>{lb.innerHTML=lang==='en'?'English · <bdi lang="ar">الصوت: إنجليزي</bdi>':'العربية · <bdi lang="ar">الصوت: عربي</bdi>'};
   const syncAu=()=>{if(lang!=='en')return;if(Math.abs(au.currentTime-v.currentTime)>.3)try{au.currentTime=v.currentTime}catch(e){}};
