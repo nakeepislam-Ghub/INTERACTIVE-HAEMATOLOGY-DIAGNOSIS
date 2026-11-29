@@ -65,7 +65,7 @@
     <li><b>Fresh samples are required.</b> Dead and dying cells show reduced antigen expression, non-specific antibody binding and increased background fluorescence.</li>
     <li>Adjust the cell suspension to about <b>1 × 10⁷ cells/mL in cold (4 °C) PBS</b>.</li>
     <li><b>Antibody titration:</b> use the manufacturer's concentration, or stain known positive cells at doubling dilutions (1:50, 1:100, 1:200 …) and choose the one that best separates positive from negative.</li>
-    <li><b>Isotype control:</b> cells incubated with an irrelevant antibody of the same isotype and concentration show the non-specific binding. A cell is negative when its fluorescence matches this control.</li>
+    <li><b>Isotype control:</b> cells incubated with an irrelevant antibody of the same isotype and concentration show the non-specific binding. Isotype controls only show non-specific binding. In multicolour panels the negative gate is better set with <b>fluorescence-minus-one (FMO)</b> controls and an internal negative population in the same tube (ICCS, EuroFlow, ELN).</li>
     <li>Appropriate controls are run with every test.</li>
   </ul>
 </section>
@@ -90,12 +90,13 @@
 <section>
   <h2><span class="sn">26.5</span>Reading histograms and plots</h2>
   <ul>
-    <li><b>Histogram:</b> one parameter. The x-axis is signal intensity (channel number), the y-axis the number of events. It gives the percentage of positive cells and their fluorescence intensity. The negative region is set with the isotype control.</li>
+    <li><b>Histogram:</b> one parameter. The x-axis is signal intensity (channel number), the y-axis the number of events. It gives the percentage of positive cells and their fluorescence intensity. The negative region is set with FMO controls and internal negative populations (the isotype control shows non-specific binding).</li>
     <li><b>Mean fluorescence intensity (MFI)</b> of a population is linearly related to the mean number of antigens per cell. "Dim", "moderate" and "bright" describe it.</li>
     <li><b>Dot (density) plot:</b> two parameters; each dot is one cell, often coloured by density.</li>
     <li><b>Contour plot:</b> looks like a survey map; each line marks a change in the number of events.</li>
   </ul>
-  <p class="note"><b>When is a marker positive?</b> Use a threshold of <b>20%</b> of the gated cells, except <b>MPO, CD79a, CD34 and TdT</b>, which count as positive at <b>10%</b>.</p>
+  <p><b>Set-up and quality:</b> overlap between fluorochromes needs <b>compensation</b> with single-stained controls; exclude doublets with FSC-area against FSC-height; add a viability dye (7-AAD) to exclude dead cells; run bead quality control daily; and acquire enough events for minimal residual disease (at least 500,000 to 1,000,000).</p>
+  <p class="note"><b>When is a marker positive?</b> By the <b>EGIL</b> convention, use a threshold of <b>20%</b> of the gated cells, except the intracellular antigens <b>MPO, cytoplasmic CD3, CD79a and TdT</b>, which count as positive at <b>10%</b>. WHO sets no fixed percentages: it compares intensity with normal cells in the same sample (for example CD3 as bright as normal T cells).</p>
   <h3>How a panel is built</h3>
   <p>Antibody panels combine markers of <b>lineage</b>, <b>clonality</b>, <b>stage of maturation</b>, and markers for further specification of the disease.</p>
   <div class="tbl"><table>
@@ -234,7 +235,7 @@
   {"stage":"Arrival","scene":"A marrow aspirate for suspected acute leukaemia reaches the laboratory 3 days after collection, left at room temperature. The isotype control shows high background fluorescence and many markers are weakly positive.","q":"What is the most likely explanation?","o":["A biphenotypic leukaemia","Dead and dying cells with non-specific binding","Antibody concentration too low","Laser failure"],"a":1,"e":"Old samples contain non-viable cells with reduced antigen expression, non-specific binding and raised background. Ask for a fresh sample."},
   {"stage":"Repeat","scene":"A fresh sample is stained. The technologist suspends cells at 1 × 10⁷/mL in cold PBS and runs it quickly to save time. Some events look like doublets.","q":"Running a concentrated sample fast mainly risks:","o":["Coincident events","Photobleaching","Compensation error","Isotype mismatch"],"a":0,"e":"Two cells crossing the beam together are recorded as one event, and data are lost."},
   {"stage":"Gating","scene":"On CD45/SSC, 70% of events sit in a dense cluster with dim CD45 and low side scatter.","q":"Which gate is this?","o":["Lymphocyte gate","Granulocyte gate","Blast gate","CD45-negative gate"],"a":2,"e":"Blasts are dim to negative CD45 with low to variable side scatter."},
-  {"stage":"Reading","scene":"Within that gate, 14% of cells are MPO positive and 15% are CD13 positive.","q":"Using the standard thresholds, which marker is positive?","o":["Both","MPO only","CD13 only","Neither"],"a":1,"e":"Most markers need 20%, but MPO, CD79a, CD34 and TdT count as positive at 10%."},
+  {"stage":"Reading","scene":"Within that gate, 14% of cells are MPO positive and 15% are CD13 positive.","q":"Using the standard thresholds, which marker is positive?","o":["Both","MPO only","CD13 only","Neither"],"a":1,"e":"Most markers need 20%, but the intracellular MPO, cytoplasmic CD3, CD79a and TdT count as positive at 10% (EGIL)."},
   {"stage":"Report","scene":"The clinician asks the laboratory to report the marrow blast percentage from the flow result.","q":"What is the best reply?","o":["Report the flow percentage as the blast count","Count blasts on the aspirate smear","Average the two","Use the CD34 percentage"],"a":1,"e":"Flow blast counts in marrow are distorted by haemodilution and variable lysis of erythroid precursors; morphology gives the blast count."}
   ]</script>
 </section>
@@ -250,11 +251,11 @@
   {"q":"Hydrodynamic focusing is produced by:","o":["The laser","Sheath fluid around the injected sample","Dichroic mirrors","The ADC"],"a":1,"e":"The faster sheath stream narrows the sample into single file."},
   {"q":"A filter that passes 530 ± 15 nm is a:","o":["Long-pass filter","Short-pass filter","Band-pass filter","Neutral density filter"],"a":2,"e":"Written 530/30: centre 530 nm, band width 30 nm."},
   {"q":"Which device reflects some wavelengths at 90° and passes the rest?","o":["Photodiode","Dichroic mirror","Photomultiplier tube","Flow cell"],"a":1,"e":"Dichroic filters split the colours between detectors."},
-  {"q":"The isotype control is used to:","o":["Count cells","Define the level of non-specific binding","Measure size","Calibrate the laser"],"a":1,"e":"A cell is negative when its fluorescence matches the isotype control."},
+  {"q":"The isotype control is used to:","o":["Count cells","Define the level of non-specific binding","Measure size","Calibrate the laser"],"a":1,"e":"The isotype control shows non-specific binding; in multicolour panels FMO controls and internal negative populations set the negative gate."},
   {"q":"On CD45/SSC, monocytes are:","o":["CD45 dim, low SSC","CD45 bright, moderate SSC","CD45 negative","CD45 bright, highest SSC"],"a":1,"e":"Lymphocytes are bright and low; granulocytes high SSC; blasts dim."},
   {"q":"Which group lies in the CD45-negative region?","o":["Monocytes","Erythroid precursors and plasma cells","Eosinophils","Lymphocytes"],"a":1,"e":"Also apoptotic cells and non-haemopoietic cells."},
   {"q":"MFI of a population is related to:","o":["Cell size","Number of antigens per cell","Number of cells","Sheath pressure"],"a":1,"e":"Mean fluorescence intensity rises linearly with antigen density."},
-  {"q":"Which marker counts as positive at 10% of cells?","o":["CD13","CD33","TdT","CD19"],"a":2,"e":"MPO, CD79a, CD34 and TdT use 10%; others 20%."},
+  {"q":"Which marker counts as positive at 10% of cells?","o":["CD13","CD33","TdT","CD19"],"a":2,"e":"MPO, cytoplasmic CD3, CD79a and TdT use 10% (EGIL); others 20%."},
   {"q":"Detecting minimal residual disease by flow relies on:","o":["The CD4/CD8 ratio","The leukaemia-associated phenotype","Forward scatter alone","The isotype control"],"a":1,"e":"The LAP separates residual leukaemia from normal regenerating precursors."}
   ]</script>
 </section>

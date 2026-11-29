@@ -37,7 +37,7 @@
     <thead><tr><th>Bath</th><th>What happens</th></tr></thead>
     <tbody>
       <tr><td>Red cell and platelet bath</td><td>Further dilution. Red cells and platelets are counted in the same aperture; platelets are the particles of 2–30 fL. White cells are present but too few to matter, unless the count is very high (for example CLL), when they distort the red cell histogram.</td></tr>
-      <tr><td>White cell and haemoglobin bath</td><td>A lysing agent destroys red cells and shrinks white cells to a size set by their nucleus. Monocytes (about 20 µm) shrink most, and with eosinophils and basophils form one mixed middle population; lymphocytes and neutrophils shrink least. The lyse contains <b>potassium cyanide</b>, which turns haemoglobin into cyanmethaemoglobin, whose optical density is proportional to the haemoglobin concentration.</td></tr>
+      <tr><td>White cell and haemoglobin bath</td><td>A lysing agent destroys red cells and shrinks white cells to a size set by their nucleus. Monocytes (about 20 µm) shrink most, and with eosinophils and basophils form one mixed middle population; lymphocytes and neutrophils shrink least. The lyse converts haemoglobin to <b>cyanmethaemoglobin</b> (reference method, with potassium cyanide) or, on most modern analysers, to cyanide-free <b>SLS-haemoglobin</b> (sodium lauryl sulphate); the product whose optical density is proportional to the haemoglobin concentration.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -106,6 +106,7 @@
 
 <section>
   <h2><span class="sn">40.5</span>Scattergrams</h2>
+  <p><b>Other analyser channels:</b> the <b>reticulocyte channel</b> gives the reticulocyte count, the immature reticulocyte fraction and reticulocyte haemoglobin; the nucleated red cell count; the optical or fluorescent platelet count and the immature platelet fraction. Common suspect flags: <b>blasts</b>, <b>left shift</b> (immature granulocytes) and <b>atypical lymphocytes</b>, each calling for a blood film.</p>
   <p>A scattergram plots two measurements against each other; each cell is one dot, placed where its two channel values meet.</p>
   <h3>Abbott Cell-Dyn (Ruby)</h3>
   <ul>
@@ -188,7 +189,7 @@
    {"n":"EDTA-dependent platelet clumping","y":["plt_lo","edta","wl"],"d":"Pseudothrombocytopenia. Look at the film and recount in citrate (multiply by 1.1)."},
    {"n":"Clotted or short sample","y":["clot","plt_lo"],"d":"Low counts in every line. Recollect."},
    {"n":"Nucleated red cells or lysis-resistant red cells","y":["nrbc","wl"],"d":"Counted as white cells. Correct the WBC for nucleated red cells, or rerun with a longer lysis."},
-   {"n":"Hyperosmolar plasma","y":["hyperg","mcvhi","mchc"],"d":"Cells swell in the diluent, so MCV rises falsely and MCHC falls; or, with uraemia, red cells resist lysis."},
+   {"n":"Hyperosmolar plasma","y":["hyperg","mcvhi"],"d":"Cells swell in the diluent, so MCV rises falsely and MCHC falls; or, with uraemia, red cells resist lysis."},
    {"n":"Genuine spherocytosis","y":["mchc"],"x":["cold","lip","wbchi"],"d":"Real MCHC up to about 36–37 g/dL: hereditary spherocytosis, immune haemolysis, burns."},
    {"n":"Dimorphic picture or recent transfusion","y":["bimod"],"x":["cold","ru"],"d":"Two red cell populations. Indices are an average and can mislead."}]}</script>
 </section>
@@ -217,7 +218,7 @@
   <script type="application/json" id="d40-quiz">[
   {"q":"Forward light scatter mainly measures:","o":["Granularity","Cell size","DNA content","Haemoglobin"],"a":1,"e":"Side (right-angle) scatter measures granularity."},
   {"q":"In impedance counting, the height of each pulse reflects:","o":["The number of cells","Cell volume","Nuclear lobes","Haemoglobin"],"a":1,"e":"The number of pulses gives the count."},
-  {"q":"Haemoglobin is measured on analysers as:","o":["Oxyhaemoglobin","Cyanmethaemoglobin","Carboxyhaemoglobin","Sulphaemoglobin"],"a":1,"e":"The lyse contains potassium cyanide."},
+  {"q":"Haemoglobin is measured on analysers as:","o":["Oxyhaemoglobin","Cyanmethaemoglobin (or cyanide-free SLS-haemoglobin)","Carboxyhaemoglobin","Sulphaemoglobin"],"a":1,"e":"The reference method uses potassium cyanide; most modern analysers use cyanide-free SLS-haemoglobin."},
   {"q":"Which red cells can resist lysis and raise the WBC falsely?","o":["Spherocytes","HbS and HbC cells, and in uraemia and neonates","Iron-deficient cells","Target cells only"],"a":1,"e":"They remain intact and are counted as small white cells (WL flag)."},
   {"q":"RDW-CV is calculated as:","o":["MCV ÷ SD","SD ÷ MCV × 100","Width at 20% of peak height","MCH ÷ MCV"],"a":1,"e":"RDW-SD is the width at 20% height in fL."},
   {"q":"An RL flag on the red cell histogram may be due to:","o":["Cold agglutinins","Giant platelets or red cell fragments","Extreme leucocytosis","Transfusion"],"a":1,"e":"Also platelet clumps and severe microcytosis."},
