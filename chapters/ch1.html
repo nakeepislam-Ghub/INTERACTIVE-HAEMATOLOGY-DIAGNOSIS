@@ -17,9 +17,9 @@
   <div class="tbl"><table>
     <thead><tr><th>Index</th><th>Meaning</th><th>Calculation</th><th>Normal</th></tr></thead>
     <tbody>
-      <tr><td><b>MCV</b></td><td>Average red cell volume, measured by pulse height analysis</td><td>PCV ÷ RBC count</td><td>78–96 fL</td></tr>
-      <tr><td><b>MCH</b></td><td>Average haemoglobin mass per cell</td><td>Hb ÷ RBC count</td><td>27–32 pg</td></tr>
-      <tr><td><b>MCHC</b></td><td>Average haemoglobin concentration in the cells</td><td>Hb ÷ PCV</td><td>31–35 g/dL</td></tr>
+      <tr><td><b>MCV</b></td><td>Average red cell volume, measured by pulse height analysis</td><td>PCV (%) × 10 ÷ RBC (×10¹²/L)</td><td>78–96 fL</td></tr>
+      <tr><td><b>MCH</b></td><td>Average haemoglobin mass per cell</td><td>Hb (g/dL) × 10 ÷ RBC (×10¹²/L)</td><td>27–32 pg</td></tr>
+      <tr><td><b>MCHC</b></td><td>Average haemoglobin concentration in the cells</td><td>Hb (g/dL) × 100 ÷ PCV (%)</td><td>31–35 g/dL</td></tr>
       <tr><td><b>RDW</b></td><td>Variation in red cell size (anisocytosis)</td><td>From the volume histogram</td><td>CV 11.5–14.5%, or SD 39–46 fL</td></tr>
     </tbody>
   </table></div>
@@ -28,14 +28,14 @@
 
 <section>
   <h2><span class="sn">1.2</span>Definition and morphological classification</h2>
-  <p><b>Anaemia</b> is a decreased red cell mass, which lowers the oxygen-carrying capacity of the blood.</p>
+  <p><b>Anaemia</b> is a decreased red cell mass, which lowers the oxygen-carrying capacity of the blood. In practice it is a fall of the haemoglobin concentration and the haematocrit (HCT) below the reference range for the age and sex of the patient.</p>
   <div class="tbl"><table>
     <thead><tr><th>Type</th><th>Indices</th><th>Common causes</th></tr></thead>
     <tbody>
       <tr><td><b>Normocytic normochromic</b></td><td>Normal MCV, MCH, MCHC</td><td>Haemolysis; acute blood loss; anaemia of chronic disorders; aplastic anaemia; marrow infiltration; myelodysplasia; congenital dyserythropoietic anaemia</td></tr>
       <tr><td><b>Microcytic hypochromic</b></td><td>Low MCV, MCH, MCHC</td><td><b>Iron deficiency</b>; <b>thalassaemia</b>; sideroblastic anaemia; some unstable haemoglobins; HbC and HbE; congenital atransferrinaemia; anaemia of chronic disorders; PNH</td></tr>
       <tr><td><b>Macrocytic, megaloblastic</b></td><td>High MCV, often with pancytopenia</td><td>Vitamin B12 or folate deficiency; congenital dyserythropoietic anaemia</td></tr>
-      <tr><td><b>Macrocytic, normoblastic</b></td><td>High MCV, no pancytopenia</td><td>Pregnancy and newborns; chronic respiratory failure; alcohol; liver disease and obstructive jaundice; hypothyroidism; aplastic anaemia; myelodysplasia; myeloma; reticulocytosis; leucoerythroblastic reaction; after splenectomy</td></tr>
+      <tr><td><b>Macrocytic, non-megaloblastic</b></td><td>High MCV; pancytopenia is not a feature unless the cause is marrow failure (aplastic anaemia, myelodysplasia)</td><td>Pregnancy and newborns; chronic respiratory failure; alcohol; liver disease and obstructive jaundice; hypothyroidism; aplastic anaemia; myelodysplasia; myeloma; reticulocytosis; leucoerythroblastic reaction; after splenectomy</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -62,11 +62,11 @@
   <div class="tbl"><table>
     <thead><tr><th>Reticulocytopenia</th><th>Reticulocytosis</th></tr></thead>
     <tbody><tr>
-      <td>Aplastic anaemia; ineffective erythropoiesis; myelodysplasia; aplastic crisis in haemolytic anaemia; leukaemia (variable); marrow depression by drugs, chemotherapy, irradiation or infection</td>
-      <td>Active erythropoiesis after haemorrhage or haemolysis, on haematinics, or with hypersplenism; polycythaemia; marrow infiltration (myeloma, lymphoma, leukaemia, metastases, myelofibrosis, marble bone disease, Gaucher and Niemann–Pick); after splenectomy</td>
+      <td>Aplastic anaemia; ineffective erythropoiesis; myelodysplasia; aplastic crisis in haemolytic anaemia; leukaemia (variable); marrow infiltration without reticulocytosis (myeloma, lymphoma, leukaemia, metastases, myelofibrosis, marble bone disease, Gaucher and Niemann–Pick); marrow depression by drugs, chemotherapy, irradiation or infection</td>
+      <td>Active erythropoiesis after haemorrhage or haemolysis, on haematinics, or with hypersplenism; polycythaemia; after splenectomy</td>
     </tr></tbody>
   </table></div>
-  <div class="key"><b>Key point</b>A raw reticulocyte percentage looks higher in anaemia simply because there are fewer red cells. Correct it for the haematocrit, and for the longer life of early-released reticulocytes, before calling a response adequate. The calculator below does both.</div>
+  <div class="key"><b>Key point</b>A raw reticulocyte percentage looks higher in anaemia simply because there are fewer red cells. Correct it for the haematocrit, and for the longer life of early-released reticulocytes, before calling a response adequate. The calculator below does both. Normal reticulocytes: 0.5–2.5% (25–100 × 10⁹/L). Corrected count = reticulocyte % × patient PCV ÷ 45; reticulocyte production index (RPI) = corrected count ÷ maturation time.</div>
 </section>
 
 <section>
