@@ -848,3 +848,14 @@ body.intro-on{overflow:hidden}
 @keyframes introP{50%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.intro-snd{animation:none}}
 @media(max-width:520px){.intro-off{font-size:11px}.intro-skip{font-size:15px;padding:9px 18px}}
+
+/* reading comfort v94 */
+body{font-size:1.125rem;line-height:1.65}
+.col{max-width:70ch}
+.lec p,.lec li{line-height:1.7}
+.lec p,.lec ul,.lec ol{margin:.8rem 0}
+.lec li{margin:.3rem 0}
+@media (max-width:700px){
+  body{font-size:1.0625rem}
+  .btn,.chip,.jump a{min-height:44px;display:inline-flex;align-items:center}
+}

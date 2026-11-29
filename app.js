@@ -648,7 +648,7 @@ W.vka=function(w){
     else if(inr<2)m='<b>Below the usual target (2–3).</b> Check adherence, diet and interacting drugs; adjust the dose.';
     else if(inr<=3.5)m='<b>In or near the target range.</b> Continue the current dose.';
     else if(inr<6)m='<b>INR below 6, no serious bleeding:</b> reduce the dose or omit one or more doses; recheck in 3–7 days.';
-    else if(inr<=10)m='<b>INR 6–10:</b> omit one to three doses, reduce the dose, give <b>oral vitamin K 1–2 mg</b>; recheck in 24–48 hours.';
+    else if(inr<=10)m='<b>INR 6–10:</b> omit one to three doses, reduce the dose, give <b>oral vitamin K 1–2 mg</b>; recheck in 24–48 hours. <i>Source: Dr Abeer\'s table. ACCP 2012 suggests no routine vitamin K for INR 4.5–10 without bleeding; BSH suggests oral vitamin K 1–5 mg for INR above 8.</i>';
     else m='<b>INR above 10:</b> withhold warfarin until the INR is back in range; <b>oral vitamin K 1–2 mg</b> (some guidelines use more); recheck in 24 hours.';
     if(bl==='minor'&&inr>3.5)m+=' With minor bleeding, lean towards giving vitamin K.';
     w.querySelector('#vOut').innerHTML=m}
@@ -1208,8 +1208,8 @@ W.kl=function(w){
       else{v=`κ:λ ${rs}:1, polyclonal pattern`;n='Within the usual range (roughly 0.5 to 3). A small clone can hide among normal B cells, so gate on the abnormal population (for example CD5+ or CD10+ B cells) and look again.'}
       if(neg>=25)extra=`<div class="verdict"><b>${f(neg)}% of B cells lack surface light chain</b><div class="note">sIg-negative B cells: consider CLL (very dim sIg), follicular lymphoma, DLBCL, PMBL, plasma cells, or B lymphoblasts and haematogones (CD10+, CD34/TdT+).</div></div>`}
     else if(m==='p'){
-      if(r>=8){v=`κ:λ ${rs}:1, monoclonal κ plasma cells`;n='Dr Abeer\'s notes: a ratio of 8 or more κ to 1 λ strongly suggests a monoclonal κ population.'}
-      else if(b/a>=4){v=`λ:κ ${f(b/a)}:1, monoclonal λ plasma cells`;n='Even 4 λ to 1 κ indicates a monoclonal λ population, because normal plasma cells favour κ.'}
+      if(r>4){v=`κ:λ ${rs}:1, monoclonal κ plasma cells`;n='A κ:λ ratio above 4:1 suggests a monoclonal κ population (cut-offs differ between laboratories).'}
+      else if(r<0.5){v=`λ:κ ${f(b/a)}:1, monoclonal λ plasma cells`;n='A κ:λ ratio below 1:2 suggests a monoclonal λ population (cut-offs differ between laboratories).'}
       else{v=`κ:λ ${rs}:1, not clearly clonal`;n='Look for an aberrant phenotype instead: CD45−, CD19−, CD56+, CD38 bright with CD20−. Neoplastic plasma cells may be few in a mixed sample.'}}
     else{
       if(r>10){v=`CD4:CD8 ${rs}:1, marked CD4 excess`;n='A ratio above 10 with an expanded CD4 population is one of the Sézary syndrome blood criteria, especially with loss of CD7 or CD26. The ratio alone does not prove clonality: confirm with TCR studies.'}
@@ -1321,10 +1321,10 @@ W.aasev=function(w){
   <div class="ir"><label class="chk" style="font-weight:400"><input id="aa_abn" type="checkbox"> Abnormal cells, blasts, fibrosis or infiltration in the marrow</label></div><div class="scr-out" aria-live="polite"></div>`;
   const g=id=>+w.querySelector('#aa_'+id).value;
   function r(){const hb=g('hb'),plt=g('plt'),anc=g('anc'),ret=g('ret'),cel=g('cel'),res=g('res'),abn=w.querySelector('#aa_abn').checked;
-    const two=[hb<10,plt<100,anc<1.5].filter(Boolean).length,hypo=cel<25||(cel<=50&&res<30);
+    const two=[hb<10,plt<50,anc<1.5].filter(Boolean).length,hypo=cel<25||(cel<=50&&res<30);
     let t,d;
     if(abn){t='Not aplastic anaemia';d='Aplastic anaemia needs a hypocellular marrow with no abnormal infiltrate and normal reticulin. Think of hypoplastic MDS, hairy cell leukaemia, myelofibrosis or marrow infiltration.'}
-    else if(two<2){t='Criteria not met';d='At least two of Hb under 10 g/dL, platelets under 100 ×10⁹/L and neutrophils under 1.5 ×10⁹/L are needed.'}
+    else if(two<2){t='Criteria not met';d='At least two of Hb under 10 g/dL, platelets under 50 ×10⁹/L and neutrophils under 1.5 ×10⁹/L are needed.'}
     else if(!(cel<50)){t='Criteria not met';d='The marrow is not hypocellular. Look for peripheral destruction (hypersplenism, immune) or ineffective haemopoiesis (megaloblastic anaemia, MDS).'}
     else{const sev=[anc<.5,plt<20,ret<20].filter(Boolean).length>=2&&hypo;
       if(sev&&anc<.2){t='Very severe aplastic anaemia';d='Severe criteria plus neutrophils under 0.2 ×10⁹/L. Highest infection risk: isolation, urgent HLA typing and transplant or ATG with ciclosporin.'}
@@ -1365,7 +1365,7 @@ function ckList(pfx,items){return items.map(([id,l])=>`<label class="chk ckrow">
 
 /* ---------- HLH-2004 diagnostic criteria ---------- */
 W.hlh=function(w){
-  const C=[['fev','Fever'],['spl','Splenomegaly'],['cyt','Cytopenia in at least 2 lines (Hb under 9 g/dL, or under 12 in neonates; platelets under 100 ×10⁹/L; neutrophils under 1 ×10⁹/L)'],['tg','Fasting triglycerides 3 mmol/L or more and/or fibrinogen under 1.5 g/L'],['fer','Ferritin 500 µg/L or more'],['cd25','Soluble CD25 (sIL-2 receptor) 2400 U/mL or more'],['nk','Low or absent NK-cell activity'],['hph','Haemophagocytosis in marrow, spleen, lymph node or CSF']];
+  const C=[['fev','Fever'],['spl','Splenomegaly'],['cyt','Cytopenia in at least 2 lines (Hb under 9 g/dL, or under 10 in infants under 4 weeks; platelets under 100 ×10⁹/L; neutrophils under 1 ×10⁹/L)'],['tg','Fasting triglycerides 3 mmol/L or more and/or fibrinogen under 1.5 g/L'],['fer','Ferritin 500 µg/L or more'],['cd25','Soluble CD25 (sIL-2 receptor) 2400 U/mL or more'],['nk','Low or absent NK-cell activity'],['hph','Haemophagocytosis in marrow, spleen, lymph node or CSF']];
   w.innerHTML=`<div class="ckgrp"><div class="eyebrow">Molecular diagnosis</div><label class="chk ckrow"><input type="checkbox" id="hl_gen"> Familial disease or a known HLH gene defect (PRF1, UNC13D, STX11, STXBP2…)</label></div>
   <div class="ckgrp"><div class="eyebrow">Clinical and laboratory criteria</div>${ckList('hl',C)}</div><div class="scr-out" aria-live="polite"></div>`;
   function r(){const g=w.querySelector('#hl_gen').checked,n=C.filter(([id])=>w.querySelector('#hl_'+id).checked).length;let t,d;
