@@ -197,7 +197,7 @@ function home(){
     <p class="by"><b>Ass. Prof. Abeer Mohammed, MD PhD</b><small>Assistant Professor of Clinical Pathology, Faculty of Medicine for Girls, Al-Azhar University</small><b>Ass. Prof. Islam Fathy Elnakeeb</b><small>Assistant Professor of Clinical Pathology, Faculty of Medicine, Aswan University</small></p>
     <p class="lede">For medical students, haematology residents, and Master's and MD candidates: Ass. Prof. Abeer Mohammed's lecture notes rebuilt with her videos, 3D animations, clickable diagrams, blood film galleries, calculators, cases and quizzes.</p>
     <p class="ded">Offered free by the authors for public benefit.</p>
-    <figure class="promo"><div class="vloc"><video controls preload="none" playsinline poster="media/promo.jpg" src="media/promo.mp4">Your browser does not play this video.</video></div><figcaption class="note">One-minute introduction to the book · <span dir="rtl" lang="ar">فيديو تعريفي في دقيقة</span></figcaption></figure>
+    <figure class="promo"><div class="vloc"><video controls preload="none" playsinline poster="media/promo.jpg" src="media/promo-ar.mp4">Your browser does not play this video.</video></div><figcaption class="note">One-minute introduction to the book · <span dir="rtl" lang="ar">فيديو تعريفي في دقيقة</span></figcaption></figure>
     <p class="inst" id="instBox" hidden><button class="btn primary" id="instBtn">⬇ Install on this device</button><span class="note">Works offline and updates itself.</span></p>
     ${lp?`<a class="at-cta nv-cont" href="${lp.h}"><span class="eyebrow">Continue</span><b>${esc(lp.t)}</b><span>Go back to where you stopped reading.</span></a>`:''}
     <a class="at-cta" href="#atlas"><span class="eyebrow">Atlas</span><b>Haematology atlas</b><span>Every blood film, marrow and lab image in one place, with an Identify quiz.</span></a>
@@ -1806,31 +1806,27 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').c
   if(seen||(h&&h!=='home'))return;
   try{sessionStorage.setItem('introSeen','1')}catch(e){}
   const ov=document.createElement('div');ov.className='intro';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Introduction video');
-  ov.innerHTML='<video playsinline autoplay preload="auto" poster="media/promo.jpg" src="media/promo.mp4"></video>'+
+  ov.innerHTML='<video playsinline autoplay preload="auto" poster="media/promo.jpg"></video>'+
     '<button type="button" class="intro-snd" hidden>🔊 Sound on · <bdi lang="ar">تشغيل الصوت</bdi></button>'+
     '<div class="intro-bar"><label class="intro-off"><input type="checkbox"> Don\'t show again · <bdi lang="ar">لا تعرضه مرة أخرى</bdi></label>'+
     '<button type="button" class="intro-skip intro-lang" title="Voice language / لغة الصوت"></button><button type="button" class="intro-skip">Skip · <bdi lang="ar">تخطي</bdi> ⏭</button></div><i class="intro-prog"><b></b></i>';
   document.body.appendChild(ov);document.body.classList.add('intro-on');
   const v=ov.querySelector('video'),snd=ov.querySelector('.intro-snd'),sk=ov.querySelector('.intro-skip:not(.intro-lang)'),lb=ov.querySelector('.intro-lang'),pb=ov.querySelector('.intro-prog b');
-  /* voice language: Arabic = the video's own sound; English = separate narration track (media/promo-en.mp3) kept in step with the video */
+  /* voice language: each language has its own cut with its own sound track (English default, Arabic one tap away) */
   let lang='en';try{lang=localStorage.getItem('introLang2')==='ar'?'ar':'en'}catch(e){}
-  const au=new Audio('media/promo-en.mp3');au.preload='auto';
+  const SRC={en:'media/promo-en.mp4',ar:'media/promo-ar.mp4'};v.src=SRC[lang];
   const lbl=()=>{lb.innerHTML=lang==='en'?'English · <bdi lang="ar">الصوت: إنجليزي</bdi>':'العربية · <bdi lang="ar">الصوت: عربي</bdi>'};
-  const syncAu=()=>{if(lang!=='en')return;if(Math.abs(au.currentTime-v.currentTime)>.3)try{au.currentTime=v.currentTime}catch(e){}};
-  const playAu=()=>{if(lang!=='en'||v.paused)return;syncAu();const q=au.play();if(q&&q.catch)q.catch(()=>{snd.hidden=false})};
-  const setLang=l=>{lang=l;try{localStorage.setItem('introLang2',l)}catch(e){}lbl();if(l==='en'){v.muted=true;try{au.currentTime=v.currentTime}catch(e){}playAu()}else{au.pause();v.muted=false}};
+  const setLang=l=>{if(l===lang)return;lang=l;try{localStorage.setItem('introLang2',l)}catch(e){}lbl();v.pause();v.src=SRC[l];v.currentTime=0;const q=v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;snd.hidden=false})};
   lb.onclick=()=>setLang(lang==='en'?'ar':'en');lbl();
-  v.addEventListener('play',playAu);v.addEventListener('pause',()=>au.pause());v.addEventListener('seeked',()=>{try{if(lang==='en')au.currentTime=v.currentTime}catch(e){}});
   let done=false;
-  function close(){if(done)return;done=true;try{v.pause();au.pause()}catch(e){}
+  function close(){if(done)return;done=true;try{v.pause()}catch(e){}
     if(ov.querySelector('.intro-off input').checked){try{localStorage.setItem('introOff','1')}catch(e){}}
     ov.classList.add('out');document.body.classList.remove('intro-on');setTimeout(()=>ov.remove(),400)}
   sk.onclick=close;v.onended=close;v.onerror=close;
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'&&!done){close();document.removeEventListener('keydown',k)}});
-  v.ontimeupdate=()=>{if(v.duration)pb.style.width=(100*v.currentTime/v.duration)+'%';syncAu()};
-  snd.onclick=()=>{snd.hidden=true;if(lang==='en'){v.muted=true;try{au.currentTime=v.currentTime}catch(e){}au.play().catch(()=>{});v.play().catch(()=>{})}else{v.muted=false;v.play().catch(()=>{})}};
+  v.ontimeupdate=()=>{if(v.duration)pb.style.width=(100*v.currentTime/v.duration)+'%'};
+  snd.onclick=()=>{snd.hidden=true;v.muted=false;v.play().catch(()=>{})};
   v.onclick=()=>{if(v.muted){snd.onclick()}else if(v.paused){v.play().catch(()=>{})}else v.pause()};
-  v.muted=lang==='en';
   const p=v.play();
   if(p&&p.catch)p.catch(()=>{v.muted=true;snd.hidden=false;v.play().catch(()=>{snd.hidden=false})});
   setTimeout(()=>{if(!done&&v.readyState<2&&!navigator.onLine)close()},4000);
