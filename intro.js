@@ -7,7 +7,7 @@ function seen(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function mark(){try{localStorage.setItem(KEY,'1')}catch(e){}}
 function getLang(){try{return localStorage.getItem(LK)||'en'}catch(e){return 'en'}}
 var LOGO='<img src="img/logo.png" alt="" width="84" height="84">';
-var NAMES='<div class="iv-names"><div class="iv-l"><b>Prof. Abeer Mohammed</b><span>Professor of Clinical Pathology<br>Al-Azhar University</span><em>Scientific content</em></div><i class="iv-div"></i><div class="iv-r"><b>Ass. Prof. Islam Fathy Elnakeeb</b><span>Assistant Professor of Clinical Pathology<br>Aswan University</span><em>Concept &amp; design</em></div></div>';
+var NAMES='<div class="iv-names"><div class="iv-l"><b>Ass. Prof. Abeer Mohammed</b><span>Assistant Professor of Clinical Pathology<br>Al-Azhar University</span><em>Scientific content</em></div><i class="iv-div"></i><div class="iv-r"><b>Ass. Prof. Islam Fathy Elnakeeb</b><span>Assistant Professor of Clinical Pathology<br>Aswan University</span><em>Concept &amp; design</em></div></div>';
 var VS=.3;
 function A(t){return '<span class="ar" dir="rtl" lang="ar">'+t+'</span>'}
 var CFG={
