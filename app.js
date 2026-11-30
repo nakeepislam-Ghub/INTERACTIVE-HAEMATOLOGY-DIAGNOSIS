@@ -1813,10 +1813,10 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').c
   document.body.appendChild(ov);document.body.classList.add('intro-on');
   const v=ov.querySelector('video'),snd=ov.querySelector('.intro-snd'),sk=ov.querySelector('.intro-skip:not(.intro-lang)'),lb=ov.querySelector('.intro-lang'),pb=ov.querySelector('.intro-prog b');
   /* voice language: each language has its own cut with its own sound track (English default, Arabic one tap away) */
-  let lang='en';try{lang=localStorage.getItem('introLang2')==='ar'?'ar':'en'}catch(e){}
+  let lang='en';try{lang=localStorage.getItem('introLang3')==='ar'?'ar':'en'}catch(e){}
   const SRC={en:'media/promo-en.mp4',ar:'media/promo-ar.mp4'};v.src=SRC[lang];
   const lbl=()=>{lb.innerHTML=lang==='en'?'English · <bdi lang="ar">الصوت: إنجليزي</bdi>':'العربية · <bdi lang="ar">الصوت: عربي</bdi>'};
-  const setLang=l=>{if(l===lang)return;lang=l;try{localStorage.setItem('introLang2',l)}catch(e){}lbl();v.pause();v.src=SRC[l];v.currentTime=0;const q=v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;snd.hidden=false})};
+  const setLang=l=>{if(l===lang)return;lang=l;try{localStorage.setItem('introLang3',l)}catch(e){}lbl();v.pause();v.src=SRC[l];v.currentTime=0;const q=v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;snd.hidden=false})};
   lb.onclick=()=>setLang(lang==='en'?'ar':'en');lbl();
   let done=false;
   function close(){if(done)return;done=true;try{v.pause()}catch(e){}
