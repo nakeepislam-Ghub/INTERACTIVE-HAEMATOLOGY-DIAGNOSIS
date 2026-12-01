@@ -127,7 +127,7 @@ th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:
 .seg button{font:600 .85rem var(--body);background:var(--card);color:var(--ink);border:0;padding:.45rem .8rem;cursor:pointer;border-right:1px solid var(--rule)}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.tools{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-bottom:var(--s3)}
+.wtools{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-bottom:var(--s3)}
 .chk{display:inline-flex;gap:.35rem;align-items:center;font-size:.88rem;border:1px solid var(--rule);border-radius:8px;padding:.35rem .6rem;background:var(--card);cursor:pointer}
 .svgbox{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto}
 .svgbox svg{display:block;width:100%;min-width:480px;height:auto}
@@ -858,4 +858,19 @@ body{font-size:1.125rem;line-height:1.65}
 @media (max-width:700px){
   body{font-size:1.0625rem}
   .btn,.chip,.jump a{min-height:44px;display:inline-flex;align-items:center}
+}
+
+/* ---------- mobile polish (touch targets, intro on portrait phones) ---------- */
+@media (pointer:coarse),(max-width:700px){
+  .at-grid figcaption small a,.cap a[target]{display:inline-block;padding:.65rem .35rem;margin:-.4rem -.1rem}
+  .chk input[type=checkbox],.chk input[type=radio]{width:22px;height:22px;flex:none}
+  .chk{min-height:44px}
+  .lnk{padding:.7rem .5rem}
+  .toc a{padding-top:.5rem;padding-bottom:.5rem}
+}
+.intro-off input{width:22px;height:22px}
+@media(max-width:520px) and (orientation:portrait){
+  .intro-off{font-size:14px;flex:1 1 100%;order:-1}
+  .intro-bar{flex-wrap:wrap;justify-content:center}
+  .intro::before{content:"↻ Rotate your phone for a bigger picture · أدر الهاتف لصورة أكبر";position:absolute;left:12px;right:12px;top:calc(50% + 28vw + 12px);color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;opacity:.85;pointer-events:none}
 }

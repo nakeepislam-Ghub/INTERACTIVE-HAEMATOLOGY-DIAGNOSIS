@@ -489,7 +489,7 @@ W.mixing=function(w){
   const OPTS=['VIII','IX','XI','XII','X','V','II','I','inhibitor','tdi'];
   const LBL={inhibitor:'Immediate inhibitor (e.g. lupus anticoagulant)',tdi:'Time-dependent inhibitor (e.g. acquired anti-VIII)'};
   let hidden=null,mode='explore';
-  w.innerHTML=`<div class="tools"><div class="seg" role="group" aria-label="Mode"><button data-m="explore" aria-pressed="true">Explore</button><button data-m="mystery" aria-pressed="false">Mystery patient</button></div>
+  w.innerHTML=`<div class="wtools"><div class="seg" role="group" aria-label="Mode"><button data-m="explore" aria-pressed="true">Explore</button><button data-m="mystery" aria-pressed="false">Mystery patient</button></div>
    <label class="chk mx-pick">Patient has <select id="mxSel">${OPTS.map(o=>`<option value="${o}">${LBL[o]||'Factor '+o+' deficiency'}</option>`).join('')}</select></label>
    <button class="btn mx-new" hidden>New mystery patient</button></div>
    <ol class="mx-steps"></ol><div class="mx-guess" hidden></div>`;
