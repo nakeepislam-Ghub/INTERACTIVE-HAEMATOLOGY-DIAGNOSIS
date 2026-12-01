@@ -51,8 +51,9 @@ const BOOK=(()=>{let n=0;return PARTS.map(([p,chs,o])=>({p,items:chs.map((c,i)=>
 const adj=(n,d)=>{const i=ORDER.indexOf(n);return i<0?null:ORDER[i+d]||null};
 let CUR=null;
 const NVI={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
+NVI.progress='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';NVI.feedback='<path d="M4 5h16v11H9l-5 4z"/>';NVI.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
 const nvi=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NVI[k]}</svg>`;
-const NAVP={atlas:['Haematology atlas','#atlas'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],book:['Original notes','#book'],exam:['Mock exam','#exam'],credits:['Credits and sources','#credits']};
+const NAVP={atlas:['Haematology atlas','#atlas'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits']};
 function lastPos(){try{const o=JSON.parse(lsGet('lastpos','null'));return o&&o.h&&o.t?o:null}catch(e){return null}}
 function crumbs(list){const old=view.querySelector('.crumbs');if(old)old.remove();if(!list||!list.length)return;
   view.insertAdjacentHTML('afterbegin',`<nav class="crumbs col" aria-label="You are here"><ol>${list.map(([t,h],k)=>`<li>${h&&k<list.length-1?`<a href="${h}">${esc(t)}</a>`:`<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`)}
@@ -61,15 +62,15 @@ function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
   if(isCh)lsSet('lastpos',JSON.stringify({h:'#ch'+cur,t:`${LABEL[cur]} · ${TITLES[cur]}`}));
   const lp=lastPos(),lpN=lp&&/^#ch(\d+)$/.exec(lp.h),openP=isCh?partOf(cur):lpN?partOf(+lpN[1]):-1;
   const nv=(k,h,t)=>`<a class="nv${cur===k?' cur':''}" href="${h}"${cur===k?' aria-current="page"':''}>${nvi(typeof k==='string'?k:'home')}<span>${t}</span></a>`;
-  let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+'</div>';
+  let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
   if(lp&&!(isCh&&lp.h==='#ch'+cur))html+=`<a class="nv-last" href="${lp.h}"><small>Continue where you stopped</small><span>${esc(lp.t)}</span></a>`;
   html+='<div class="nv-h"><span>Chapters</span><span class="toc-all"><button class="lnk" data-tall="open">Open all</button> · <button class="lnk" data-tall="close">Close all</button></span></div>';
   BOOK.forEach(({p,items:its},pi)=>{const chs=its;let items='',ready=0,has=false;
     its.forEach(({n,c})=>{if(READY.includes(n))ready++;if(n===cur)has=true;
-      items+= READY.includes(n)?`<li><a class="live${n===cur?' cur':''}" href="#ch${n}" title="${esc(LABEL[n]+' · '+c)}"${n===cur?' aria-current="page"':''}><span class="n">${LABEL[n]}</span>${c}</a></li>`:`<li><span><span class="n">${LABEL[n]}</span>${c}<span class="soon">soon</span></span></li>`});
+      items+= READY.includes(n)?`<li><a class="live${n===cur?' cur':''}" href="#ch${n}" title="${esc(LABEL[n]+' · '+c)}"${n===cur?' aria-current="page"':''}><span class="n">${LABEL[n]}</span>${c}${PG.done()[n]?'<i class="pg-tick" title="Completed">✓</i>':''}</a></li>`:`<li><span><span class="n">${LABEL[n]}</span>${c}<span class="soon">soon</span></span></li>`});
     html+=`<details class="tpart${has?' has-cur':''}"${pi===openP?' open':''}><summary><span>${p}</span><span class="tp-c" title="${ready} of ${chs.length} chapters ready">${ready}/${chs.length}</span></summary><ol>${items}</ol></details>`});
-  const mo=['anim','videos','credits'].includes(cur);
-  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}</div></details>`;
+  const mo=['anim','videos','credits','feedback'].includes(cur);
+  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}${nv('feedback','#feedback','Send feedback')}</div></details>`;
   $('#tocList').innerHTML=html;
   const q=$('#tocQ');if(q&&q.value)gsearch(q.value);
   const tab=cur===0?'home':isCh?'ch':cur==='exam'?'practice':cur;
@@ -96,17 +97,18 @@ function sxLoad(){if(SXP)return SXP;SXP=(async()=>{const X=[];
       (d.cases||[]).forEach((c,ci)=>X.push({g:'prac',t:c.title,sub:`Case · ${d.title}`,h:`#practice/${di}/cases/${ci}`,raw:c.tag||'',x:(c.tag||'').toLowerCase()}))})}catch(e){}
   try{const r=await fetch('atlas.json');if(r.ok)(await r.json()).forEach(a=>{const c=(a.chs||[])[0];if(c)X.push({g:'atlas',t:a.name,sub:`${a.sys||'Atlas'} · chapter ${LABEL[c]}`,h:`#ch${c}`,raw:a.cap||'',x:(a.cap||'').toLowerCase()})})}catch(e){}
   SX=X;return X})();return SXP}
-function gsearch(v){v=v.trim().toLowerCase();SXQ=v;const H=$('#tocHits'),L=$('#tocList');
-  if(v.length<2){H.hidden=true;L.hidden=false;return}
+function gsearch(v,pg){v=v.trim().toLowerCase();SXQ=v;const H=pg?$('#pgHits'):$('#tocHits'),L=pg?{}:$('#tocList'),K=pg?4:1;
+  if(!H)return;
+  if(v.length<2){H.hidden=true;L.hidden=false;if(pg)H.innerHTML='';return}
   L.hidden=true;H.hidden=false;
   const mk=(t)=>{const i=t.toLowerCase().indexOf(v);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+v.length))+'</mark>'+esc(t.slice(i+v.length))};
   const row=(h,t,sub,sn)=>`<li><a href="${h}"><b>${mk(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}${sn?`<span class="sx-sn">${sn}</span>`:''}</a></li>`;
   const grp=(name,rows,more)=>rows.length?`<div class="sx-g"><h4>${name}${more>0?` <small>+${more} more</small>`:''}</h4><ol>${rows.join('')}</ol></div>`:'';
   let out='';const ch=ORDER.filter(n=>(LABEL[n]+' '+TITLES[n]).toLowerCase().includes(v));
-  out+=grp('Chapters',ch.slice(0,8).map(n=>row('#ch'+n,`${LABEL[n]} · ${TITLES[n]}`,BOOK[partOf(n)].p)),ch.length-8);
-  if(!SX){H.innerHTML=out+'<p class="note sx-load">Searching inside the chapters, the original book, videos and atlas…</p>';sxLoad().then(()=>{if(SXQ===v)gsearch(v)});return}
+  out+=grp('Chapters',ch.slice(0,8*K).map(n=>row('#ch'+n,`${LABEL[n]} · ${TITLES[n]}`,BOOK[partOf(n)].p)),ch.length-8*K);
+  if(!SX){H.innerHTML=out+'<p class="note sx-load">Searching inside the chapters, the original book, videos and atlas…</p>';sxLoad().then(()=>{if(SXQ===v)gsearch(v,pg)});return}
   const take=(g,name,max)=>{const a=[],b=[];for(const e of SX){if(e.g!==g)continue;if(e.t.toLowerCase().includes(v))a.push(e);else if(e.x&&e.x.includes(v))b.push(e)}
-    const all=a.concat(b);return grp(name,all.slice(0,max).map(e=>{let sn='';if(e.x&&!e.t.toLowerCase().includes(v)){const i=e.x.indexOf(v);sn='…'+esc(e.raw.slice(Math.max(0,i-36),i))+'<mark>'+esc(e.raw.slice(i,i+v.length))+'</mark>'+esc(e.raw.slice(i+v.length,i+v.length+50))+'…'}return row(e.h,e.t,e.sub,sn)}),all.length-max)};
+    const all=a.concat(b);return grp(name,all.slice(0,max*K).map(e=>{let sn='';if(e.x&&!e.t.toLowerCase().includes(v)){const i=e.x.indexOf(v);sn='…'+esc(e.raw.slice(Math.max(0,i-36),i))+'<mark>'+esc(e.raw.slice(i,i+v.length))+'</mark>'+esc(e.raw.slice(i+v.length,i+v.length+50))+'…'}return row(e.h,e.t,e.sub,sn)}),all.length-max*K)};
   out+=take('sec','Sections in the chapters',8)+take('book','Original book',6)+take('vid','Videos',5)+take('atlas','Atlas images',5)+take('prac','Practice cards, questions and cases',6);
   H.innerHTML=out||'<p class="note">Nothing found. Try a shorter word.</p>'}
 /* ---------- second bar (desktop) ---------- */
@@ -206,8 +208,9 @@ function home(){
     <a class="at-cta" href="#videos"><span class="eyebrow">Videos</span><b>Every lecture video in one place</b><span>Ass. Prof. Abeer Mohammed's lectures and playlists, listed by chapter with direct links.</span></a>
     <a class="at-cta" href="#book"><span class="eyebrow">Original notes</span><b>Read the original book</b><span>Ass. Prof. Abeer Mohammed's lecture notes in a clean reader for tablets, with links into the interactive chapters. All six of Ass. Prof. Abeer's books are available: red cells (full and concise), myeloid, lymphoid, haemostasis and flow cytometry.</span></a>
     <a class="at-cta" href="#exam"><span class="eyebrow">Mock exam</span><b>Test yourself on the whole book</b><span>Random timed exams from 479 questions, with your score by part and a review of every mistake.</span></a>
+    <a class="at-cta" href="#progress"><span class="eyebrow">My progress</span><b>${PG.line()}</b><span>Completed chapters and quiz scores, saved only on this device. No account needed.</span></a>
     <div class="hparts">${parts}</div>
-    <p class="note" style="margin-top:2rem"><a href="#credits">Credits and sources</a></p>
+    <p class="note" style="margin-top:2rem"><a href="#credits">Credits and sources</a> · <a href="#feedback">Send feedback</a> · <a href="#search">Search the book</a></p>
   </div>`;
   instSync();
   document.title="Interactive Haematology Diagnosis";buildToc(0);scrollTo(0,0)}
@@ -230,6 +233,8 @@ async function chapter(n){
   const nav=document.createElement('nav');nav.className='wide chnav';
   nav.innerHTML=(pv?`<a href="#ch${pv}">← ${LABEL[pv]}. ${TITLES[pv]}</a>`:'<span></span>')+(nx?`<a href="#ch${nx}">${LABEL[nx]}. ${TITLES[nx]} →</a>`:'');
   view.querySelector('footer').before(nav);
+  PG.seen(n);const dn=document.createElement('div');dn.className='wide pg-done';view.querySelector('footer').before(dn);
+  const dr=()=>{const d=!!PG.done()[n];dn.innerHTML=`<button class="btn${d?'':' primary'}" aria-pressed="${d}">${d?'✓ Completed. Tap to undo':'Mark this chapter as completed'}</button><a href="#progress">My progress</a><a href="#feedback/${n}">Report an error or give an opinion on this chapter</a>`;dn.querySelector('button').onclick=()=>{PG.toggle(n);dr();buildToc(n)}};dr();
   scrollTo(0,0)}
 function footer(){return `<footer class="wide"><b>Interactive Haematology Diagnosis</b>, a free teaching book for public benefit. Lecture content by Ass. Prof. Abeer Mohammed, MD PhD (Al-Azhar University), from her notes on the Egyptian Clinical Pathology Atlas (ecpatlas.com). Concept, design and interactive edition by Ass. Prof. Islam Fathy Elnakeeb (Aswan University). For education only, not a substitute for clinical judgement. Videos stream from YouTube and need an internet connection; everything else works offline once the book is installed.</footer>`}
 function goSpot(a){let t=null;const f=/^fig-(\d+)$/.exec(a),vd=/^vid-(\d+)$/.exec(a);if(f)t=view.querySelectorAll('figure.redraw')[+f[1]];else if(vd)t=view.querySelectorAll('.video')[+vd[1]];else t=document.getElementById(a);if(!t)return;reveal(t);setTimeout(()=>t.scrollIntoView({block:f||vd?'center':'start'}),60)}
@@ -239,13 +244,16 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(h==='videos')videos();
   else if(h==='atlas')atlas();
   else if(h==='credits')credits();
+  else if(h==='progress')progressPage();
+  else if(/^feedback(\/\d+)?$/.test(h))feedbackPage(+h.split('/')[1]||0);
+  else if(/^search(\/|$)/.test(h))searchPage(decodeURIComponent(h.slice(7)));
   else if(/^practice(\/|$)/.test(h))practice();
   else if(h==='exam')exam();
   else if(/^part-\d+$/.test(h)){home();const t=document.getElementById(h);if(t)t.scrollIntoView()}
   else if(!h||h==='home'||m)home();
   else{const t=document.getElementById(h);if(t){reveal(t);t.scrollIntoView()}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-  if(id==='home'||id==='atlas'||id==='credits'||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  if(id==='home'||id==='atlas'||id==='credits'||id==='progress'||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 addEventListener('hashchange',()=>{tocOpen(false);chPanelOpen(false);route()});
 
 /* ---------- Credits ---------- */
@@ -455,7 +463,7 @@ W.case=function(w){const CASE=data(w);const ans=[];
   render(1)};
 W.quiz=function(w){const Q=data(w),key=w.dataset.key;let qs=[];try{qs=JSON.parse(store.get(key)||'[]')}catch(e){qs=[]}
   const bar=document.createElement('div');bar.className='score';bar.innerHTML='<span class="qn"></span><button class="btn">Start again</button>';w.before(bar);
-  const sc=()=>{const done=qs.filter(x=>x!=null).length,right=qs.filter((x,i)=>x===Q[i].a).length;bar.firstChild.textContent=done?`Score ${right} / ${done} answered (of ${Q.length})`:`${Q.length} questions`};
+  const sc=()=>{const done=qs.filter(x=>x!=null).length,right=qs.filter((x,i)=>x===Q[i].a).length;store.set('qres-'+key,JSON.stringify({r:right,d:done,t:Q.length,ts:Date.now()}));bar.firstChild.textContent=done?`Score ${right} / ${done} answered (of ${Q.length})`:`${Q.length} questions`};
   const render=()=>{mcq(w,Q,(i,j)=>{qs[i]=j;store.set(key,JSON.stringify(qs));sc()},qs.slice());sc()};
   bar.lastChild.onclick=()=>{qs=[];store.set(key,'[]');render()};render()};
 
@@ -1794,6 +1802,77 @@ W.lab3d=function(w){const sc=w.dataset.scene,m=L3META[sc]||['3D model',''];
   const b=w.querySelector('.l3-go');
   b.onclick=()=>{b.disabled=true;b.textContent='Loading…';loadJS('vendor/three.min.js').then(()=>loadJS('lab3d.js')).then(()=>window.Lab3D.mount(w,sc)).catch(()=>{b.disabled=false;b.textContent='Could not load. Try again'})}};
 
+/* ---------- My progress (device only), search page, feedback ---------- */
+const PG={
+  rd(k){try{return JSON.parse(store.get(k)||'{}')||{}}catch(e){return {}}},
+  done(){return PG.rd('pg-done')},seenM(){return PG.rd('pg-seen')},
+  seen(n){const m=PG.seenM();if(!m[n]){m[n]=Date.now();store.set('pg-seen',JSON.stringify(m))}},
+  toggle(n){const m=PG.done();if(m[n])delete m[n];else m[n]=Date.now();store.set('pg-done',JSON.stringify(m))},
+  total(){return ORDER.length},
+  nDone(){const d=PG.done();return ORDER.filter(n=>d[n]).length},
+  line(){const k=PG.nDone(),t=PG.total();return k?`${k} of ${t} chapters completed`:'Track your progress'}
+};
+function progressPage(){
+  const d=PG.done(),sn=PG.seenM(),tot=PG.total(),k=PG.nDone();
+  const q=n=>PG.rd('qres-quiz-ch'+n),hist=exHist();
+  const qa=ORDER.map(n=>q(n)).filter(x=>x&&x.d);const qr=qa.reduce((a,x)=>a+x.r,0),qd=qa.reduce((a,x)=>a+x.d,0);
+  const best=hist.length?Math.max(...hist.map(h=>Math.round(h.r/h.n*100))):null;
+  const bar=(a,b)=>`<div class="pg-bar" role="img" aria-label="${a} of ${b}"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
+  const parts=BOOK.map(({p,items})=>{const ch=items.filter(i=>READY.includes(i.n));if(!ch.length)return '';const dn=ch.filter(i=>d[i.n]).length;
+    return `<details class="pg-part"${dn&&dn<ch.length?' open':''}><summary><b>${p}</b><span>${dn}/${ch.length}</span>${bar(dn,ch.length)}</summary><ol>${ch.map(({n,c})=>{const r=q(n);
+      return `<li><a href="#ch${n}"><span class="pg-st ${d[n]?'on':sn[n]?'seen':''}" aria-hidden="true">${d[n]?'✓':sn[n]?'●':'○'}</span><span class="n">${LABEL[n]}</span>${c}</a><small>${r&&r.d?`Quiz ${r.r}/${r.d}`:''}</small></li>`}).join('')}</ol></details>`}).join('');
+  const pr=[];try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(/^qres-practice-quiz-/.test(key)){const v=JSON.parse(localStorage.getItem(key));if(v&&v.d)pr.push([key.replace('qres-practice-quiz-',''),v])}}}catch(e){}
+  view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">My progress</div><h1>Your learning dashboard</h1>
+    <p>Saved only on this device, in this browser. There is no account and nothing is sent anywhere. Clearing the browser data removes it, so use <b>Back up</b> if you want to keep or move it.</p></article>
+    <section class="wide pg-dash">
+    <div class="pg-tiles"><div><b>${k}<small>/${tot}</small></b><span>chapters completed</span>${bar(k,tot)}</div>
+      <div><b>${qd?Math.round(qr/qd*100)+'%':'–'}</b><span>${qd?`quiz answers correct (${qr}/${qd})`:'chapter quiz answers correct'}</span></div>
+      <div><b>${hist.length}</b><span>mock exams taken${best!==null?`, best ${best}%`:''}</span></div>
+      <div><b>${Object.keys(sn).length}</b><span>chapters opened</span></div></div>
+    ${k===0&&!Object.keys(sn).length?'<p class="note">Nothing yet. Open a chapter and tap <b>Mark this chapter as completed</b> at its end. Chapter quiz scores are saved automatically.</p>':''}
+    <h2 class="pr-h">Chapters</h2><p class="note">✓ completed · ● opened · ○ not started</p><div class="pg-parts">${parts}</div>
+    ${pr.length?`<h2 class="pr-h">Practice deck quizzes</h2><div class="tbl"><table><tbody>${pr.map(([id,v])=>`<tr><td>Deck ${esc(id)}</td><td><b>${v.r} / ${v.d}</b></td></tr>`).join('')}</tbody></table></div>`:''}
+    <h2 class="pr-h">Mock exams</h2>${hist.length?`<div class="tbl"><table><thead><tr><th>Date</th><th>Questions from</th><th>Score</th></tr></thead><tbody>${hist.slice().reverse().map(h=>`<tr><td>${h.d}</td><td>${esc(h.p)}</td><td><b>${h.r} / ${h.n}</b> (${Math.round(h.r/h.n*100)}%)</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No exam taken yet. <a href="#exam">Start a mock exam</a>.</p>'}
+    <h2 class="pr-h">Your data</h2><div class="fc-nav" style="justify-content:flex-start"><button class="btn" id="pgExp">Back up (download file)</button><button class="btn" id="pgImp">Restore from file</button><button class="btn" id="pgClr">Reset my progress</button><input type="file" id="pgFile" accept="application/json,.json" hidden></div><p class="note" id="pgMsg" role="status"></p>
+    </section>`+footer();
+  document.title='My progress · Interactive Haematology Diagnosis';buildToc('progress');scrollTo(0,0);
+  const RX=/^(pg-|qres-|quiz-|exam-hist|practice-|lastpos)/;
+  const keys=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(RX.test(x))a.push(x)}}catch(e){}return a};
+  $('#pgExp').onclick=()=>{const o={app:'haem-progress',v:1};keys().forEach(x=>o[x]=store.get(x));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='haematology-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+  $('#pgImp').onclick=()=>$('#pgFile').click();
+  $('#pgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(o.app!=='haem-progress')throw 0;Object.keys(o).forEach(x=>{if(RX.test(x)&&typeof o[x]==='string')store.set(x,o[x])});progressPage();$('#pgMsg').textContent='Progress restored.'}).catch(()=>{$('#pgMsg').textContent='That file is not a progress backup from this app.'})};
+  $('#pgClr').onclick=function(){if(!this.dataset.s){this.dataset.s=1;this.textContent='Tap again to erase all progress on this device';return}keys().forEach(x=>{try{localStorage.removeItem(x)}catch(e){}});progressPage()}}
+function searchPage(q0){
+  view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Search</div><h1>Search the whole book</h1>
+    <p>Chapters and their sections, the original books, videos, atlas images, flashcards, questions and cases. Works offline once the book is installed.</p>
+    <input type="search" id="pgQ" class="pg-q" placeholder="e.g. Philadelphia, hepcidin, DIC score, spherocyte" autocomplete="off" aria-label="Search the whole book"></article>
+    <section class="wide sx-page"><div id="pgHits" class="sx-hits"></div></section>`+footer();
+  document.title='Search · Interactive Haematology Diagnosis';buildToc('search');scrollTo(0,0);
+  const i=$('#pgQ');i.value=q0||'';sxLoad();i.oninput=()=>{gsearch(i.value,true);try{history.replaceState(null,'','#search/'+encodeURIComponent(i.value.trim()))}catch(e){}};
+  if(q0)gsearch(q0,true);else i.focus()}
+const FEEDBACK={email:'nakeepislam@gmail.com',form:'https://docs.google.com/forms/d/17dLuD7WfEJxFGIet4eBIW28WxzO6_0BVksU763mc4Kc/viewform'}; /* authors: fill in an address for the Email button, or a Google Form link */
+const V0='v98';
+function feedbackPage(ch){
+  const kinds=[['opinion','Opinion'],['error','Error or typo'],['idea','Suggestion']];let kind=ch?'error':'opinion',rate=0;
+  view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Feedback</div><h1>Tell the authors what you think</h1>
+    <p>Anonymous and short. The app does not store or send your message. You share it yourself with a button, so no name or account is involved.</p></article>
+    <section class="col fb"><div class="eyebrow">What is it about?</div><div class="chips" id="fbKind">${kinds.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${k===kind}">${t}</button>`).join('')}</div>
+    <label>Where<select id="fbWhere"><option value="0">The whole app</option>${ORDER.map(n=>`<option value="${n}"${n===ch?' selected':''}>${LABEL[n]} · ${esc(TITLES[n])}</option>`).join('')}</select></label>
+    <div class="eyebrow" id="fbRL">How useful is the app for you? (optional)</div><div class="fb-stars" role="group" aria-labelledby="fbRL">${[1,2,3,4,5].map(i=>`<button type="button" data-r="${i}" aria-label="${i} of 5" aria-pressed="false">★</button>`).join('')}</div>
+    <label>Your message<textarea id="fbMsg" rows="6" maxlength="1500" placeholder="What is wrong, unclear, or missing? What did you like?"></textarea></label>
+    <label class="chk"><input type="checkbox" id="fbDev" checked> Add the device type, date and app version (no personal data)</label>
+    <div class="fc-nav" style="justify-content:flex-start"><button class="btn primary" id="fbCopy">Copy message</button><button class="btn" id="fbShare" hidden>Share…</button><a class="btn" id="fbMail" href="#feedback" style="text-decoration:none">Email it</a>${FEEDBACK.form?`<a class="btn" id="fbForm" href="${esc(FEEDBACK.form)}" target="_blank" rel="noopener" style="text-decoration:none">Open the feedback form</a>`:''}</div>
+    <p class="note" id="fbNote" role="status">Copy the message and paste it into any chat or email to the authors. The Email button opens your mail app with the text filled in; you choose the recipient.</p></section>`+footer();
+  document.title='Feedback · Interactive Haematology Diagnosis';buildToc('feedback');scrollTo(0,0);
+  const txt=()=>{const w=+$('#fbWhere').value,m=$('#fbMsg').value.trim();return `[Interactive Haematology Diagnosis] ${kinds.find(k=>k[0]===kind)[1]}\nWhere: ${w?LABEL[w]+' · '+TITLES[w]:'The whole app'}${rate?`\nUsefulness: ${rate}/5`:''}\n\n${m}${$('#fbDev').checked?`\n\n(${innerWidth<700?'phone':'computer'}, ${new Date().toISOString().slice(0,10)}, app ${V0})`:''}`};
+  const upd=()=>{$('#fbMail').href='mailto:'+encodeURIComponent(FEEDBACK.email)+'?subject='+encodeURIComponent('Feedback: Interactive Haematology Diagnosis')+'&body='+encodeURIComponent(txt())};
+  const need=()=>{if($('#fbMsg').value.trim().length<3){$('#fbNote').textContent='Please write a few words first.';$('#fbMsg').focus();return false}return true};
+  $('#fbKind').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.dataset.k;$('#fbKind').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));upd()};
+  view.querySelector('.fb-stars').onclick=e=>{const b=e.target.closest('button');if(!b)return;rate=rate===+b.dataset.r?0:+b.dataset.r;view.querySelectorAll('.fb-stars button').forEach(x=>{x.setAttribute('aria-pressed',+x.dataset.r<=rate);x.classList.toggle('on',+x.dataset.r<=rate)});upd()};
+  ['fbMsg','fbWhere','fbDev'].forEach(i=>$('#'+i).addEventListener('input',upd));upd();
+  $('#fbCopy').onclick=async()=>{if(!need())return;try{await navigator.clipboard.writeText(txt());$('#fbNote').textContent='Copied. Paste it in a message or email to the authors.'}catch(e){$('#fbMsg').value=txt();$('#fbMsg').select();$('#fbNote').textContent='Select all and copy the text above.'}};
+  $('#fbMail').onclick=e=>{if(!need())e.preventDefault()};
+  if(navigator.share){const b=$('#fbShare');b.hidden=false;b.onclick=()=>{if(need())navigator.share({text:txt()}).catch(()=>{})}}}
 /* ---------- start ---------- */
 buildToc(0);route();
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}

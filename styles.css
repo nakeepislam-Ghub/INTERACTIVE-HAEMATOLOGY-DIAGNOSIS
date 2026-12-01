@@ -874,3 +874,23 @@ body{font-size:1.125rem;line-height:1.65}
   .intro-bar{flex-wrap:wrap;justify-content:center}
   .intro::before{content:"↻ Rotate your phone for a bigger picture · أدر الهاتف لصورة أكبر";position:absolute;left:12px;right:12px;top:calc(50% + 28vw + 12px);color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;opacity:.85;pointer-events:none}
 }
+/* progress, search page, feedback */
+.pg-tick{margin-left:auto;font-style:normal;color:var(--haem);font-weight:700}
+.pg-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--s3);margin:var(--s4) 0}
+.pg-tiles>div{border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:.8rem .9rem;display:grid;gap:.3rem}
+.pg-tiles b{font:700 1.9rem var(--body);line-height:1}.pg-tiles b small{font-size:1rem;color:var(--ink-2)}.pg-tiles span{font-size:.85rem;color:var(--ink-2)}
+.pg-bar{height:7px;border-radius:99px;background:var(--paper-2);overflow:hidden;border:1px solid var(--rule)}.pg-bar i{display:block;height:100%;background:var(--haem)}
+.pg-part{border:1px solid var(--rule);border-radius:10px;background:var(--card);margin:.5rem 0;padding:.2rem .8rem}
+.pg-part summary{cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;padding:.55rem 0;list-style:none}.pg-part summary::-webkit-details-marker{display:none}.pg-part summary span{font:500 .8rem var(--mono);color:var(--ink-2)}.pg-part summary .pg-bar{grid-column:1/-1}
+.pg-part ol{list-style:none;margin:0 0 .5rem;padding:0}.pg-part li{display:flex;justify-content:space-between;gap:.6rem;align-items:center;border-top:1px solid var(--rule)}
+.pg-part li a{display:flex;gap:.5rem;padding:.5rem 0;min-height:44px;align-items:center;text-decoration:none;color:var(--ink);flex:1}.pg-part li small{font:500 .78rem var(--mono);color:var(--ink-2);white-space:nowrap}
+.pg-st{width:1.2rem;text-align:center;color:var(--ink-2)}.pg-st.on{color:var(--haem);font-weight:700}.pg-st.seen{color:var(--plasma,#5b2c94)}
+.pg-done{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:var(--s5)}.pg-done a{font-size:.9rem}.pg-done .btn{min-height:44px}
+.pg-q{width:100%;font:1.05rem var(--body);padding:.7rem .9rem;border:2px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);margin-top:.6rem}.pg-q:focus{outline:none;border-color:var(--haem)}
+#pgHits mark{background:color-mix(in srgb,var(--plasma) 35%,transparent);color:inherit;border-radius:3px;padding:0 .1em}
+.sx-page{max-width:46rem;margin-inline:auto;padding-inline:var(--s4)}
+.sx-hits ol{list-style:none;margin:0;padding:0}.sx-hits li a{display:grid;gap:.1rem;padding:.55rem .3rem;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)}.sx-hits li a small{color:var(--ink-2)}.sx-hits .sx-sn{font-size:.82rem;color:var(--ink-2)}
+.fb{display:grid;gap:var(--s3)}.fb label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}.fb label.chk{display:flex;gap:.5rem;font-weight:400}
+.fb select,.fb textarea{font:1rem var(--body);padding:.6rem .7rem;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+.fb-stars{display:flex;gap:.2rem}.fb-stars button{font-size:1.7rem;min-width:44px;min-height:44px;border:0;background:none;color:var(--rule);cursor:pointer}.fb-stars button.on{color:#e0a100}
+.fb .fc-nav .btn{min-height:44px;display:inline-flex;align-items:center}
