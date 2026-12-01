@@ -1850,7 +1850,7 @@ function searchPage(q0){
   document.title='Search · Interactive Haematology Diagnosis';buildToc('search');scrollTo(0,0);
   const i=$('#pgQ');i.value=q0||'';sxLoad();i.oninput=()=>{gsearch(i.value,true);try{history.replaceState(null,'','#search/'+encodeURIComponent(i.value.trim()))}catch(e){}};
   if(q0)gsearch(q0,true);else i.focus()}
-const FEEDBACK={email:'',form:''}; /* authors: fill in an address for the Email button, or a Google Form link */
+const FEEDBACK={email:'nakeepislam@gmail.com',form:''}; /* authors: fill in an address for the Email button, or a Google Form link */
 const V0='v98';
 function feedbackPage(ch){
   const kinds=[['opinion','Opinion'],['error','Error or typo'],['idea','Suggestion']];let kind=ch?'error':'opinion',rate=0;
