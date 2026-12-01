@@ -1703,7 +1703,99 @@ function buildHaemo(api){
     // blood in the sinusoid
     BL.forEach((b,i)=>{const x=((b.x+now*.9+15)%30)-15;dum.position.set(x,VY+b.y+Math.sin(now+b.ph)*.15,VZ+b.z);dum.rotation.set(now*.6+b.ph,b.ph,now*.4);dum.scale.setScalar(RBCS*.9);dum.updateMatrix();bl.setMatrixAt(i,dum.matrix)});bl.instanceMatrix.needsUpdate=true}}}
 
+/* ================= SICKLE CELL ================= */
+const HS_CAPS=/*HS_CAPS*/[
+"Inside a red cell the haemoglobin tetramers float freely, packed at about 340 grams per litre. In sickle cell anaemia a single point mutation changes the sixth amino acid of beta globin from glutamic acid to valine. While the cell is oxygenated, this HbS behaves almost like HbA and the cell is a normal biconcave disc.",
+"In the tissues, oxygen leaves the haemoglobin. Deoxygenated HbS exposes the valine as a sticky hydrophobic patch (orange), which fits into a pocket on a neighbouring molecule. Low oxygen, acidosis, dehydration and fever all push the cell towards this state.",
+"After a delay, which depends on the haemoglobin concentration and on how long the cell stays deoxygenated, the molecules stack into long, rigid, helical polymers. The fibres align along the cell. Fetal haemoglobin, HbF, does not join the polymer, so a cell rich in HbF resists sickling.",
+"The stiff fibres push on the membrane and bend the cell into a crescent. At first, reoxygenation melts the fibres and the cell recovers. After repeated cycles the membrane is damaged, the cell loses water, and it stays sickled. These irreversibly sickled cells are destroyed early, so haemolysis follows.",
+"Rigid sickled cells, together with adherent red cells and white cells, stick to the endothelium and wedge at the entrance to small vessels. Flow stops, the tissue downstream becomes ischaemic, and the patient has a painful vaso-occlusive crisis."
+];
+const HS_CAPS2=/*HS_CAPS2*/[
+"Inside a red cell the haemoglobin tetramers float freely, packed at about 340 grams per litre. In sickle cell anaemia a single point mutation changes the sixth amino acid of beta globin from glutamic acid to valine. While the cell is oxygenated, this HbS behaves almost like HbA and the cell is a normal biconcave disc.",
+"In the tissues, oxygen leaves the haemoglobin. Deoxygenated HbS exposes the valine as a sticky hydrophobic patch (orange), which fits into a pocket on a neighbouring molecule. Low oxygen, acidosis, dehydration and fever all push the cell towards this state.",
+"With hydroxycarbamide, more of the haemoglobin is HbF (pink). HbF does not join the polymer, so the fibres are fewer and shorter, and they form later.",
+"With so little polymer, the cell is only mildly deformed and recovers when it is reoxygenated. Fewer cells become irreversibly sickled.",
+"The cells stay flexible and squeeze through the capillary, so flow continues and the tissue stays oxygenated. This is why hydroxycarbamide reduces pain crises and acute chest syndrome."
+];
+function buildSickle(api){
+  const{scene,ren}=api;const BG=0x120a10;ren.setClearColor(BG);scene.fog=new T.Fog(BG,26,80);scene.environment=envMap(ren);
+  scene.add(new T.HemisphereLight(0xf2f0ff,0x2a1018,.7));const k1=new T.DirectionalLight(0xfff0e6,2.4);k1.position.set(5,10,9);scene.add(k1);const k2=new T.DirectionalLight(0x90b0ff,1.3);k2.position.set(-8,3,-7);scene.add(k2);
+  const R=rng(5150),dum=new T.Object3D();
+  const mat=(c,o)=>rimify(new T.MeshPhysicalMaterial(Object.assign({color:c,roughness:.42,sheen:.6,sheenColor:new T.Color(0xffd0d8),clearcoat:.2},o||{})),0xffb0c0,.2,3);
+  const VX=19;
+  // ---- the deformable cell: disc -> sickle through one smooth map T(p,s) ----
+  const DW=48,DH=32,base=rbcGeo(DW,DH,'disc'),k0=1.6/3.91;base.scale(k0,k0,k0);const P0=base.attributes.position.array.slice();
+  const XE=1.6;
+  function T3(x,y,z,s,o){if(s<1e-3){o[0]=x;o[1]=y;o[2]=z;return o}
+    const xs=1+1.1*s,x1=x*xs;let y1=y*(1+.3*s),z1=z*(1-.62*s);const q=x1/(XE*xs),tp=Math.max(.12,1-.8*s*q*q);y1*=tp;z1*=tp;
+    const k=s/4.2,a=x1*k,Rr=1/k,sag=Rr*(1-Math.cos(XE*xs*k))*.5;o[0]=(Rr-z1)*Math.sin(a);o[1]=y1;o[2]=Rr-(Rr-z1)*Math.cos(a)-sag;return o}
+  const shell=new T.Mesh(base,mat(0xc4283a,{transparent:true,opacity:.34,roughness:.3}));shell.renderOrder=2;scene.add(shell);
+  let lastS=-1;const tmp=[0,0,0];
+  const setShape=s=>{if(Math.abs(s-lastS)<1e-4)return;lastS=s;const p=base.attributes.position.array;for(let i=0;i<p.length;i+=3){T3(P0[i],P0[i+1],P0[i+2],s,tmp);p[i]=tmp[0];p[i+1]=tmp[1];p[i+2]=tmp[2]}base.attributes.position.needsUpdate=true;base.computeVertexNormals();fixSeams(base,DW,DH);base.computeBoundingSphere()};
+  // sickle geometry for the vessel
+  const sg=rbcGeo(32,20,'disc');sg.scale(k0,k0,k0);{const p=sg.attributes.position.array;for(let i=0;i<p.length;i+=3){T3(p[i],p[i+1],p[i+2],1,tmp);p[i]=tmp[0];p[i+1]=tmp[1];p[i+2]=tmp[2]}sg.computeVertexNormals();fixSeams(sg,32,20)}
+  const dg=rbcGeo(32,20,'disc');dg.scale(k0,k0,k0);
+  // ---- haemoglobin beads ----
+  const NB=224,bg=molGeo(4,7,[1,1,1],.06),bI=new T.InstancedMesh(bg,new T.MeshStandardMaterial({vertexColors:true,roughness:.4,envMapIntensity:.9}),NB);bI.frustumCulled=false;scene.add(bI);
+  const pI=new T.InstancedMesh(new T.SphereGeometry(.035,8,6),new T.MeshStandardMaterial({color:0xff9a1e,emissive:0xff7a00,emissiveIntensity:1.6}),NB);pI.frustumCulled=false;scene.add(pI);
+  const B=[];for(let i=0;i<NB;i++){let x,y,z;do{x=(R()*2-1)*1.35;z=(R()*2-1)*1.35;}while(x*x+z*z>1.8);y=(R()*2-1)*(.1+.1*(x*x+z*z)/1.8);B.push({x,y,z,rx:R()*6,ry:R()*6,rz:R()*6,ph:R()*6,f:R()<.5,i})}
+  const HEX=[[0,0],[.13,0],[-.13,0],[.065,.113],[-.065,.113],[.065,-.113],[-.065,-.113]];
+  const C_S=new T.Color(0xd23a30),C_F=new T.Color(0xf4a0c0);
+  // oxygen
+  const NO=26,oI=new T.InstancedMesh(new T.SphereGeometry(.05,10,8),new T.MeshBasicMaterial({color:0x7fd8ff}),NO);oI.frustumCulled=false;scene.add(oI);const OX=[];for(let i=0;i<NO;i++)OX.push({b:B[i*7%NB],d:new V3(R()-.5,R()*.6-.1,R()-.5).normalize(),ph:R()});
+  // ---- vessel with a capillary entrance ----
+  const prof=[];for(let i=0;i<=40;i++){const x=6+i*.7,u=seg(x,13.5,18.5);prof.push(new T.Vector2(lerp(2.5,.95,ease(u)),x))}
+  const ves=new T.Mesh(new T.LatheGeometry(prof,40),mat(0xff7a86,{transparent:true,opacity:.1,depthWrite:false,side:T.DoubleSide,roughness:.2}));ves.rotation.z=-Math.PI/2;ves.position.set(0,0,0);ves.renderOrder=1;scene.add(ves);
+  const vr=x=>lerp(2.5,.95,ease(seg(x,13.5,18.5)));
+  const tis=new T.Mesh(new T.SphereGeometry(1,32,24),new T.MeshStandardMaterial({color:0x6a7aa0,transparent:true,opacity:.18,roughness:.8,depthWrite:false,emissive:0x203060,emissiveIntensity:.3}));tis.scale.set(6,3.2,3.2);tis.position.set(VX+9.5,0,0);tis.renderOrder=0;scene.add(tis);
+  const QX=new T.Quaternion().setFromAxisAngle(new V3(1,0,0),Math.PI/2),QZ=new T.Quaternion(),ZZ=new V3(0,0,1);const NV=16,nI=new T.InstancedMesh(dg,mat(0xb4232f,{roughness:.45}),NV),sI=new T.InstancedMesh(sg,mat(0x8c1c2c,{roughness:.45}),NV);nI.frustumCulled=sI.frustumCulled=false;scene.add(nI,sI);
+  const NS=7,VC=[];for(let i=0;i<NV;i++)VC.push({x:7+i*1.15,y:(R()-.5)*1.2,z:(R()-.5)*1.2,r:R()*6,sick:i%2===0&&i<NS*2,v:0,slot:null});
+  const SL=[[16.2,.5,.2,1.1],[16.9,-.4,.5,2],[16.6,.2,-.55,.4],[17.7,-.2,-.1,2.6],[17.6,.6,-.4,.8],[17.9,-.7,.4,1.7],[18.3,.15,.15,.2]];
+  let mode='ss';const ST=[['Oxygenated',0,.16],['Deoxygenation',.16,.36],['Polymerisation',.36,.56],['Sickling',.56,.76],['Occlusion',.76,1]];
+  const MODES={ss:{name:'Sickle cell disease (HbSS)',caps:HS_CAPS},hu:{name:'With hydroxycarbamide (more HbF)',title:'Hydroxycarbamide',info:'Hydroxycarbamide (hydroxyurea) raises fetal haemoglobin. HbF does not enter the HbS polymer, so sickling and vaso-occlusion fall: fewer pain crises, fewer episodes of acute chest syndrome and fewer transfusions. The main toxicity is marrow suppression.',caps:HS_CAPS2}};
+  const VIEWS=[{tx:new V3(0,0,0),r:6.5,ph:1.1,th:.35},{tx:new V3(0,0,0),r:6,ph:1.0,th:.1},{tx:new V3(0,0,0),r:5.6,ph:1.25,th:-.1},{tx:new V3(0,0,0),r:7,ph:.5,th:0},{tx:new V3(VX-2,0,0),r:11.5,ph:1.5,th:0}];
+  const UI=storyUI(api,{dur:42,stages:ST,modes:MODES,modeLabel:'Compare',onMode:m=>{mode=m;lastS=-1}});let lastSt=-1,fitA=0;
+  const L=(title,text,fn,r,st)=>({title,text,r:r||3.5,pos:()=>st.includes(UI.stage())?fn():null,kicker:'Sickle cell'});
+  api.labels=[
+    L('HbS tetramer','Two alpha and two beta(S) chains. The only change is Glu6Val on the beta chain (HBB c.20A>T). In the oxygenated state HbS is soluble.',()=>new V3(B[3].x,B[3].y,B[3].z),3.2,[0]),
+    L('Oxygen leaving','As the cell passes through tissues, oxygen is released. Deoxygenation is what exposes the valine patch.',()=>OX[0].cur||null,3.5,[1]),
+    L('Valine patch','The hydrophobic valine at position 6 of deoxy HbS fits a complementary pocket on a neighbouring beta chain, the start of polymerisation.',()=>new V3(B[8].x,B[8].y+.1,B[8].z),3.2,[1]),
+    L('HbS polymer','Double-stranded helical fibres of 14 strands. They form after a delay that is steeply dependent on HbS concentration. HbF and, to a lesser extent, HbA do not join the polymer.',()=>new V3(0,.05,.1),3.5,[2]),
+    L('Sickled cell','The rigid crescent cannot squeeze through narrow slits. Repeated sickling damages the membrane (calcium entry, K-Cl cotransport and the Gardos channel dehydrate the cell) and makes the sickling irreversible.',()=>new V3(1.6,.3,.3),4,[3]),
+    L('Vaso-occlusion','Sickled cells, reticulocytes, white cells and platelets adhere to activated endothelium and block small vessels. Inflammation, hypoxia and reperfusion injury keep the cycle going.',()=>new V3(VX-2,1.4,0),5,[4]),
+    L('Ischaemic tissue','Downstream tissue is starved of oxygen: bone pain, acute chest syndrome, stroke, priapism and splenic infarction.',()=>new V3(VX+8,1.5,0),6,[4])];
+  return{focus:()=>api.orbit.st.r,fx:p=>{p.range=1.2;p.bloom=.03},tick(dt,now){UI.update(dt);const t=UI.t,hu=mode==='hu';
+    const si=UI.stage();if(si!==lastSt){lastSt=si;if(UI.playing)api.orbit.flyTo(VIEWS[si],1.4)}
+    {const a=api.stage.clientWidth/Math.max(1,api.stage.clientHeight);if(Math.abs(a-fitA)>.01){fitA=a;api.cam.fov=a<1.25?2*Math.atan(Math.tan(20*Math.PI/180)*1.25/a)*180/Math.PI:40;api.cam.updateProjectionMatrix()}}
+    const smax=hu?.28:1,s=ease(seg(t,.56,.72))*smax,poly=ease(seg(t,hu?.44:.38,hu?.54:.52)),sticky=ease(seg(t,.22,.34));
+    setShape(s);shell.visible=t<.995||true;
+    // beads
+    const sl=B.filter(b=>!(hu&&b.f)),nS=sl.length;sl.forEach((b,j)=>{b.j=j});
+    B.forEach((b,i)=>{const hf=hu&&b.f,chain=!hf;let x=b.x+Math.sin(now*1.3+b.ph)*.03*(1-poly*.9),y=b.y+Math.sin(now*1.1+b.ph*2)*.02*(1-poly),z=b.z+Math.sin(now*1.7+b.ph*3)*.03*(1-poly*.9);
+      if(chain&&poly>0){const j=b.j,f=j%7,k=Math.floor(j/7),n=Math.ceil(nS/7),cx=(k-(n-1)/2)*(2.7/Math.max(n-1,1)),h=HEX[f];x=lerp(x,cx,poly);y=lerp(y,h[0]*.9,poly);z=lerp(z,h[1]+(f%2?.1:-.1)*0,poly)}
+      T3(x,y,z,s,tmp);const sx=chain?(1+poly*.9)*(1+1.1*s*(poly>0?1:0)):1;
+      dum.position.set(tmp[0],tmp[1],tmp[2]);dum.rotation.set(b.rx*(1-poly*(chain?1:0)),b.ry*(1-poly*(chain?1:0)),b.rz*(1-poly*(chain?1:0)));dum.scale.set(sx,1,1);dum.updateMatrix();bI.setMatrixAt(i,dum.matrix);
+      bI.setColorAt(i,hf?C_F:C_S);
+      if(chain&&sticky>0&&poly<.98){dum.position.set(tmp[0],tmp[1]+.07,tmp[2]);dum.scale.setScalar(sticky*(1-poly*.6)+.001);dum.updateMatrix();pI.setMatrixAt(i,dum.matrix)}else{dum.position.set(0,-99,0);dum.scale.setScalar(0);dum.updateMatrix();pI.setMatrixAt(i,dum.matrix)}});
+    bI.instanceMatrix.needsUpdate=true;bI.instanceColor.needsUpdate=true;pI.instanceMatrix.needsUpdate=true;
+    // oxygen escaping
+    OX.forEach((o,i)=>{const u=seg(t,.18+o.ph*.06,.34);const on=u>0&&u<1;if(!on){dum.position.set(0,-99,0);dum.scale.setScalar(0)}else{o.cur=new V3(o.b.x,o.b.y,o.b.z).addScaledVector(o.d,.3+u*2.6);dum.position.copy(o.cur);dum.scale.setScalar(1-seg(u,.7,1))}dum.rotation.set(0,0,0);dum.updateMatrix();oI.setMatrixAt(i,dum.matrix)});oI.instanceMatrix.needsUpdate=true;
+    // the cell dims away in stage 5 while the camera moves to the vessel
+    shell.material.opacity=.34;
+    // vessel flow
+    if(t<.74){VC.forEach((c,i)=>{c.x=7+i*1.15;c.v=0;c.slot=null;c.fix=false;c.sick=hu?(i===4):(i%2===0&&i<NS*2)})}
+    else{const jam=!hu;const q=VC.slice().sort((a,b)=>b.x-a.x);let lim=jam?15.6:99,si2=0;
+      VC.filter(c=>c.sick&&jam).forEach(c=>{if(c.slot===null)c.slot=SL[si2++%SL.length]});
+      q.forEach(c=>{if(c.sick&&jam){const sl=c.slot;if(!c.fix){c.x+=Math.min(1,dt*1.6)*(sl[0]-c.x)*.9+dt*.4;if(Math.abs(c.x-sl[0])<.15)c.fix=true}else c.x=lerp(c.x,sl[0],.1);c.y=lerp(c.y,sl[1],.05);c.z=lerp(c.z,sl[2],.05);return}
+        const sp=2.2*(hu?1.15:1);let nx=c.x+sp*dt;const mx=lim;if(nx>mx)nx=Math.max(c.x,mx);c.x=nx;lim=Math.min(lim,c.x-.78);if(c.x>VX+13){c.x=7+R()*.6;c.y=(R()-.5)*1.2;c.z=(R()-.5)*1.2}})}
+    VC.forEach((c,i)=>{const r=vr(c.x),ac=Math.min(.95,Math.max(0,r-.55));const yy=clamp(c.y,-ac,ac),zz=clamp(c.z,-ac,ac);const sk=c.sick;const I=sk?sI:nI,O=sk?nI:sI;
+      const sc=sk?.6:.5*Math.min(1,r/1.1+.1);dum.position.set(c.x,yy,zz);dum.quaternion.copy(QX);if(sk)dum.quaternion.premultiply(QZ.setFromAxisAngle(ZZ,c.slot?c.slot[3]:c.r+now*.5));else dum.quaternion.premultiply(QZ.setFromAxisAngle(ZZ,.15*Math.sin(c.r+now*.4)));dum.scale.setScalar(sc);dum.updateMatrix();I.setMatrixAt(i,dum.matrix);dum.position.set(0,-99,0);dum.scale.setScalar(0);dum.updateMatrix();O.setMatrixAt(i,dum.matrix)});
+    nI.instanceMatrix.needsUpdate=true;sI.instanceMatrix.needsUpdate=true;
+    const isch=hu?0:ease(seg(t,.86,1));tis.material.emissiveIntensity=.3;tis.material.color.setRGB(.42-.14*isch,.48-.2*isch,.63-.3*isch);tis.material.opacity=.18+.12*isch}}}
+
 const SCENES={
+  sickle:{aria:'3D model of sickle cell anaemia: HbS polymerisation, red cell sickling and blockage of a small vessel',build:buildSickle,labels:true,cam:{target:new V3(0,0,0),r:6.5,th:.35,ph:1.1,phMin:.2,phMax:1.9,rMin:2.5,rMax:34}},
   haemo:{aria:'3D model of haematopoiesis: a stem cell in the bone marrow niche giving rise to red cells, platelets, white cells and lymphocytes',build:buildHaemo,labels:true,cam:{target:new V3(0,5,0),r:20,th:.12,ph:1.42,phMin:.3,phMax:1.8,rMin:4,rMax:44}},
   flowcyt:{aria:'3D model of a flow cytometer',build:buildFlow,labels:true,cam:{target:new V3(1.5,1.2,2.5),r:23,th:.7,ph:1.12,phMin:.1,phMax:1.6,rMin:3,rMax:45}},
   spleen:{aria:'3D model of red cell filtration in the red pulp of the spleen',build:buildSpleen,labels:true,cam:{target:new V3(-2,1.2,0),r:24,th:.35,ph:1.1,phMin:.15,phMax:1.6,rMin:3,rMax:40}},
