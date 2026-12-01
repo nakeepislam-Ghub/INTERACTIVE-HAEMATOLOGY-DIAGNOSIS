@@ -1586,7 +1586,125 @@ function buildFlow(api){
     PMT[0].face.material.emissiveIntensity=.15+2.5*ssc;PMT[1].face.material.emissiveIntensity=.15+2.5*gr;PMT[2].face.material.emissiveIntensity=.15+2.5*or;
     let fresh=false;for(const e of EV){if(e.age<.6){fresh=true}e.age+=dn}if(dirty||fresh)draw()}}}
 
+/* ================= HAEMATOPOIESIS ================= */
+const HP_CAPS=/*HP_CAPS*/[
+"Haematopoiesis starts in the bone marrow niche. A rare haematopoietic stem cell (centre) rests against osteoblasts and reticular stromal cells beside a sinusoid. These cells hold it in place with CXCL12 and feed it stem cell factor, SCF (yellow dots). The stem cell is CD34 positive and divides only rarely.",
+"The stem cell divides asymmetrically. One daughter stays in the niche to self-renew; the other leaves as a multipotent progenitor. Further divisions commit it to one of two families: the common myeloid progenitor (left) and the common lymphoid progenitor (right). Each step narrows its choices.",
+"The common myeloid progenitor gives the megakaryocyte-erythroid progenitor. Erythropoietin, EPO, from the kidney drives the red cell line: the erythroblast shrinks, extrudes its nucleus and becomes a red cell. Thrombopoietin, TPO, from the liver drives the megakaryocyte, a giant polyploid cell that sheds platelets.",
+"The other myeloid branch is the granulocyte-monocyte progenitor. G-CSF drives neutrophil production, and M-CSF with GM-CSF drives monocytes. IL-5 gives eosinophils and IL-3 gives basophils. Notice the lobed nucleus of the neutrophil and the kidney-shaped nucleus of the monocyte.",
+"On the lymphoid side, the common lymphoid progenitor depends on Flt3 ligand and IL-7. It gives B cells, which mature in the marrow, T cell precursors, which travel to the thymus, and natural killer cells, which depend on IL-15.",
+"Mature cells squeeze through the sinusoid wall into the circulation: red cells, neutrophils, monocytes and lymphocytes, while the megakaryocyte sheds platelets into the vessel. A block or a clonal expansion at any level gives disease: aplastic anaemia, leukaemia, myelodysplasia or a myeloproliferative neoplasm."
+];
+function buildHaemo(api){
+  const{scene,ren}=api;const BG=0x120810;ren.setClearColor(BG);scene.fog=new T.Fog(BG,32,90);scene.environment=envMap(ren);
+  scene.add(new T.HemisphereLight(0xf2f0ff,0x2a1018,.7));const k1=new T.DirectionalLight(0xfff0e6,2.4);k1.position.set(5,12,14);scene.add(k1);const k2=new T.DirectionalLight(0x90b0ff,1.3);k2.position.set(-8,4,-8);scene.add(k2);
+  const R=rng(2024),dum=new T.Object3D();
+  const SPH=new T.SphereGeometry(1,36,24),CYL=new T.CylinderGeometry(1,1,1,10);
+  const mat=(c,o)=>rimify(new T.MeshPhysicalMaterial(Object.assign({color:c,roughness:.42,sheen:.6,sheenColor:new T.Color(0xffd0d8),clearcoat:.2},o||{})),0xffb0c0,.18,3);
+  const nuc=c=>new T.MeshStandardMaterial({color:c,roughness:.55,emissive:new T.Color(c).multiplyScalar(.3),envMapIntensity:.5});
+  const M=(g,m,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(g,m);o.position.set(x||0,y||0,z||0);o.scale.set(sx,sy===undefined?sx:sy,sz===undefined?sx:sz);return o};
+  const cb=noiseTex(128,5,500);cb.repeat.set(3,2);const body=(r,c,op)=>{const m=M(SPH,mat(c,{transparent:true,opacity:op||.6,bumpMap:cb,bumpScale:1.2}),0,0,0,r);m.renderOrder=2;return m};
+  const G=(...a)=>{const g=new T.Group();a.forEach(x=>g.add(x));return g};
+  // ---- background: marrow fat, a few red cells ----
+  for(let i=0;i<9;i++){const r=1.3+R()*1.1,m=M(SPH,mat(0xe8d49a,{transparent:true,opacity:.2,depthWrite:false,roughness:.5}),-15+i*3.7+R()*2,-2+R()*14,-8-R()*5,r);scene.add(m)}
+  const rg=rbcGeo(40,24,'disc');rg.computeBoundingBox();const rw=rg.boundingBox.max.x-rg.boundingBox.min.x,RBCS=1.5/rw;
+  {const bg=new T.InstancedMesh(rg,mat(0x8a1420,{roughness:.45}),14);for(let i=0;i<14;i++){dum.position.set(-16+R()*32,-3+R()*17,-4-R()*4);dum.rotation.set(R()*3,R()*3,R()*3);dum.scale.setScalar(RBCS*(1.1+R()*.5));dum.updateMatrix();bg.setMatrixAt(i,dum.matrix)}scene.add(bg)}
+  // ---- niche: bone, osteoblasts, reticular cells ----
+  const bump=noiseTex(256,31,1400);bump.repeat.set(5,2);
+  scene.add(M(new T.SphereGeometry(1,64,32),mat(0xd9c9a6,{roughness:.8,sheen:0,clearcoat:0,bumpMap:bump,bumpScale:2}),0,-4.7,-.5,12,3.3,4.2));
+  const surf=(x,z)=>-4.7+3.3*Math.sqrt(Math.max(0,1-(x/12)**2-((z+.5)/4.2)**2));
+  const obM=mat(0xe8a86c,{roughness:.5});const OB=[];
+  for(let i=-5;i<=5;i++){const x=i*.95+(R()-.5)*.2,z=-.1+(R()-.5)*.8,m=M(SPH,obM,x,surf(x,z)+.3,z,.52,.36,.52);m.rotation.y=R()*3;scene.add(m);OB.push(m)}
+  const carM=mat(0xb7c88a,{roughness:.5}),CAR=[[-2.5,-.2,.3],[2.6,.2,-.1]];
+  CAR.forEach((c,k)=>{scene.add(M(SPH,carM,c[0],c[1],c[2],.55));for(let j=0;j<6;j++){const a=j/6*6.283+k,e=new V3(c[0]+Math.cos(a)*1.5,c[1]+Math.sin(a)*1.0-.1,c[2]-Math.abs(Math.sin(a*2))*.5);const m=new T.Mesh(CYL,carM);stretch(m,new V3(c[0],c[1],c[2]),e);m.scale.x=m.scale.z=.04;scene.add(m)}});
+  // ---- sinusoid (top) with flowing blood ----
+  const VY=9.9,VZ=-1.2;
+  {const v=M(new T.CylinderGeometry(1.3,1.3,30,48,1,true),mat(0xff7a86,{transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide,roughness:.2}),0,VY,VZ,1);v.rotation.z=Math.PI/2;v.renderOrder=1;scene.add(v);
+   const enM=mat(0xf0c0c8,{roughness:.5});for(let i=0;i<11;i++){const x=-12+i*2.4+R(),a=.35+R()*1.2;const m=M(SPH,enM,x,VY+Math.sin(a)*1.3,VZ+Math.cos(a)*1.3,.5,.14,.4);m.rotation.z=-a+Math.PI/2*0;scene.add(m)}}
+  const NB=12,bl=new T.InstancedMesh(rg,mat(0xb4232f,{roughness:.45}),NB);scene.add(bl);const BL=[];for(let i=0;i<NB;i++)BL.push({x:-13+i*2.2,y:(R()-.5)*1.1,z:(R()-.5)*.9,ph:R()*6});
+  // ---- the lineage tree ----
+  const GF={scf:0xffd24a,il3:0xffa24a,flt:0xb4ff6a,epo:0xff6a3a,tpo:0x4fe08a,gcsf:0x40d8ff,mcsf:0x6a8aff,il7:0xc080ff,il15:0xff6ad0};
+  const lobe=(x,y,z,r)=>M(SPH,nuc(0x5a2f8f),x,y,z,r);
+  const mk={
+    hsc:()=>G(body(.85,0xe2c8f0,.4),M(SPH,nuc(0x6a3aa0),0,0,0,.62)),
+    mpp:()=>G(body(.74,0xdcdcf6,.4),M(SPH,nuc(0x6a3aa0),0,0,0,.52)),
+    cmp:()=>G(body(.74,0xf6d6c4,.4),M(SPH,nuc(0x6a3aa0),0,0,0,.52)),
+    clp:()=>G(body(.74,0xc6dcf6,.4),M(SPH,nuc(0x5a4aa0),0,0,0,.54)),
+    mep:()=>G(body(.74,0xf2b8b8,.4),M(SPH,nuc(0x6a3aa0),0,0,0,.52)),
+    gmp:()=>G(body(.74,0xe8dcaa,.4),M(SPH,nuc(0x6a3aa0),0,0,0,.52)),
+    ery:()=>G(body(.7,0xe8688a,.6),M(SPH,nuc(0x3a1a5a),0,0,0,.4)),
+    mk:()=>G(body(1.55,0xd88ed8,.4),lobe(-.45,.2,0,.5),lobe(.25,.5,.1,.5),lobe(.5,-.2,-.1,.5),lobe(-.2,-.45,.2,.48),lobe(-.7,-.3,-.1,.4)),
+    neu:()=>G(body(.82,0xf2c4b4,.4),lobe(-.34,.1,0,.27),lobe(0,-.18,.1,.27),lobe(.34,.12,0,.27)),
+    mono:()=>{const k=M(new T.TorusGeometry(.4,.21,16,32,4.7),nuc(0x5a3a9a),0,0,0,1);k.rotation.z=.5;return G(body(1,0xa4bae6,.5),k)},
+    b:()=>G(body(.64,0x8ab4f2,.3),M(SPH,nuc(0x3a3a9a),0,0,0,.5)),
+    t:()=>G(body(.64,0x8ee8a8,.3),M(SPH,nuc(0x2a5a7a),0,0,0,.5)),
+    nk:()=>{const g=G(body(.68,0xf28cc0,.3),M(SPH,nuc(0x6a2a7a),-.08,0,0,.42));const s=M(SPH,nuc(0xc02050),0,0,0,.07);for(let i=0;i<9;i++){const q=fib(9,i,1).multiplyScalar(.42);const c=s.clone();c.position.set(q.x+.18,q.y,q.z);g.add(c)}return g}};
+  const ND=[
+   {id:'hsc',x:0,y:0,ta:-1},
+   {id:'mpp',par:'hsc',x:0,y:1.9,ta:.16,gf:'scf'},
+   {id:'cmp',par:'mpp',x:-4.1,y:3.8,ta:.22,gf:'il3'},{id:'clp',par:'mpp',x:4.1,y:3.8,ta:.25,gf:'flt'},
+   {id:'mep',par:'cmp',x:-6.2,y:5.6,ta:.37,gf:'il3'},{id:'ery',par:'mep',x:-8,y:7.6,ta:.43,gf:'epo',leaf:1},{id:'mk',par:'mep',x:-4.7,y:7.6,ta:.47,gf:'tpo'},
+   {id:'gmp',par:'cmp',x:-1.9,y:5.6,ta:.55,gf:'il3'},{id:'neu',par:'gmp',x:-2.6,y:7.6,ta:.6,gf:'gcsf',leaf:1},{id:'mono',par:'gmp',x:-.1,y:7.6,ta:.63,gf:'mcsf',leaf:1},
+   {id:'b',par:'clp',x:2.9,y:7.6,ta:.71,gf:'il7',leaf:1},{id:'t',par:'clp',x:5.2,y:7.6,ta:.74,gf:'il7',leaf:1},{id:'nk',par:'clp',x:7.4,y:7.6,ta:.77,gf:'il15',leaf:1}];
+  const N={};ND.forEach(n=>{N[n.id]=n;n.g=mk[n.id]();n.g.visible=false;scene.add(n.g);n.cur=new V3(n.x,n.y,0);n.base=new V3(n.x,n.y,0);n.ph=R()*6;
+    if(n.par){n.eM=new T.MeshStandardMaterial({color:GF[n.gf],emissive:GF[n.gf],emissiveIntensity:.6,transparent:true,opacity:.55,roughness:.4});n.e=new T.Mesh(CYL,n.eM);n.e.visible=false;scene.add(n.e)}});
+  // red cell: normoblast -> extruded nucleus -> disc
+  const rbcM=mat(0xc02a38,{roughness:.4}),rbc=new T.Mesh(rg,rbcM);rbc.scale.setScalar(RBCS*.95);rbc.visible=false;scene.add(rbc);
+  const ejM=M(SPH,nuc(0x3a1a5a),0,0,0,.3);ejM.visible=false;scene.add(ejM);
+  // platelets shed by the megakaryocyte
+  const NP=10,plI=new T.InstancedMesh(new T.CylinderGeometry(.2,.2,.07,12),mat(0xd8c4f0,{roughness:.4}),NP);plI.frustumCulled=false;scene.add(plI);const PL=[];for(let i=0;i<NP;i++)PL.push({ph:R(),dx:(R()-.5)*1.6,dz:(R()-.5)*.8,sp:.1+R()*.04});
+  // growth-factor particles: ride along each active branch; yellow SCF dots orbit the stem cell
+  const EL=ND.filter(n=>n.par),NG=EL.length*5+14,gI=new T.InstancedMesh(new T.SphereGeometry(.1,8,6),new T.MeshBasicMaterial({color:0xffffff}),NG);gI.frustumCulled=false;scene.add(gI);
+  const GP=[];EL.forEach(n=>{for(let j=0;j<5;j++)GP.push({n,ph:j/5+R()*.1})});for(let j=0;j<14;j++)GP.push({n:null,ph:R()});
+  GP.forEach((p,i)=>gI.setColorAt(i,new T.Color(p.n?GF[p.n.gf]:GF.scf)));gI.instanceColor.needsUpdate=true;
+  const aura=M(SPH,new T.MeshBasicMaterial({color:0xffd24a,transparent:true,opacity:.05,depthWrite:false,blending:T.AdditiveBlending}),0,0,0,1.5);aura.renderOrder=3;scene.add(aura);
+  const hide=(I,i)=>{dum.position.set(0,-99,0);dum.scale.setScalar(0);dum.updateMatrix();I.setMatrixAt(i,dum.matrix)};
+  const ST=[['Niche',0,.14],['Commitment',.14,.34],['Red cells, platelets',.34,.54],['Myeloid cells',.54,.68],['Lymphoid cells',.68,.84],['Into blood',.84,1]];
+  const VIEWS=[{tx:new V3(0,.4,0),r:10.5,ph:1.4,th:.2},{tx:new V3(0,3.2,0),r:16.5,ph:1.42,th:.1},{tx:new V3(-6,6.2,0),r:14.5,ph:1.42,th:.1},{tx:new V3(-2.2,6.2,0),r:14.5,ph:1.42,th:.1},{tx:new V3(4.6,6,0),r:14.5,ph:1.42,th:.1},{tx:new V3(0,5,0),r:20,ph:1.42,th:.1}];
+  const UI=storyUI(api,{dur:38,stages:ST,modes:{normal:{name:'Normal',caps:HP_CAPS}}});let lastSt=-1,fitA=0;
+  const L=(title,text,fn,r,st)=>({title,text,r:r||4.5,pos:()=>st.includes(UI.stage())?fn():null,kicker:'Haematopoiesis'});
+  const nl=(id,title,text,r,dy,st)=>L(title,text,()=>{const n=N[id];return n.vis?n.cur.clone().add(new V3(0,dy||0,0)):null},r,st);
+  api.labels=[
+   nl('hsc','Haematopoietic stem cell','Long-term HSC: CD34 positive, CD38 negative, CD90 positive, CD45RA negative. Very rare, quiescent and able to self-renew. It is the cell that reconstitutes the marrow after a stem cell transplant.',4,0,[0,1]),
+   L('Niche cells','CXCL12-abundant reticular (CAR) cells and other mesenchymal stromal cells around the sinusoids make CXCL12 and stem cell factor (KIT ligand). SCF binds KIT (CD117) and CXCL12 binds CXCR4 on the stem cell; together they keep it in the niche and alive.',()=>new V3(CAR[0][0],CAR[0][1],CAR[0][2]),4.5,[0]),
+   L('Osteoblasts','Osteoblasts line the endosteal bone surface and help keep the stem cell quiet. Bone, marrow fat and the sinusoid wall together make up the niche.',()=>OB[3].position.clone(),4.5,[0]),
+   nl('cmp','Common myeloid progenitor','CFU-GEMM. It can still make red cells, platelets, granulocytes and monocytes. It needs SCF with IL-3 and GM-CSF.',4.5,0,[1,2,3]),
+   nl('clp','Common lymphoid progenitor','Makes B, T and natural killer cells. It needs Flt3 ligand and IL-7. B cells mature in the marrow; T cell precursors leave for the thymus.',4.5,0,[1,4]),
+   nl('mep','Megakaryocyte-erythroid progenitor','EPO pushes it towards red cells and TPO towards megakaryocytes, with GATA1 as a key transcription factor. Both lines are made in the same place.',4.5,0,[2]),
+   nl('gmp','Granulocyte-monocyte progenitor','CFU-GM. G-CSF drives neutrophils, M-CSF monocytes and GM-CSF both. IL-5 drives eosinophils and IL-3 drives basophils.',4.5,0,[3]),
+   nl('ery','Erythroid cell (EPO)','Erythropoietin, made by peritubular cells of the kidney when oxygen is low, drives the proerythroblast to orthochromatic normoblast. The nucleus is extruded to give the reticulocyte, which matures into the red cell within 1 to 2 days.',4,1.1,[2]),
+   nl('mk','Megakaryocyte (TPO)','Thrombopoietin, mainly from the liver, stimulates it. It becomes polyploid by endomitosis, sits against the sinusoid and extends proplatelets that shed platelets into the blood. One megakaryocyte makes thousands of platelets.',5,1.9,[2]),
+   nl('neu','Neutrophil (G-CSF)','G-CSF drives its production; recombinant G-CSF (filgrastim) is used after chemotherapy. The nucleus has three or more lobes.',4,1.2,[3]),
+   nl('mono','Monocyte (M-CSF)','M-CSF and GM-CSF drive it. It leaves the marrow quickly and becomes a macrophage in the tissues. The nucleus is kidney-shaped.',4,1.4,[3]),
+   nl('b','B cell (IL-7)','B cell precursors mature in the marrow under IL-7 and rearrange their immunoglobulin genes. Naive B cells leave for lymph nodes and spleen.',4,1,[4]),
+   nl('t','T cell precursor','Leaves the marrow for the thymus, where Notch signalling and IL-7 drive T cell development.',4,1,[4]),
+   nl('nk','NK cell (IL-15)','Develops from the common lymphoid progenitor under IL-15. It needs no antigen receptor rearrangement.',4,1,[4]),
+   L('Sinusoid','Marrow sinusoids are thin, fenestrated vessels. Mature cells squeeze through the endothelium to enter the blood, and megakaryocytes push proplatelets through it.',()=>new V3(-9,VY+1.4,VZ),6,[5])];
+  return{focus:()=>api.orbit.st.r,fx:p=>{p.range=1.2;p.bloom=.03},tick(dt,now){UI.update(dt);const t=UI.t;
+    const si=UI.stage();if(si!==lastSt){lastSt=si;if(UI.playing)api.orbit.flyTo(VIEWS[si],1.4)}
+    {const a=api.stage.clientWidth/Math.max(1,api.stage.clientHeight);if(Math.abs(a-fitA)>.01){fitA=a;api.cam.fov=a<1.25?2*Math.atan(Math.tan(20*Math.PI/180)*1.25/a)*180/Math.PI:40;api.cam.updateProjectionMatrix()}}
+    // cells
+    ND.forEach((n,i)=>{const par=n.par?N[n.par]:null,u=n.ta<0?1:ease(seg(t,n.ta,n.ta+.05));n.vis=u>.98;n.g.visible=u>.01;
+      const home=par?par.base.clone().lerp(n.base,u):n.base.clone();let s=Math.max(.001,u);
+      if(n.leaf&&n.id!=='mk'){const k=['ery','neu','mono','b','t','nk'].indexOf(n.id),e=ease(seg(t,.86+k*.012,.93));home.z=lerp(0,VZ,e);home.y=lerp(n.base.y,VY+(k%2?.3:-.3),e);if(t>.93)home.x+=(t-.93)*55;s*=1-seg(home.x,8.4,9.6)}
+      n.cur.copy(home);home.x+=Math.sin(now*.9+n.ph)*.07;home.y+=Math.sin(now*1.1+n.ph*2)*.09;n.g.position.copy(home);n.g.rotation.set(0,now*.25+n.ph,0);n.g.scale.setScalar(s*(n.leaf&&n.id!=='ery'?1.3:1));
+      if(n.e){const eu=ease(seg(t,n.ta-.02,n.ta+.04)),a=par.base,b=a.clone().lerp(n.base,eu);n.e.visible=eu>.01;stretch(n.e,a,b);n.e.scale.x=n.e.scale.z=.05;n.eu=eu}});
+    aura.position.set(0,0,0);aura.scale.setScalar(1.5+Math.sin(now*1.4)*.12);
+    // red cell maturation: nucleus extrusion at the end of stage 3
+    {const n=N.ery,x=ease(seg(t,.5,.54)),fade=1-seg(t,.5,.54);if(x>0&&n.g.visible){n.g.scale.setScalar(n.g.scale.x*Math.max(.001,1-x*.999));rbc.visible=true;rbc.position.copy(n.g.position);rbc.rotation.set(Math.PI/2*.2,now*.4,.25);rbc.scale.setScalar(RBCS*.95*Math.max(.001,x)*(n.g.scale.x>.001?1:1))
+        const s0=n.cur.x>8.4?1-seg(n.cur.x,8.4,9.6):1;rbc.scale.multiplyScalar(s0);ejM.visible=x<1||t<.7;ejM.position.copy(n.g.position).add(new V3(-x*1.8,-x*.5,.3));ejM.scale.setScalar(.3*(1-seg(t,.54,.62)));if(ejM.scale.x<.01)ejM.visible=false}
+      else{rbc.visible=false;ejM.visible=false}}
+    // platelets
+    {const m=N.mk,on=t>m.ta+.1;for(let i=0;i<NP;i++){const p=PL[i];if(!on){hide(plI,i);continue}const u=(now*p.sp+p.ph)%1;dum.position.set(m.cur.x+p.dx*(.5+u),m.cur.y+.9+u*2.4,p.dz*u+u*VZ*.6);dum.rotation.set(now+i,now*.7,i);dum.scale.setScalar(Math.sin(Math.PI*u)*1.3+.001);dum.updateMatrix();plI.setMatrixAt(i,dum.matrix)}plI.instanceMatrix.needsUpdate=true}
+    // growth-factor dots
+    GP.forEach((p,i)=>{if(!p.n){const a=now*.55+p.ph*6.283,rr=1.45+.3*Math.sin(now+i);const on=t<.34||true;dum.position.set(Math.cos(a)*rr,Math.sin(a*1.3)*rr*.8,Math.sin(a)*rr);dum.scale.setScalar(.8);dum.updateMatrix();gI.setMatrixAt(i,dum.matrix);return}
+      if(!p.n.eu||p.n.eu<.99){hide(gI,i);return}const u=(p.ph+now*.16)%1,a=N[p.n.par].base,b=p.n.base;dum.position.copy(a).lerp(b,u);dum.position.x+=Math.sin(now*2+i)*.12;dum.position.z+=Math.cos(now*2+i)*.12;dum.scale.setScalar(Math.sin(Math.PI*u)+.2);dum.updateMatrix();gI.setMatrixAt(i,dum.matrix)});
+    gI.instanceMatrix.needsUpdate=true;
+    // blood in the sinusoid
+    BL.forEach((b,i)=>{const x=((b.x+now*.9+15)%30)-15;dum.position.set(x,VY+b.y+Math.sin(now+b.ph)*.15,VZ+b.z);dum.rotation.set(now*.6+b.ph,b.ph,now*.4);dum.scale.setScalar(RBCS*.9);dum.updateMatrix();bl.setMatrixAt(i,dum.matrix)});bl.instanceMatrix.needsUpdate=true}}}
+
 const SCENES={
+  haemo:{aria:'3D model of haematopoiesis: a stem cell in the bone marrow niche giving rise to red cells, platelets, white cells and lymphocytes',build:buildHaemo,labels:true,cam:{target:new V3(0,5,0),r:20,th:.12,ph:1.42,phMin:.3,phMax:1.8,rMin:4,rMax:44}},
   flowcyt:{aria:'3D model of a flow cytometer',build:buildFlow,labels:true,cam:{target:new V3(1.5,1.2,2.5),r:23,th:.7,ph:1.12,phMin:.1,phMax:1.6,rMin:3,rMax:45}},
   spleen:{aria:'3D model of red cell filtration in the red pulp of the spleen',build:buildSpleen,labels:true,cam:{target:new V3(-2,1.2,0),r:24,th:.35,ph:1.1,phMin:.15,phMax:1.6,rMin:3,rMax:40}},
   endo:{aria:'3D model of the roles of endothelium in haemostasis',build:a=>buildEndo(a,'full'),labels:true,cam:{target:new V3(0,.8,-.5),r:21,th:.3,ph:1.12,phMin:.15,phMax:1.5,rMin:3,rMax:34}},
