@@ -896,3 +896,43 @@ body{font-size:1.125rem;line-height:1.65}
 .fb .fc-nav .btn{min-height:44px;display:inline-flex;align-items:center}
 
 .bk-ph{margin:1em 0;padding:1.2em 1em;text-align:center;border:1px dashed var(--rule);border-radius:8px;color:var(--muted,#777);font-size:.9em}
+/* ---------- Documentary player ---------- */
+.dc{display:grid;gap:.6rem;margin:1rem 0 2rem}
+.dc-stage{position:relative;aspect-ratio:16/9;max-height:78vh;border-radius:14px;overflow:hidden;background:#0d0609;box-shadow:0 10px 30px rgba(20,4,10,.3);color:#fff}
+.dc-img,.dc-3d,.dc-end{position:absolute;inset:0}
+.dc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.dc-img img.fit{object-fit:contain;background:#fff;padding:3%}
+.dc-img img.kb{animation:dcKb 26s ease-in-out infinite alternate}
+@keyframes dcKb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+@media (prefers-reduced-motion:reduce){.dc-img img.kb{animation:none}}
+.dc-3d .l3,.dc-3d .l3-stage{height:100%;border-radius:0;box-shadow:none}
+.dc-3d .l3-cap,.dc-3d .l3-ctrl,.dc-3d .l3-info,.dc-3d .l3-tools,.dc-3d .l3-hint{display:none!important}
+.dc-end{background:linear-gradient(135deg,rgba(13,6,9,.93),rgba(60,12,24,.9)),url(img/3d-haemo.jpg) center/cover;padding:5% 8% 18%;display:flex;flex-direction:column;justify-content:center}
+.dc-end h3{margin:0 0 .6rem;font-size:clamp(1.1rem,3vw,1.8rem);color:#ffd7df}
+.dc-end ul{margin:0 0 1rem;padding-left:1.2rem;font-size:clamp(.85rem,2vw,1.15rem);line-height:1.5}
+.dc-end a{color:#ffd7df;font-weight:600}
+.dc-h{position:absolute;left:4%;top:5%;font-family:var(--display,inherit);font-size:clamp(.95rem,2.6vw,1.6rem);font-weight:700;text-shadow:0 2px 8px #000;opacity:0;pointer-events:none}
+.dc-h span{display:block;font-family:var(--mono);font-size:.55em;letter-spacing:.1em;opacity:.8;font-weight:400}
+.dc-h.in{animation:dcH 5s ease forwards}
+@keyframes dcH{0%{opacity:0;transform:translateY(8px)}12%,75%{opacity:1;transform:none}100%{opacity:.0}}
+.dc-cc{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(88%,46rem);text-align:center;font-size:clamp(.8rem,2.1vw,1.15rem);line-height:1.4;padding:.35em .7em;border-radius:8px;background:rgba(0,0,0,.66);pointer-events:none}
+.dc-cc:empty{display:none}
+.dc-big{position:absolute;inset:0;margin:auto;width:min(80%,22rem);height:max-content;display:grid;justify-items:center;gap:.2rem;padding:1rem;border:0;border-radius:16px;background:rgba(10,4,7,.72);color:#fff;cursor:pointer;font:inherit}
+.dc-big span{font-size:2.4rem;line-height:1}.dc-big small{opacity:.8}
+.dc-bar{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.dc-bar>button{min-width:2.5rem;height:2.5rem;border-radius:10px;border:1px solid var(--rule);background:var(--paper-2);color:var(--ink);font:inherit;cursor:pointer}
+.dc-bar>button[aria-pressed="false"]{opacity:.5}
+.dc-seg{flex:1;min-width:8rem;display:flex;gap:3px}
+.dc-seg button{flex:1;height:.6rem;padding:0;border:0;border-radius:4px;background:var(--rule);cursor:pointer;overflow:hidden;position:relative}
+.dc-seg button i{position:absolute;inset:0 auto 0 0;width:0;background:#b3263f}
+.dc-seg button.done i{width:100%!important}
+.dc-t{font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
+.dc-list{columns:2 14rem;margin:.4rem 0 0;padding:0;list-style:none}
+.dc-list button{border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:.25rem 0;cursor:pointer}
+.dc-list button b{display:inline-block;min-width:1.6rem;color:#b3263f}
+.dc-list button[aria-current="true"]{font-weight:700}
+.dc.max{position:fixed;inset:0;z-index:1000;background:#000;margin:0;padding:.5rem;grid-template-rows:1fr auto}
+.dc.max .dc-stage{aspect-ratio:auto;max-height:none;border-radius:0}
+.dc.max .dc-list{display:none}
+.dc.max .dc-bar>button{background:#222;color:#fff;border-color:#444}
+@media (max-width:640px){.dc-end{padding:4% 6%;justify-content:flex-start}.dc-end h3{font-size:1rem;margin-bottom:.3rem}.dc-end ul{font-size:.78rem;line-height:1.35;margin-bottom:.4rem}.dc-end a{font-size:.8rem}.dc.s-end .dc-cc{display:none}.dc-list{columns:1}}
