@@ -19,7 +19,7 @@ function mount(view,epId,load3d){
   const au=new Audio();au.preload='auto';
   let cur=-1,playing=false,l3=null,l3p=null,nx=0,ccOn=true,sv=null,parts=[];
   const narr=on=>{const n=window.__narr;if(!n)return;if(on){if(sv===null){sv=n.on;n.on=false;n.stop()}}else if(sv!==null){n.on=sv;sv=null}};
-  function want3d(){if(!l3p)l3p=load3d().then(()=>{l3=window.Lab3D.mount(d3,'haemo');return l3}).catch(()=>null);return l3p}
+  function want3d(){if(!l3p)l3p=load3d().then(()=>{if(playing)narr(true);l3=window.Lab3D.mount(d3,'haemo');return l3}).catch(()=>null);return l3p}
   function stageTo(i){if(!l3)return;const b=l3.ctrl.querySelector('[data-k="stage"] button[data-i="'+i+'"]');if(b)b.click()}
   function show(i){const s=ep.shots[i];
     hd.innerHTML='<span>'+(i+1)+' / '+N+'</span>'+esc(s.h);hd.hidden=s.v==='end'||s.fit==='contain';hd.classList.remove('in');void hd.offsetWidth;hd.classList.add('in');
