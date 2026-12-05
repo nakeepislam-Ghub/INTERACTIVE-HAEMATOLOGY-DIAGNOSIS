@@ -936,3 +936,4 @@ body{font-size:1.125rem;line-height:1.65}
 .dc.max .dc-list{display:none}
 .dc.max .dc-bar>button{background:#222;color:#fff;border-color:#444}
 @media (max-width:640px){.dc-end{padding:4% 6%;justify-content:flex-start}.dc-end h3{font-size:1rem;margin-bottom:.3rem}.dc-end ul{font-size:.78rem;line-height:1.35;margin-bottom:.4rem}.dc-end a{font-size:.8rem}.dc.s-end .dc-cc{display:none}.dc-list{columns:1}}
+.dc-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}

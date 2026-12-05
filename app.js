@@ -1787,7 +1787,7 @@ async function book(slug,a,b){
 function documentary(){
   view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Documentary · Episode 1</div><h1>The journey of a blood cell</h1>
     <p>From marrow to blood in about three minutes. A narrated film that follows one stem cell through the bone marrow niche, the choice between the myeloid and lymphoid families, and the growth factors that steer each branch, until mature cells enter the bloodstream.</p>
-    <div class="meta"><span>English narration with captions</span><span>Works offline</span><span>Pilot episode: tell us what you think on the <a href="#feedback">feedback page</a></span></div></article>
+    <div class="meta"><span>English narration with captions</span><span>Opening scenes: AI video made with Google Veo</span><span>Works offline</span><span>Pilot episode: tell us what you think on the <a href="#feedback">feedback page</a></span></div></article>
     <section class="col dc-wrap" id="dcHost"></section>`+footer();
   const load3d=()=>loadJS('vendor/three.min.js').then(()=>loadJS('lab3d.js'));
   loadJS('doc.js').then(()=>window.DocPlayer.mount($('#dcHost'),'ep1',load3d)).catch(()=>{$('#dcHost').innerHTML='<p class="note">The player could not load. Open this page once while online so it is saved for offline use.</p>'});
