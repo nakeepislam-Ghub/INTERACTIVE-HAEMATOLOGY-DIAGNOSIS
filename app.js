@@ -50,10 +50,10 @@ const TITLES={},LABEL={},ORDER=[];
 const BOOK=(()=>{let n=0;return PARTS.map(([p,chs,o])=>({p,items:chs.map((c,i)=>{const k=o?o.start+i:++n;TITLES[k]=c;LABEL[k]=o?o.pre+(i+1):String(k);if(READY.includes(k))ORDER.push(k);return {n:k,c}})}))})();
 const adj=(n,d)=>{const i=ORDER.indexOf(n);return i<0?null:ORDER[i+d]||null};
 let CUR=null;
-const NVI={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
+const NVI={documentary:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
 NVI.progress='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';NVI.feedback='<path d="M4 5h16v11H9l-5 4z"/>';NVI.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
 const nvi=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NVI[k]}</svg>`;
-const NAVP={atlas:['Haematology atlas','#atlas'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits']};
+const NAVP={atlas:['Haematology atlas','#atlas'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],documentary:['Documentary','#documentary'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits']};
 function lastPos(){try{const o=JSON.parse(lsGet('lastpos','null'));return o&&o.h&&o.t?o:null}catch(e){return null}}
 function crumbs(list){const old=view.querySelector('.crumbs');if(old)old.remove();if(!list||!list.length)return;
   view.insertAdjacentHTML('afterbegin',`<nav class="crumbs col" aria-label="You are here"><ol>${list.map(([t,h],k)=>`<li>${h&&k<list.length-1?`<a href="${h}">${esc(t)}</a>`:`<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`)}
@@ -69,8 +69,8 @@ function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
     its.forEach(({n,c})=>{if(READY.includes(n))ready++;if(n===cur)has=true;
       items+= READY.includes(n)?`<li><a class="live${n===cur?' cur':''}" href="#ch${n}" title="${esc(LABEL[n]+' · '+c)}"${n===cur?' aria-current="page"':''}><span class="n">${LABEL[n]}</span>${c}${PG.done()[n]?'<i class="pg-tick" title="Completed">✓</i>':''}</a></li>`:`<li><span><span class="n">${LABEL[n]}</span>${c}<span class="soon">soon</span></span></li>`});
     html+=`<details class="tpart${has?' has-cur':''}"${pi===openP?' open':''}><summary><span>${p}</span><span class="tp-c" title="${ready} of ${chs.length} chapters ready">${ready}/${chs.length}</span></summary><ol>${items}</ol></details>`});
-  const mo=['anim','videos','credits','feedback'].includes(cur);
-  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}${nv('feedback','#feedback','Send feedback')}</div></details>`;
+  const mo=['anim','videos','documentary','credits','feedback'].includes(cur);
+  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('documentary','#documentary','Documentary')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}${nv('feedback','#feedback','Send feedback')}</div></details>`;
   $('#tocList').innerHTML=html;
   const q=$('#tocQ');if(q&&q.value)gsearch(q.value);
   const tab=cur===0?'home':isCh?'ch':cur==='exam'?'practice':cur;
@@ -205,6 +205,7 @@ function home(){
     <a class="at-cta" href="#atlas"><span class="eyebrow">Atlas</span><b>Haematology atlas</b><span>Every blood film, marrow and lab image in one place, with an Identify quiz.</span></a>
     <a class="at-cta" href="#practice"><span class="eyebrow">Practice</span><b>Flashcards, questions and cases</b><span>176 revision cards, 76 questions, 19 stepwise cases, diagnostic algorithms and reporting checklists.</span></a>
     <a class="at-cta" href="#animations"><span class="eyebrow">Animations</span><b>Every animation in one place</b><span>11 narrated 3D scenes and 42 animated diagrams, each with a direct link to its place in the book.</span></a>
+    <a class="at-cta" href="#documentary"><span class="eyebrow">New · Documentary</span><b>The journey of a blood cell</b><span>A narrated three-minute film, from the stem cell in the marrow to the bloodstream, built from the book's own 3D scene. Works offline.</span></a>
     <a class="at-cta" href="#videos"><span class="eyebrow">Videos</span><b>Every lecture video in one place</b><span>Ass. Prof. Abeer Mohammed's lectures and playlists, listed by chapter with direct links.</span></a>
     <a class="at-cta" href="#book"><span class="eyebrow">Original notes</span><b>Read the original book</b><span>Ass. Prof. Abeer Mohammed's lecture notes in a clean reader for tablets, with links into the interactive chapters. All six of Ass. Prof. Abeer's books are available: red cells (full and concise), myeloid, lymphoid, haemostasis and flow cytometry.</span></a>
     <a class="at-cta" href="#exam"><span class="eyebrow">Mock exam</span><b>Test yourself on the whole book</b><span>Random timed exams from 479 questions, with your score by part and a review of every mistake.</span></a>
@@ -242,6 +243,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   if(m&&READY.includes(+m[1])){const p=chapter(+m[1]);if(m[2])p.then(()=>goSpot(m[2]))}
   else if(h==='animations')animations();
   else if(h==='videos')videos();
+  else if(h==='documentary')documentary();
   else if(h==='atlas')atlas();
   else if(h==='credits')credits();
   else if(h==='progress')progressPage();
@@ -253,7 +255,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(!h||h==='home'||m)home();
   else{const t=document.getElementById(h);if(t){reveal(t);t.scrollIntoView()}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-  if(id==='home'||id==='atlas'||id==='credits'||id==='progress'||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  if(id==='home'||id==='atlas'||id==='credits'||id==='progress'||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||id==='documentary'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 addEventListener('hashchange',()=>{tocOpen(false);chPanelOpen(false);route()});
 
 /* ---------- Credits ---------- */
@@ -1782,6 +1784,14 @@ async function book(slug,a,b){
   body.querySelectorAll('.bk-fig img').forEach(im=>{im.addEventListener('click',()=>im.closest('figure').classList.toggle('big'))});
   document.title=`${s.t} · ${B.title} (original notes)`;lsSet('lastpos',JSON.stringify({h:`#book/${slug}/${i}`,t:`${B.title}: ${s.t} (original notes)`}));buildToc('book');crumbs([['Contents','#home'],['Original notes','#book'],[B.title,`#book/${slug}/0`],[s.t]]);
   const t=spot&&document.getElementById(spot);if(t)setTimeout(()=>t.scrollIntoView({block:'start'}),60);else scrollTo(0,0)}
+function documentary(){
+  view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Documentary · Episode 1</div><h1>The journey of a blood cell</h1>
+    <p>From marrow to blood in about three minutes. A narrated film that follows one stem cell through the bone marrow niche, the choice between the myeloid and lymphoid families, and the growth factors that steer each branch, until mature cells enter the bloodstream.</p>
+    <div class="meta"><span>English narration with captions</span><span>Opening scenes: AI video made with Google Veo</span><span>Works offline</span><span>Pilot episode: tell us what you think on the <a href="#feedback">feedback page</a></span></div></article>
+    <section class="col dc-wrap" id="dcHost"></section>`+footer();
+  const load3d=()=>loadJS('vendor/three.min.js').then(()=>loadJS('lab3d.js'));
+  loadJS('doc.js').then(()=>window.DocPlayer.mount($('#dcHost'),'ep1',load3d)).catch(()=>{$('#dcHost').innerHTML='<p class="note">The player could not load. Open this page once while online so it is saved for offline use.</p>'});
+  document.title='Documentary · Interactive Haematology Diagnosis';buildToc('documentary');scrollTo(0,0)}
 async function videos(){
   view.innerHTML='<p class="col note" style="padding-top:2rem">Loading…</p>';
   try{if(!VIDS){const r=await fetch('videos.json');if(!r.ok)throw 0;VIDS=await r.json()}}
