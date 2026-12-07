@@ -53,7 +53,7 @@ let CUR=null;
 const NVI={documentary:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
 NVI.progress='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';NVI.feedback='<path d="M4 5h16v11H9l-5 4z"/>';NVI.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
 const nvi=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NVI[k]}</svg>`;
-const NAVP={atlas:['Haematology atlas','#atlas'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],documentary:['Documentary','#documentary'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits']};
+const NAVP={atlas:['Haematology atlas','#atlas'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],documentary:['Documentary','#documentary'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits'],haematoncology:['Haematoncology','#haematoncology']};
 function lastPos(){try{const o=JSON.parse(lsGet('lastpos','null'));return o&&o.h&&o.t?o:null}catch(e){return null}}
 function crumbs(list){const old=view.querySelector('.crumbs');if(old)old.remove();if(!list||!list.length)return;
   view.insertAdjacentHTML('afterbegin',`<nav class="crumbs col" aria-label="You are here"><ol>${list.map(([t,h],k)=>`<li>${h&&k<list.length-1?`<a href="${h}">${esc(t)}</a>`:`<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`)}
@@ -62,15 +62,15 @@ function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
   if(isCh)lsSet('lastpos',JSON.stringify({h:'#ch'+cur,t:`${LABEL[cur]} · ${TITLES[cur]}`}));
   const lp=lastPos(),lpN=lp&&/^#ch(\d+)$/.exec(lp.h),openP=isCh?partOf(cur):lpN?partOf(+lpN[1]):-1;
   const nv=(k,h,t)=>`<a class="nv${cur===k?' cur':''}" href="${h}"${cur===k?' aria-current="page"':''}>${nvi(typeof k==='string'?k:'home')}<span>${t}</span></a>`;
-  let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
+  let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+nv('haematoncology','#haematoncology','Haematoncology')+'</div>';
   if(lp&&!(isCh&&lp.h==='#ch'+cur))html+=`<a class="nv-last" href="${lp.h}"><small>Continue where you stopped</small><span>${esc(lp.t)}</span></a>`;
   html+='<div class="nv-h"><span>Chapters</span><span class="toc-all"><button class="lnk" data-tall="open">Open all</button> · <button class="lnk" data-tall="close">Close all</button></span></div>';
   BOOK.forEach(({p,items:its},pi)=>{const chs=its;let items='',ready=0,has=false;
     its.forEach(({n,c})=>{if(READY.includes(n))ready++;if(n===cur)has=true;
       items+= READY.includes(n)?`<li><a class="live${n===cur?' cur':''}" href="#ch${n}" title="${esc(LABEL[n]+' · '+c)}"${n===cur?' aria-current="page"':''}><span class="n">${LABEL[n]}</span>${c}${PG.done()[n]?'<i class="pg-tick" title="Completed">✓</i>':''}</a></li>`:`<li><span><span class="n">${LABEL[n]}</span>${c}<span class="soon">soon</span></span></li>`});
     html+=`<details class="tpart${has?' has-cur':''}"${pi===openP?' open':''}><summary><span>${p}</span><span class="tp-c" title="${ready} of ${chs.length} chapters ready">${ready}/${chs.length}</span></summary><ol>${items}</ol></details>`});
-  const mo=['anim','videos','documentary','credits','feedback'].includes(cur);
-  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('documentary','#documentary','Documentary')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}${nv('feedback','#feedback','Send feedback')}</div></details>`;
+  const mo=['haematoncology','anim','videos','documentary','credits','feedback'].includes(cur);
+  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('haematoncology','#haematoncology','Haematoncology')+nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('documentary','#documentary','Documentary')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}${nv('feedback','#feedback','Send feedback')}</div></details>`;
   $('#tocList').innerHTML=html;
   const q=$('#tocQ');if(q&&q.value)gsearch(q.value);
   const tab=cur===0?'home':isCh?'ch':cur==='exam'?'practice':cur;
@@ -246,6 +246,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(h==='documentary')documentary();
   else if(h==='atlas')atlas();
   else if(h==='credits')credits();
+  else if(h==='haematoncology')haematoncology();
   else if(h==='progress')progressPage();
   else if(/^feedback(\/\d+)?$/.test(h))feedbackPage(+h.split('/')[1]||0);
   else if(/^search(\/|$)/.test(h))searchPage(decodeURIComponent(h.slice(7)));
@@ -255,7 +256,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(!h||h==='home'||m)home();
   else{const t=document.getElementById(h);if(t){reveal(t);t.scrollIntoView()}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-  if(id==='home'||id==='atlas'||id==='credits'||id==='progress'||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||id==='documentary'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  if(id==='home'||id==='atlas'||id==='credits'||id==='haematoncology'||id==='progress'||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||id==='documentary'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 addEventListener('hashchange',()=>{tocOpen(false);chPanelOpen(false);route()});
 
 /* ---------- Credits ---------- */
@@ -264,6 +265,55 @@ const CC_LIC={"CC0": "https://creativecommons.org/publicdomain/zero/1.0/", "Publ
 function flowedu(tab){
   view.innerHTML=`<iframe class="fe-frame" id="feFrame" title="FlowEdu flow cytometry simulator" src="flowedu.html${tab?'#'+tab:''}"></iframe>`;
   document.title="FlowEdu simulator · Interactive Haematology Diagnosis";buildToc('flowedu');scrollTo(0,0)}
+/* Haematoncology: one page that gathers the oncology parts and links back to their natural place in the chapters */
+function haematoncology(){
+  const L=(c,s,t)=>`<a href="#ch${c}${s?'/'+s:''}">${t}</a>`;
+  const G=[
+   ['Myeloid neoplasms',[
+    ['Clonal haematopoiesis and the myeloid map',[L(12,'sec-1','12.1 The big picture'),L(12,'sec-2','12.2 CHIP and CCUS')]],
+    ['Myeloproliferative neoplasms (CML, PV, ET, PMF)',[L(13,'','Ch 13'),L(13,'sec-2','13.2 CML')]],
+    ['Mastocytosis',[L(14,'sec-2','14.2 WHO 2022 classification'),L(14,'sec-6','14.6 SM criteria')]],
+    ['Myelodysplastic neoplasms (MDS)',[L(15,'sec-5','15.5 WHO 2022 classification'),L(15,'mdsflow','Classification chart')]],
+    ['MDS/MPN overlap neoplasms, including CMML',[L(16,'sec-1','16.1 WHO 2022 types'),L(16,'mmflow','Classification chart')]],
+    ['Acute myeloid leukaemia (AML)',[L(17,'sec-7','17.7 WHO 2022 classification'),L(17,'amlflow','Classification chart'),L(17,'sec-8','17.8 APL')]],
+    ['Acute leukaemias of ambiguous lineage (MPAL)',[L(18,'sec-3','18.3 WHO 2022 classification'),L(18,'alalflow','Classification chart')]],
+    ['Secondary and germline-predisposition myeloid neoplasms, myeloid/lymphoid neoplasms with eosinophilia',[L(19,'','Ch 19')]]]],
+   ['Lymphoid neoplasms',[
+    ['B-lymphoblastic leukaemia/lymphoma',[L(20,'sec-1','20.1 WHO 2022 map'),L(20,'ballflow','Genetic classification chart')]],
+    ['CLL/SLL, MBL, hairy cell leukaemia and other splenic lymphomas',[L(21,'sec-3','21.3 CLL/SLL'),L(21,'sec-7','21.7 HCL')]],
+    ['Lymphoplasmacytic, marginal zone, follicular and mantle cell lymphoma',[L(22,'','Ch 22')]],
+    ['Aggressive B-cell lymphomas and Hodgkin lymphoma',[L(23,'sec-3','23.3 Large B-cell lymphomas (WHO 2022)'),L(23,'sec-6','23.6 Classic Hodgkin lymphoma')]],
+    ['Plasma cell neoplasms and myeloma',[L(24,'sec-5','24.5 Myeloma biology'),L(24,'sec-6','24.6 Myeloma diagnosis')]],
+    ['T-cell and NK-cell neoplasms',[L(25,'sec-1','25.1 WHO 2022 map')]],
+    ['Histiocytic and dendritic cell neoplasms',[L(38,'sec-3','38.3 Classification')]]]],
+   ['Laboratory diagnosis of malignancy',[
+    ['Flow cytometry in malignancy',[L(26,'sec-6','26.6 Malignancy'),L(27,'','Ch 27 Immunophenotyping')]],
+    ['Bone marrow, cytochemistry, cytogenetics, molecular tests and MRD',[L(43,'','Ch 43 Investigating malignancies')]]]]];
+  const grp=G.map(([t,rows])=>`<section><h2>${t}</h2><div class="tbl"><table><thead><tr><th>Topic</th><th>Open in the chapter</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1].join(' · ')}</td></tr>`).join('')}</tbody></table></div></section>`).join('');
+  const R=[
+   ['Khoury JD et al. The 5th edition of the WHO Classification of Haematolymphoid Tumours: Myeloid and Histiocytic/Dendritic Neoplasms. Leukemia 2022;36:1703-1719.','https://pubmed.ncbi.nlm.nih.gov/35732831/'],
+   ['Alaggio R et al. The 5th edition of the WHO Classification of Haematolymphoid Tumours: Lymphoid Neoplasms. Leukemia 2022;36:1720-1748.','https://pmc.ncbi.nlm.nih.gov/articles/PMC9214472'],
+   ['Arber DA et al. International Consensus Classification of Myeloid Neoplasms and Acute Leukemias. Blood 2022;140:1200-1228.','https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031'],
+   ['Campo E et al. The International Consensus Classification of Mature Lymphoid Neoplasms. Blood 2022;140:1229-1253.','https://profiles.wustl.edu/en/publications/the-international-consensus-classification-of-mature-lymphoid-neo/'],
+   ['Döhner H et al. Diagnosis and management of AML in adults: 2022 recommendations from an international expert panel on behalf of the ELN. Blood 2022;140:1345-1377.','https://pubmed.ncbi.nlm.nih.gov/35797463/'],
+   ['Rajkumar SV et al. International Myeloma Working Group updated criteria for the diagnosis of multiple myeloma. Lancet Oncol 2014;15:e538-e548.','https://pubmed.ncbi.nlm.nih.gov/25439696/'],
+   ['Palumbo A et al. Revised International Staging System for Multiple Myeloma. J Clin Oncol 2015;33:2863-2869.','https://pubmed.ncbi.nlm.nih.gov/26240224/'],
+   ['Bernard E et al. Molecular International Prognostic Scoring System for Myelodysplastic Syndromes. NEJM Evidence 2022;1(7).','https://www.pubmed.gov/38319256/'],
+   ['Hallek M et al. iwCLL guidelines for diagnosis, indications for treatment, response assessment, and supportive management of CLL. Blood 2018;131:2745-2760.','https://kups.ub.uni-koeln.de/18269'],
+   ['Cheson BD et al. Recommendations for initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma: the Lugano classification. J Clin Oncol 2014;32:3059-3068.','https://pmc.ncbi.nlm.nih.gov/articles/PMC4979083'],
+   ['Passamonti F et al. A dynamic prognostic model to predict survival in primary myelofibrosis (DIPSS). Blood 2010;115:1703-1708.','https://flore.unifi.it/handle/2158/370783'],
+   ['Pfirrmann M et al. Prognosis of long-term survival considering disease-specific death in patients with chronic myeloid leukemia (ELTS score). Leukemia 2016;30:48-56.','https://heibib.ub.uni-heidelberg.de/search/Record/1586311786'],
+   ['Matutes E et al. The immunological profile of B-cell disorders and proposal of a scoring system for the diagnosis of CLL. Leukemia 1994;8:1640-1645.','https://pubmed.ncbi.nlm.nih.gov/7523797/'],
+   ['Kalina T et al. EuroFlow standardization of flow cytometer instrument settings and immunophenotyping protocols. Leukemia 2012;26:1986-2010.','https://pubmed.ncbi.nlm.nih.gov/22948490/'],
+   ['Lee SH et al. ICSH guidelines for the standardization of bone marrow specimens and reports. Int J Lab Hematol 2008;30:349-364.','https://pubmed.ncbi.nlm.nih.gov/18822060/']];
+  const T=['Kaushansky K et al (eds). Williams Hematology, 10th ed. McGraw-Hill; 2021.','Greer JP et al (eds). Wintrobe\'s Clinical Hematology, 14th ed. Wolters Kluwer; 2018.','Kumar V, Abbas AK, Aster JC. Robbins and Cotran Pathologic Basis of Disease, 10th ed. Elsevier; 2021 (haematopoietic and lymphoid system).','Hoffbrand AV, Higgs DR, Keeling DM, Mehta AB. Postgraduate Haematology, 7th ed. Wiley-Blackwell; 2016.','Bain BJ, Bates I, Laffan MA. Dacie and Lewis Practical Haematology, 12th ed. Elsevier; 2017.'];
+  view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Oncology in one place</div><h1>Haematoncology</h1><p>Every neoplasm chapter and every cancer-related laboratory tool, gathered on one page. Each entry opens its natural place in the book. Nothing is moved or copied, and the chapter order is unchanged.</p></article>
+  <div class="col lec">
+  <section><h2>The classifications used in this book</h2><p>The book follows the <b>WHO Classification of Haematolymphoid Tumours, 5th edition (2022)</b>, which has two parts: myeloid and histiocytic/dendritic neoplasms, and lymphoid neoplasms. Where the <b>International Consensus Classification (ICC 2022)</b> differs, the chapter says so. Those notes are here:</p><ul><li>${L(12,'sec-2','12.2')}: CCUS and the ICC view of VEXAS, aplastic anaemia with somatic mutations and PNH</li><li>${L(13,'sec-2','13.2')}: CML phases, WHO 2022 and ICC 2022 / ELN</li><li>${L(17,'sec-7','17.7')}: AML at 10% blasts and the MDS/AML category in the ICC</li><li>${L(21,'sec-5','21.5')}: B-prolymphocytic leukaemia, deleted in WHO 2022</li></ul></section>
+  ${grp}
+  <section><h2>References</h2><p class="small">Classifications, guidelines and scores cited across the neoplasm chapters. Each chapter also lists its own references.</p><ol>${R.map(r=>`<li>${r[0]} <a href="${r[1]}" target="_blank" rel="noopener">Link</a></li>`).join('')}</ol><h3>Textbooks</h3><ul>${T.map(t=>`<li>${t}</li>`).join('')}</ul></section>
+  </div>`;
+  document.title="Haematoncology · Interactive Haematology Diagnosis";buildToc('haematoncology');scrollTo(0,0)}
 function credits(){
   const src=[['Part 1 · Red cell disorders','Red Cells Disorders notes','Chapters 1–9'],['Part 2 · Spleen and marrow failure','Spleen, Pancytopenia and Bone Marrow Failure notes','Chapters 10–11'],['Part 3 · Myeloid neoplasms','Myeloid Proliferations and Neoplasms notes','Chapters 12–19'],['Part 4 · Lymphoid neoplasms','Lymphoid Neoplasms notes','Chapters 20–25'],['Part 5 · Flow cytometry','Flow cytometry notes','Chapters 26–27'],['Part 6 · Haemostasis and thrombosis','Hemostasis notes','Chapters 28–34'],['Part 7 · White cell and histiocytic disorders','Leukocyte Disorders, Histiocytic/Dendritic Cell Disorders, Lysosomal Storage Diseases and Autoimmune Lymphoproliferative Disorders notes','Chapters 35–39'],['Part 8 · Laboratory haematology','Haematological Investigations and Haematological and Lymphoid Neoplasms: Introduction notes','Chapters 40–43']];
   view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">About this book</div><h1>Credits and sources</h1><p>Who wrote what, where every image comes from, and the tools that make the book work offline.</p></article>
