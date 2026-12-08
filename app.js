@@ -1923,3 +1923,17 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').c
   setTimeout(()=>{if(!done&&v.readyState<2&&!navigator.onLine)close()},4000);
   sk.focus();
 })();
+
+/* UI refresh: More sheet, quick text size */
+(function(){const ms=document.getElementById('moreSheet'),tb=document.getElementById('tabMore');if(!ms||!tb)return;
+const set=on=>{ms.hidden=!on;tb.setAttribute('aria-expanded',String(on));tb.classList.toggle('on',on)};
+tb.onclick=e=>{e.stopPropagation();set(ms.hidden)};
+ms.addEventListener('click',e=>{if(e.target.closest('a')||e.target===ms)set(false)});
+addEventListener('hashchange',()=>set(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ms.hidden){set(false);tb.focus()}});
+document.addEventListener('click',e=>{if(!ms.hidden&&!e.target.closest('#moreSheet,#tabMore'))set(false)});
+const steps=[88,94,100,110,122,135];
+function cur(){const f=parseFloat(document.documentElement.style.fontSize);return isNaN(f)?100:f}
+function bump(d){let c=cur(),i=steps.reduce((b,s,k)=>Math.abs(s-c)<Math.abs(steps[b]-c)?k:b,0);i=Math.max(0,Math.min(steps.length-1,i+d));const v=steps[i]===100?'':steps[i]+'%';document.documentElement.style.fontSize=v;try{localStorage.setItem('tsize',v)}catch(e){}}
+const dn=document.getElementById('szDn'),up=document.getElementById('szUp');if(dn)dn.onclick=()=>bump(-1);if(up)up.onclick=()=>bump(1);
+})();

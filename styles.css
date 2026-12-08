@@ -937,3 +937,45 @@ body{font-size:1.125rem;line-height:1.65}
 .dc.max .dc-bar>button{background:#222;color:#fff;border-color:#444}
 @media (max-width:640px){.dc-end{padding:4% 6%;justify-content:flex-start}.dc-end h3{font-size:1rem;margin-bottom:.3rem}.dc-end ul{font-size:.78rem;line-height:1.35;margin-bottom:.4rem}.dc-end a{font-size:.8rem}.dc.s-end .dc-cc{display:none}.dc-list{columns:1}}
 .dc-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+
+/* ===== UI refresh (2026-12): navigation, reading comfort, accessibility. No content changes. ===== */
+:root{--r-card:14px;--sh-1:0 1px 2px rgba(30,0,20,.06),0 4px 14px rgba(30,0,20,.07)}
+html{scroll-padding-top:5.5rem}
+body{font-size:1.09rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+.btn,.chip{min-height:44px;border-radius:12px}
+.chip{border-radius:999px}
+.btn:hover,.chip:hover{box-shadow:var(--sh-1)}
+:focus-visible{outline:3px solid var(--stain);outline-offset:3px}
+.bar :focus-visible,.tools :focus-visible{outline-color:#fff}
+a{text-underline-offset:.18em}
+.lec p,.lec li,.sec-body p,.sec-body li{max-width:72ch}
+.chnav a{min-height:44px;display:inline-flex;align-items:center;border-radius:12px;box-shadow:var(--sh-1)}
+/* wide tables: scroll sideways with edge shadows as a hint */
+.tbl,.bk-tw{background:linear-gradient(to right,var(--paper) 30%,transparent),linear-gradient(to left,var(--paper) 30%,transparent),linear-gradient(to right,rgba(0,0,0,.18),transparent 70%),linear-gradient(to left,rgba(0,0,0,.18),transparent 70%);background-repeat:no-repeat;background-size:36px 100%,36px 100%,14px 100%,14px 100%;background-position:left,right,left,right;background-attachment:local,local,scroll,scroll;-webkit-overflow-scrolling:touch;border-radius:10px}
+.tbl table,.bk-tw table{min-width:36rem}
+/* cards */
+.card,.svgbox,.at-grid figure,.an-grid figure{border-radius:var(--r-card)}
+.card,.at-grid figure,.an-grid figure{box-shadow:var(--sh-1)}
+/* More sheet (phones) */
+.moresheet{display:none}
+@media (max-width:900px){
+  .moresheet:not([hidden]){display:block;position:fixed;left:0;right:0;bottom:calc(3.7rem + env(safe-area-inset-bottom,0px));z-index:30;padding:.75rem;background:var(--card);border-top:1px solid var(--rule);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(20,0,20,.22);animation:msup .18s ease-out}
+  @keyframes msup{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+  .ms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .ms-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:4.4rem;padding:.5rem .3rem;border-radius:14px;background:var(--paper-2);color:var(--ink);text-decoration:none;font:600 .8rem var(--body);text-align:center}
+  .ms-grid a b{font-size:1.4rem;line-height:1}
+  .ms-grid a:active{background:var(--haem);color:#fff}
+  .tabs a,.tabs button{min-height:3.2rem;font-size:.7rem}
+  body{font-size:1.125rem}
+  .tools .btn{min-height:44px}
+}
+@media (max-width:900px){.tools #szDn,.tools #szUp{display:inline-flex}}
+/* Arabic / right-to-left: correct direction when any block is Arabic */
+:lang(ar),[dir="rtl"]{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.9}
+[dir="rtl"]{text-align:right}
+[dir="rtl"] .chnav,[dir="rtl"] .tabs,[dir="rtl"] .tools{flex-direction:row-reverse}
+[dir="rtl"] .toc li a,[dir="rtl"] .otp a{border-left:0;border-right:3px solid transparent}
+[dir="rtl"] bdi,:lang(ar) bdi,[dir="rtl"] .num,[dir="rtl"] code{unicode-bidi:isolate}
+[dir="rtl"] .tbl table{direction:rtl}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.ms-grid a b{color:var(--haem);display:flex}.ms-grid a:active b{color:#fff}
