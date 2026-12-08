@@ -14,6 +14,7 @@ The authors offer this book free for public benefit.
 ## What is inside
 
 - 43 lecture chapters from Ass. Prof. Abeer Mohammed's notes: red cells, spleen and marrow failure, myeloid and lymphoid neoplasms, flow cytometry, haemostasis and thrombosis, white cell and histiocytic disorders, laboratory haematology.
+- The book order: Foundations (F1 to F7), then Part 1 Red cell disorders, Part 2 Spleen and marrow failure, Part 3 WHO classification explained (5th ed. 2022, a short introduction), Part 4 Myeloid neoplasms, Part 5 Lymphoid neoplasms, Part 6 Flow cytometry, Part 7 Haemostasis and thrombosis, Part 8 White cell and histiocytic disorders, Part 9 Laboratory haematology.
 - A supplementary Foundations part (F1 to F7) on normal blood and marrow, written from standard textbooks.
 - An Original books reader with Ass. Prof. Abeer's six books: flow cytometry, myeloid neoplasms, lymphoid neoplasms, haemostasis, and the full and concise red cell notes.
 - The FlowEdu flow cytometry simulator, built in and working offline.
