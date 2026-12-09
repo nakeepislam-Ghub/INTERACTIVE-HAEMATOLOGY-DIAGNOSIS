@@ -374,15 +374,16 @@ $('#lbCap').addEventListener('click',e=>{if(e.target.closest('a'))$('#lb').hidde
 /* ---------- videos ---------- */
 function video(v){
   const id=v.dataset.video, t=v.dataset.title, list=v.dataset.list, sub=v.dataset.sub||'';
-  if(!id){v.classList.add('pending');v.innerHTML=`<div class="frame"><div>Video slot: <b>${t}</b><br>Dr Abeer's lecture video will play here.</div></div>`;return}
-  const q=list?`&list=${list}`:'';
-  v.innerHTML=`<div class="frame"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35" onerror="this.remove()"><button class="play" style="position:relative" aria-label="Play ${t}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,.35)" stroke="#fff" stroke-width="2"/><path d="M26 20 L46 32 L26 44z" fill="#fff"/></svg><span>Play here</span></button></div>
-  <div class="cap"><div><b>${t}</b>${sub?`<br><span>${sub}</span>`:''}</div><a href="https://www.youtube.com/watch?v=${id}${q}" target="_blank" rel="noopener">Open on YouTube</a></div>`;
+  if(!id&&list){v.dataset.pl='1'}
+  if(!id&&!list){v.classList.add('pending');v.innerHTML=`<div class="frame"><div>Video slot: <b>${t}</b><br>Dr Abeer's lecture video will play here.</div></div>`;return}
+  const PLO=!id;const q=list?`&list=${list}`:'';const wurl=PLO?`https://www.youtube.com/playlist?list=${list}`:`https://www.youtube.com/watch?v=${id}${q}`;
+  v.innerHTML=`<div class="frame">${PLO?'':`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35" onerror="this.remove()">`}<button class="play" style="position:relative" aria-label="Play ${t}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,.35)" stroke="#fff" stroke-width="2"/><path d="M26 20 L46 32 L26 44z" fill="#fff"/></svg><span>Play here</span></button></div>
+  <div class="cap"><div><b>${t}</b>${sub?`<br><span>${sub}</span>`:''}</div><a href="${wurl}" target="_blank" rel="noopener">Open on YouTube</a></div>`;
   const blocked=/claude|anthropic/.test(location.hostname)||[...(location.ancestorOrigins||[])].some(o=>/claude\.ai/.test(o))||location.protocol==='file:';
-  if(blocked){const b=v.querySelector('.play');const a=document.createElement('a');a.className='play';a.style.position='relative';a.style.textDecoration='none';a.href=`https://www.youtube.com/watch?v=${id}${q}`;a.target='_blank';a.rel='noopener';a.innerHTML=b.innerHTML;a.querySelector('span').textContent=location.protocol==='file:'?'Watch on YouTube (in-page playback works once the book is online)':'Watch on YouTube (this preview cannot play videos inside the page)';b.replaceWith(a);return}
+  if(blocked){const b=v.querySelector('.play');const a=document.createElement('a');a.className='play';a.style.position='relative';a.style.textDecoration='none';a.href=wurl;a.target='_blank';a.rel='noopener';a.innerHTML=b.innerHTML;a.querySelector('span').textContent=location.protocol==='file:'?'Watch on YouTube (in-page playback works once the book is online)':'Watch on YouTube (this preview cannot play videos inside the page)';b.replaceWith(a);return}
   v.querySelector('.play').onclick=()=>{
     if(!navigator.onLine){v.querySelector('.play span').textContent='You are offline. Connect to watch.';return}
-    v.querySelector('.frame').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${q}" title="${t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`};
+    v.querySelector('.frame').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${PLO?'videoseries?list='+list+'&autoplay=1&rel=0':id+'?autoplay=1&rel=0'+q}" title="${t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`};
 }
 
 /* ---------- widgets ---------- */
