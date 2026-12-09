@@ -1918,7 +1918,7 @@ function feedbackPage(ch){
   if(navigator.share){const b=$('#fbShare');b.hidden=false;b.onclick=()=>{if(need())navigator.share({text:txt()}).catch(()=>{})}}}
 /* ---------- start ---------- */
 buildToc(0);route();
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator){try{const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=1;location.reload()}});navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 })();
 
 /* Intro: promo video plays full screen on first open of each visit, with Skip */
