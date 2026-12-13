@@ -266,18 +266,6 @@
    "refs": 2
   },
   {
-   "file": "img/cc-bite-cells.jpg",
-   "replaces": "img/gal-bite-cells.jpg",
-   "subject": "Eccentrocytes (G6PD)",
-   "title": "Peripheral blood smear stained with MGG of a hemolytic crisis due G6PD deﬁciency.png",
-   "author": "Vives-Corrons JL, Krishnevskaya E et al.",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Peripheral_blood_smear_stained_with_MGG_of_a_hemolytic_crisis_due_G6PD_de%EF%AC%81ciency.png",
-   "changes": "resized",
-   "refs": 2
-  },
-  {
    "file": "img/cc-spherocytes.jpg",
    "replaces": "img/gal-spherocytes.jpg",
    "subject": "Spherocytes (warm AIHA)",
