@@ -38,18 +38,6 @@
    "refs": 2
   },
   {
-   "file": "img/cc-thal-major.jpg",
-   "replaces": "img/gal-thal-major.jpg",
-   "subject": "β thalassaemia blood film",
-   "title": "B-Thal.jpg",
-   "author": "Dr Graham Beards",
-   "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source_url": "https://commons.wikimedia.org/wiki/File:B-Thal.jpg",
-   "changes": "resized",
-   "refs": 2
-  },
-  {
    "file": "img/cc-sickle-cells.jpg",
    "replaces": "img/gal-sickle-cells.jpg",
    "subject": "Sickle cells",
@@ -206,18 +194,6 @@
    "refs": 2
   },
   {
-   "file": "img/cc-pv-film.jpg",
-   "replaces": "img/gal-pv-film.jpg",
-   "subject": "Polycythaemia vera, spent phase",
-   "title": "Polycythemia vera, blood smear.jpg",
-   "author": "Armed Forces Institute of Pathology (AFIP)",
-   "licence": "Public domain",
-   "licence_url": "https://commons.wikimedia.org/wiki/Commons:Licensing#Material_in_the_public_domain",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Polycythemia_vera,_blood_smear.jpg",
-   "changes": "resized",
-   "refs": 2
-  },
-  {
    "file": "img/cc-monoblast.jpg",
    "replaces": "img/gal-monoblast.jpg",
    "subject": "Monoblast",
@@ -250,18 +226,6 @@
    "licence": "CC BY-SA 3.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Howell-Jolly-Arrows.jpg",
-   "changes": "resized",
-   "refs": 2
-  },
-  {
-   "file": "img/cc-agglutination.jpg",
-   "replaces": "img/gal-agglutination.jpg",
-   "subject": "Red cell agglutination (cold agglutinins)",
-   "title": "Cold agglutinin disease - macroscopic agglutination on blood smear.jpg",
-   "author": "Spicy",
-   "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Cold_agglutinin_disease_-_macroscopic_agglutination_on_blood_smear.jpg",
    "changes": "resized",
    "refs": 2
   },
@@ -310,18 +274,6 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Peripheral_blood_smear_stained_with_MGG_of_a_hemolytic_crisis_due_G6PD_de%EF%AC%81ciency.png",
-   "changes": "resized",
-   "refs": 2
-  },
-  {
-   "file": "img/cc-megaloblasts.jpg",
-   "replaces": "img/gal-megaloblasts.jpg",
-   "subject": "Megaloblastic marrow",
-   "title": "Megaloblasts in bone marrow.jpg",
-   "author": "Makysm",
-   "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Megaloblasts_in_bone_marrow.jpg",
    "changes": "resized",
    "refs": 2
   },
@@ -614,18 +566,6 @@
    "refs": 2
   },
   {
-   "file": "img/cc-dysgranulo.jpg",
-   "replaces": "img/gal-dysgranulo.jpg",
-   "subject": "Dysgranulopoiesis",
-   "title": "Pelgeroid Neutrophil (monolobate) (360621424).jpg",
-   "author": "Ed Uthman",
-   "licence": "CC BY 2.0",
-   "licence_url": "https://creativecommons.org/licenses/by/2.0",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Pelgeroid_Neutrophil_%28monolobate%29_%28360621424%29.jpg",
-   "changes": "resized",
-   "refs": 3
-  },
-  {
    "file": "img/cc-cmml-film-2.jpg",
    "replaces": "img/gal-cmml-film-2.jpg",
    "subject": "CMML: abnormal monocytes",
@@ -634,18 +574,6 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Chronic_Myelomonocytic_Leukaemia_%28CMML%29_2.jpg",
-   "changes": "resized",
-   "refs": 2
-  },
-  {
-   "file": "img/cc-marrow-iron.jpg",
-   "replaces": "img/gal-marrow-iron.jpg",
-   "subject": "Marrow iron stores (Perls)",
-   "title": "Section of bone marrow tissue (Prussian blue stain).jpg",
-   "author": "Dr Gordon D. McLaren, CDC Public Health Image Library",
-   "licence": "Public domain",
-   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Section_of_bone_marrow_tissue_%28Prussian_blue_stain%29.jpg",
    "changes": "resized",
    "refs": 2
   },
@@ -682,30 +610,6 @@
    "licence": "CC BY 3.0",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:WVSOM_Megakaryocytes_arrows.jpg",
-   "changes": "resized",
-   "refs": 2
-  },
-  {
-   "file": "img/cc-thal-splenectomy.jpg",
-   "replaces": "img/gal-thal-splenectomy.jpg",
-   "subject": "Thalassaemia after splenectomy",
-   "title": "B-Thal.jpg",
-   "author": "Dr Graham Beards",
-   "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source_url": "https://commons.wikimedia.org/wiki/File:B-Thal.jpg",
-   "changes": "resized",
-   "refs": 2
-  },
-  {
-   "file": "img/cc-hbc-crystals.jpg",
-   "replaces": "img/gal-hbc-crystals.jpg",
-   "subject": "HbC crystals",
-   "title": "Blood film of Hemoglobin SC disease.jpg",
-   "author": "Spicy",
-   "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Blood_film_of_Hemoglobin_SC_disease.jpg",
    "changes": "resized",
    "refs": 2
   },
@@ -866,30 +770,6 @@
    "refs": 2
   },
   {
-   "file": "img/cc-mdsmpn-n-film.jpg",
-   "replaces": "img/gal-mdsmpn-n-film.jpg",
-   "subject": "MDS/MPN with neutrophilia: blood film",
-   "title": "A patient with MDS/MPN with neutrophilia harboring a DDX41 germline mutation (PMC13456992), figure fonc-16-1904341-g001.jpg",
-   "author": "Chen X et al.",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456992/",
-   "changes": "cropped and resized",
-   "refs": 2
-  },
-  {
-   "file": "img/cc-mdsmpn-n-trephine.jpg",
-   "replaces": "img/gal-mdsmpn-n-trephine.jpg",
-   "subject": "MDS/MPN with neutrophilia: trephine",
-   "title": "A patient with MDS/MPN with neutrophilia harboring a DDX41 germline mutation (PMC13456992), figure fonc-16-1904341-g001.jpg",
-   "author": "Chen X et al.",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456992/",
-   "changes": "cropped and resized",
-   "refs": 2
-  },
-  {
    "file": "img/cc-pmf-megas.jpg",
    "replaces": "img/gal-pmf-megas.jpg",
    "subject": "Atypical megakaryocyte clusters (PMF)",
@@ -923,18 +803,6 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500190/",
    "changes": "resized",
-   "refs": 2
-  },
-  {
-   "file": "img/cc-sm-trephine.jpg",
-   "replaces": "img/gal-sm-trephine.jpg",
-   "subject": "Spindle mast cell infiltrate (SM)",
-   "title": "PMC13607114, figure jcm-15-07232-g001.webp",
-   "author": "Seth N et al.",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13607114/",
-   "changes": "cropped and resized",
    "refs": 2
   },
   {
@@ -994,30 +862,6 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6208684/",
-   "changes": "cropped and resized",
-   "refs": 2
-  },
-  {
-   "file": "img/cc-marrow-megakaryocytes.jpg",
-   "replaces": "img/gal-marrow-megakaryocytes.jpg",
-   "subject": "Marrow particle with megakaryocytes",
-   "title": "PMC12027952, figure jcm-14-02681-g001.jpg",
-   "author": "Błocka-Gumowska M et al.",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12027952/",
-   "changes": "resized",
-   "refs": 2
-  },
-  {
-   "file": "img/cc-heinz-bodies.jpg",
-   "replaces": "img/gal-heinz-bodies.jpg",
-   "subject": "Heinz bodies",
-   "title": "PMC13595877, figure bpag047f1.webp",
-   "author": "Dewi M et al.",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13595877/",
    "changes": "cropped and resized",
    "refs": 2
   },
@@ -1126,18 +970,6 @@
    "licence": "CC0",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:Wright%27s_staining_of_multiple_myeloma,_plasmablastic_type.png",
-   "changes": "cropped and resized",
-   "refs": 2
-  },
-  {
-   "file": "img/cc-hbh-inclusions.jpg",
-   "replaces": "img/gal-hbh-inclusions.jpg",
-   "subject": "HbH inclusions",
-   "title": "PMC11182387, figure 1",
-   "author": "Komninaka V et al.",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11182387/",
    "changes": "cropped and resized",
    "refs": 2
   },
@@ -1588,83 +1420,6 @@
    "file": "img/ill-dimorphic.svg",
    "replaces": "img/gal-dimorphic.jpg",
    "subject": "dimorphic",
-   "author": "Interactive Haematology Diagnosis (original schematic drawing)",
-   "licence": "CC BY-NC-SA 4.0 (licence of this book)",
-   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-   "source_url": "",
-   "changes": "new original drawing",
-   "refs": 2
-  },
-  {
-   "file": "img/ill-giant-metamyelocytes.svg",
-   "replaces": "img/gal-giant-metamyelocytes.jpg",
-   "subject": "giant-metamyelocytes",
-   "author": "Interactive Haematology Diagnosis (original schematic drawing)",
-   "licence": "CC BY-NC-SA 4.0 (licence of this book)",
-   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-   "source_url": "",
-   "changes": "new original drawing",
-   "refs": 2
-  },
-  {
-   "file": "img/ill-flame-cell.svg",
-   "replaces": "img/gal-flame-cell.jpg",
-   "subject": "flame-cell",
-   "author": "Interactive Haematology Diagnosis (original schematic drawing)",
-   "licence": "CC BY-NC-SA 4.0 (licence of this book)",
-   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-   "source_url": "",
-   "changes": "new original drawing",
-   "refs": 2
-  },
-  {
-   "file": "img/ill-myeloma-lpc.svg",
-   "replaces": "img/gal-myeloma-lpc.jpg",
-   "subject": "myeloma-lpc",
-   "author": "Interactive Haematology Diagnosis (original schematic drawing)",
-   "licence": "CC BY-NC-SA 4.0 (licence of this book)",
-   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-   "source_url": "",
-   "changes": "new original drawing",
-   "refs": 2
-  },
-  {
-   "file": "img/ill-pseudogaucher-pc.svg",
-   "replaces": "img/gal-pseudogaucher-pc.jpg",
-   "subject": "pseudogaucher-pc",
-   "author": "Interactive Haematology Diagnosis (original schematic drawing)",
-   "licence": "CC BY-NC-SA 4.0 (licence of this book)",
-   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-   "source_url": "",
-   "changes": "new original drawing",
-   "refs": 3
-  },
-  {
-   "file": "img/ill-t69-basophils.svg",
-   "replaces": "img/gal-t69-basophils.jpg",
-   "subject": "t69-basophils",
-   "author": "Interactive Haematology Diagnosis (original schematic drawing)",
-   "licence": "CC BY-NC-SA 4.0 (licence of this book)",
-   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-   "source_url": "",
-   "changes": "new original drawing",
-   "refs": 2
-  },
-  {
-   "file": "img/ill-sf3b1t-trephine.svg",
-   "replaces": "img/gal-sf3b1t-trephine.jpg",
-   "subject": "sf3b1t-trephine",
-   "author": "Interactive Haematology Diagnosis (original schematic drawing)",
-   "licence": "CC BY-NC-SA 4.0 (licence of this book)",
-   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-   "source_url": "",
-   "changes": "new original drawing",
-   "refs": 2
-  },
-  {
-   "file": "img/ill-collagen-fibrosis.svg",
-   "replaces": "img/gal-collagen-fibrosis.jpg",
-   "subject": "collagen-fibrosis",
    "author": "Interactive Haematology Diagnosis (original schematic drawing)",
    "licence": "CC BY-NC-SA 4.0 (licence of this book)",
    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
