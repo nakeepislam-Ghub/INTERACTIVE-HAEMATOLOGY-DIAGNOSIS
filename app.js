@@ -1919,7 +1919,21 @@ function feedbackPage(ch){
   if(navigator.share){const b=$('#fbShare');b.hidden=false;b.onclick=()=>{if(need())navigator.share({text:txt()}).catch(()=>{})}}}
 /* ---------- start ---------- */
 buildToc(0);route();
-if('serviceWorker' in navigator){try{const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=1;location.reload()}});navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator){try{
+  const had=!!navigator.serviceWorker.controller;let rl=0;const t0=Date.now();
+  const toast=()=>{if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:99999;background:#1f2937;color:#fff;padding:10px 16px;border-radius:24px;box-shadow:0 4px 16px #0006;font:600 14px system-ui;cursor:pointer';d.textContent='New version available \u2014 tap to update';d.onclick=()=>location.reload();document.body.appendChild(d)};
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=1;
+    /* at most one automatic reload, and only early in a visit; otherwise ask */
+    let did=0;try{did=+sessionStorage.getItem('swReload')||0;sessionStorage.setItem('swReload',Date.now())}catch(e){}
+    if(Date.now()-t0<15000&&Date.now()-did>60000)location.reload();else toast()});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    const chk=()=>reg.update().catch(()=>{});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+    window.addEventListener('online',chk);setInterval(chk,30*60*1000);
+    const pc=()=>{const w=navigator.serviceWorker.controller||reg.active;if(w)w.postMessage('precache')};
+    if('requestIdleCallback' in window)requestIdleCallback(()=>setTimeout(pc,3000),{timeout:15000});else setTimeout(pc,8000);
+    navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(pc,3000));
+  }).catch(()=>{})}catch(e){}}
 })();
 
 /* Intro: promo video plays full screen on first open of each visit, with Skip */
