@@ -1969,3 +1969,48 @@ function cur(){const f=parseFloat(document.documentElement.style.fontSize);retur
 function bump(d){let c=cur(),i=steps.reduce((b,s,k)=>Math.abs(s-c)<Math.abs(steps[b]-c)?k:b,0);i=Math.max(0,Math.min(steps.length-1,i+d));const v=steps[i]===100?'':steps[i]+'%';document.documentElement.style.fontSize=v;try{localStorage.setItem('tsize',v)}catch(e){}}
 const dn=document.getElementById('szDn'),up=document.getElementById('szUp');if(dn)dn.onclick=()=>bump(-1);if(up)up.onclick=()=>bump(1);
 })();
+
+/* ---------- Extra images per item (up to 5): "My images" on this device + published folder img/items/<id>/1..5.jpg ---------- */
+(function(){
+const MAX=5,REPO='nakeepislam-Ghub/INTERACTIVE-HAEMATOLOGY-DIAGNOSIS';
+const lb=document.getElementById('lb');if(!lb)return;
+let db=null;
+const idb=()=>db?Promise.resolve(db):new Promise((ok,no)=>{const r=indexedDB.open('haem-my-images',1);r.onupgradeneeded=()=>r.result.createObjectStore('imgs',{keyPath:'k'});r.onsuccess=()=>ok(db=r.result);r.onerror=()=>no(r.error)});
+const itemId=src=>(src||'').split('?')[0].split('/').pop().replace(/\.[a-z0-9]+$/i,'');
+const getAll=async id=>{const d=await idb();return new Promise(ok=>{const q=d.transaction('imgs').objectStore('imgs').get(id);q.onsuccess=()=>ok(q.result?q.result.list:[]);q.onerror=()=>ok([])})};
+const putAll=async(id,list)=>{const d=await idb();return new Promise(ok=>{const t=d.transaction('imgs','readwrite');t.objectStore('imgs').put({k:id,list});t.oncomplete=ok})};
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=u});
+const owner=()=>{if(/[?&]owner=1/.test(location.search)||/owner=1/.test(location.hash))try{localStorage.setItem('haem-owner','1')}catch(e){}if(/owner=0/.test(location.search))try{localStorage.removeItem('haem-owner')}catch(e){}try{return localStorage.getItem('haem-owner')==='1'}catch(e){return false}};
+const esc2=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let panel=null,cur='';
+async function draw(){
+  if(!panel)return;const id=cur,list=await getAll(id);
+  panel.innerHTML=`<div class="mi-h"><b>My images</b><span>Saved on this device only · ${list.length}/${MAX}</span></div>
+  <div class="mi-pub" hidden></div>
+  <div class="mi-list">${list.map((x,i)=>`<figure><img src="${x.data}" alt=""><figcaption>${esc2(x.cap)}${x.src?` <small>· ${esc2(x.src)}</small>`:''}${x.stain||x.mag?` <small>· ${esc2([x.stain,x.mag].filter(Boolean).join(', '))}</small>`:''}<button type="button" class="btn" data-del="${i}">Delete</button></figcaption></figure>`).join('')}</div>
+  ${list.length<MAX?`<div class="mi-add"><label class="btn mi-pick">+ Add image<input type="file" accept="image/*" multiple hidden></label> <span class="note">or paste a screenshot (Ctrl+V)</span>
+   <div class="mi-f"><input data-f="cap" placeholder="Caption"><input data-f="src" placeholder="Source"><input data-f="stain" placeholder="Stain, e.g. MGG"><input data-f="mag" placeholder="Magnification, e.g. ×100 oil"></div></div>`:'<p class="note">Maximum of 5 images reached. Delete one to add another.</p>'}
+  ${owner()?`<p class="mi-own"><a class="btn" target="_blank" rel="noopener" href="https://github.com/${REPO}/upload/main/img/items/${id}">Owner: publish for everyone (upload as 1.jpg … 5.jpg)</a></p>`:''}`;
+  const inp=panel.querySelector('input[type=file]');
+  if(inp)inp.onchange=()=>addFiles([...inp.files]);
+  panel.onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;const l=await getAll(cur);l.splice(+b.dataset.del,1);await putAll(cur,l);draw()};
+  pubProbe(id);
+}
+async function addFiles(files){
+  const id=cur,fld=k=>(panel.querySelector(`[data-f=${k}]`)||{}).value||'';
+  const meta={cap:fld('cap'),src:fld('src'),stain:fld('stain'),mag:fld('mag')};
+  const l=await getAll(id);
+  for(const f of files){if(l.length>=MAX)break;if(!/^image\//.test(f.type))continue;try{l.push({...meta,data:await shrink(f)})}catch(e){}}
+  await putAll(id,l);draw()}
+function pubProbe(id){
+  const box=panel.querySelector('.mi-pub');if(!box)return;
+  for(let n=1;n<=MAX;n++){const im=new Image();im.onload=()=>{if(id!==cur)return;box.hidden=false;if(!box.firstChild)box.innerHTML='<div class="mi-h"><b>More images</b></div>';const f=document.createElement('figure');im.alt='Extra image '+n;f.appendChild(im);box.appendChild(f)};im.src=`img/items/${id}/${n}.jpg`}
+}
+function open(){
+  const id=itemId(document.getElementById('lbImg').getAttribute('src'));if(!id)return;cur=id;
+  const fig=lb.querySelector('figure');
+  if(!panel){panel=document.createElement('section');panel.className='mi';fig.appendChild(panel);
+    document.addEventListener('paste',e=>{if(lb.hidden)return;const fs=[...(e.clipboardData&&e.clipboardData.files||[])];if(fs.length)addFiles(fs)})}
+  panel.innerHTML='';draw()}
+new MutationObserver(()=>{if(!lb.hidden)open()}).observe(lb,{attributes:true,attributeFilter:['hidden']});
+})();
