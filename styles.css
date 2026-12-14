@@ -989,3 +989,5 @@ a{text-underline-offset:.18em}
 .mi figure{margin:0}.mi figure img{max-height:160px;width:100%;object-fit:cover;border-radius:6px}
 .mi-f{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.6rem}
 .mi-f input{padding:.5rem;border-radius:6px;border:1px solid #888;min-width:0}
+
+.mi-b{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.3rem}.mi-b .btn,.mi-orig .btn{padding:.3rem .55rem;font-size:.78rem}.mi-orig{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}.mi-b .btn[disabled]{opacity:.35}

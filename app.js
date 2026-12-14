@@ -1996,18 +1996,33 @@ const putAll=async(id,list)=>{const d=await idb();return new Promise(ok=>{const 
 const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=u});
 const owner=()=>{if(/[?&]owner=1/.test(location.search)||/owner=1/.test(location.hash))try{localStorage.setItem('haem-owner','1')}catch(e){}if(/owner=0/.test(location.search))try{localStorage.removeItem('haem-owner')}catch(e){}try{return localStorage.getItem('haem-owner')==='1'}catch(e){return false}};
 const esc2=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let panel=null,cur='';
+let panel=null,cur='',ORI='';
+const OV={};
+const ovLoad=async()=>{const d=await idb();return new Promise(ok=>{const q=d.transaction('imgs').objectStore('imgs').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return ok();if(/^main:/.test(c.value.k))OV[c.value.k.slice(5)]=c.value.url;c.continue()};q.onerror=()=>ok()})};
+const setMain=async(id,url)=>{const d=await idb();await new Promise(ok=>{const t=d.transaction('imgs','readwrite'),o=t.objectStore('imgs');if(url){o.put({k:'main:'+id,url});OV[id]=url}else{o.delete('main:'+id);delete OV[id]}t.oncomplete=ok});patchAll()};
+function patch(im){if(im.id==='lbImg'||im.closest&&im.closest('.mi'))return;const o=im.getAttribute('data-orig'),s=o||im.getAttribute('src')||'';if(!/^(\.\/)?img\/[^/]+$/.test(s))return;const u=OV[itemId(s)];if(u){if(!o)im.setAttribute('data-orig',s);if(im.getAttribute('src')!==u)im.setAttribute('src',u)}else if(o){im.setAttribute('src',o);im.removeAttribute('data-orig')}}
+function patchAll(root){(root||document).querySelectorAll('img').forEach(patch)}
+ovLoad().then(()=>{patchAll();new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){if(m.target.tagName==='IMG')patch(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.tagName==='IMG')patch(n);else patchAll(n)}})}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']})});
+const big=u=>{const im=document.getElementById('lbImg');im.src=u;im.scrollIntoView({block:'nearest',behavior:'smooth'})};
+const btns=(u,extra)=>`<span class="mi-b"><button type="button" class="btn" data-big="${esc2(u)}">Show large</button><button type="button" class="btn" data-use="${esc2(u)}">Use in app</button>${extra||''}</span>`;
 async function draw(){
   if(!panel)return;const id=cur,list=await getAll(id);
   panel.innerHTML=`<div class="mi-h"><b>My images</b><span>Saved on this device only · ${list.length}/${MAX}</span></div>
+  <div class="mi-orig"><b>Original</b>${btns(ORI)}${OV[id]?'<button type="button" class="btn" data-restore="1">Restore original in app</button>':''}</div>
   <div class="mi-pub" hidden></div>
-  <div class="mi-list">${list.map((x,i)=>`<figure><img src="${x.data}" alt=""><figcaption>${esc2(x.cap)}${x.src?` <small>· ${esc2(x.src)}</small>`:''}${x.stain||x.mag?` <small>· ${esc2([x.stain,x.mag].filter(Boolean).join(', '))}</small>`:''}<button type="button" class="btn" data-del="${i}">Delete</button></figcaption></figure>`).join('')}</div>
+  <div class="mi-list">${list.map((x,i)=>`<figure><img src="${x.data}" alt=""><figcaption>${esc2(x.cap)}${x.src?` <small>· ${esc2(x.src)}</small>`:''}${x.stain||x.mag?` <small>· ${esc2([x.stain,x.mag].filter(Boolean).join(', '))}</small>`:''}${btns(x.data,`<button type="button" class="btn" data-mv="${i}" data-d="-1" ${i?'':'disabled'}>◀</button><button type="button" class="btn" data-mv="${i}" data-d="1" ${i<list.length-1?'':'disabled'}>▶</button><button type="button" class="btn" data-del="${i}">Delete</button>`)}</figcaption></figure>`).join('')}</div>
   ${list.length<MAX?`<div class="mi-add"><label class="btn mi-pick">+ Add image<input type="file" accept="image/*" multiple hidden></label> <span class="note">or paste a screenshot (Ctrl+V)</span>
    <div class="mi-f"><input data-f="cap" placeholder="Caption"><input data-f="src" placeholder="Source"><input data-f="stain" placeholder="Stain, e.g. MGG"><input data-f="mag" placeholder="Magnification, e.g. ×100 oil"></div></div>`:'<p class="note">Maximum of 5 images reached. Delete one to add another.</p>'}
   ${owner()?`<p class="mi-own"><a class="btn" target="_blank" rel="noopener" href="https://github.com/${REPO}/upload/main/img/items/${id}">Owner: publish for everyone (upload as 1.jpg … 5.jpg)</a></p>`:''}`;
   const inp=panel.querySelector('input[type=file]');
   if(inp)inp.onchange=()=>addFiles([...inp.files]);
-  panel.onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;const l=await getAll(cur);l.splice(+b.dataset.del,1);await putAll(cur,l);draw()};
+  panel.onclick=async e=>{const t=e.target.closest('button');if(!t||t.disabled)return;
+    if(t.dataset.big){big(t.dataset.big);return}
+    if(t.dataset.use){await setMain(cur,t.dataset.use);big(t.dataset.use);draw();return}
+    if(t.dataset.restore){await setMain(cur,null);big(ORI);draw();return}
+    const l=await getAll(cur);
+    if(t.dataset.mv){const i=+t.dataset.mv,j=i+ +t.dataset.d;[l[i],l[j]]=[l[j],l[i]];await putAll(cur,l);draw();return}
+    if(t.dataset.del){const x=l.splice(+t.dataset.del,1)[0];if(x&&OV[cur]===x.data)await setMain(cur,null);await putAll(cur,l);draw()}};
   pubProbe(id);
 }
 async function addFiles(files){
@@ -2018,10 +2033,10 @@ async function addFiles(files){
   await putAll(id,l);draw()}
 function pubProbe(id){
   const box=panel.querySelector('.mi-pub');if(!box)return;
-  for(let n=1;n<=MAX;n++){const im=new Image();im.onload=()=>{if(id!==cur)return;box.hidden=false;if(!box.firstChild)box.innerHTML='<div class="mi-h"><b>More images</b></div>';const f=document.createElement('figure');im.alt='Extra image '+n;f.appendChild(im);box.appendChild(f)};im.src=`img/items/${id}/${n}.jpg`}
+  for(let n=1;n<=MAX;n++){const im=new Image();im.onload=()=>{if(id!==cur)return;box.hidden=false;if(!box.firstChild)box.innerHTML='<div class="mi-h"><b>More images</b></div>';const f=document.createElement('figure');im.alt='Extra image '+n;f.appendChild(im);f.insertAdjacentHTML('beforeend',btns(im.src.replace(location.origin+location.pathname.replace(/[^/]*$/,''),'')));box.appendChild(f)};im.src=`img/items/${id}/${n}.jpg`}
 }
 function open(){
-  const id=itemId(document.getElementById('lbImg').getAttribute('src'));if(!id)return;cur=id;
+  const src0=document.getElementById('lbImg').getAttribute('src')||'';if(/^data:/.test(src0))return;const id=itemId(src0);if(!id)return;cur=id;ORI=src0;if(OV[id])document.getElementById('lbImg').src=OV[id];
   const fig=lb.querySelector('figure');
   if(!panel){panel=document.createElement('section');panel.className='mi';fig.appendChild(panel);
     document.addEventListener('paste',e=>{if(lb.hidden)return;const fs=[...(e.clipboardData&&e.clipboardData.files||[])];if(fs.length)addFiles(fs)})}
