@@ -134,7 +134,7 @@
    "refs": 2
   },
   {
-   "file": "img/cc-hcl-film.jpg",
+   "file": "img/cc-hcl-film-crop.jpg",
    "replaces": "img/gal-hcl-film.jpg",
    "subject": "Hairy cells in blood",
    "title": "Hairy cell leukemia smear 2009-08-20.JPG",
@@ -142,7 +142,7 @@
    "licence": "CC BY-SA 3.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Hairy_cell_leukemia_smear_2009-08-20.JPG",
-   "changes": "resized",
+   "changes": "resized and cropped",
    "refs": 2
   },
   {
@@ -604,7 +604,7 @@
   {
    "file": "img/cc-macro-ovalocytes.jpg",
    "replaces": "img/gal-macro-ovalocytes.jpg",
-   "subject": "Macro-ovalocytes and hypersegmented neutrophil",
+   "subject": "Hypersegmented neutrophils",
    "title": "Hypersegmented Neutrophils (36831145373).jpg",
    "author": "Ed Uthman",
    "licence": "CC BY 2.0",
