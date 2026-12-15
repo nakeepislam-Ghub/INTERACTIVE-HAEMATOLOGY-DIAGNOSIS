@@ -1004,3 +1004,19 @@ a{text-underline-offset:.18em}
 .exfrm{position:absolute;z-index:4;pointer-events:none;border:3px solid #fff;outline:2px solid #ce1126;border-radius:8px;box-shadow:0 0 0 2px rgba(0,0,0,.4);transition:all .7s cubic-bezier(.4,0,.2,1)}
 @keyframes exnudge{0%,100%{transform:translate(0,0)}50%{transform:translate(-5px,-5px)}}
 @media (prefers-reduced-motion:reduce){.exptr,.exfrm{transition:none}.exptr svg{animation:none}}
+
+/* explain viewer: zoom, pointer styles, subtitles */
+.exok img#lbImg{touch-action:none;cursor:zoom-in;will-change:transform}.exzoomed img#lbImg{cursor:grab}
+figure.exok{overflow:hidden}
+.exo,.exz button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:.35rem .6rem;font:inherit;cursor:pointer}
+.exz{display:inline-flex;gap:.25rem}
+[data-exsty=laser] .exptr svg{display:none}
+[data-exsty=laser] .exptr::after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 0 4px rgba(255,42,42,.35),0 0 14px 6px rgba(255,42,42,.7);animation:expulse 1s ease-in-out infinite}
+[data-exsty=laser] .exfrm{border-width:1px;outline:0;opacity:.8}
+[data-exsty=spot] .exfrm{border:2px solid #fff;outline:0;box-shadow:0 0 0 200vmax rgba(0,0,0,.6)}
+.exsay-on{position:absolute;box-sizing:border-box;z-index:6;background:rgba(0,0,0,.72);margin:0;pointer-events:none;text-align:center;font-size:.95rem}
+.exsay-on[dir=rtl]{font-size:1.05rem}
+@keyframes expulse{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){[data-exsty=laser] .exptr::after{animation:none}}
+.exbar{position:relative;z-index:7}
+.exok .mi{position:relative;z-index:7}
