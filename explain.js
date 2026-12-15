@@ -14,8 +14,9 @@ const frm=document.createElement('div');frm.className='exfrm';frm.hidden=true;
 fig.append(frm,ptr);
 const key=()=>{const s=img.getAttribute('src')||'';return s.replace(/^\.\//,'').split('?')[0]};
 function refresh(){stop();cur=DATA&&DATA[key()]||null;bar.hidden=!cur;
-  bar.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
-function place(s){const w=img.offsetWidth,h=img.offsetHeight,l=img.offsetLeft,t=img.offsetTop;
+  if(cur&&!cur[lang])lang=cur.en?'en':'ar';
+  bar.querySelectorAll('[data-l]').forEach(b=>{b.hidden=!(cur&&cur[b.dataset.l]);b.setAttribute('aria-pressed',b.dataset.l===lang)})}
+function place(s){if(s.x==null){ptr.hidden=true;frm.hidden=true;return}const w=img.offsetWidth,h=img.offsetHeight,l=img.offsetLeft,t=img.offsetTop;
   ptr.hidden=false;ptr.style.left=(l+s.x*w)+'px';ptr.style.top=(t+s.y*h)+'px';
   if(s.box){frm.hidden=false;const[bx,by,bw,bh]=s.box;frm.style.left=(l+(bx-bw/2)*w)+'px';frm.style.top=(t+(by-bh/2)*h)+'px';frm.style.width=bw*w+'px';frm.style.height=bh*h+'px'}else frm.hidden=true}
 function show(i){const L=cur[lang];step=i;const s=L.steps[i];say.hidden=false;say.textContent=s.say;say.dir=lang==='ar'?'rtl':'ltr';place(s)}
