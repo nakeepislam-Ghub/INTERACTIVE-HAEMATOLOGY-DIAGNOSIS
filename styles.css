@@ -1007,7 +1007,6 @@ a{text-underline-offset:.18em}
 
 /* explain viewer: zoom, pointer styles, subtitles */
 .exok img#lbImg{touch-action:none;cursor:zoom-in;will-change:transform}.exzoomed img#lbImg{cursor:grab}
-figure.exok{overflow:hidden}
 .exo,.exz button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:.35rem .6rem;font:inherit;cursor:pointer}
 .exz{display:inline-flex;gap:.25rem}
 [data-exsty=laser] .exptr svg{display:none}
@@ -1019,6 +1018,29 @@ figure.exok{overflow:hidden}
 @keyframes expulse{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){[data-exsty=laser] .exptr::after{animation:none}}
 .exbar{position:relative;z-index:7}
-.exok .mi{position:relative;z-index:7}
 
 .who-q{border-left:3px solid var(--accent,#8a8a8a);margin:.7rem 0;padding:.35rem .9rem;font-size:.9rem;background:rgba(127,127,127,.07);border-radius:0 6px 6px 0}.who-q ul{margin:.3rem 0 0;padding-left:1.1rem}.who-q .who-p{opacity:.7;font-size:.85em}
+
+/* ---- image page: 4 zones ---- */
+.lb figure.lbfig{max-width:1280px;width:100%;margin:0 auto;display:grid;gap:.7rem 1.2rem;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"stage" "bar" "say" "xv" "xc" "cap" "mi";align-items:start}
+.lbfig .lbstage{grid-area:stage}.lbfig .exbar{grid-area:bar;margin:0}.lbfig .exsay{grid-area:say;margin:0}
+.lbfig .lbxv{grid-area:xv}.lbfig .lbxc{grid-area:xc}.lbfig figcaption{grid-area:cap}.lbfig .mi{grid-area:mi;margin:0}
+.lbbox{position:relative;overflow:hidden;display:grid;place-items:center;background:#0c0a0e;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.lbfig .lbstage,.lbfig.swap .lbxv{height:min(62vh,640px)}
+.lbfig .lbxv,.lbfig.swap .lbstage{height:min(26vh,220px)}
+.lbfig.swap .lbstage{grid-area:xv}.lbfig.swap .lbxv{grid-area:stage}
+.lbfig .lbbox>img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lbfig .lbstage>img#lbImg{max-height:100%}
+.lbxe{color:#bbb;font-size:.9rem;padding:1rem;text-align:center}
+.lbxc{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;color:#eee;font-size:.9rem}
+.lbxc select{max-width:100%;background:#222;color:#fff;border:1px solid #666;border-radius:8px;padding:.35rem}
+.lbfs{position:absolute;top:.5rem;left:.5rem;z-index:9;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;width:2.2rem;height:2.2rem;cursor:pointer;font-size:1.1rem}
+.lbstage.full{position:fixed!important;inset:0;z-index:60;height:auto!important;border-radius:0;background:#000}
+.lbfull{overflow:hidden}
+@media (min-width:900px){
+ .lb figure.lbfig{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);grid-template-rows:2.6rem auto auto auto auto auto 1fr;
+  grid-template-areas:"stage ." "stage bar" "stage say" "stage xv" "stage xc" "stage cap" "stage mi"}
+ .lbfig .lbstage,.lbfig.swap .lbxv{height:calc(100vh - 2.4rem);position:sticky;top:0}
+ .lbfig .lbxv,.lbfig.swap .lbstage{height:200px;position:relative}
+}
