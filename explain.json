@@ -3828,6 +3828,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cml-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a blood film from a patient with CML. There is marked leucocytosis, with granulocytes at every stage of maturation. This is called a left shift.",
+     "x": 0.5,
+     "y": 0.3,
+     "box": [
+      0.5,
+      0.3,
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "t": 10.77,
+     "say": "Here large immature cells sit beside more mature ones, so the whole myeloid series is visible.",
+     "x": 0.3,
+     "y": 0.8,
+     "box": [
+      0.3,
+      0.8,
+      0.4,
+      0.25
+     ]
+    }
+   ]
   }
  },
  "img/cc-cml-marrow.jpg": {
@@ -3859,6 +3888,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cml-marrow-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is CML at diagnosis, with a white cell count of about 680 times ten to the nine per litre. The film is packed with granulocytes.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.85
+     ]
+    },
+    {
+     "t": 10.62,
+     "say": "They are present at every stage, from blasts to mature segmented neutrophils.",
+     "x": 0.6,
+     "y": 0.55,
+     "box": [
+      0.6,
+      0.55,
+      0.3,
+      0.3
+     ]
+    }
+   ]
   }
  },
  "img/cc-pseudo-gaucher.jpg": {
@@ -3880,6 +3938,35 @@
     {
      "t": 5.73,
      "say": "بص على الـ cytoplasm. لونه أزرق ومتكرمش زي ورق الـ tissue. وده كان في حالة BCR::ABL1 p210 positive.",
+     "x": 0.5,
+     "y": 0.68,
+     "box": [
+      0.5,
+      0.68,
+      0.35,
+      0.3
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-pseudo-gaucher-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are pseudo-Gaucher cells in the marrow of a CML patient. They are macrophages.",
+     "x": 0.6,
+     "y": 0.28,
+     "box": [
+      0.6,
+      0.28,
+      0.3,
+      0.35
+     ]
+    },
+    {
+     "t": 5.73,
+     "say": "Look at the cytoplasm. It is blue and wrinkled like tissue paper. This case was BCR::ABL1 p210 positive.",
      "x": 0.5,
      "y": 0.68,
      "box": [
@@ -3945,6 +4032,59 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/ill-cnl-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is an illustration of chronic neutrophilic leukaemia. Mature segmented neutrophils dominate the film.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.9,
+      0.6
+     ]
+    },
+    {
+     "t": 7.72,
+     "say": "This arrow points to a mature segmented neutrophil.",
+     "x": 0.25,
+     "y": 0.62,
+     "box": [
+      0.25,
+      0.62,
+      0.14,
+      0.14
+     ]
+    },
+    {
+     "t": 11.12,
+     "say": "And this one points to a neutrophil that may show toxic granulation.",
+     "x": 0.78,
+     "y": 0.55,
+     "box": [
+      0.78,
+      0.55,
+      0.14,
+      0.14
+     ]
+    },
+    {
+     "t": 15.67,
+     "say": "The white cell count stays persistently high, and blasts are under 1 percent. This drawing is for teaching.",
+     "x": 0.5,
+     "y": 0.95,
+     "box": [
+      0.5,
+      0.95,
+      0.9,
+      0.06
+     ]
+    }
+   ]
   }
  },
  "img/gal-pv-film.jpg": {
@@ -3988,6 +4128,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-pv-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is polycythaemia vera in the late phase. The red cells are very crowded on the film.",
+     "x": 0.5,
+     "y": 0.55,
+     "box": [
+      0.5,
+      0.55,
+      0.9,
+      0.6
+     ]
+    },
+    {
+     "t": 6.4,
+     "say": "Here is a neutrophil, and their numbers are high.",
+     "x": 0.08,
+     "y": 0.22,
+     "box": [
+      0.08,
+      0.22,
+      0.1,
+      0.15
+     ]
+    },
+    {
+     "t": 9.54,
+     "say": "And here is another white cell. The platelet count is high as well.",
+     "x": 0.52,
+     "y": 0.44,
+     "box": [
+      0.52,
+      0.44,
+      0.08,
+      0.12
+     ]
+    }
+   ]
   }
  },
  "img/cc-et-film.jpg": {
@@ -4011,6 +4192,27 @@
      "say": "الـ platelets مزدحمة في الـ film بين الـ red cells، وبتبان كنقط صغيرة بنفسجية."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-et-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is essential thrombocythaemia. The platelet count is about one and a half to two million per microlitre.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 7.44,
+     "say": "The platelets crowd the film between the red cells and look like small purple dots."
+    }
+   ]
   }
  },
  "img/cc-et-megakaryocyte.jpg": {
@@ -4032,6 +4234,35 @@
     {
      "t": 5.47,
      "say": "نواتها فصوصها عميقة ومتعددة، وده شكل الـ staghorn، يعني قرون الغزال.",
+     "x": 0.5,
+     "y": 0.55,
+     "box": [
+      0.5,
+      0.55,
+      0.3,
+      0.35
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-et-megakaryocyte-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a marrow in essential thrombocythaemia. This large cell is a megakaryocyte.",
+     "x": 0.45,
+     "y": 0.5,
+     "box": [
+      0.45,
+      0.5,
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "t": 6.18,
+     "say": "Its nucleus has deep, multiple lobes, the staghorn shape.",
      "x": 0.5,
      "y": 0.55,
      "box": [
@@ -4077,6 +4308,39 @@
      "say": "بنشوفها في marrow fibrosis، زي primary myelofibrosis."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-pmf-teardrops-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are teardrop cells, also called dacrocytes. The red cell has a single tail, like a tear.",
+     "x": 0.35,
+     "y": 0.35,
+     "box": [
+      0.35,
+      0.35,
+      0.1,
+      0.15
+     ]
+    },
+    {
+     "t": 6.52,
+     "say": "And here is another one.",
+     "x": 0.42,
+     "y": 0.6,
+     "box": [
+      0.42,
+      0.6,
+      0.1,
+      0.15
+     ]
+    },
+    {
+     "t": 8.45,
+     "say": "We see them in marrow fibrosis, such as primary myelofibrosis."
+    }
+   ]
   }
  },
  "img/cc-pmf-megas.jpg": {
@@ -4120,6 +4384,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-pmf-megas-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trephine in prefibrotic primary myelofibrosis, stained with H and E. The marrow is hypercellular.",
+     "x": 0.4,
+     "y": 0.5,
+     "box": [
+      0.4,
+      0.5,
+      0.8,
+      0.8
+     ]
+    },
+    {
+     "t": 8.12,
+     "say": "There are clusters of abnormal megakaryocytes.",
+     "x": 0.75,
+     "y": 0.12,
+     "box": [
+      0.75,
+      0.12,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "t": 11.52,
+     "say": "And the bone trabecula is on the right.",
+     "x": 0.95,
+     "y": 0.2,
+     "box": [
+      0.95,
+      0.2,
+      0.1,
+      0.4
+     ]
+    }
+   ]
   }
  },
  "img/cc-reticulin.jpg": {
@@ -4143,6 +4448,27 @@
      "say": "الشبكة بتملا الـ field كله، بدل الألياف الرفيعة والقصيرة اللي في الـ marrow الطبيعي."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-reticulin-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a reticulin stain in myelofibrosis. The black fibres form a very dense network.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.8,
+      0.8
+     ]
+    },
+    {
+     "t": 6.84,
+     "say": "The network fills the whole field, instead of the thin, short fibres of a normal marrow."
+    }
+   ]
   }
  },
  "img/gal-collagen-fibrosis.jpg": {
@@ -4164,6 +4490,35 @@
     {
      "t": 4.36,
      "say": "واللون الأزرق ده collagen fibrosis بين الـ trabeculae، في myelofibrosis متقدم.",
+     "x": 0.65,
+     "y": 0.3,
+     "box": [
+      0.65,
+      0.3,
+      0.5,
+      0.45
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-collagen-fibrosis-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trichrome stain. The red part is the bone trabeculae.",
+     "x": 0.25,
+     "y": 0.5,
+     "box": [
+      0.25,
+      0.5,
+      0.3,
+      0.8
+     ]
+    },
+    {
+     "t": 4.3,
+     "say": "And this blue is collagen fibrosis between the trabeculae, in advanced myelofibrosis.",
      "x": 0.65,
      "y": 0.3,
      "box": [
@@ -4217,6 +4572,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cel-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a mature eosinophil, with orange-red granules.",
+     "x": 0.39,
+     "y": 0.19,
+     "box": [
+      0.39,
+      0.19,
+      0.12,
+      0.16
+     ]
+    },
+    {
+     "t": 3.94,
+     "say": "Here is another eosinophil.",
+     "x": 0.18,
+     "y": 0.42,
+     "box": [
+      0.18,
+      0.42,
+      0.12,
+      0.16
+     ]
+    },
+    {
+     "t": 6.21,
+     "say": "And a third. In chronic eosinophilic leukaemia there are many more, with precursors.",
+     "x": 0.85,
+     "y": 0.5,
+     "box": [
+      0.85,
+      0.5,
+      0.12,
+      0.16
+     ]
+    }
+   ]
   }
  },
  "img/cc-jmml-film.jpg": {
@@ -4238,6 +4634,35 @@
     {
      "t": 5.73,
      "say": "وهنا تجمع تاني من الخلايا دي.",
+     "x": 0.45,
+     "y": 0.85,
+     "box": [
+      0.45,
+      0.85,
+      0.3,
+      0.2
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-jmml-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a blood film in JMML. We see immature monocytes circulating in the blood.",
+     "x": 0.3,
+     "y": 0.3,
+     "box": [
+      0.3,
+      0.3,
+      0.3,
+      0.25
+     ]
+    },
+    {
+     "t": 5.78,
+     "say": "And here is another group of these cells.",
      "x": 0.45,
      "y": 0.85,
      "box": [
@@ -4279,6 +4704,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-sm-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "The arrows point to spindle-shaped mast cells.",
+     "x": 0.75,
+     "y": 0.7,
+     "box": [
+      0.75,
+      0.7,
+      0.35,
+      0.25
+     ]
+    },
+    {
+     "t": 2.96,
+     "say": "In systemic mastocytosis the trephine shows a dense infiltrate of these spindle cells.",
+     "x": 0.3,
+     "y": 0.5,
+     "box": [
+      0.3,
+      0.5,
+      0.5,
+      0.6
+     ]
+    }
+   ]
   }
  },
  "img/cc-sm-spindle.jpg": {
@@ -4300,6 +4754,27 @@
     {
      "t": 7.8,
      "say": "شكلها مستطيل ومغزلي، بدل الـ mast cell المدورة الطبيعية."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-sm-spindle-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are atypical spindle-shaped mast cells in a marrow aspirate from a patient with systemic mastocytosis, Giemsa stain.",
+     "x": 0.45,
+     "y": 0.42,
+     "box": [
+      0.45,
+      0.42,
+      0.3,
+      0.25
+     ]
+    },
+    {
+     "t": 8.4,
+     "say": "They are elongated and spindle-shaped, instead of the round normal mast cell."
     }
    ]
   }
@@ -4333,6 +4808,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-sm-aspirate-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a mast cell in a bone marrow aspirate. Its nucleus is round.",
+     "x": 0.57,
+     "y": 0.42,
+     "box": [
+      0.57,
+      0.42,
+      0.35,
+      0.5
+     ]
+    },
+    {
+     "t": 4.92,
+     "say": "The cytoplasm is full of dark granules. Wright stain.",
+     "x": 0.57,
+     "y": 0.42,
+     "box": [
+      0.57,
+      0.42,
+      0.25,
+      0.35
+     ]
+    }
+   ]
   }
  },
  "img/cc-promastocyte.jpg": {
@@ -4356,6 +4860,27 @@
      "say": "نواتها فصين أو أكتر، والـ cytoplasm فيه granules و vacuoles."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-promastocyte-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are atypical immature mast cells in mast cell leukaemia, in a marrow aspirate.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.85
+     ]
+    },
+    {
+     "t": 5.88,
+     "say": "The nucleus has two or more lobes, and the cytoplasm contains granules and vacuoles."
+    }
+   ]
   }
  },
  "img/cc-sm-tryptase.jpg": {
@@ -4377,6 +4902,27 @@
     {
      "t": 10.6,
      "say": "وده هو الـ major diagnostic criterion."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-sm-tryptase-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a tryptase immunostain on a trephine in systemic mastocytosis. This brown cluster is a dense aggregate of spindle-shaped mast cells.",
+     "x": 0.65,
+     "y": 0.78,
+     "box": [
+      0.65,
+      0.78,
+      0.6,
+      0.3
+     ]
+    },
+    {
+     "t": 10.34,
+     "say": "And this is the major diagnostic criterion."
     }
    ]
   }
@@ -4410,6 +4956,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-mcl-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a round mast cell in a blood film from a patient with mast cell leukaemia. The cytoplasm is full of dark granules.",
+     "x": 0.35,
+     "y": 0.35,
+     "box": [
+      0.35,
+      0.35,
+      0.25,
+      0.3
+     ]
+    },
+    {
+     "t": 8.74,
+     "say": "Here is another cell of the same appearance. These granules are metachromatic.",
+     "x": 0.62,
+     "y": 0.65,
+     "box": [
+      0.62,
+      0.65,
+      0.3,
+      0.35
+     ]
+    }
+   ]
   }
  },
  "img/cc-mcl-trephine.jpg": {
@@ -4431,6 +5006,27 @@
     {
      "t": 8.35,
      "say": "الخلايا دي حلّت مكان الـ marrow الطبيعي."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-mcl-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trephine in mast cell leukaemia, H and E stain. There is dense, diffuse infiltration by abnormal cells.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 8.36,
+     "say": "These cells have replaced the normal marrow."
     }
    ]
   }
@@ -4464,6 +5060,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-mds-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a hypogranular neutrophil, with few granules, and a pseudo-Pelger–Huët nucleus with two lobes.",
+     "x": 0.35,
+     "y": 0.42,
+     "box": [
+      0.35,
+      0.42,
+      0.15,
+      0.2
+     ]
+    },
+    {
+     "t": 7.25,
+     "say": "The red cells have abnormal shapes. This is an MDS blood film.",
+     "x": 0.6,
+     "y": 0.6,
+     "box": [
+      0.6,
+      0.6,
+      0.5,
+      0.5
+     ]
+    }
+   ]
   }
  },
  "img/cc-pseudo-pelger.jpg": {
@@ -4485,6 +5110,35 @@
     {
      "t": 8.8,
      "say": "والـ red cells فيها poikilocytosis واضح، أشكالها متنوعة.",
+     "x": 0.6,
+     "y": 0.6,
+     "box": [
+      0.6,
+      0.6,
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-pseudo-pelger-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a hypogranular neutrophil with a bilobed nucleus, a pseudo-Pelger–Huët cell. The patient has therapy-related MDS.",
+     "x": 0.4,
+     "y": 0.42,
+     "box": [
+      0.4,
+      0.42,
+      0.18,
+      0.2
+     ]
+    },
+    {
+     "t": 9.28,
+     "say": "The red cells show marked poikilocytosis, with varied shapes.",
      "x": 0.6,
      "y": 0.6,
      "box": [
@@ -4538,6 +5192,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-dysgranulo-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "On the left is a hypogranular neutrophil, with few granules.",
+     "x": 0.17,
+     "y": 0.55,
+     "box": [
+      0.17,
+      0.55,
+      0.3,
+      0.9
+     ]
+    },
+    {
+     "t": 4.37,
+     "say": "In the middle is a cell with a ring-shaped nucleus.",
+     "x": 0.5,
+     "y": 0.55,
+     "box": [
+      0.5,
+      0.55,
+      0.3,
+      0.9
+     ]
+    },
+    {
+     "t": 7.68,
+     "say": "And on the right is a pseudo-Pelger cell with a two-lobed nucleus. All of these are signs of dysgranulopoiesis.",
+     "x": 0.85,
+     "y": 0.55,
+     "box": [
+      0.85,
+      0.55,
+      0.3,
+      0.9
+     ]
+    }
+   ]
   }
  },
  "img/ill-dyserythro-1.svg": {
@@ -4571,6 +5266,47 @@
     {
      "t": 9.3,
      "say": "وهنا واحدة تانية بنواتين. الرسم ده للتعليم مش صورة حقيقية.",
+     "x": 0.62,
+     "y": 0.35,
+     "box": [
+      0.62,
+      0.35,
+      0.14,
+      0.18
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/ill-dyserythro-1-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trinucleate erythroblast, an erythroblast with three nuclei.",
+     "x": 0.26,
+     "y": 0.42,
+     "box": [
+      0.26,
+      0.42,
+      0.14,
+      0.18
+     ]
+    },
+    {
+     "t": 5.24,
+     "say": "Here is a binucleate erythroblast, with two nuclei.",
+     "x": 0.43,
+     "y": 0.68,
+     "box": [
+      0.43,
+      0.68,
+      0.14,
+      0.18
+     ]
+    },
+    {
+     "t": 9.24,
+     "say": "And here is another with two nuclei. This is a teaching drawing, not a real photograph.",
      "x": 0.62,
      "y": 0.35,
      "box": [
@@ -4624,6 +5360,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/ill-dyserythro-2-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "Here is karyorrhexis, a fragmented nucleus.",
+     "x": 0.25,
+     "y": 0.4,
+     "box": [
+      0.25,
+      0.4,
+      0.14,
+      0.18
+     ]
+    },
+    {
+     "t": 3.47,
+     "say": "And here are nuclear fragments, pieces of nucleus.",
+     "x": 0.43,
+     "y": 0.63,
+     "box": [
+      0.43,
+      0.63,
+      0.14,
+      0.18
+     ]
+    },
+    {
+     "t": 6.94,
+     "say": "And here are cytoplasmic vacuoles in the erythroblast. This drawing is for teaching.",
+     "x": 0.61,
+     "y": 0.33,
+     "box": [
+      0.61,
+      0.33,
+      0.14,
+      0.18
+     ]
+    }
+   ]
   }
  },
  "img/cc-mds-blasts.jpg": {
@@ -4645,6 +5422,35 @@
     {
      "t": 4.92,
      "say": "وهنا myeloblast تانية. في بعض الـ blasts بتبان Auer rods، وهي قضبان صغيرة في الـ cytoplasm.",
+     "x": 0.55,
+     "y": 0.62,
+     "box": [
+      0.55,
+      0.62,
+      0.4,
+      0.3
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-mds-blasts-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a myeloblast: a large cell with fine chromatin.",
+     "x": 0.55,
+     "y": 0.2,
+     "box": [
+      0.55,
+      0.2,
+      0.4,
+      0.3
+     ]
+    },
+    {
+     "t": 4.35,
+     "say": "And here is another myeloblast. Some blasts show Auer rods, small rods in the cytoplasm.",
      "x": 0.55,
      "y": 0.62,
      "box": [
@@ -4686,6 +5492,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-dysmega-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This large cell is a megakaryocyte in the marrow of a patient with myelodysplasia.",
+     "x": 0.55,
+     "y": 0.5,
+     "box": [
+      0.55,
+      0.5,
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "t": 6.08,
+     "say": "This megakaryocyte shows signs of dysplasia.",
+     "x": 0.55,
+     "y": 0.5,
+     "box": [
+      0.55,
+      0.5,
+      0.2,
+      0.25
+     ]
+    }
+   ]
   }
  },
  "img/cc-micromega.jpg": {
@@ -4707,6 +5542,35 @@
     {
      "t": 6.48,
      "say": "وهنا واحدة تانية. ده من علامات dysplasia في MDS with isolated del(5q).",
+     "x": 0.57,
+     "y": 0.65,
+     "box": [
+      0.57,
+      0.65,
+      0.2,
+      0.25
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-micromega-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a micromegakaryocyte: a small megakaryocyte with a round nucleus and no lobulation.",
+     "x": 0.57,
+     "y": 0.32,
+     "box": [
+      0.57,
+      0.32,
+      0.2,
+      0.25
+     ]
+    },
+    {
+     "t": 7.1,
+     "say": "And here is another one. This is a sign of dysplasia in MDS with isolated del(5q).",
      "x": 0.57,
      "y": 0.65,
      "box": [
@@ -4748,6 +5612,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-mds-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a small dysplastic megakaryocyte. Its nuclei are dark and separate.",
+     "x": 0.52,
+     "y": 0.5,
+     "box": [
+      0.52,
+      0.5,
+      0.12,
+      0.15
+     ]
+    },
+    {
+     "t": 5.48,
+     "say": "The bone trabecula is on the right, and these megakaryocytes lie pushed up against it. This is an MDS trephine, H and E stain.",
+     "x": 0.88,
+     "y": 0.4,
+     "box": [
+      0.88,
+      0.4,
+      0.2,
+      0.5
+     ]
+    }
+   ]
   }
  },
  "img/cc-cd34-alip.jpg": {
@@ -4769,6 +5662,35 @@
     {
      "t": 7.15,
      "say": "هي مجموعة صغيرة بعيد عن الـ trabeculae، وده اللي اسمه ALIP.",
+     "x": 0.55,
+     "y": 0.55,
+     "box": [
+      0.55,
+      0.55,
+      0.35,
+      0.5
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cd34-alip-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a CD34 immunostain in MDS. These brown cells are CD34-positive blasts.",
+     "x": 0.55,
+     "y": 0.55,
+     "box": [
+      0.55,
+      0.55,
+      0.15,
+      0.35
+     ]
+    },
+    {
+     "t": 8.14,
+     "say": "It is a small group away from the trabeculae, which is called ALIP.",
      "x": 0.55,
      "y": 0.55,
      "box": [
@@ -4810,6 +5732,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cmml-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a blood film in CMML. We see many monocytes among the other leucocytes.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 5.63,
+     "say": "The monocyte nucleus is folded, and the cytoplasm is grey.",
+     "x": 0.55,
+     "y": 0.77,
+     "box": [
+      0.55,
+      0.77,
+      0.15,
+      0.15
+     ]
+    }
+   ]
   }
  },
  "img/cc-cmml-film-2.jpg": {
@@ -4833,6 +5784,27 @@
      "say": "الـ monocytes زايدة بين الـ red cells وباقي الـ white cells."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cmml-film-2-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is another blood film in CMML. The monocyte count is raised.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 5.16,
+     "say": "The monocytes are increased among the red cells and the other white cells."
+    }
+   ]
   }
  },
  "img/cc-cmml-aspirate.jpg": {
@@ -4854,6 +5826,27 @@
     {
      "t": 5.06,
      "say": "المريض ده كان عنده كمان myeloma، عشان كده الـ plasma cells زايدة."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cmml-aspirate-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a marrow aspirate in CMML. There is monocytic proliferation with signs of dysplasia.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.85
+     ]
+    },
+    {
+     "t": 6.91,
+     "say": "This patient also had myeloma, which is why the plasma cells are increased."
     }
    ]
   }
@@ -4903,6 +5896,51 @@
      "say": "ومفيش fat spaces. الرسم للتعليم مش صورة حقيقية."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/ill-cmml-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a drawing of a CMML trephine. The marrow is very hypercellular, about 90 percent, and the myelomonocytic lineage is expanded.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.7
+     ]
+    },
+    {
+     "t": 10.17,
+     "say": "Here are monocytoid cells, with folded nuclei.",
+     "x": 0.15,
+     "y": 0.42,
+     "box": [
+      0.15,
+      0.42,
+      0.1,
+      0.15
+     ]
+    },
+    {
+     "t": 13.66,
+     "say": "And here is a dysplastic small megakaryocyte.",
+     "x": 0.66,
+     "y": 0.38,
+     "box": [
+      0.66,
+      0.38,
+      0.1,
+      0.15
+     ]
+    },
+    {
+     "t": 16.87,
+     "say": "There are no fat spaces. This drawing is for teaching, not a real photograph."
+    }
+   ]
   }
  },
  "img/cc-cmml-trephine-2.jpg": {
@@ -4924,6 +5962,27 @@
     {
      "t": 3.43,
      "say": "وفيه megakaryocytes atypical."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cmml-trephine-2-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a CMML trephine, H and E stain. The marrow is hypercellular and mostly myeloid.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 7.1,
+     "say": "There are atypical megakaryocytes."
     }
    ]
   }
@@ -4969,6 +6028,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/ill-cmml-esterase-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "The monocytes stain diffuse reddish brown. This is non-specific esterase.",
+     "x": 0.33,
+     "y": 0.5,
+     "box": [
+      0.33,
+      0.5,
+      0.25,
+      0.35
+     ]
+    },
+    {
+     "t": 5.52,
+     "say": "The neutrophils contain blue granules. This is chloroacetate esterase.",
+     "x": 0.4,
+     "y": 0.58,
+     "box": [
+      0.4,
+      0.58,
+      0.25,
+      0.3
+     ]
+    },
+    {
+     "t": 10.8,
+     "say": "This double stain separates monocytes from granulocytes on the same smear. In CMML it shows the increased monocytes. The non-specific esterase in monocytes is inhibited by sodium fluoride.",
+     "x": 0.5,
+     "y": 0.93,
+     "box": [
+      0.5,
+      0.93,
+      0.9,
+      0.08
+     ]
+    }
+   ]
   }
  },
  "img/cc-cmml-cd14.jpg": {
@@ -4992,6 +6092,27 @@
      "say": "زيادة الـ monocytes لحد 10 percent أو أكتر هي صفة مميزة للمرض."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cmml-cd14-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a CD14 immunostain in the marrow of a CMML patient. These brown cells are many monocytes.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 8.25,
+     "say": "A monocyte count raised to 10 percent or more is a defining feature of the disease."
+    }
+   ]
   }
  },
  "img/cc-cmml-cd123.jpg": {
@@ -5013,6 +6134,27 @@
     {
      "t": 8.52,
      "say": "وده finding مميز في CMML."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cmml-cd123-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a CD123 immunostain. This brown cluster is a nodule of mature plasmacytoid dendritic cells.",
+     "x": 0.4,
+     "y": 0.45,
+     "box": [
+      0.4,
+      0.45,
+      0.4,
+      0.55
+     ]
+    },
+    {
+     "t": 9.15,
+     "say": "And this is a characteristic finding in CMML."
     }
    ]
   }
@@ -5046,6 +6188,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-mdsmpn-n-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a blood film in MDS/MPN with neutrophilia. There is leucocytosis with immature granulocytes.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 8.44,
+     "say": "The neutrophils are dysplastic and hypogranular, with few granules.",
+     "x": 0.45,
+     "y": 0.65,
+     "box": [
+      0.45,
+      0.65,
+      0.4,
+      0.35
+     ]
+    }
+   ]
   }
  },
  "img/gal-mdsmpn-n-trephine.jpg": {
@@ -5069,6 +6240,27 @@
      "say": "والـ granulocytes هي الغالبة، والـ M:E ratio أكبر من 10 على 1."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-mdsmpn-n-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trephine in MDS/MPN with neutrophilia. The marrow is hypercellular.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 6.48,
+     "say": "Granulocytes dominate, and the M:E ratio is more than 10 to 1."
+    }
+   ]
   }
  },
  "img/gal-sf3b1t-trephine.jpg": {
@@ -5090,6 +6282,27 @@
     {
      "t": 10.68,
      "say": "والـ marrow حواليها hypercellular."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-sf3b1t-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trephine in MDS/MPN-SF3B1-T. This large cell is a large megakaryocyte, like those we see in MPN.",
+     "x": 0.62,
+     "y": 0.62,
+     "box": [
+      0.62,
+      0.62,
+      0.2,
+      0.3
+     ]
+    },
+    {
+     "t": 10.56,
+     "say": "The marrow around it is hypercellular."
     }
    ]
   }
@@ -5135,6 +6348,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-sf3b1t-perls-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a Perls stain. This erythroblast has blue iron granules around the nucleus.",
+     "x": 0.22,
+     "y": 0.48,
+     "box": [
+      0.22,
+      0.48,
+      0.12,
+      0.16
+     ]
+    },
+    {
+     "t": 6.1,
+     "say": "And here is another one.",
+     "x": 0.39,
+     "y": 0.48,
+     "box": [
+      0.39,
+      0.48,
+      0.12,
+      0.16
+     ]
+    },
+    {
+     "t": 8.03,
+     "say": "And a third. These are ring sideroblasts, as seen in MDS with an SF3B1 mutation.",
+     "x": 0.76,
+     "y": 0.62,
+     "box": [
+      0.76,
+      0.62,
+      0.12,
+      0.16
+     ]
+    }
+   ]
   }
  },
  "img/cc-myeloblast.jpg": {
@@ -5158,6 +6412,27 @@
      "say": "وفي بعض الـ blasts بنشوف Auer rods."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-myeloblast-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are myeloblasts in acute myeloid leukaemia. Large cells with fine chromatin and nucleoli.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 7.46,
+     "say": "In some of the blasts we can see Auer rods."
+    }
+   ]
   }
  },
  "img/cc-monoblast.jpg": {
@@ -5179,6 +6454,35 @@
     {
      "t": 4.15,
      "say": "الـ chromatin ناعم وفيه nucleolus، والـ cytoplasm أزرق.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.4,
+      0.5
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-monoblast-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a monoblast: a large blast with a round nucleus.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.65,
+      0.8
+     ]
+    },
+    {
+     "t": 4.3,
+     "say": "The chromatin is fine with a nucleolus, and the cytoplasm is blue.",
      "x": 0.5,
      "y": 0.5,
      "box": [
@@ -5244,6 +6548,59 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/ill-aml-aspirate-low-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a drawing of AML at low power. The blood film is crowded with blasts that have open chromatin, and there are few normal red cells and leucocytes.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.7
+     ]
+    },
+    {
+     "t": 10.68,
+     "say": "This is a normal neutrophil for comparison.",
+     "x": 0.2,
+     "y": 0.82,
+     "box": [
+      0.2,
+      0.82,
+      0.1,
+      0.12
+     ]
+    },
+    {
+     "t": 13.85,
+     "say": "And this is a blast.",
+     "x": 0.48,
+     "y": 0.7,
+     "box": [
+      0.48,
+      0.7,
+      0.1,
+      0.12
+     ]
+    },
+    {
+     "t": 15.61,
+     "say": "These blasts have large nuclei with nucleoli. The drawing is for teaching, not a real photograph.",
+     "x": 0.75,
+     "y": 0.72,
+     "box": [
+      0.75,
+      0.72,
+      0.1,
+      0.12
+     ]
+    }
+   ]
   }
  },
  "img/cc-aml-aspirate.jpg": {
@@ -5265,6 +6622,27 @@
     {
      "t": 5.68,
      "say": "ومعاها granulocytes بتنضج."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-aspirate-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a marrow aspirate in AML. It contains about 35 percent myeloblasts.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 6.33,
+     "say": "Alongside them are maturing granulocytes."
     }
    ]
   }
@@ -5290,6 +6668,27 @@
      "say": "حلّت مكانه خلايا megakaryocytic بتتكاثر، وهي مختلفة في الحجم وفي شكل النواة."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trephine in acute megakaryoblastic leukaemia, H and E stain. The marrow has been completely effaced.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 8.12,
+     "say": "It is replaced by proliferating megakaryocytic cells that vary in size and in nuclear shape."
+    }
+   ]
   }
  },
  "img/cc-aml-m0.jpg": {
@@ -5311,6 +6710,27 @@
     {
      "t": 8.83,
      "say": "والـ MPO سلبي. الأصل myeloid بيتأكد بس بالـ flow cytometry، بـ CD13 و CD33."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-m0-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is AML with minimal differentiation, or M0. The blasts are agranular and show no signs of differentiation.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 9.17,
+     "say": "MPO is negative. The myeloid origin is confirmed only by flow cytometry, with CD13 and CD33."
     }
    ]
   }
@@ -5344,6 +6764,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-m1-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is AML without maturation, or M1. The myeloblasts are agranular.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 5.95,
+     "say": "The blasts vary in size, in the amount of cytoplasm, and in basophilia.",
+     "x": 0.4,
+     "y": 0.45,
+     "box": [
+      0.4,
+      0.45,
+      0.3,
+      0.35
+     ]
+    }
+   ]
   }
  },
  "img/cc-aml-m2.jpg": {
@@ -5365,6 +6814,35 @@
     {
      "t": 8.35,
      "say": "الـ blast اللي على شمال النص فيها Auer rod.",
+     "x": 0.35,
+     "y": 0.4,
+     "box": [
+      0.35,
+      0.4,
+      0.12,
+      0.18
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-m2-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is AML with maturation, or M2, with t(8;21). There are blasts and myelocytes, and the granules are clear.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.9,
+      0.5
+     ]
+    },
+    {
+     "t": 9.1,
+     "say": "The blast to the left of centre has an Auer rod.",
      "x": 0.35,
      "y": 0.4,
      "box": [
@@ -5442,6 +6920,71 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-apl-hypergranular-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is acute promyelocytic leukaemia. The cytoplasm has heavy red-purple granules that can hide the nuclear outline.",
+     "x": 0.62,
+     "y": 0.3,
+     "box": [
+      0.62,
+      0.3,
+      0.12,
+      0.18
+     ]
+    },
+    {
+     "t": 8.53,
+     "say": "In some cells we see more than one Auer rod, and they can look like a bundle of sticks.",
+     "x": 0.49,
+     "y": 0.56,
+     "box": [
+      0.49,
+      0.56,
+      0.12,
+      0.18
+     ]
+    },
+    {
+     "t": 13.91,
+     "say": "The nucleus is often round or oval and off centre.",
+     "x": 0.4,
+     "y": 0.67,
+     "box": [
+      0.4,
+      0.67,
+      0.12,
+      0.18
+     ]
+    },
+    {
+     "t": 17.53,
+     "say": "Sometimes it has clefts or indentations.",
+     "x": 0.24,
+     "y": 0.73,
+     "box": [
+      0.24,
+      0.73,
+      0.12,
+      0.15
+     ]
+    },
+    {
+     "t": 20.44,
+     "say": "The chromatin is moderately condensed, and the nucleoli are not obvious.",
+     "x": 0.5,
+     "y": 0.88,
+     "box": [
+      0.5,
+      0.88,
+      0.8,
+      0.1
+     ]
+    }
+   ]
   }
  },
  "img/cc-apl-faggot.jpg": {
@@ -5465,6 +7008,27 @@
      "say": "وسط خلايا precursors طبيعية في marrow بعد chemotherapy."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-apl-faggot-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a faggot cell in APL: a cell with a great many Auer rods.",
+     "x": 0.45,
+     "y": 0.45,
+     "box": [
+      0.45,
+      0.45,
+      0.45,
+      0.4
+     ]
+    },
+    {
+     "t": 5.01,
+     "say": "It sits among normal precursors in a marrow after chemotherapy."
+    }
+   ]
   }
  },
  "img/cc-apl-microgranular.jpg": {
@@ -5486,6 +7050,35 @@
     {
      "t": 3.86,
      "say": "وهنا خلية تانية. الـ cytoplasm فيه granules قليلة، وفي بعض الخلايا Auer rods.",
+     "x": 0.34,
+     "y": 0.43,
+     "box": [
+      0.34,
+      0.43,
+      0.15,
+      0.15
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-apl-microgranular-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is microgranular APL, or M3v. The nucleus is bilobed, butterfly-shaped.",
+     "x": 0.59,
+     "y": 0.37,
+     "box": [
+      0.59,
+      0.37,
+      0.15,
+      0.15
+     ]
+    },
+    {
+     "t": 7.01,
+     "say": "And here is another cell. The cytoplasm has few granules, and some cells have Auer rods.",
      "x": 0.34,
      "y": 0.43,
      "box": [
@@ -5527,6 +7120,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-m4-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is acute myelomonocytic leukaemia, or M4. These cells are promonocytes, with a folded nucleus and fine azurophilic granules.",
+     "x": 0.42,
+     "y": 0.3,
+     "box": [
+      0.42,
+      0.3,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "t": 10.28,
+     "say": "And here is a neutrophilic cell. In M4 we see monocytic and neutrophilic cells at different stages.",
+     "x": 0.2,
+     "y": 0.65,
+     "box": [
+      0.2,
+      0.65,
+      0.1,
+      0.14
+     ]
+    }
+   ]
   }
  },
  "img/cc-aml-m4eo-trephine.jpg": {
@@ -5558,6 +7180,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-m4eo-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are abnormal eosinophil precursors in AML M4Eo with inv(16). They have large dark granules that stain basophilic.",
+     "x": 0.6,
+     "y": 0.48,
+     "box": [
+      0.6,
+      0.48,
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "t": 10.26,
+     "say": "And here are more cells of the same type in the marrow smear.",
+     "x": 0.15,
+     "y": 0.47,
+     "box": [
+      0.15,
+      0.47,
+      0.15,
+      0.25
+     ]
+    }
+   ]
   }
  },
  "img/cc-cbfb-myh11.jpg": {
@@ -5579,6 +7230,35 @@
     {
      "t": 7.99,
      "say": "وفي الـ panel اللي على اليمين نفس الشكل. الخلايا فيها granules eosinophilic عادية، وكمان granules كبيرة بتتصبغ basophilic.",
+     "x": 0.75,
+     "y": 0.45,
+     "box": [
+      0.75,
+      0.45,
+      0.45,
+      0.9
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-cbfb-myh11-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are abnormal eosinophils in AML with inv(16), or CBFB::MYH11. This is the left panel.",
+     "x": 0.25,
+     "y": 0.45,
+     "box": [
+      0.25,
+      0.45,
+      0.45,
+      0.9
+     ]
+    },
+    {
+     "t": 8.59,
+     "say": "The right panel shows the same appearance. The cells have ordinary eosinophilic granules, and also large granules that stain basophilic.",
      "x": 0.75,
      "y": 0.45,
      "box": [
@@ -5644,6 +7324,59 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/ill-double-esterase-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "In this double stain, the monocytic cells appear brown. This is non-specific esterase, or NSE.",
+     "x": 0.11,
+     "y": 0.2,
+     "box": [
+      0.11,
+      0.2,
+      0.12,
+      0.15
+     ]
+    },
+    {
+     "t": 7.29,
+     "say": "The granulocytic cells appear blue. This is chloroacetate esterase, or CAE.",
+     "x": 0.21,
+     "y": 0.2,
+     "box": [
+      0.21,
+      0.2,
+      0.12,
+      0.15
+     ]
+    },
+    {
+     "t": 12.76,
+     "say": "And some cells are double positive, with both colours.",
+     "x": 0.28,
+     "y": 0.62,
+     "box": [
+      0.28,
+      0.62,
+      0.12,
+      0.15
+     ]
+    },
+    {
+     "t": 16.5,
+     "say": "NSE is inhibited by fluoride, but CAE is not. This drawing is for teaching.",
+     "x": 0.5,
+     "y": 0.93,
+     "box": [
+      0.5,
+      0.93,
+      0.9,
+      0.08
+     ]
+    }
+   ]
   }
  },
  "img/cc-aml-m5a.jpg": {
@@ -5665,6 +7398,35 @@
     {
      "t": 5.73,
      "say": "وفيها granules azurophilic ناعمة. وبعض الخلايا بتبين فيها pseudopods.",
+     "x": 0.83,
+     "y": 0.27,
+     "box": [
+      0.83,
+      0.27,
+      0.18,
+      0.2
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-m5a-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is acute monoblastic leukaemia, or M5a. The monoblasts are large, with plenty of cytoplasm.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 8.36,
+     "say": "It contains fine azurophilic granules, and some cells show pseudopods.",
      "x": 0.83,
      "y": 0.27,
      "box": [
@@ -5706,6 +7468,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-m5b-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is acute monocytic leukaemia, or M5b. The blasts are monocytic, with abundant cytoplasm.",
+     "x": 0.55,
+     "y": 0.45,
+     "box": [
+      0.55,
+      0.45,
+      0.9,
+      0.7
+     ]
+    },
+    {
+     "t": 8.02,
+     "say": "The nucleus is folded.",
+     "x": 0.43,
+     "y": 0.5,
+     "box": [
+      0.43,
+      0.5,
+      0.2,
+      0.25
+     ]
+    }
+   ]
   }
  },
  "img/cc-aml-m5b-2.jpg": {
@@ -5737,6 +7528,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-m5b-2-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "Panel A: promonocytes in the blood.",
+     "x": 0.25,
+     "y": 0.5,
+     "box": [
+      0.25,
+      0.5,
+      0.45,
+      0.9
+     ]
+    },
+    {
+     "t": 2.81,
+     "say": "Panel B: a marrow aspirate crowded with promonocytes. Wright-Giemsa stain at 100 times.",
+     "x": 0.75,
+     "y": 0.5,
+     "box": [
+      0.75,
+      0.5,
+      0.45,
+      0.9
+     ]
+    }
+   ]
   }
  },
  "img/gal-aml-m6.jpg": {
@@ -5758,6 +7578,35 @@
     {
      "t": 8.83,
      "say": "وحواليها erythroblasts dysplastic.",
+     "x": 0.7,
+     "y": 0.55,
+     "box": [
+      0.7,
+      0.55,
+      0.4,
+      0.4
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-aml-m6-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is erythroleukaemia, or M6. This cell is a proerythroblast: the cytoplasm is very dark and has vacuoles.",
+     "x": 0.2,
+     "y": 0.2,
+     "box": [
+      0.2,
+      0.2,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "t": 8.98,
+     "say": "Around it are dysplastic erythroblasts.",
      "x": 0.7,
      "y": 0.55,
      "box": [
@@ -5811,6 +7660,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-aml-m7-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is acute megakaryoblastic leukaemia, or M7, in marrow smears with MGG stain. The arrow points to a cytoplasmic bleb on a megakaryoblast.",
+     "x": 0.24,
+     "y": 0.15,
+     "box": [
+      0.24,
+      0.15,
+      0.15,
+      0.18
+     ]
+    },
+    {
+     "t": 11.77,
+     "say": "The other arrow points to another bleb.",
+     "x": 0.23,
+     "y": 0.62,
+     "box": [
+      0.23,
+      0.62,
+      0.15,
+      0.18
+     ]
+    },
+    {
+     "t": 14.32,
+     "say": "And panel B shows a cluster of blasts.",
+     "x": 0.75,
+     "y": 0.45,
+     "box": [
+      0.75,
+      0.45,
+      0.35,
+      0.5
+     ]
+    }
+   ]
   }
  },
  "img/cc-hcl-film-crop.jpg": {
@@ -5832,6 +7722,35 @@
     {
      "t": 5.18,
      "say": "وليها زوائد غير منتظمة زي الشعر.",
+     "x": 0.89,
+     "y": 0.53,
+     "box": [
+      0.89,
+      0.53,
+      0.12,
+      0.15
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-hcl-film-crop-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are hairy cells in the blood. They are mononuclear with pale cytoplasm.",
+     "x": 0.28,
+     "y": 0.42,
+     "box": [
+      0.28,
+      0.42,
+      0.3,
+      0.25
+     ]
+    },
+    {
+     "t": 5.29,
+     "say": "They have irregular, hair-like projections.",
      "x": 0.89,
      "y": 0.53,
      "box": [
@@ -5873,6 +7792,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-hcl-em-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is an electron micrograph of a hairy cell.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.8,
+      0.8
+     ]
+    },
+    {
+     "t": 3.28,
+     "say": "The long cytoplasmic projections extend all around the cell.",
+     "x": 0.12,
+     "y": 0.58,
+     "box": [
+      0.12,
+      0.58,
+      0.14,
+      0.2
+     ]
+    }
+   ]
   }
  },
  "img/cc-hcl-friedegg.jpg": {
@@ -5894,6 +7842,35 @@
     {
      "t": 6.19,
      "say": "الـ cytoplasm فاتح، والأنوية بينها مسافات. وده الـ fried-egg pattern، يعني شكل البيضة المقلية.",
+     "x": 0.6,
+     "y": 0.55,
+     "box": [
+      0.6,
+      0.55,
+      0.3,
+      0.3
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-hcl-friedegg-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trephine in HCL at high power. There is diffuse infiltration by hairy cells.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 6.42,
+     "say": "The cytoplasm is pale and the nuclei are spaced apart. This is the fried-egg pattern.",
      "x": 0.6,
      "y": 0.55,
      "box": [
@@ -5935,6 +7912,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-hcl-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trephine in HCL, H and E stain. The cells have pale cytoplasm and round nuclei in the centre.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 8.27,
+     "say": "This is the fried-egg appearance, between the fat spaces.",
+     "x": 0.28,
+     "y": 0.4,
+     "box": [
+      0.28,
+      0.4,
+      0.2,
+      0.3
+     ]
+    }
+   ]
   }
  },
  "img/cc-myeloma-rouleaux.jpg": {
@@ -5956,6 +7962,27 @@
     {
      "t": 4.2,
      "say": "ده بنشوفه في مريض plasma cell myeloma."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-myeloma-rouleaux-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is rouleaux: red cells stacked on top of each other like coins.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 4.52,
+     "say": "We see this in a patient with plasma cell myeloma."
     }
    ]
   }
@@ -5991,6 +8018,47 @@
     {
      "t": 14.37,
      "say": "والـ gel strip فوق بيبيّن الـ band الغامق في نفس مكان الـ M spike. الرسم للتعليم.",
+     "x": 0.5,
+     "y": 0.8,
+     "box": [
+      0.5,
+      0.8,
+      0.8,
+      0.1
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/lab-urine-mspike-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a drawing of urine protein electrophoresis. This sharp peak is the M spike, from free light chains.",
+     "x": 0.72,
+     "y": 0.27,
+     "box": [
+      0.72,
+      0.27,
+      0.12,
+      0.2
+     ]
+    },
+    {
+     "t": 7.72,
+     "say": "The trace passes albumin, alpha 1, alpha 2 and beta, and the M spike lies in the gamma region.",
+     "x": 0.5,
+     "y": 0.67,
+     "box": [
+      0.5,
+      0.67,
+      0.7,
+      0.1
+     ]
+    },
+    {
+     "t": 14.83,
+     "say": "The gel strip above shows the dark band at the same position as the M spike. The drawing is for teaching.",
      "x": 0.5,
      "y": 0.8,
      "box": [
@@ -6056,6 +8124,59 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/lab-ife-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is immunofixation. Each lane is treated with one antiserum. The first lane, SP, shows all the protein.",
+     "x": 0.16,
+     "y": 0.45,
+     "box": [
+      0.16,
+      0.45,
+      0.12,
+      0.5
+     ]
+    },
+    {
+     "t": 8.36,
+     "say": "The band appears in the G lane.",
+     "x": 0.28,
+     "y": 0.62,
+     "box": [
+      0.28,
+      0.62,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "t": 10.59,
+     "say": "And at the same position in the kappa lane. So this is an IgG kappa paraprotein.",
+     "x": 0.67,
+     "y": 0.62,
+     "box": [
+      0.67,
+      0.62,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "t": 16.08,
+     "say": "The faint diffuse staining means normal polyclonal immunoglobulin. The drawing is for teaching.",
+     "x": 0.5,
+     "y": 0.9,
+     "box": [
+      0.5,
+      0.9,
+      0.9,
+      0.08
+     ]
+    }
+   ]
   }
  },
  "img/cc-myeloma-plasma.jpg": {
@@ -6077,6 +8198,35 @@
     {
      "t": 7.39,
      "say": "السهم بيشاور على plasma cell فيها نواتين، يعني binucleated.",
+     "x": 0.38,
+     "y": 0.54,
+     "box": [
+      0.38,
+      0.54,
+      0.1,
+      0.15
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-myeloma-plasma-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a marrow aspirate in myeloma. There are many plasma cells, with eccentric nuclei and pale cytoplasm.",
+     "x": 0.4,
+     "y": 0.45,
+     "box": [
+      0.4,
+      0.45,
+      0.7,
+      0.7
+     ]
+    },
+    {
+     "t": 7.93,
+     "say": "The arrow points to a plasma cell with two nuclei, a binucleated cell.",
      "x": 0.38,
      "y": 0.54,
      "box": [
@@ -6118,6 +8268,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-myeloma-lpc-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a lymphoplasmacytoid myeloma cell, in small-cell myeloma.",
+     "x": 0.5,
+     "y": 0.4,
+     "box": [
+      0.5,
+      0.4,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": 4.94,
+     "say": "It is a small cell with a large dark nucleus.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.6,
+      0.7
+     ]
+    }
+   ]
   }
  },
  "img/gal-plasmablast.jpg": {
@@ -6139,6 +8318,35 @@
     {
      "t": 2.06,
      "say": "الـ chromatin متفرق، وفيه nucleolus واضح، وده علامة سيئة.",
+     "x": 0.68,
+     "y": 0.3,
+     "box": [
+      0.68,
+      0.3,
+      0.4,
+      0.4
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-plasmablast-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a malignant plasmablast.",
+     "x": 0.68,
+     "y": 0.4,
+     "box": [
+      0.68,
+      0.4,
+      0.6,
+      0.8
+     ]
+    },
+    {
+     "t": 2.49,
+     "say": "The chromatin is dispersed and there is a prominent nucleolus, which is a poor prognostic sign.",
      "x": 0.68,
      "y": 0.3,
      "box": [
@@ -6172,6 +8380,27 @@
      "say": "النوى كتير ومتجمعة جوه cytoplasm واحد."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-myeloma-multinuc-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a plasma cell with more than one nucleus, a multinucleated cell, in a section with H and E stain.",
+     "x": 0.55,
+     "y": 0.45,
+     "box": [
+      0.55,
+      0.45,
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "t": 7.59,
+     "say": "The nuclei are many and gathered inside one cytoplasm."
+    }
+   ]
   }
  },
  "img/cc-mott-cell.jpg": {
@@ -6193,6 +8422,27 @@
     {
      "t": 5.54,
      "say": "وهي immunoglobulin متجمع جوه الخلية."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-mott-cell-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a Mott cell: a plasma cell full of round bodies called Russell bodies.",
+     "x": 0.48,
+     "y": 0.79,
+     "box": [
+      0.48,
+      0.79,
+      0.14,
+      0.16
+     ]
+    },
+    {
+     "t": 5.41,
+     "say": "They are immunoglobulin accumulated inside the cell."
     }
    ]
   }
@@ -6218,6 +8468,27 @@
      "say": "وبتميّز IgA myeloma."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-flame-cell-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a flame cell: the cytoplasm has a red edge.",
+     "x": 0.65,
+     "y": 0.5,
+     "box": [
+      0.65,
+      0.5,
+      0.55,
+      0.65
+     ]
+    },
+    {
+     "t": 3.96,
+     "say": "It is characteristic of IgA myeloma."
+    }
+   ]
   }
  },
  "img/gal-pseudogaucher-pc.jpg": {
@@ -6241,6 +8512,27 @@
      "say": "شكل الـ cytoplasm متكرمش وليفي."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-pseudogaucher-pc-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a pseudo-Gaucher change. The plasma cells are full of fibrillary material.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 5.5,
+     "say": "The cytoplasm looks wrinkled and fibrous."
+    }
+   ]
   }
  },
  "img/cc-pc-crystals.jpg": {
@@ -6262,6 +8554,35 @@
     {
      "t": 7.2,
      "say": "وفي الصف التاني نفس الشكل، وفيها كمان Snapper-Schneid bodies.",
+     "x": 0.35,
+     "y": 0.65,
+     "box": [
+      0.35,
+      0.65,
+      0.35,
+      0.5
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-pc-crystals-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are plasma cells in a marrow aspirate. The arrows point to azurophilic crystalline inclusions inside the cytoplasm.",
+     "x": 0.4,
+     "y": 0.15,
+     "box": [
+      0.4,
+      0.15,
+      0.35,
+      0.25
+     ]
+    },
+    {
+     "t": 8.78,
+     "say": "The second row shows the same appearance, with Snapper-Schneid bodies as well.",
      "x": 0.35,
      "y": 0.65,
      "box": [
@@ -6315,6 +8636,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-fsc-ssc-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is forward scatter against side scatter. The lymphocytes are low on both, so they sit in the lower left corner.",
+     "x": 0.3,
+     "y": 0.73,
+     "box": [
+      0.3,
+      0.73,
+      0.2,
+      0.12
+     ]
+    },
+    {
+     "t": 7.42,
+     "say": "The monocytes are in the middle.",
+     "x": 0.57,
+     "y": 0.54,
+     "box": [
+      0.57,
+      0.54,
+      0.2,
+      0.15
+     ]
+    },
+    {
+     "t": 9.56,
+     "say": "The granulocytes have a high side scatter. This plot is simulated data.",
+     "x": 0.63,
+     "y": 0.32,
+     "box": [
+      0.63,
+      0.32,
+      0.25,
+      0.25
+     ]
+    }
+   ]
   }
  },
  "img/flow-fsc-gate.svg": {
@@ -6336,6 +8698,35 @@
     {
      "t": 6.45,
      "say": "الخط ده threshold بيستبعد الـ debris. والرسم ده بيانات محاكاة.",
+     "x": 0.69,
+     "y": 0.77,
+     "box": [
+      0.69,
+      0.77,
+      0.22,
+      0.12
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-fsc-gate-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "The R1 gate is drawn around the lymphocytes on the forward and side scatter plot.",
+     "x": 0.38,
+     "y": 0.8,
+     "box": [
+      0.38,
+      0.8,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "t": 5.65,
+     "say": "This line is a threshold that excludes debris. This plot is simulated data.",
      "x": 0.69,
      "y": 0.77,
      "box": [
@@ -6389,6 +8780,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-sequential-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is sequential gating. First we select the lymphocytes on CD45 against SSC.",
+     "x": 0.29,
+     "y": 0.3,
+     "box": [
+      0.29,
+      0.3,
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "t": 6.93,
+     "say": "Then we select the T cells: CD2 positive and CD20 negative cells.",
+     "x": 0.79,
+     "y": 0.3,
+     "box": [
+      0.79,
+      0.3,
+      0.35,
+      0.35
+     ]
+    },
+    {
+     "t": 12.74,
+     "say": "And then CD2 positive and CD8 positive cells. The data are simulated.",
+     "x": 0.23,
+     "y": 0.78,
+     "box": [
+      0.23,
+      0.78,
+      0.3,
+      0.3
+     ]
+    }
+   ]
   }
  },
  "img/flow-histogram.svg": {
@@ -6420,6 +8852,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-histogram-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a histogram. Region M1 covers the negative peak.",
+     "x": 0.2,
+     "y": 0.45,
+     "box": [
+      0.2,
+      0.45,
+      0.15,
+      0.5
+     ]
+    },
+    {
+     "t": 4.69,
+     "say": "And region M2 covers the positive peak.",
+     "x": 0.47,
+     "y": 0.6,
+     "box": [
+      0.47,
+      0.6,
+      0.15,
+      0.4
+     ]
+    }
+   ]
   }
  },
  "img/flow-cd4-histogram.svg": {
@@ -6441,6 +8902,35 @@
     {
      "t": 4.7,
      "say": "وفيه peak positive عالي ومضيء على اليمين.",
+     "x": 0.55,
+     "y": 0.5,
+     "box": [
+      0.55,
+      0.5,
+      0.1,
+      0.8
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-cd4-histogram-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a CD4 histogram. There is a small negative population on the left.",
+     "x": 0.1,
+     "y": 0.7,
+     "box": [
+      0.1,
+      0.7,
+      0.15,
+      0.2
+     ]
+    },
+    {
+     "t": 5.73,
+     "say": "And a tall, bright positive peak on the right.",
      "x": 0.55,
      "y": 0.5,
      "box": [
@@ -6494,6 +8984,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-titration-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is an antibody titration. First, the unstained control.",
+     "x": 0.45,
+     "y": 0.1,
+     "box": [
+      0.45,
+      0.1,
+      0.5,
+      0.12
+     ]
+    },
+    {
+     "t": 4.8,
+     "say": "At a 1 in 40 dilution the positive peak moves to the right.",
+     "x": 0.55,
+     "y": 0.3,
+     "box": [
+      0.55,
+      0.3,
+      0.5,
+      0.14
+     ]
+    },
+    {
+     "t": 9.39,
+     "say": "As the antibody gets more concentrated, up to 1 in 5, the peak moves further right. The blue line marks the unstained level.",
+     "x": 0.8,
+     "y": 0.85,
+     "box": [
+      0.8,
+      0.85,
+      0.4,
+      0.14
+     ]
+    }
+   ]
   }
  },
  "img/flow-density.svg": {
@@ -6515,6 +9046,35 @@
     {
      "t": 11.68,
      "say": "وهنا منطقة تانية من الـ events. والبيانات محاكاة.",
+     "x": 0.77,
+     "y": 0.4,
+     "box": [
+      0.77,
+      0.4,
+      0.2,
+      0.35
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-density-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a density plot with contour lines. The colour shows where the events crowd together. Here is a cluster of events.",
+     "x": 0.4,
+     "y": 0.85,
+     "box": [
+      0.4,
+      0.85,
+      0.3,
+      0.1
+     ]
+    },
+    {
+     "t": 7.57,
+     "say": "And here is another region of events. The data are simulated.",
      "x": 0.77,
      "y": 0.4,
      "box": [
@@ -6568,6 +9128,47 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-contour-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a contour diagram of blood. The granulocytes form a tall peak.",
+     "x": 0.32,
+     "y": 0.38,
+     "box": [
+      0.32,
+      0.38,
+      0.2,
+      0.4
+     ]
+    },
+    {
+     "t": 4.97,
+     "say": "The monocytes form a second peak in the middle.",
+     "x": 0.43,
+     "y": 0.77,
+     "box": [
+      0.43,
+      0.77,
+      0.25,
+      0.15
+     ]
+    },
+    {
+     "t": 7.86,
+     "say": "And the lymphocytes are in the lower corner, like a survey map. The data are simulated.",
+     "x": 0.25,
+     "y": 0.84,
+     "box": [
+      0.25,
+      0.84,
+      0.25,
+      0.12
+     ]
+    }
+   ]
   }
  },
  "img/flow-myeloblasts.svg": {
@@ -6591,6 +9192,27 @@
      "say": "الـ CD45 عندهم خفيف، والـ side scatter واطي."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-myeloblasts-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is CD45 against side scatter. These green cells are myeloblasts, in the blast gate.",
+     "x": 0.54,
+     "y": 0.7,
+     "box": [
+      0.54,
+      0.7,
+      0.3,
+      0.14
+     ]
+    },
+    {
+     "t": 7.25,
+     "say": "Their CD45 is weak and their side scatter is low."
+    }
+   ]
   }
  },
  "img/flow-apl.svg": {
@@ -6612,6 +9234,35 @@
     {
      "t": 7.36,
      "say": "والخلايا الحمرا دي group تاني للمقارنة.",
+     "x": 0.7,
+     "y": 0.75,
+     "box": [
+      0.7,
+      0.75,
+      0.2,
+      0.12
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-apl-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is CD45 against SSC in APL. The malignant promyelocytes have a high side scatter.",
+     "x": 0.59,
+     "y": 0.38,
+     "box": [
+      0.59,
+      0.38,
+      0.25,
+      0.5
+     ]
+    },
+    {
+     "t": 7.87,
+     "say": "And these red cells are another group, for comparison.",
      "x": 0.7,
      "y": 0.75,
      "box": [
@@ -6653,6 +9304,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-hypogranular-apl-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is CD45 against SSC in hypogranular APL. The cells drop lower on the plot.",
+     "x": 0.55,
+     "y": 0.47,
+     "box": [
+      0.55,
+      0.47,
+      0.2,
+      0.3
+     ]
+    },
+    {
+     "t": 7.93,
+     "say": "Because the granules are submicroscopic, the side scatter is lower.",
+     "x": 0.76,
+     "y": 0.75,
+     "box": [
+      0.76,
+      0.75,
+      0.2,
+      0.1
+     ]
+    }
+   ]
   }
  },
  "img/flow-monoblasts.svg": {
@@ -6676,6 +9356,27 @@
      "say": "الـ CD45 عندها moderate، والـ side scatter أعلى."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-monoblasts-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is CD45 against SSC. These blue cells are monoblasts.",
+     "x": 0.6,
+     "y": 0.57,
+     "box": [
+      0.6,
+      0.57,
+      0.2,
+      0.25
+     ]
+    },
+    {
+     "t": 5.65,
+     "say": "Their CD45 is moderate and their side scatter is higher."
+    }
+   ]
   }
  },
  "img/flow-cd34-cd45.svg": {
@@ -6697,6 +9398,35 @@
     {
      "t": 8.04,
      "say": "والـ CD45 عندها dim.",
+     "x": 0.65,
+     "y": 0.65,
+     "box": [
+      0.65,
+      0.65,
+      0.2,
+      0.2
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-cd34-cd45-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is CD34 against CD45 in acute leukaemia. The arrow points to CD34-positive blasts.",
+     "x": 0.55,
+     "y": 0.53,
+     "box": [
+      0.55,
+      0.53,
+      0.12,
+      0.15
+     ]
+    },
+    {
+     "t": 9.02,
+     "say": "Their CD45 is dim.",
      "x": 0.65,
      "y": 0.65,
      "box": [
@@ -6738,6 +9468,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-inv16-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is AML with inv(16). CD11b against CD15 shows several populations.",
+     "x": 0.3,
+     "y": 0.4,
+     "box": [
+      0.3,
+      0.4,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "t": 7.63,
+     "say": "The maturation is not synchronised, which is called asynchronous.",
+     "x": 0.77,
+     "y": 0.36,
+     "box": [
+      0.77,
+      0.36,
+      0.12,
+      0.3
+     ]
+    }
+   ]
   }
  },
  "img/flow-t911.svg": {
@@ -6759,6 +9518,35 @@
     {
      "t": 5.44,
      "say": "والـ CD34 قليل.",
+     "x": 0.34,
+     "y": 0.45,
+     "box": [
+      0.34,
+      0.45,
+      0.1,
+      0.1
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-t911-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is AML with t(9;11). The red blasts have high CD33.",
+     "x": 0.49,
+     "y": 0.22,
+     "box": [
+      0.49,
+      0.22,
+      0.3,
+      0.12
+     ]
+    },
+    {
+     "t": 6.05,
+     "say": "And CD34 is low.",
      "x": 0.34,
      "y": 0.45,
      "box": [
@@ -6800,6 +9588,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-cd41-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is megakaryoblastic AML. The red blasts express CD41.",
+     "x": 0.57,
+     "y": 0.4,
+     "box": [
+      0.57,
+      0.4,
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "t": 5.67,
+     "say": "The blue and green populations are references for comparison.",
+     "x": 0.3,
+     "y": 0.5,
+     "box": [
+      0.3,
+      0.5,
+      0.2,
+      0.5
+     ]
+    }
+   ]
   }
  },
  "img/flow-ball-hladr.svg": {
@@ -6821,6 +9638,27 @@
     {
      "t": 4.87,
      "say": "وCD34 موجب."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-ball-hladr-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is B-ALL. The red blasts are HLA-DR positive.",
+     "x": 0.63,
+     "y": 0.3,
+     "box": [
+      0.63,
+      0.3,
+      0.25,
+      0.2
+     ]
+    },
+    {
+     "t": 4.56,
+     "say": "And CD34 is positive."
     }
    ]
   }
@@ -6846,6 +9684,27 @@
      "say": "ومعاه CD34."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-ball-cd10-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is B-ALL. The red blasts have high CD10.",
+     "x": 0.38,
+     "y": 0.3,
+     "box": [
+      0.38,
+      0.3,
+      0.25,
+      0.2
+     ]
+    },
+    {
+     "t": 3.86,
+     "say": "Together with CD34."
+    }
+   ]
   }
  },
  "img/flow-ball-cd79a.svg": {
@@ -6867,6 +9726,27 @@
     {
      "t": 5.71,
      "say": "وموجبة كمان لـ TdT."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-ball-cd79a-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is B-ALL. The blasts are positive for cytoplasmic CD79a.",
+     "x": 0.46,
+     "y": 0.45,
+     "box": [
+      0.46,
+      0.45,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "t": 5.76,
+     "say": "And also positive for TdT."
     }
    ]
   }
@@ -6900,6 +9780,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-ball-cd13-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is B-ALL. The red blasts are negative for CD117.",
+     "x": 0.24,
+     "y": 0.57,
+     "box": [
+      0.24,
+      0.57,
+      0.15,
+      0.35
+     ]
+    },
+    {
+     "t": 5.39,
+     "say": "And negative for CD13, so there is no myeloid commitment.",
+     "x": 0.32,
+     "y": 0.35,
+     "box": [
+      0.32,
+      0.35,
+      0.2,
+      0.2
+     ]
+    }
+   ]
   }
  },
  "img/flow-mpal-bmy.svg": {
@@ -6921,6 +9830,27 @@
     {
      "t": 4.48,
      "say": "وفيها MPO كمان. اللونين في نفس الخلايا."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-mpal-bmy-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is MPAL, B and myeloid. One population has cytoplasmic CD79a.",
+     "x": 0.4,
+     "y": 0.35,
+     "box": [
+      0.4,
+      0.35,
+      0.2,
+      0.3
+     ]
+    },
+    {
+     "t": 6.8,
+     "say": "And it has MPO as well. Both markers are on the same cells."
     }
    ]
   }
@@ -6954,6 +9884,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-mpal-tmy-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is MPAL, T and myeloid. The green cells are positive for cytoplasmic CD3.",
+     "x": 0.34,
+     "y": 0.34,
+     "box": [
+      0.34,
+      0.34,
+      0.25,
+      0.3
+     ]
+    },
+    {
+     "t": 6.95,
+     "say": "And the red cells, a separate population, are positive for MPO.",
+     "x": 0.31,
+     "y": 0.64,
+     "box": [
+      0.31,
+      0.64,
+      0.25,
+      0.25
+     ]
+    }
+   ]
   }
  },
  "img/flow-pc-gate.svg": {
@@ -6975,6 +9934,27 @@
     {
      "t": 7.46,
      "say": "في الـ marrow الطبيعي، الخلايا دي هي الـ plasma cells."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-pc-gate-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is gating for possible plasma cells. The green cells lie in the CD45-negative region.",
+     "x": 0.37,
+     "y": 0.69,
+     "box": [
+      0.37,
+      0.69,
+      0.3,
+      0.15
+     ]
+    },
+    {
+     "t": 7.25,
+     "say": "In normal marrow, these cells are the plasma cells."
     }
    ]
   }
@@ -7008,6 +9988,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-pc-kappa-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "The plasma cells have no surface light chain.",
+     "x": 0.24,
+     "y": 0.35,
+     "box": [
+      0.24,
+      0.35,
+      0.25,
+      0.3
+     ]
+    },
+    {
+     "t": 3.15,
+     "say": "But they show intracellular kappa restriction, so the cells are monoclonal.",
+     "x": 0.79,
+     "y": 0.37,
+     "box": [
+      0.79,
+      0.37,
+      0.25,
+      0.3
+     ]
+    }
+   ]
   }
  },
  "img/flow-pc-cd56.svg": {
@@ -7031,6 +10040,27 @@
      "say": "وCD56 موجبة."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-pc-cd56-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is myeloma. The red cells are CD45 negative.",
+     "x": 0.55,
+     "y": 0.65,
+     "box": [
+      0.55,
+      0.65,
+      0.3,
+      0.35
+     ]
+    },
+    {
+     "t": 4.8,
+     "say": "And CD56 positive."
+    }
+   ]
   }
  },
  "img/flow-pc-cd38.svg": {
@@ -7052,6 +10082,35 @@
     {
      "t": 4.99,
      "say": "والنقط الزرقا دي B cells طبيعية.",
+     "x": 0.52,
+     "y": 0.45,
+     "box": [
+      0.52,
+      0.45,
+      0.1,
+      0.15
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-pc-cd38-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is CD38 against CD20 in myeloma. The red cells have very high CD38 and are CD20 negative.",
+     "x": 0.45,
+     "y": 0.12,
+     "box": [
+      0.45,
+      0.12,
+      0.55,
+      0.12
+     ]
+    },
+    {
+     "t": 9.94,
+     "say": "And these blue dots are normal B cells.",
      "x": 0.52,
      "y": 0.45,
      "box": [
@@ -7093,6 +10152,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-lambda-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is lambda light-chain restriction. About 79 percent of the B cells, which are CD19 and CD20 positive, are lambda positive.",
+     "x": 0.7,
+     "y": 0.38,
+     "box": [
+      0.7,
+      0.38,
+      0.35,
+      0.25
+     ]
+    },
+    {
+     "t": 10.64,
+     "say": "The other group below is a small different population.",
+     "x": 0.15,
+     "y": 0.68,
+     "box": [
+      0.15,
+      0.68,
+      0.25,
+      0.18
+     ]
+    }
+   ]
   }
  },
  "img/flow-burkitt-fsc.svg": {
@@ -7114,6 +10202,35 @@
     {
      "t": 10.41,
      "say": "وفوق الـ normal small lymphocytes.",
+     "x": 0.58,
+     "y": 0.66,
+     "box": [
+      0.58,
+      0.66,
+      0.15,
+      0.15
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-burkitt-fsc-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is Burkitt lymphoma. The green cells are large lymphoid cells with a high forward scatter.",
+     "x": 0.76,
+     "y": 0.25,
+     "box": [
+      0.76,
+      0.25,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "t": 6.5,
+     "say": "Above them are the normal small lymphocytes.",
      "x": 0.58,
      "y": 0.66,
      "box": [
@@ -7147,6 +10264,27 @@
      "say": "وCD5 سالب."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-burkitt-cd5-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "In Burkitt lymphoma the B cells have high CD20.",
+     "x": 0.12,
+     "y": 0.2,
+     "box": [
+      0.12,
+      0.2,
+      0.2,
+      0.25
+     ]
+    },
+    {
+     "t": 3.98,
+     "say": "And CD5 is negative."
+    }
+   ]
   }
  },
  "img/flow-hcl-gate.svg": {
@@ -7170,6 +10308,27 @@
      "say": "والـ side scatter شوية عالي."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-hcl-gate-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is hairy cell leukaemia. These atypical lymphocytes have bright CD45.",
+     "x": 0.77,
+     "y": 0.75,
+     "box": [
+      0.77,
+      0.75,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "t": 6.08,
+     "say": "And the side scatter is a little high."
+    }
+   ]
   }
  },
  "img/flow-tcell-cd7.svg": {
@@ -7191,6 +10350,35 @@
     {
      "t": 9.07,
      "say": "أما الخلايا الورمية الخضرا فمازال فيها CD7 بس فقدت CD3 على السطح.",
+     "x": 0.8,
+     "y": 0.65,
+     "box": [
+      0.8,
+      0.65,
+      0.3,
+      0.15
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/flow-tcell-cd7-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "In T-cell lymphoma the benign red T cells are CD3 positive and CD7 positive.",
+     "x": 0.62,
+     "y": 0.4,
+     "box": [
+      0.62,
+      0.4,
+      0.3,
+      0.15
+     ]
+    },
+    {
+     "t": 7.33,
+     "say": "The green tumour cells still have CD7 but have lost surface CD3.",
      "x": 0.8,
      "y": 0.65,
      "box": [
@@ -7232,6 +10420,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-t69-basophils-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is AML with t(6;9). These cells are basophils, and they are increased in the marrow.",
+     "x": 0.45,
+     "y": 0.35,
+     "box": [
+      0.45,
+      0.35,
+      0.5,
+      0.35
+     ]
+    },
+    {
+     "t": 6.61,
+     "say": "And next to them are the blasts.",
+     "x": 0.3,
+     "y": 0.68,
+     "box": [
+      0.3,
+      0.68,
+      0.4,
+      0.3
+     ]
+    }
+   ]
   }
  },
  "img/cc-npm1-cup.jpg": {
@@ -7253,6 +10470,27 @@
     {
      "t": 7.94,
      "say": "بصبغة Wright-Giemsa."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-npm1-cup-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is AML with mutated NPM1. This blast has a cup-shaped invagination in the nucleus.",
+     "x": 0.52,
+     "y": 0.5,
+     "box": [
+      0.52,
+      0.5,
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "t": 7.65,
+     "say": "Wright-Giemsa stain."
     }
    ]
   }
@@ -7290,6 +10528,39 @@
      "say": "وفيه كمان binucleated cell. في marrow بصبغة MGG."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-amkl-blasts-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is acute megakaryoblastic leukaemia. The arrow points to a cytoplasmic bleb.",
+     "x": 0.47,
+     "y": 0.16,
+     "box": [
+      0.47,
+      0.16,
+      0.12,
+      0.15
+     ]
+    },
+    {
+     "t": 6.08,
+     "say": "The other arrow points to another bleb.",
+     "x": 0.5,
+     "y": 0.6,
+     "box": [
+      0.5,
+      0.6,
+      0.12,
+      0.15
+     ]
+    },
+    {
+     "t": 8.62,
+     "say": "There is also a binucleated cell. This is a marrow with MGG stain."
+    }
+   ]
   }
  },
  "img/cc-ball-blasts.jpg": {
@@ -7311,6 +10582,35 @@
     {
      "t": 3.09,
      "say": "نسبة النواة للـ cytoplasm عالية، والـ chromatin ناعم.",
+     "x": 0.28,
+     "y": 0.52,
+     "box": [
+      0.28,
+      0.52,
+      0.25,
+      0.3
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-ball-blasts-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are B lymphoblasts in a marrow aspirate.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 3.22,
+     "say": "The nuclear to cytoplasmic ratio is high, and the chromatin is fine.",
      "x": 0.28,
      "y": 0.52,
      "box": [
@@ -7352,6 +10652,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-megakaryocyte-budding-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a megakaryocyte actively forming platelets.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.25,
+      0.3
+     ]
+    },
+    {
+     "t": 3.73,
+     "say": "There are clumps of platelets around it.",
+     "x": 0.5,
+     "y": 0.7,
+     "box": [
+      0.5,
+      0.7,
+      0.9,
+      0.6
+     ]
+    }
+   ]
   }
  },
  "img/cc-platelets-film.jpg": {
@@ -7373,6 +10702,27 @@
     {
      "t": 4.7,
      "say": "بتبان كنقط صغيرة بنفسجي بين الـ red cells."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-platelets-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is thrombocytosis. The blood film has very many platelets.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 4.67,
+     "say": "They look like small purple dots between the red cells."
     }
    ]
   }
@@ -7398,6 +10748,27 @@
      "say": "بنشوفه في ITP، وفي inherited macrothrombocytopenias، وفي MPN."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-large-platelets-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a giant platelet in the middle, about the size of a red cell.",
+     "x": 0.51,
+     "y": 0.45,
+     "box": [
+      0.51,
+      0.45,
+      0.12,
+      0.15
+     ]
+    },
+    {
+     "t": 4.48,
+     "say": "We see it in ITP, in inherited macrothrombocytopenias, and in MPN."
+    }
+   ]
   }
  },
  "img/gal-marrow-megakaryocytes.jpg": {
@@ -7419,6 +10790,35 @@
     {
      "t": 3.38,
      "say": "وهي موجودة بين الـ fat spaces.",
+     "x": 0.45,
+     "y": 0.4,
+     "box": [
+      0.45,
+      0.4,
+      0.2,
+      0.4
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/gal-marrow-megakaryocytes-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a marrow particle with many megakaryocytes.",
+     "x": 0.72,
+     "y": 0.35,
+     "box": [
+      0.72,
+      0.35,
+      0.25,
+      0.5
+     ]
+    },
+    {
+     "t": 3.84,
+     "say": "They lie between the fat spaces.",
      "x": 0.45,
      "y": 0.4,
      "box": [
@@ -7460,6 +10860,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-megakaryocytes-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "The arrows point to two megakaryocytes in a bone marrow section. This is one.",
+     "x": 0.6,
+     "y": 0.63,
+     "box": [
+      0.6,
+      0.63,
+      0.15,
+      0.18
+     ]
+    },
+    {
+     "t": 5.31,
+     "say": "And this is the other. Around them are haemopoietic cells and fat spaces.",
+     "x": 0.9,
+     "y": 0.57,
+     "box": [
+      0.9,
+      0.57,
+      0.15,
+      0.18
+     ]
+    }
+   ]
   }
  },
  "img/cc-basophilic-normoblast.jpg": {
@@ -7481,6 +10910,27 @@
     {
      "t": 4.24,
      "say": "الـ cytoplasm basophilic، والنواة كبيرة."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-basophilic-normoblast-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a basophilic normoblast in a bone marrow aspirate.",
+     "x": 0.45,
+     "y": 0.55,
+     "box": [
+      0.45,
+      0.55,
+      0.6,
+      0.5
+     ]
+    },
+    {
+     "t": 4.16,
+     "say": "The cytoplasm is basophilic and the nucleus is large."
     }
    ]
   }
@@ -7506,6 +10956,27 @@
      "say": "حوالينها red cells ناضجة للمقارنة."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-polychromatic-normoblast-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a polychromatic normoblast.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "t": 2.81,
+     "say": "Around it are mature red cells for comparison."
+    }
+   ]
   }
  },
  "img/cc-orthochromatic-normoblast.jpg": {
@@ -7527,6 +10998,27 @@
     {
      "t": 3.88,
      "say": "نواتها صغيرة وغامقة ومتكثفة."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-orthochromatic-normoblast-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is an orthochromatic normoblast in a bone marrow aspirate.",
+     "x": 0.3,
+     "y": 0.5,
+     "box": [
+      0.3,
+      0.5,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "t": 4.71,
+     "say": "Its nucleus is small, dark and condensed."
     }
    ]
   }
@@ -7560,6 +11052,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-reticulocyte-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a reticulocyte on a supravital stain. We see a blue reticulum inside the cell.",
+     "x": 0.42,
+     "y": 0.2,
+     "box": [
+      0.42,
+      0.2,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "t": 6.05,
+     "say": "And here is another one. This reticulum is RNA.",
+     "x": 0.43,
+     "y": 0.8,
+     "box": [
+      0.43,
+      0.8,
+      0.2,
+      0.2
+     ]
+    }
+   ]
   }
  },
  "img/cc-rbc.jpg": {
@@ -7583,6 +11104,27 @@
      "say": "الـ red cells متقاربة في الحجم وفي الصبغة."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-rbc-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a normal blood film from an adult.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 2.92,
+     "say": "The red cells are similar in size and staining."
+    }
+   ]
   }
  },
  "img/cc-promyelocyte.jpg": {
@@ -7604,6 +11146,35 @@
     {
      "t": 2.18,
      "say": "والـ cytoplasm فيه granules azurophilic كتير.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.5,
+      0.6
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-promyelocyte-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a promyelocyte. A large cell.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.7,
+      0.8
+     ]
+    },
+    {
+     "t": 3.02,
+     "say": "The cytoplasm has many azurophilic granules.",
      "x": 0.5,
      "y": 0.5,
      "box": [
@@ -7645,6 +11216,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-myelocyte-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a myelocyte.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.45,
+      0.5
+     ]
+    },
+    {
+     "t": 1.94,
+     "say": "The nucleus is roughly round, and the cytoplasm has granules.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.3,
+      0.35
+     ]
+    }
+   ]
   }
  },
  "img/cc-metamyelocyte.jpg": {
@@ -7666,6 +11266,35 @@
     {
      "t": 2.2,
      "say": "النواة بدأت تتقعر، زي الكلية.",
+     "x": 0.46,
+     "y": 0.45,
+     "box": [
+      0.46,
+      0.45,
+      0.2,
+      0.3
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-metamyelocyte-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a metamyelocyte.",
+     "x": 0.46,
+     "y": 0.45,
+     "box": [
+      0.46,
+      0.45,
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "t": 2.15,
+     "say": "The nucleus has started to indent, like a kidney.",
      "x": 0.46,
      "y": 0.45,
      "box": [
@@ -7707,6 +11336,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-band-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a band neutrophil in a blood film with Wright stain.",
+     "x": 0.44,
+     "y": 0.47,
+     "box": [
+      0.44,
+      0.47,
+      0.22,
+      0.25
+     ]
+    },
+    {
+     "t": 3.9,
+     "say": "The nucleus is U-shaped or a band, with no separate lobes.",
+     "x": 0.44,
+     "y": 0.47,
+     "box": [
+      0.44,
+      0.47,
+      0.15,
+      0.2
+     ]
+    }
+   ]
   }
  },
  "img/cc-neutrophil.jpg": {
@@ -7728,6 +11386,35 @@
     {
      "t": 2.06,
      "say": "النواة مقسمة لفصوص متصلة بخيوط رفيعة.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.3,
+      0.3
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-neutrophil-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a segmented neutrophil.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": 2.45,
+     "say": "The nucleus is divided into lobes joined by thin threads.",
      "x": 0.5,
      "y": 0.45,
      "box": [
@@ -7769,6 +11456,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-eosinophil-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is an eosinophil.",
+     "x": 0.43,
+     "y": 0.5,
+     "box": [
+      0.43,
+      0.5,
+      0.45,
+      0.5
+     ]
+    },
+    {
+     "t": 2.09,
+     "say": "The nucleus has two lobes, and the granules are large and orange-red.",
+     "x": 0.43,
+     "y": 0.5,
+     "box": [
+      0.43,
+      0.5,
+      0.3,
+      0.3
+     ]
+    }
+   ]
   }
  },
  "img/cc-basophil.jpg": {
@@ -7790,6 +11506,35 @@
     {
      "t": 1.99,
      "say": "الـ granules غامقة وكبيرة وبتغطي النواة.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.3,
+      0.3
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-basophil-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a basophil.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "t": 1.81,
+     "say": "The granules are dark and large and cover the nucleus.",
      "x": 0.5,
      "y": 0.5,
      "box": [
@@ -7831,6 +11576,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-monocyte-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a monocyte.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.55,
+      0.55
+     ]
+    },
+    {
+     "t": 1.87,
+     "say": "The nucleus is folded or convoluted, and the cytoplasm is blue-grey.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.3,
+      0.35
+     ]
+    }
+   ]
   }
  },
  "img/cc-small-lymphocyte.jpg": {
@@ -7852,6 +11626,35 @@
     {
      "t": 2.42,
      "say": "نواة مدورة غامقة، والـ cytoplasm قليل.",
+     "x": 0.45,
+     "y": 0.5,
+     "box": [
+      0.45,
+      0.5,
+      0.3,
+      0.3
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-small-lymphocyte-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a small lymphocyte.",
+     "x": 0.45,
+     "y": 0.5,
+     "box": [
+      0.45,
+      0.5,
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "t": 2.13,
+     "say": "A dark round nucleus with little cytoplasm.",
      "x": 0.45,
      "y": 0.5,
      "box": [
@@ -7893,6 +11696,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-megakaryocyte-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a megakaryocyte in a bone marrow aspirate. A giant cell.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.45,
+      0.6
+     ]
+    },
+    {
+     "t": 4.69,
+     "say": "The nucleus is multilobed and the cytoplasm is abundant.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.3,
+      0.4
+     ]
+    }
+   ]
   }
  },
  "img/cc-platelet.jpg": {
@@ -7916,6 +11748,27 @@
      "say": "الـ clumping ممكن يسبب قراءة عدد platelets أقل من الحقيقي."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-platelet-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are platelets in clumps, with May-Grünwald-Giemsa stain.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.5
+     ]
+    },
+    {
+     "t": 4.11,
+     "say": "Clumping can cause the platelet count to be read lower than the true value."
+    }
+   ]
   }
  },
  "img/cc-mast-cell.jpg": {
@@ -7937,6 +11790,35 @@
     {
      "t": 4.29,
      "say": "النواة مدورة، والـ cytoplasm فيه granules غامقة.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.3,
+      0.4
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-mast-cell-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a mast cell in a bone marrow aspirate with Wright stain.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.45,
+      0.55
+     ]
+    },
+    {
+     "t": 4.01,
+     "say": "The nucleus is round, and the cytoplasm has dark granules.",
      "x": 0.5,
      "y": 0.45,
      "box": [
@@ -7978,6 +11860,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-m2-tear-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a teardrop cell, or dacrocyte.",
+     "x": 0.5,
+     "y": 0.35,
+     "box": [
+      0.5,
+      0.35,
+      0.45,
+      0.5
+     ]
+    },
+    {
+     "t": 2.9,
+     "say": "The red cell has a single tail, like a tear.",
+     "x": 0.5,
+     "y": 0.35,
+     "box": [
+      0.5,
+      0.35,
+      0.3,
+      0.3
+     ]
+    }
+   ]
   }
  },
  "img/cc-m3-myeloblast-auer.jpg": {
@@ -7999,6 +11910,35 @@
     {
      "t": 3.02,
      "say": "فيها Auer rod في الـ cytoplasm.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.3,
+      0.3
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-m3-myeloblast-auer-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a myeloblast in acute myeloid leukaemia.",
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.55,
+      0.6
+     ]
+    },
+    {
+     "t": 3.75,
+     "say": "It has an Auer rod in the cytoplasm.",
      "x": 0.5,
      "y": 0.45,
      "box": [
@@ -8032,6 +11972,27 @@
      "say": "الـ promyelocytes الغير طبيعية hypergranular."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-m3-apl-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is acute promyelocytic leukaemia.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 3.0,
+     "say": "The abnormal promyelocytes are hypergranular."
+    }
+   ]
   }
  },
  "img/cc-m3-lymphoblast.jpg": {
@@ -8055,6 +12016,27 @@
      "say": "خلايا كبيرة، ونسبة النواة للـ cytoplasm عالية."
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-m3-lymphoblast-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are lymphoblasts in acute lymphoblastic leukaemia.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 4.03,
+     "say": "Large cells with a high nuclear to cytoplasmic ratio."
+    }
+   ]
   }
  },
  "img/cc-m3-myeloma.jpg": {
@@ -8076,6 +12058,27 @@
     {
      "t": 2.71,
      "say": "عدد الـ plasma cells زايد."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-m3-myeloma-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a marrow aspirate in multiple myeloma.",
+     "x": 0.35,
+     "y": 0.45,
+     "box": [
+      0.35,
+      0.45,
+      0.55,
+      0.5
+     ]
+    },
+    {
+     "t": 3.49,
+     "say": "The plasma cell count is increased."
     }
    ]
   }
@@ -8109,6 +12112,35 @@
      ]
     }
    ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-m3-sezary-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a Sézary cell.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.4,
+      0.45
+     ]
+    },
+    {
+     "t": 1.98,
+     "say": "The nucleus is convoluted and folded, which is called a cerebriform nucleus.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.3,
+      0.35
+     ]
+    }
+   ]
   }
  },
  "img/cc-m3-toxic.jpg": {
@@ -8130,6 +12162,35 @@
     {
      "t": 1.68,
      "say": "فيها toxic granulation: granules غامقة وكبيرة في الـ cytoplasm.",
+     "x": 0.35,
+     "y": 0.45,
+     "box": [
+      0.35,
+      0.45,
+      0.3,
+      0.4
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-m3-toxic-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a band neutrophil.",
+     "x": 0.35,
+     "y": 0.45,
+     "box": [
+      0.35,
+      0.45,
+      0.35,
+      0.5
+     ]
+    },
+    {
+     "t": 2.09,
+     "say": "It shows toxic granulation: dark, large granules in the cytoplasm.",
      "x": 0.35,
      "y": 0.45,
      "box": [
