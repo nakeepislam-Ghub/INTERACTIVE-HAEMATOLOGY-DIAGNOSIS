@@ -1020,3 +1020,5 @@ figure.exok{overflow:hidden}
 @media (prefers-reduced-motion:reduce){[data-exsty=laser] .exptr::after{animation:none}}
 .exbar{position:relative;z-index:7}
 .exok .mi{position:relative;z-index:7}
+
+.who-q{border-left:3px solid var(--accent,#8a8a8a);margin:.7rem 0;padding:.35rem .9rem;font-size:.9rem;background:rgba(127,127,127,.07);border-radius:0 6px 6px 0}.who-q ul{margin:.3rem 0 0;padding-left:1.1rem}.who-q .who-p{opacity:.7;font-size:.85em}
