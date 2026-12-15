@@ -266,7 +266,8 @@ const CC_PHOTOS=[["Basophilic normoblast", "Bobjgalindo", "CC BY-SA 4.0", "https
 const CC_LIC={"CC0": "https://creativecommons.org/publicdomain/zero/1.0/", "Public domain": "https://commons.wikimedia.org/wiki/Commons:Licensing#Material_in_the_public_domain", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/", "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"};
 function flowedu(tab){
   view.innerHTML=`<iframe class="fe-frame" id="feFrame" title="FlowEdu flow cytometry simulator" src="flowedu.html${tab?'#'+tab:''}"></iframe>`;
-  document.title="FlowEdu simulator · Interactive Haematology Diagnosis";buildToc('flowedu');scrollTo(0,0)}
+  document.title="FlowEdu simulator · Interactive Haematology Diagnosis";buildToc('flowedu');scrollTo(0,0);
+  if(!tab&&window.FlowSplash){var fs=null;try{fs=sessionStorage.getItem('fe-splash')}catch(e){}if(!fs){try{sessionStorage.setItem('fe-splash','1')}catch(e){}FlowSplash.show()}}}
 /* Part 3 · WHO classification explained: one introductory page placed before the myeloid and lymphoid parts (was the Haematoncology page; #haematoncology still opens it) */
 function whoPage(){
   const L=(c,s,t)=>`<a href="#ch${c}${s?'/'+s:''}">${t}</a>`,P=i=>`<a href="#part-${i}">${BOOK[i].p.split(' · ')[0]}</a>`;
