@@ -132,9 +132,47 @@ document.addEventListener("touchend",end,{passive:false,capture:true});document.
 #shb .hl{background:rgba(255,90,130,.14);box-shadow:-4px 0 0 #ff5a82;border-radius:6px;position:relative;transition:background .3s}#shb .hl::before{content:"\25B6";position:absolute;left:-22px;top:.1em;color:#ff5a82;font-size:13px;animation:hlb .9s ease-in-out infinite}#shb .ill.hlp{filter:drop-shadow(0 0 8px rgba(255,90,130,.55))}@keyframes hlb{50%{transform:translateX(4px)}}@media(prefers-reduced-motion:reduce){#shb .hl::before{animation:none}}
 #shl{font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid #38496a;background:#16233a;color:#e8eefb;cursor:pointer;margin-right:auto}
 @media(prefers-reduced-motion:reduce){#shbtn.pulse{animation:none}#shcard *{animation:none!important}}
+/* 3D guided tour layout (falls back to the illustrated card when WebGL is missing) */
+#shov.s3d{padding:0}
+#shov.s3d #shcard{width:100%;height:100%;max-height:none;border-radius:0;display:flex;flex-direction:column;overflow:hidden}
+#shov.s3d .shm{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 410px}
+#shov.s3d #sh3d{display:block;position:relative;min-height:0;background:#060912}
+#shov.s3d #shb{overflow:auto;border-left:1px solid #223049;padding:16px 20px 10px 30px}
+#shov.s3d .ill{display:none}
+#sh3d{display:none}
+@media(min-width:900px) and (min-height:560px){#shov.s3d{padding:14px}#shov.s3d #shcard{width:min(1560px,100%);height:min(940px,100%);border-radius:16px}}
+@media(max-width:899px){#shov.s3d .shm{grid-template-columns:1fr;grid-template-rows:46vh minmax(0,1fr);grid-template-rows:46dvh minmax(0,1fr)}#shov.s3d #shb{border-left:0;border-top:1px solid #223049;padding:12px 16px 8px 28px}}
+@media(max-width:899px) and (max-height:520px) and (orientation:landscape){#shov.s3d .shm{grid-template-columns:minmax(0,1fr) 44%;grid-template-rows:1fr}#shov.s3d #shb{border-top:0;border-left:1px solid #223049}}
+#shov.s3d #shcard header{padding:9px 16px}#shov.s3d #shcard footer{padding:8px 16px 10px;border-top:1px solid #223049}
+#sh3d .l3{position:absolute;inset:0;display:block}
+#sh3d .l3-stage{position:absolute;inset:0;height:auto;border-radius:0;box-shadow:none;background:#060912;overflow:hidden}
+#sh3d .l3-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+#sh3d .l3-stage canvas:active{cursor:grabbing}
+#sh3d .l3-lbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#sh3d .l3-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#sh3d .l3-lines polyline{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1}
+#sh3d .l3-lines circle{fill:#fff;stroke:rgba(0,0,0,.35);stroke-width:1}
+#sh3d .l3-lines .on{stroke:#7ee8ff}#sh3d .l3-lines circle.on{fill:#7ee8ff}
+#sh3d .l3-lb{position:absolute;left:0;top:0;pointer-events:auto;display:block;padding:0 1px 2px;border:0;background:none;color:#fff;font:600 13px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;cursor:pointer;will-change:transform;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6)}
+#sh3d .l3-lb:hover,#sh3d .l3-lb.on{color:#9ff0ff}
+#sh3d .l3-tools{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px}
+#sh3d .l3-tools button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,28,.7);color:#fff;font:600 16px/1 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+#sh3d .l3-tools button[data-a="lbl"]{font-size:12px}#sh3d .l3-tools button[aria-pressed="false"]{opacity:.55}#sh3d .l3-tools button[hidden]{display:none}
+#sh3d .l3-hint{position:absolute;right:10px;bottom:8px;color:rgba(255,255,255,.5);font:12px system-ui,sans-serif;pointer-events:none}
+#sh3d .l3-cap,#sh3d .l3-ctrl{display:none}
+#sh3d .l3-info{position:absolute;right:10px;bottom:30px;width:min(300px,calc(100% - 64px));z-index:3;padding:.7rem .9rem;border-radius:12px;background:rgba(10,12,26,.92);color:#e8e2ee;border:1px solid rgba(126,232,255,.3);box-shadow:0 8px 28px rgba(0,0,0,.4);font:14px/1.5 system-ui,sans-serif;backdrop-filter:blur(10px)}
+#sh3d .l3-info h4{margin:.25rem 0 .3rem;font-size:1rem;color:#fff}#sh3d .l3-info p{margin:0;color:#d4deef}
+#sh3d .l3-ih{display:flex;justify-content:space-between;align-items:center}#sh3d .l3-ih span{font:600 11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7ee8ff}
+#sh3d .l3-ih button{background:none;border:0;color:#b9b0c4;font-size:15px;cursor:pointer;padding:2px 4px}
+#sh3d .l3-err{color:#f3dfe6;padding:2rem;text-align:center}
+#sh3d .shld{position:absolute;inset:0;display:grid;place-items:center;color:#8da2c4;font:600 14px system-ui,sans-serif}
+#shplay{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(90deg,#9b1236,#5b2a86);color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.55);white-space:nowrap}
+#shov.s3d.ready #shplay{display:flex}#shov.s3d.ready.playing #shplay{display:none}
+#shplay small{font-weight:500;opacity:.85}
+@media(max-width:640px){#shplay{bottom:10px;padding:9px 16px;font-size:14px}#sh3d .l3-hint{display:none}#sh3d .l3-tools button{width:30px;height:30px;font-size:14px}#shov.s3d #shcard .nav button{padding:7px 12px}}
 </style>
 <button id="shbtn" type="button" aria-haspopup="dialog" title="New to flow cytometry? Start here"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span>Start here</span></button>
-<div id="shov" role="dialog" aria-modal="true" aria-labelledby="shtt"><div id="shcard"><header><b id="shk">Start here</b><button class="x" id="shx" type="button" aria-label="Close">&times;</button></header><div class="body" id="shb"></div><footer><div class="dots" id="shd"></div><div class="nav"><button id="shg" type="button" data-felang>Voice: English</button><button id="shl" type="button" data-fesnd data-l0="🔈 Listen" data-l1="⏹ Stop" aria-pressed="false">🔈 Listen</button><button id="shp" type="button">Back</button><button id="shn" class="pri" type="button">Next</button></div></footer></div></div>
+<div id="shov" role="dialog" aria-modal="true" aria-labelledby="shtt"><div id="shcard"><header><b id="shk">Start here</b><button class="x" id="shx" type="button" aria-label="Close">&times;</button></header><div class="shm"><div id="sh3d"><div class="shld">Loading the 3D tour…</div><button id="shplay" type="button">&#9654; Play the guided tour <small>(voice)</small></button></div><div class="body" id="shb"></div></div><footer><div class="dots" id="shd"></div><div class="nav"><button id="shg" type="button" data-felang>Voice: English</button><button id="shl" type="button" data-fesnd data-l0="🔈 Listen" data-l1="⏹ Stop" aria-pressed="false">🔈 Listen</button><button id="shp" type="button">Back</button><button id="shn" class="pri" type="button">Next</button></div></footer></div></div>
 <script id="shjs">(function(){
 var C=function(c){return '<svg class="ill" viewBox="0 0 320 140" role="img" aria-label="Illustration">'+c+'</svg>'};
 var dot=function(x,y,f,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3)+'" fill="'+f+'"/>'};
@@ -165,7 +203,7 @@ load:function(){var L=FEA.lang;if(FEA.cache[L])return Promise.resolve(FEA.cache[
 setLang:function(L){FEA.lang=L;try{localStorage.setItem('fe_alang',L)}catch(e){}document.querySelectorAll('[data-felang]').forEach(function(x){x.textContent=L==='eg'?'الصوت: مصري (آلي)':'Voice: English';x.title=L==='eg'?'Egyptian Arabic voice, machine-generated (trial). Script pending Ass. Prof. Abeer\'s review. Click to switch to English.':'Click to switch to the Egyptian Arabic voice'})},nextLang:function(){FEA.setLang(FEA.lang==='en'?'eg':'en')},
 stop:function(){if(window.__fepoint)window.__fepoint.stop();if(window.__fehl)window.__fehl.stop();if(FEA.au){try{FEA.au.pause()}catch(e){}FEA.au=null}FEA.key=null;document.querySelectorAll('[data-fesnd]').forEach(function(x){x.textContent=x.getAttribute('data-l0');x.setAttribute('aria-pressed','false')})},
 play:function(k){FEA.stop();FEA.key=k;var mk=k;document.querySelectorAll('[data-fesnd]').forEach(function(x){x.textContent=x.getAttribute('data-l1');x.setAttribute('aria-pressed','true')});
-FEA.load().then(function(d){if(FEA.key!==mk||!d[mk])return;var a=new Audio('data:audio/mpeg;base64,'+d[mk]);FEA.au=a;if(window.__fepoint&&/^tab_/.test(mk))window.__fepoint.start(mk,a);if(window.__fehl&&/^t\d$/.test(mk))window.__fehl.start(a);a.onended=function(){if(FEA.key===mk)FEA.stop()};a.play().catch(function(){FEA.stop()})}).catch(function(){FEA.stop()})}};
+FEA.load().then(function(d){if(FEA.key!==mk||!d[mk])return;var a=new Audio('data:audio/mpeg;base64,'+d[mk]);FEA.au=a;if(window.__fepoint&&/^tab_/.test(mk))window.__fepoint.start(mk,a);if(window.__fehl&&/^t\d$/.test(mk))window.__fehl.start(a);a.onended=function(){if(FEA.key===mk){FEA.stop();if(window.__shend)window.__shend(mk)}};a.play().catch(function(){FEA.stop()})}).catch(function(){FEA.stop()})}};
 window.__fea=FEA;
 var k=0,ov=document.getElementById('shov'),b=document.getElementById('shb'),d=document.getElementById('shd'),pb=document.getElementById('shp'),nb=document.getElementById('shn'),btn=document.getElementById('shbtn'),last=null;
 var HL={on:0,raf:0,start:function(au){HL.stop();var bl=[].slice.call(b.querySelectorAll("p,li,.tip"));if(!bl.length)return;var ill=b.querySelector(".ill");if(ill)ill.classList.add("hlp");var tot=bl.reduce(function(s,e){return s+e.textContent.length},0),cum=0,st=bl.map(function(e){var f=cum/tot;cum+=e.textContent.length;return f});HL.on=1;var cur=-1;
@@ -179,11 +217,18 @@ if(!ls('fe_start_seen'))btn.classList.add('pulse');
 function draw(){var s=S[k];b.innerHTML='<div style="color:#ff8aa6;font-size:12px;font-weight:700;margin-bottom:2px">Step '+(k+1)+' of '+S.length+'</div><h2 id="shtt">'+s.t+'</h2>'+(s.i||'')+s.b;
 d.innerHTML=S.map(function(_,i){return '<i class="'+(i===k?'on':'')+'"></i>'}).join('');pb.disabled=k===0;nb.textContent=k===S.length-1?(window.__shgo?'Open Gating Lab':'Finish'):'Next';
 if(s.last){nb.textContent='Finish'}
-FEA.stop();if(auto)FEA.play('t'+k);document.getElementById('shcard').scrollTop=0}
-function open(){last=document.activeElement;k=0;draw();ov.classList.add('on');btn.classList.remove('pulse');ls('fe_start_seen','1');nb.focus()}
-function close(){FEA.stop();auto=false;ov.classList.remove('on');if(last&&last.focus)last.focus()}
+FEA.stop();if(auto)FEA.play('t'+k);document.getElementById('shcard').scrollTop=0;b.scrollTop=0;if(window.__fe3d&&window.__fe3d.S)window.__fe3d.S.setStep(k);syncPlay()}
+function syncPlay(){ov.classList.toggle('playing',!!auto)}
+window.__shend=function(mk){if(!auto||mk!=='t'+k||!ov.classList.contains('on'))return;if(k>=S.length-1){auto=false;syncPlay();return}setTimeout(function(){if(auto&&!FEA.key&&ov.classList.contains('on')){k++;draw()}},900)};
+function has3d(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
+var t3=0;function load3d(){if(t3)return;t3=1;var host=document.getElementById('sh3d');
+function js(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+(window.THREE?Promise.resolve():js('vendor/three.min.js')).then(function(){return window.Lab3D?0:js('lab3d.js')}).then(function(){var pl=document.getElementById('shplay');var api=window.Lab3D.mount(host,'festart');if(!api||!api.S)throw new Error('no webgl');host.appendChild(pl);window.__fe3d=api;api.S.setStep(k);ov.classList.add('ready')}).catch(function(){t3=0;ov.classList.remove('s3d')})}
+document.getElementById('shplay').onclick=function(){auto=true;syncPlay();FEA.play('t'+k)};
+function open(){last=document.activeElement;k=0;if(has3d()){ov.classList.add('s3d');load3d()}draw();ov.classList.add('on');btn.classList.remove('pulse');ls('fe_start_seen','1');nb.focus()}
+function close(){FEA.stop();auto=false;syncPlay();ov.classList.remove('on');if(last&&last.focus)last.focus()}
 function goLab(){var bs=document.querySelectorAll('button');for(var i=0;i<bs.length;i++){if(/Gating Lab/.test(bs[i].textContent)&&!bs[i].closest('#shov')){bs[i].click();break}}}
-document.getElementById('shg').onclick=function(){var was=FEA.key;FEA.nextLang();if(was&&auto)FEA.play(was)};FEA.setLang(FEA.lang);document.getElementById('shl').onclick=function(){if(FEA.key){auto=false;FEA.stop()}else{auto=true;FEA.play('t'+k)}};btn.onclick=open;document.getElementById('shx').onclick=close;
+document.getElementById('shg').onclick=function(){var was=FEA.key;FEA.nextLang();if(was&&auto)FEA.play(was)};FEA.setLang(FEA.lang);document.getElementById('shl').onclick=function(){if(FEA.key||auto){auto=false;FEA.stop()}else{auto=true;FEA.play('t'+k)}syncPlay()};btn.onclick=open;document.getElementById('shx').onclick=close;
 pb.onclick=function(){if(k>0){k--;draw()}};
 nb.onclick=function(){if(k<S.length-1){k++;draw()}else{close()}};
 b.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');if(!t)return;var tb=t.getAttribute('data-tab'),cs=t.getAttribute('data-case');if(!tb&&!cs)return;close();function clickTab(n){var bs=document.querySelectorAll('button');for(var i=0;i<bs.length;i++){if(!bs[i].closest('#shov')&&bs[i].textContent.trim()===n){bs[i].click();return true}}return false}
