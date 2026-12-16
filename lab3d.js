@@ -1794,7 +1794,93 @@ function buildSickle(api){
     nI.instanceMatrix.needsUpdate=true;sI.instanceMatrix.needsUpdate=true;
     const isch=hu?0:ease(seg(t,.86,1));tis.material.emissiveIntensity=.3;tis.material.color.setRGB(.42-.14*isch,.48-.2*isch,.63-.3*isch);tis.material.opacity=.18+.12*isch}}}
 
+/* ================= TTP: ADAMTS13 DEFICIENCY ================= */
+const TTP_CAPS=/*TTP_CAPS*/[
+"Endothelial cells store von Willebrand factor in Weibel–Palade bodies. When they are stimulated, VWF is released as ultra-large multimers: long strings (lilac) anchored to the vessel wall and stretched by the flow. In this form VWF is at its most adhesive.",
+"Normally the protease ADAMTS13 (cyan) cuts each string at the A2 domain, the Tyr1605–Met1606 bond. In acquired TTP an autoantibody (orange) inactivates or clears ADAMTS13, so its activity falls below 10 percent and the strings are not cut. Congenital TTP, the Upshaw–Schulman syndrome, is caused by ADAMTS13 gene mutations.",
+"Platelets (yellow) bind the uncut strings through GP Ib-IX-V and line up along them like beads. Shear stress in small arterioles and capillaries makes this worse.",
+"The platelets pile up into microthrombi that are rich in VWF and poor in fibrin. They narrow arterioles and capillaries. Platelets are consumed, so the count falls, while PT and APTT stay normal.",
+"Red cells forced past the partly blocked vessel and the VWF strands are cut into fragments: schistocytes, helmet cells and triangles. This is microangiopathic haemolytic anaemia, with high LDH, low haptoglobin and raised indirect bilirubin. Downstream tissue, mainly brain, heart and kidney, becomes ischaemic. TTP is an emergency: plasma exchange, steroids, rituximab and caplacizumab; avoid platelet transfusion."
+];
+const TTP_CAPS2=/*TTP_CAPS2*/[
+TTP_CAPS[0],
+"ADAMTS13 (cyan) cuts each string at the A2 domain. The strings are trimmed to normal-sized multimers, which float away as small, much less sticky pieces.",
+"With normal-sized multimers, platelets (yellow) are not captured. They flow on in the centre of the stream and bind VWF only at a real site of vessel injury.",
+"No microthrombus forms. The lumen stays open and the platelet count is normal.",
+"Red cells pass through intact as biconcave discs, there are essentially no schistocytes on the film, and the tissue downstream receives its oxygen."
+];
+function buildTTP(api){
+  const{scene,ren}=api;const BG=0x120a10;ren.setClearColor(BG);scene.fog=new T.Fog(BG,26,80);scene.environment=envMap(ren);
+  scene.add(new T.HemisphereLight(0xf2f0ff,0x2a1018,.7));const k1=new T.DirectionalLight(0xfff0e6,2.4);k1.position.set(5,10,9);scene.add(k1);const k2=new T.DirectionalLight(0x90b0ff,1.3);k2.position.set(-8,3,-7);scene.add(k2);
+  const R=rng(913),dum=new T.Object3D();
+  const mat=(c,o)=>rimify(new T.MeshPhysicalMaterial(Object.assign({color:c,roughness:.42,sheen:.6,sheenColor:new T.Color(0xffd0d8),clearcoat:.2},o||{})),0xffb0c0,.2,3);
+  const VL=24,VR=2.3,FY=-1.95;
+  const ves=new T.Mesh(new T.CylinderGeometry(VR,VR,VL,48,1,true),mat(0xff7a86,{transparent:true,opacity:.1,depthWrite:false,side:T.DoubleSide,roughness:.2}));ves.rotation.z=Math.PI/2;ves.position.x=VL/2;ves.renderOrder=1;scene.add(ves);
+  const fl=new T.Mesh(new T.BoxGeometry(VL,.1,2.2),mat(0xc86a78,{roughness:.6}));fl.position.set(VL/2,FY-.05,0);scene.add(fl);
+  const tis=new T.Mesh(new T.SphereGeometry(1,32,24),new T.MeshStandardMaterial({color:0x6a7aa0,transparent:true,opacity:.18,roughness:.8,depthWrite:false,emissive:0x203060,emissiveIntensity:.3}));tis.scale.set(6,3.2,3.2);tis.position.set(VL+4.5,0,0);scene.add(tis);
+  // VWF strings
+  const NS=6,NB=26,A=[],AN=[],PH=[];for(let k=0;k<NS;k++){A.push(new V3(6.3+k*1.15,FY,(R()-.5)*1.5));AN.push(.2+R()*.12);PH.push(R()*6)}
+  const bI=new T.InstancedMesh(new T.SphereGeometry(.1,8,6),new T.MeshStandardMaterial({color:0xb48cff,emissive:0x3a2070,roughness:.4}),NS*NB);bI.frustumCulled=false;scene.add(bI);
+  const wI=new T.InstancedMesh(new T.SphereGeometry(.2,12,10),new T.MeshStandardMaterial({color:0xd8c0ff,roughness:.4}),NS);wI.frustumCulled=false;scene.add(wI);A.forEach((a,k)=>{dum.position.set(a.x,a.y+.02,a.z);dum.scale.set(1,.7,1);dum.updateMatrix();wI.setMatrixAt(k,dum.matrix)});
+  const sp=(k,u,now,o,len)=>{const x=u*len,w=Math.sin(u*5+PH[k]-now*2.5)*.16*u;return o.set(A[k].x+Math.cos(AN[k])*x,Math.min(1.5,A[k].y+Math.sin(AN[k])*x),A[k].z+w)};
+  // platelets
+  const NP=84,pg=new T.SphereGeometry(.13,10,8),pI=new T.InstancedMesh(pg,new T.MeshStandardMaterial({color:0xf2c14e,emissive:0x4a3000,roughness:.45}),NP);pI.frustumCulled=false;scene.add(pI);
+  const PL=[];for(let i=0;i<NP;i++){const a=R()*6.28,r=Math.sqrt(R())*1.7;PL.push({k:i%NS,u:.12+(Math.floor(i/NS)+R()*.6)/(NP/NS)*.85,x0:R()*VL,sp:1.4+R()*.5,fy:Math.sin(a)*r,fz:Math.cos(a)*r,cx:12.6+(R()-.5)*3.4,cy:FY+.2+R()*1.1,cz:(R()-.5)*1.6,o:new V3((R()-.5)*.28,(R()-.5)*.28,(R()-.5)*.28)})}
+  // red cells and fragments
+  const dg=rbcGeo(24,16,'disc');dg.scale(.11,.11,.11);const fg=new T.TetrahedronGeometry(.2);fg.scale(1.3,.5,.9);
+  const NR=30,rI=new T.InstancedMesh(dg,mat(0xb4232f,{roughness:.45}),NR),fI=new T.InstancedMesh(fg,mat(0x8c1c2c,{roughness:.45}),NR);rI.frustumCulled=fI.frustumCulled=false;scene.add(rI,fI);
+  const RC=[];for(let i=0;i<NR;i++){const a=R()*6.28,r=Math.sqrt(R())*1.5;RC.push({x:i*VL/NR,sp:1.9+R()*.4,y:Math.sin(a)*r,z:Math.cos(a)*r,r:R()*6,f:false})}
+  // ADAMTS13 (cyan) and autoantibody (orange)
+  const aI=new T.InstancedMesh(new T.OctahedronGeometry(.17),new T.MeshStandardMaterial({color:0x40e0ff,emissive:0x0a5a70,roughness:.35}),NS);aI.frustumCulled=false;scene.add(aI);
+  const oI=new T.InstancedMesh(new T.SphereGeometry(.08,8,6),new T.MeshStandardMaterial({color:0xff9a1e,emissive:0xff7a00,emissiveIntensity:1.2}),NS*2);oI.frustumCulled=false;scene.add(oI);
+  const SC=[];for(let k=0;k<NS;k++)SC.push(new V3());
+  let mode='ttp';const ST=[['Release',0,.2],['ADAMTS13',.2,.42],['Platelet strings',.42,.62],['Microthrombus',.62,.8],['Schistocytes',.8,1]];
+  const MODES={ttp:{name:'Acquired TTP (ADAMTS13 < 10%)',caps:TTP_CAPS,title:'Acquired TTP',info:'An autoantibody removes ADAMTS13 activity (below 10 percent). Ultra-large VWF multimers are not cleaved and trap platelets, causing thrombocytopenia, microangiopathic haemolytic anaemia and organ ischaemia. Diagnosis rests on the clinical picture, the film and ADAMTS13 activity before treatment. Treatment: plasma exchange, steroids, rituximab and caplacizumab. Platelet transfusion is avoided.'},normal:{name:'Normal ADAMTS13',caps:TTP_CAPS2,title:'Normal ADAMTS13',info:'With normal ADAMTS13 activity, ultra-large multimers are cut soon after release. Platelets are captured only at a real site of injury.'}};
+  const VIEWS=[{tx:new V3(9.5,-1,0),r:10,ph:1.25,th:.35},{tx:new V3(10,-.8,0),r:7.5,ph:1.2,th:.2},{tx:new V3(11,-.8,0),r:9,ph:1.2,th:.25},{tx:new V3(12.5,-1,0),r:8,ph:1.25,th:-.3},{tx:new V3(16,0,0),r:13,ph:1.3,th:.1}];
+  const UI=storyUI(api,{dur:42,stages:ST,modes:MODES,modeLabel:'Compare',onMode:m=>{mode=m}});let lastSt=-1,fitA=0;
+  const tp=()=>mode==='ttp',tmpv=new V3(),FR=new V3(),SU=new V3();
+  const L=(title,text,fn,r,st,ttpOnly)=>({title,text,r:r||3.5,pos:()=>st.includes(UI.stage())&&(!ttpOnly||tp())?fn():null,kicker:'TTP'});
+  api.labels=[
+    L('Weibel–Palade body','Storage granule in the endothelial cell. It empties VWF as ultra-large multimers when the cell is stimulated.',()=>new V3(A[0].x,A[0].y+.2,A[0].z),3,[0]),
+    L('Ultra-large VWF','Strings hundreds of times longer than plasma VWF. Flow stretches them and exposes the A1 domain, which binds platelet GP Ib.',()=>sp(1,.6,performance.now()/1000,new V3(),8),4,[0]),
+    L('ADAMTS13','A metalloprotease that cuts VWF at the A2 domain (Tyr1605–Met1606) once shear has unfolded it. Normal activity keeps multimers short.',()=>SC[2].clone(),3,[1]),
+    L('Anti-ADAMTS13 antibody','IgG autoantibody that blocks or clears the enzyme. Activity below 10 percent confirms TTP; it must be measured before plasma exchange.',()=>SC[4].clone().add(new V3(.2,.15,.1)),3,[1],true),
+    L('Platelet string','Platelets bound along an uncut string. They are consumed here, which is why the count falls.',()=>sp(3,.7,performance.now()/1000,new V3(),8),3.5,[2],true),
+    L('Microthrombus','Platelet and VWF rich, with little fibrin. It narrows the arteriole, hence the normal PT and APTT and the normal D-dimer.',()=>new V3(12.6,FY+.7,0),4.5,[3],true),
+    L('Schistocyte','Red cell fragment, helmet or triangle, sheared by the strands and the narrowed lumen. More than 1 percent on the film suggests a microangiopathy.',()=>{const c=RC.find(c=>c.f&&c.x<VL-1);return c?FR.set(c.x,c.yy||0,c.z):null},3.2,[4],true),
+    L('Ischaemic organ','Microthrombi starve the brain, heart and kidney of blood: confusion, stroke, raised creatinine and troponin.',()=>new V3(VL+4.5,1.8,0),6,[4],true)];
+  return{focus:()=>api.orbit.st.r,fx:p=>{p.range=1.2;p.bloom=.03},tick(dt,now){UI.update(dt);const t=UI.t,T1=tp();
+    const si=UI.stage();if(si!==lastSt){lastSt=si;if(UI.playing)api.orbit.flyTo(VIEWS[si],1.4)}
+    {const a=api.stage.clientWidth/Math.max(1,api.stage.clientHeight);if(Math.abs(a-fitA)>.01){fitA=a;api.cam.fov=a<1.25?2*Math.atan(Math.tan(20*Math.PI/180)*1.25/a)*180/Math.PI:40;api.cam.updateProjectionMatrix()}}
+    const rel=ease(seg(t,.0,.16)),cut=T1?0:ease(seg(t,.26,.42)),LEN=8*rel;
+    // strings
+    for(let k=0;k<NS;k++)for(let j=0;j<NB;j++){const u=j/(NB-1);let s=1,ue=u,dx=0;if(!T1){if(u>.5){dx=cut*cut*16*u;s=1-seg(cut,.45,.95)}else ue=u*(1-.45*cut)}
+      sp(k,ue,now,tmpv,LEN);tmpv.x+=dx;dum.position.copy(tmpv);dum.scale.setScalar(Math.max(.001,s*(j===0?1.2:1)*(rel>.02?1:.001)));dum.rotation.set(0,0,0);dum.updateMatrix();bI.setMatrixAt(k*NB+j,dum.matrix)}
+    bI.instanceMatrix.needsUpdate=true;
+    // ADAMTS13 and antibody
+    const av=ease(seg(t,.2,.27));for(let k=0;k<NS;k++){const ue=T1?.55:.5*(1-.45*cut);sp(k,ue,now,SC[k],LEN);SC[k].y+=.32+.08*Math.sin(now*2+k);SC[k].z+=.12;if(T1)SC[k].y+=.1*Math.sin(now*3+k)+.1;
+      dum.position.copy(SC[k]);dum.rotation.set(now*1.3+k,now+k,0);dum.scale.setScalar(Math.max(.001,av));dum.updateMatrix();aI.setMatrixAt(k,dum.matrix);
+      for(let q=0;q<2;q++){dum.position.set(SC[k].x+(q?.2:-.2),SC[k].y+.13,SC[k].z+.04);dum.scale.setScalar(T1?av:.001);dum.rotation.set(0,0,0);dum.updateMatrix();oI.setMatrixAt(k*2+q,dum.matrix)}}
+    aI.instanceMatrix.needsUpdate=true;oI.instanceMatrix.needsUpdate=true;
+    // platelets
+    PL.forEach((p,i)=>{const f=i/NP,a=T1?ease(seg(t,.44+f*.12,.56+f*.12)):0,c=T1?ease(seg(t,.62+f*.08,.76+f*.08)):0;
+      const fx=(p.x0+now*p.sp)%VL;let x=fx,y=p.fy,z=p.fz;
+      if(a>0){sp(p.k,p.u,now,tmpv,LEN);x=lerp(x,tmpv.x+p.o.x,a);y=lerp(y,tmpv.y+.1+p.o.y,a);z=lerp(z,tmpv.z+p.o.z,a)}
+      if(c>0){x=lerp(x,p.cx,c);y=lerp(y,p.cy,c);z=lerp(z,p.cz,c)}
+      dum.position.set(x,y,z);dum.rotation.set(i,now*.6+i,0);dum.scale.set(1,.55,1);dum.updateMatrix();pI.setMatrixAt(i,dum.matrix)});pI.instanceMatrix.needsUpdate=true;
+    // red cells
+    const B=T1?ease(seg(t,.6,.76)):0;
+    RC.forEach((c,i)=>{c.x+=dt*c.sp;if(c.x>VL+1){c.x=-1;c.f=false}
+      if(!T1||t<.7)c.f=false;else if(c.x>12.8&&c.x<VL)c.f=true;
+      const w=Math.exp(-Math.pow((c.x-12.5)/2.6,2));let yy=Math.max(c.y,FY+.2+(1.9)*B*w);const lim=Math.sqrt(Math.max(.01,(VR-.35)*(VR-.35)-c.z*c.z));yy=clamp(yy,-lim,lim);c.yy=yy;
+      dum.position.set(c.x,yy,c.z);dum.rotation.set(c.r+now*(c.f?2:.5),c.r*.7+now*.3,c.r);dum.scale.setScalar(1);dum.updateMatrix();
+      const hide=()=>{dum.position.set(0,-99,0);dum.scale.setScalar(0);dum.updateMatrix()};
+      if(c.f){fI.setMatrixAt(i,dum.matrix);hide();rI.setMatrixAt(i,dum.matrix)}else{rI.setMatrixAt(i,dum.matrix);hide();fI.setMatrixAt(i,dum.matrix)}});
+    rI.instanceMatrix.needsUpdate=true;fI.instanceMatrix.needsUpdate=true;
+    const isch=T1?ease(seg(t,.86,1)):0;tis.material.color.setRGB(.42-.14*isch,.48-.2*isch,.63-.3*isch);tis.material.opacity=.18+.12*isch}}}
+
 const SCENES={
+  ttp:{aria:'3D model of thrombotic thrombocytopenic purpura: ADAMTS13 deficiency, ultra-large VWF, platelet-rich microthrombi and schistocytes',build:buildTTP,labels:true,cam:{target:new V3(9.5,-1,0),r:10,th:.35,ph:1.25,phMin:.2,phMax:1.9,rMin:2.5,rMax:40}},
   sickle:{aria:'3D model of sickle cell anaemia: HbS polymerisation, red cell sickling and blockage of a small vessel',build:buildSickle,labels:true,cam:{target:new V3(0,0,0),r:6.5,th:.35,ph:1.1,phMin:.2,phMax:1.9,rMin:2.5,rMax:34}},
   haemo:{aria:'3D model of haematopoiesis: a stem cell in the bone marrow niche giving rise to red cells, platelets, white cells and lymphocytes',build:buildHaemo,labels:true,cam:{target:new V3(0,5,0),r:20,th:.12,ph:1.42,phMin:.3,phMax:1.8,rMin:4,rMax:44}},
   flowcyt:{aria:'3D model of a flow cytometer',build:buildFlow,labels:true,cam:{target:new V3(1.5,1.2,2.5),r:23,th:.7,ph:1.12,phMin:.1,phMax:1.6,rMin:3,rMax:45}},
