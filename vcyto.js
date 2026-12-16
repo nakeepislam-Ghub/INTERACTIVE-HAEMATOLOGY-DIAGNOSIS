@@ -115,7 +115,7 @@ function gauss(R){let u=0,v=0;while(u===0)u=R();v=R();return Math.sqrt(-2*Math.l
 const st={stage:0,reached:0,sample:null,panel:[null,null,null,null],lyse:true,wash:true,
   flow:1,thr:9000,sv:50,fv:50,comp:[0,0,0],compOk:[false,false,false],
   pool:null,ptr:0,done:false,running:false,gates:[null,null,null],gtool:['rect','rect','rect'],q:[.42,.42],p4:[null,null],reveal:false,back:false,
-  dxPick:null,said:{}};
+  dxPick:null,said:{},vis:[1,0,0,0,0]};
 
 /* ---------- event pool (true values) ---------- */
 function makePool(){const S=st.sample,R=rng(1234+SAMPLES.indexOf(S)*77+st.flow*13);
@@ -273,30 +273,113 @@ const CSS=`
 @media(max-width:899px){.vc-run{grid-template-columns:1fr;grid-template-rows:44vh auto;grid-template-rows:44dvh auto;height:auto}.vc-side{border-left:0;border-top:1px solid #223049;overflow:visible}
 #vcw>header .tt span{display:none}#vccoach{left:8px;right:8px;bottom:8px;max-width:none}}
 @media(max-width:640px){#vcsteps{order:3;flex:1 1 100%}#vcw>header{gap:6px 8px;padding:7px 10px}#vcw>header .tt{flex:1}.vc-leg{display:none}.vc-sel{font-size:12px;padding:7px 9px}.vc-pad{padding:10px 10px 96px}}
-@media(prefers-reduced-motion:reduce){#vccoach.pop,#vccoach.talk .av{animation:none}}`;
+@media(prefers-reduced-motion:reduce){#vccoach.pop,#vccoach.talk .av{animation:none}}
+#vctask{flex:none;padding:7px 12px 8px;border-bottom:1px solid #223049;background:linear-gradient(180deg,#121f38,#0e182b);font-size:13px}
+#vctask .r1{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}#vctask .n{flex:none;padding:2px 9px;border-radius:999px;background:#ff5a82;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+#vctask .t{flex:1;min-width:120px;font-weight:800;color:#fff;font-size:14px}#vctask .r1 button{flex:none;padding:4px 10px;border-radius:999px;border:1px solid #38496a;background:#16233a;color:#e8eefb;font:600 12px system-ui,sans-serif;cursor:pointer}
+#vctask .r1 button:hover{border-color:#ff5a82}#vctask .pc{flex:none;color:#8da2c4;font-size:12px;font-variant-numeric:tabular-nums}
+#vctask .now{margin:5px 0 0;color:#e8eefb;line-height:1.45}#vctask .now b{color:#ffd36b}
+#vctask ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}#vctask li{display:flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:999px;background:#16233a;border:1px solid #2b3a55;color:#b8c6dd;font-size:12px}
+#vctask li::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;border:2px solid #4a5d80;box-sizing:border-box}#vctask li.ok{color:#d9f7e8;border-color:#1f8f5a;background:#0f2a20}#vctask li.ok::before{content:"✓";border:0;background:#1f8f5a;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+#vctask li.no{color:#ffd0d8;border-color:#b3263f;background:#2a0f17}#vctask li.no::before{content:"✕";border:0;background:#b3263f;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}#vctask li i{font-style:normal;color:#8da2c4}
+#vctask.min .now,#vctask.min ul{display:none}#vctask[dir=rtl] .now,#vctask[dir=rtl] li{font-size:13.5px}
+.vcb.pri.cue{animation:vccue 1.6s ease-in-out infinite}@keyframes vccue{50%{box-shadow:0 0 0 6px rgba(255,90,130,.35)}}
+#vcbrief{position:absolute;inset:0;z-index:4;background:rgba(4,7,14,.9);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:18px 12px 90px}#vcbrief[hidden]{display:none}
+#vcbrief .bx{max-width:620px;width:100%;background:#0f1a2e;border:1px solid #ff5a82;border-radius:18px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#vcbrief h2{margin:0 0 6px;font-size:19px;color:#fff}#vcbrief .ld{margin:0 0 10px;color:#dfe8f7;font-size:14px;line-height:1.55}
+#vcbrief ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}#vcbrief li{display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:start;padding:8px 10px;border-radius:12px;background:#111c30;border:1px solid #223049;font-size:13.5px;color:#cfe0ff}
+#vcbrief li b.k{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#9b1236,#5b2a86);color:#fff;font-size:13px}#vcbrief li strong{color:#fff}
+#vcbrief .ft{margin:10px 0 0;color:#9fb0cc;font-size:12.5px}#vcbrief .bt{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+@media(max-width:640px){#vctask{padding:6px 10px 7px}#vctask .r1{flex-wrap:nowrap}#vctask .t{font-size:13.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vctask .r1 .lb{display:none}#vctask .now{font-size:12.5px}#vctask ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}#vctask ul::-webkit-scrollbar{display:none}#vctask li{flex:none}#vcbrief{padding:10px 8px 90px}#vcbrief .bx{padding:13px 13px}#vcbrief h2{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.vcb.pri.cue{animation:none}}
+`;
 
 let ov,mEl,raf=0,last3=0,plotLive=null,pulseEv=-1,sel=null,ringEvs=[],evalT=0,G3D=null,liveAx=null,redrawT=0;
 const STEPS=['Prepare','Run','Compensate','Gate','Diagnose'];
 function build(){if(ov)return;const s=document.createElement('style');s.id='vccss';s.textContent=CSS;document.head.appendChild(s);
   ov=document.createElement('div');ov.id='vcov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Virtual flow cytometer');
   ov.innerHTML='<div id="vcw"><header><div class="tt"><i>FlowEdu lab</i><span>Virtual cytometer</span></div><nav id="vcsteps" aria-label="Steps">'+STEPS.map((t,i)=>'<button type="button" data-s="'+i+'"><b>'+(i+1)+'</b>'+t+'</button>').join('')+
-  '</nav><button type="button" class="vcb" id="vcvoice"></button><button type="button" id="vcx" aria-label="Close">&times;</button></header><div id="vcm"></div>'+
+  '</nav><button type="button" class="vcb" id="vcvoice"></button><button type="button" id="vcx" aria-label="Close">&times;</button></header><div id="vctask" aria-live="polite"></div><div id="vcm"></div><div id="vcbrief" role="dialog" aria-label="Mission" hidden></div>'+
   '<div id="vccoach" aria-live="polite"><div class="av" aria-hidden="true">🧑‍🔬</div><div><p></p><small></small></div><button type="button" class="cx" aria-label="Hide coach">&times;</button></div></div>';
   document.body.appendChild(ov);mEl=$('#vcm');
   $('#vcx').onclick=close;$('#vcvoice').onclick=()=>Coach.cycle();$('#vccoach .cx').onclick=()=>{$('#vccoach').classList.remove('on');Coach.stopAudio()};
   $('#vcsteps').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)go(+b.dataset.s)};
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))close()});Coach.init()}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')){if(!$('#vcbrief').hidden){hideBrief();return}close()}});Coach.init()}
 /* the FlowEdu page can be wider than a phone screen; pin the dialog to the visible viewport */
 function fit(){if(!ov||!ov.classList.contains('on'))return;const v=window.visualViewport;if(!v||document.documentElement.scrollWidth<=innerWidth+1&&Math.abs(v.width-innerWidth)<2){ov.style.left=ov.style.top=ov.style.width=ov.style.height='';ov.style.right=ov.style.bottom='';return}
   ov.style.right=ov.style.bottom='auto';ov.style.left=v.offsetLeft+'px';ov.style.top=v.offsetTop+'px';ov.style.width=v.width+'px';ov.style.height=v.height+'px'}
 if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}addEventListener('resize',fit);
 function open(){build();ov.classList.add('on');document.documentElement.style.overflow='hidden';scrollTo(0,scrollY);fit();
-  let seen=null;try{seen=localStorage.getItem('vc_seen')}catch(e){}go(st.stage||0);if(!seen){try{localStorage.setItem('vc_seen','1')}catch(e){}Coach.say('c01');setTimeout(()=>{if(!st.sample)Coach.say('c02')},9500)}else if(!st.sample)Coach.say('c02')}
-function close(){ov.classList.remove('on');document.documentElement.style.overflow='';Coach.stopAudio();st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}
+  let seen=null;try{seen=localStorage.getItem('vc_seen')}catch(e){}go(st.stage||0);let bs=null;try{bs=localStorage.getItem('vc_brief')}catch(e){}if(!bs)showBrief();clearInterval(taskI);taskI=setInterval(taskTick,700);if(!seen){try{localStorage.setItem('vc_seen','1')}catch(e){}Coach.say('c01');setTimeout(()=>{if(!st.sample)Coach.say('c02')},9500)}else if(!st.sample)Coach.say('c02')}
+function close(){clearInterval(taskI);ov.classList.remove('on');document.documentElement.style.overflow='';Coach.stopAudio();st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}
 function navState(){$$('#vcsteps button').forEach((b,i)=>{b.classList.toggle('on',i===st.stage);b.disabled=i>st.reached;b.classList.toggle('ok',i<st.reached&&i!==st.stage)})}
-function go(i){if(i>st.reached)return;if(st.stage===1&&i!==1){st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}st.stage=i;navState();mEl.scrollTop=0;[stPrep,stRun,stComp,stGate,stDx][i]()}
+function go(i){if(i>st.reached)return;if(st.stage===1&&i!==1){st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}st.stage=i;st.vis[i]=1;navState();mEl.scrollTop=0;[stPrep,stRun,stComp,stGate,stDx][i]();task()}
 function reach(i){if(i>st.reached){st.reached=i}navState()}
-function resetRun(){st.ptr=0;st.done=false;st.running=false;st.pool=null;M=null;st.gates=[null,null,null];st.compOk=[false,false,false];st.dxPick=null;st.reached=Math.min(st.reached,1);st.said={};navState()}
+function resetRun(){st.ptr=0;st.done=false;st.running=false;st.pool=null;M=null;st.gates=[null,null,null];st.compOk=[false,false,false];st.dxPick=null;st.reached=Math.min(st.reached,1);st.said={};st.vis=st.vis.map((v,i)=>i<=st.stage?v:0);st.runIssues=undefined;navState()}
+
+/* ---------------------------------------------------------------- mission + "what you do now" bar */
+/* Text only on screen (EN or Egyptian Arabic); the coach lines are unchanged. Each task is [EN, AR, done(), optional] */
+let taskI=0,taskSig='',TL=null;
+function tlang(){if(TL)return TL;let v=null;try{v=localStorage.getItem('vc_tlang')}catch(e){}return TL=v==='ar'||v==='en'?v:(Coach.mode==='eg'?'ar':'en')}
+const gk=k=>!!(st.gok&&st.gok[k]);
+const TASKS=[
+ {t:['Prepare the tube','حضّر الأنبوبة'],
+  now:['Pick one patient sample, put a marker on each of the 4 colour detectors (include CD45), keep Lyse and Wash on, then load the tube.',
+       'اختار عينة مريض واحدة، وحط marker على كل لون من الـ 4 ألوان (ومنهم CD45)، وسيب الـ Lyse والـ Wash شغالين، وبعدين حمّل الأنبوبة.'],
+  todo:[['Sample chosen','اخترت العينة',()=>!!st.sample],
+        ['4 markers, CD45 included','4 markers ومنهم CD45',()=>st.panel.filter(Boolean).length===4&&st.panel.indexOf('CD45')>=0],
+        ['Panel check all green','الـ Panel check كله أخضر',()=>!!st.sample&&panelCheck().every(x=>x.ok)],
+        ['Press “Load the tube and run ▶”','دوس “Load the tube and run ▶”',()=>!!st.vis[1]]],cue:'#vcgo'},
+ {t:['Run the sample','شغّل العينة'],
+  now:['Watch the cells cross the laser one by one and collect 20,000 events. If an orange warning shows under the plot, fix it with the sliders (threshold, voltage, flow rate).',
+       'اتفرّج على الخلايا وهي بتعدّي قدام الليزر واحدة واحدة، واجمع 20,000 event. لو ظهر تحذير برتقاني تحت الرسم، صلّحه بالـ sliders (threshold، voltage، flow rate).'],
+  todo:[['Tap a cell to follow it','دوس على خلية وتابعها',()=>!!sel,1],
+        ['No warnings','مفيش تحذيرات',()=>st.runIssues===0],
+        ['20,000 events collected','اتجمع 20,000 event',()=>!!st.done],
+        ['Press “Next: compensation →”','دوس “Next: compensation →”',()=>!!st.vis[2]]],cue:'#vcnext2'},
+ {t:['Compensate','اعمل Compensation'],
+  now:['Remove the colour that leaks from one dye into the next detector. In each of the 3 tabs, move the slider until the positive beads sit level with the negative beads.',
+       'شيل اللون اللي بيسرّب من صبغة للـ detector اللي جنبها. في كل tab من الـ 3، حرّك الـ slider لحد ما الـ beads الموجبة تبقى على نفس مستوى السالبة.'],
+  todo:CPAIRS.map((p,k)=>[p.label,p.label,()=>!!st.compOk[k]]).concat([['Press “Next: gating →”','دوس “Next: gating →”',()=>!!st.vis[3]]]),cue:'#vcnext3'},
+ {t:['Gate the cells','اعمل Gating'],
+  now:['Draw 3 gates in order on plots 1, 2 and 3: drag a rectangle ▭ or draw free hand ✎. Then use plot 4 to see which markers your cells carry.',
+       'ارسم 3 gates بالترتيب على الرسومات 1 و2 و3: اسحب مستطيل ▭ أو ارسم بإيدك ✎. وبعدين استخدم الرسم رقم 4 عشان تشوف الخلايا عليها أنهي markers.'],
+  todo:[['Gate 1: cells','Gate 1: الخلايا',()=>gk(0)],['Gate 2: single cells','Gate 2: الخلايا المفردة',()=>gk(1)],
+        ['Gate 3: target cells','Gate 3: الخلايا المستهدفة',()=>gk(2)],['Press “Next: diagnosis →”','دوس “Next: diagnosis →”',()=>!!st.vis[4]]],cue:'#vcnext4'},
+ {t:['Make the diagnosis','قول التشخيص'],
+  now:['Read the histograms of your gated cells: right of the dashed line means positive. Choose the diagnosis that fits, then read your score.',
+       'اقرا الـ histograms بتاعة الخلايا اللي عملتلها gate: يمين الخط المتقطع يعني موجب. اختار التشخيص المناسب، وبعدين شوف درجتك.'],
+  todo:[['Diagnosis chosen','اخترت التشخيص',()=>!!st.dxPick],['Diagnosis correct','التشخيص صح',()=>!!st.sample&&st.dxPick===st.sample.dx]]}];
+const BRIEF={
+ en:{h:'🎯 Your mission',ld:'You are the lab doctor today. A patient sample arrives. Run it on the flow cytometer yourself, find out which cells are in it, and give the diagnosis from the markers they carry (the immunophenotype).',
+  st:[['Prepare','choose a sample, build a 4-colour antibody panel, lyse and wash.'],['Run','send the tube through the laser and collect 20,000 cells with good settings.'],
+      ['Compensate','remove the colour that leaks from one dye into the next detector.'],['Gate','draw gates to keep whole single cells, then the abnormal cells.'],['Diagnose','read the markers on your gated cells and choose the diagnosis.']],
+  ft:'About 10 to 15 minutes. The bar at the top always tells you what to do now and ticks each task when it is done. The voice coach comments on your choices.',go:'Start step 1',re:'Continue',lg:'عربي'},
+ ar:{h:'🎯 مهمتك',ld:'إنت النهارده دكتور المعمل. جات عينة مريض. هتشغّلها بنفسك على الـ flow cytometer، وتعرف فيها خلايا إيه، وتقول التشخيص من الـ markers اللي عليها (الـ immunophenotype).',
+  st:[['تحضير','اختار العينة، واعمل panel من 4 ألوان، واعمل lyse وwash.'],['تشغيل','عدّي الأنبوبة على الليزر واجمع 20,000 خلية بإعدادات مظبوطة.'],
+      ['Compensation','شيل اللون اللي بيسرّب من صبغة للـ detector اللي جنبها.'],['Gating','ارسم gates تفضّل بيها الخلايا السليمة المفردة، وبعدين الخلايا الغريبة.'],['تشخيص','اقرا الـ markers على الخلايا اللي اخترتها واختار التشخيص.']],
+  ft:'حوالي 10 لـ 15 دقيقة. الشريط اللي فوق بيقولك دايماً تعمل إيه دلوقتي، وبيعلّم ✓ على كل مهمة لما تخلص. والمدرّب الصوتي بيعلّق على اختياراتك.',go:'ابدأ الخطوة 1',re:'كمّل',lg:'English'}};
+function showBrief(){const b=$('#vcbrief');if(!b)return;const L=tlang(),B=BRIEF[L],ar=L==='ar';b.dir=ar?'rtl':'ltr';
+  b.innerHTML='<div class="bx"><h2>'+B.h+'</h2><p class="ld">'+esc(B.ld)+'</p><ol>'+B.st.map((x,i)=>'<li><b class="k">'+(i+1)+'</b><span><strong>'+esc(x[0])+':</strong> '+esc(x[1])+'</span></li>').join('')+'</ol><p class="ft">'+esc(B.ft)+'</p>'+
+  '<div class="bt"><button type="button" class="vcb" id="vcblg">'+B.lg+'</button><button type="button" class="vcb pri" id="vcbgo">'+(st.reached>0||st.sample?B.re:B.go)+'</button></div></div>';
+  b.hidden=false;$('#vcbgo').onclick=hideBrief;$('#vcblg').onclick=()=>{setTL(L==='ar'?'en':'ar');showBrief()};$('#vcbgo').focus()}
+function hideBrief(){const b=$('#vcbrief');if(b)b.hidden=true;try{localStorage.setItem('vc_brief','1')}catch(e){}}
+function setTL(l){TL=l;try{localStorage.setItem('vc_tlang',l)}catch(e){}task()}
+function task(){const el=$('#vctask');if(!el)return;const L=tlang(),ar=L==='ar',j=ar?1:0,T=TASKS[st.stage];let mn=false;try{mn=localStorage.getItem('vc_tmin')==='1'}catch(e){}
+  el.dir=ar?'rtl':'ltr';el.classList.toggle('min',mn);
+  el.innerHTML='<div class="r1"><b class="n">'+(ar?'الخطوة '+(st.stage+1)+' من 5':'Step '+(st.stage+1)+' of 5')+'</b><span class="t">'+esc(T.t[j])+'</span><span class="pc"></span>'+
+  '<button type="button" data-b="m" title="'+(ar?'المهمة':'Mission')+'">🎯<span class="lb"> '+(ar?'المهمة':'Mission')+'</span></button><button type="button" data-b="l" title="'+(ar?'English text':'النص بالعربي')+'">'+(ar?'EN':'ع')+'</button><button type="button" data-b="c" aria-expanded="'+!mn+'" title="'+(ar?'إخفاء/إظهار':'Hide or show the tasks')+'">'+(mn?'▾':'▴')+'</button></div>'+
+  '<p class="now"><b>'+(ar?'إنت هتعمل إيه دلوقتي: ':'What you do now: ')+'</b>'+esc(T.now[j])+'</p><ul></ul>';
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;if(k==='m')showBrief();else if(k==='l')setTL(ar?'en':'ar');else if(k==='c'){try{localStorage.setItem('vc_tmin',mn?'0':'1')}catch(e){}task()}};
+  taskSig='';taskTick()}
+function taskTick(){const el=$('#vctask');if(!el||!ov||!ov.classList.contains('on'))return;const T=TASKS[st.stage],ar=tlang()==='ar',j=ar?1:0;
+  const r=T.todo.map(x=>{let v=false;try{v=!!x[2]()}catch(e){}return v});
+  const bad=st.stage===4&&st.dxPick&&!r[1];const sig=st.stage+'|'+ar+'|'+r.join()+'|'+bad;if(sig===taskSig)return;taskSig=sig;
+  const req=T.todo.map((x,i)=>i).filter(i=>!T.todo[i][3]),dn=req.filter(i=>r[i]).length;
+  el.querySelector('ul').innerHTML=T.todo.map((x,i)=>'<li class="'+(r[i]?'ok':bad&&i===1?'no':'')+'">'+esc(x[j])+(x[3]?' <i>'+(ar?'(اختياري)':'(optional)')+'</i>':'')+'</li>').join('');
+  el.querySelector('.pc').textContent=dn+'/'+req.length+(ar?' مهام':' done');
+  /* the "next" button pulses once every other required task of this step is done */
+  if(T.cue){const nb=$(T.cue);if(nb){const last=req[req.length-1];nb.classList.toggle('cue',req.every(i=>i===last||r[i])&&!r[last])}}}
 
 /* ---------------------------------------------------------------- 1 PREPARE */
 function panelCheck(){const S=st.sample,P=st.panel,out=[];if(!S)return out;const has=m=>P.indexOf(m)>=0;
