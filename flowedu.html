@@ -359,4 +359,30 @@ function hs(){if(/^#(cytometer|virtual-cytometer)$/.test(location.hash))open()}a
 </body>
 </html>
 
+<!--HDR-START--><style id="fehdr">
+/* Header layout: row 1 = logo | main actions | tools; row 2 = chapter tabs in one row */
+#root header>div{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:8px!important;row-gap:10px!important;padding-top:10px!important;padding-bottom:8px!important}
+#root header>div>*{margin:0!important}
+#root header>div>div:first-child{order:0;margin-right:10px!important}
+#root header>div>#vcbtn{order:1}
+#root header>div>#shbtn{order:2}
+#root header>div>#lgbtn{order:3;margin-left:auto!important}
+#root header>div>#lsbtn{order:4}
+#root header>div>#rpbtn{order:5}
+#root header>div>button:not([id]){order:6}
+#root header>div>nav{order:10;flex:1 1 100%!important;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto;scrollbar-width:none;padding-top:9px;border-top:1px solid rgba(141,162,196,.25)}
+#root header>div>nav::-webkit-scrollbar{display:none}
+#root header>div>nav>button{flex:none;white-space:nowrap;height:32px}
+/* one size for every header button */
+#root header>div>#vcbtn,#root header>div>#shbtn,#root header>div>.rpb,#root header>div>button:not([id]){height:34px!important;box-sizing:border-box!important;padding:0 14px!important;border-radius:999px!important;font:600 13px system-ui,sans-serif!important;display:inline-flex!important;align-items:center!important;gap:6px!important;flex:none!important;white-space:nowrap}
+#root header>div>#vcbtn,#root header>div>#shbtn{font-weight:700!important}
+#root header>div>#shbtn svg,#root header>div>#vcbtn svg{width:16px!important;height:16px!important}
+#root header>div>button:not([id]):last-child{width:34px!important;padding:0!important;justify-content:center!important}
+@media(max-width:1180px){#root header>div>div:first-child{flex:1 1 100%;margin-right:0!important}}
+@media(max-width:640px){#root header>div{column-gap:6px!important;row-gap:8px!important;padding-left:10px!important;padding-right:10px!important}
+#root header>div>nav{flex-wrap:wrap!important;overflow:visible}
+#root header>div>#vcbtn,#root header>div>#shbtn{width:34px!important;padding:0!important;justify-content:center!important}
+#root header>div>.rpb,#root header>div>button:not([id]){padding:0 11px!important;font-size:12px!important}
+#root header>div>nav>button{height:30px}}
+</style><!--HDR-END-->
 </body></html>
