@@ -155,6 +155,7 @@ document.addEventListener("touchend",end,{passive:false,capture:true});document.
 #sh3d .l3-lines .on{stroke:#7ee8ff}#sh3d .l3-lines circle.on{fill:#7ee8ff}
 #sh3d .l3-lb{position:absolute;left:0;top:0;pointer-events:auto;display:block;padding:0 1px 2px;border:0;background:none;color:#fff;font:600 13px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;cursor:pointer;will-change:transform;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6)}
 #sh3d .l3-lb:hover,#sh3d .l3-lb.on{color:#9ff0ff}
+#sh3d .l3-lb span{display:inline-block}#sh3d .l3-lb.pop span{animation:lbpop .7s cubic-bezier(.2,1.5,.4,1)}@keyframes lbpop{0%{opacity:0;transform:scale(.3) translateY(8px);color:#7ee8ff}60%{opacity:1;color:#7ee8ff}100%{transform:none}}
 #sh3d .l3-tools{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px}
 #sh3d .l3-tools button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,28,.7);color:#fff;font:600 16px/1 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
 #sh3d .l3-tools button[data-a="lbl"]{font-size:12px}#sh3d .l3-tools button[aria-pressed="false"]{opacity:.55}#sh3d .l3-tools button[hidden]{display:none}
@@ -165,14 +166,15 @@ document.addEventListener("touchend",end,{passive:false,capture:true});document.
 #sh3d .l3-ih{display:flex;justify-content:space-between;align-items:center}#sh3d .l3-ih span{font:600 11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7ee8ff}
 #sh3d .l3-ih button{background:none;border:0;color:#b9b0c4;font-size:15px;cursor:pointer;padding:2px 4px}
 #sh3d .l3-err{color:#f3dfe6;padding:2rem;text-align:center}
-#sh3d .shld{position:absolute;inset:0;display:grid;place-items:center;color:#8da2c4;font:600 14px system-ui,sans-serif}
+#sh3d .shld{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#c9d6f5;font:600 14px system-ui,sans-serif;background:radial-gradient(circle at 50% 45%,#13203d,#060912 70%)}
+#sh3d .shld i{width:46px;height:46px;border-radius:50%;border:3px solid rgba(126,232,255,.18);border-top-color:#ff5a82;animation:shsp .9s linear infinite}@keyframes shsp{to{transform:rotate(360deg)}}
 #shplay{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(90deg,#9b1236,#5b2a86);color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.55);white-space:nowrap}
 #shov.s3d.ready #shplay{display:flex}#shov.s3d.ready.playing #shplay{display:none}
 #shplay small{font-weight:500;opacity:.85}
 @media(max-width:640px){#shplay{bottom:10px;padding:9px 16px;font-size:14px}#sh3d .l3-hint{display:none}#sh3d .l3-tools button{width:30px;height:30px;font-size:14px}#shov.s3d #shcard .nav button{padding:7px 12px}}
 </style>
 <button id="shbtn" type="button" aria-haspopup="dialog" title="New to flow cytometry? Start here"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span>Start here</span></button>
-<div id="shov" role="dialog" aria-modal="true" aria-labelledby="shtt"><div id="shcard"><header><b id="shk">Start here</b><button class="x" id="shx" type="button" aria-label="Close">&times;</button></header><div class="shm"><div id="sh3d"><div class="shld">Loading the 3D tour…</div><button id="shplay" type="button">&#9654; Play the guided tour <small>(voice)</small></button></div><div class="body" id="shb"></div></div><footer><div class="dots" id="shd"></div><div class="nav"><button id="shg" type="button" data-felang>Voice: English</button><button id="shl" type="button" data-fesnd data-l0="🔈 Listen" data-l1="⏹ Stop" aria-pressed="false">🔈 Listen</button><button id="shp" type="button">Back</button><button id="shn" class="pri" type="button">Next</button></div></footer></div></div>
+<div id="shov" role="dialog" aria-modal="true" aria-labelledby="shtt"><div id="shcard"><header><b id="shk">Start here</b><button class="x" id="shx" type="button" aria-label="Close">&times;</button></header><div class="shm"><div id="sh3d"><div class="shld" id="shld"><i></i><span>Loading the 3D tour…</span></div><button id="shplay" type="button">&#9654; Play the guided tour <small>(voice)</small></button></div><div class="body" id="shb"></div></div><footer><div class="dots" id="shd"></div><div class="nav"><button id="shg" type="button" data-felang>Voice: English</button><button id="shl" type="button" data-fesnd data-l0="🔈 Listen" data-l1="⏹ Stop" aria-pressed="false">🔈 Listen</button><button id="shp" type="button">Back</button><button id="shn" class="pri" type="button">Next</button></div></footer></div></div>
 <script id="shjs">(function(){
 var C=function(c){return '<svg class="ill" viewBox="0 0 320 140" role="img" aria-label="Illustration">'+c+'</svg>'};
 var dot=function(x,y,f,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3)+'" fill="'+f+'"/>'};
@@ -221,9 +223,15 @@ FEA.stop();if(auto)FEA.play('t'+k);document.getElementById('shcard').scrollTop=0
 function syncPlay(){ov.classList.toggle('playing',!!auto)}
 window.__shend=function(mk){if(!auto||mk!=='t'+k||!ov.classList.contains('on'))return;if(k>=S.length-1){auto=false;syncPlay();return}setTimeout(function(){if(auto&&!FEA.key&&ov.classList.contains('on')){k++;draw()}},900)};
 function has3d(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
-var t3=0;function load3d(){if(t3)return;t3=1;var host=document.getElementById('sh3d');
+var t3=0,libP=null;
 function js(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-(window.THREE?Promise.resolve():js('vendor/three.min.js')).then(function(){return window.Lab3D?0:js('lab3d.js')}).then(function(){var pl=document.getElementById('shplay');var api=window.Lab3D.mount(host,'festart');if(!api||!api.S)throw new Error('no webgl');host.appendChild(pl);window.__fe3d=api;api.S.setStep(k);ov.classList.add('ready')}).catch(function(){t3=0;ov.classList.remove('s3d')})}
+function libs(){if(!libP)libP=(window.THREE?Promise.resolve():js('vendor/three.min.js')).then(function(){return window.Lab3D?0:js('lab3d.js')}).catch(function(e){libP=null;throw e});return libP}
+function ld(t){var l=document.getElementById('shld');if(l)l.querySelector('span').textContent=t}
+function load3d(){if(t3)return;t3=1;var host=document.getElementById('sh3d'),lo=document.getElementById('shld'),pl=document.getElementById('shplay');
+ld(window.Lab3D?'Building the 3D scene…':'Downloading the 3D engine…');
+libs().then(function(){ld('Building the 3D scene…');return new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,0)})})}).then(function(){var api=window.Lab3D.mount(host,'festart');if(!api||!api.S)throw new Error('no webgl');host.appendChild(pl);host.appendChild(lo);ld('Preparing the 3D effects…');window.__fe3d=api;api.S.setStep(k);return api.ready}).then(function(){lo.remove();ov.classList.add('ready')}).catch(function(){t3=0;ov.classList.remove('s3d')})}
+/* fetch the 3D engine quietly once the page has settled, so Start here opens at once */
+addEventListener('load',function(){setTimeout(function(){if(!has3d())return;(window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){libs().catch(function(){})},{timeout:4000})},2500)});
 document.getElementById('shplay').onclick=function(){auto=true;syncPlay();FEA.play('t'+k)};
 function open(){last=document.activeElement;k=0;if(has3d()){ov.classList.add('s3d');load3d()}draw();ov.classList.add('on');btn.classList.remove('pulse');ls('fe_start_seen','1');nb.focus()}
 function close(){FEA.stop();auto=false;syncPlay();ov.classList.remove('on');if(last&&last.focus)last.focus()}
