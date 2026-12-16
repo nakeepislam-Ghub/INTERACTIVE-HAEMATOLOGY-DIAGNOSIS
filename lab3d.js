@@ -1879,7 +1879,133 @@ function buildTTP(api){
     rI.instanceMatrix.needsUpdate=true;fI.instanceMatrix.needsUpdate=true;
     const isch=T1?ease(seg(t,.86,1)):0;tis.material.color.setRGB(.42-.14*isch,.48-.2*isch,.63-.3*isch);tis.material.opacity=.18+.12*isch}}}
 
+/*CML*//* ================= CML: t(9;22), BCR::ABL1, TKI ================= */
+const CML_C0="Two different chromosomes sit side by side in a bone marrow stem cell. Chromosome 9 carries the ABL1 gene at band q34 (cyan), and chromosome 22 carries BCR at band q11 (orange). Normal ABL1 makes a tightly controlled tyrosine kinase.";
+const CML_C1="Both chromosomes break and the tips are swapped: t(9;22)(q34;q11). The shortened chromosome 22 is the Philadelphia chromosome. It carries the head-to-tail BCR-ABL1 fusion gene, which is transcribed and translated into a hybrid protein, p210 in classic CML.";
+const CML_C2="The BCR part contains a coiled-coil domain, so the fusion proteins join into tetramers. Held close together, the ABL1 kinase domains use ATP to phosphorylate one another and stay switched on. The normal brakes on ABL1 are lost: the kinase is constitutively active.";
+const CML_C3="The active kinase phosphorylates many substrates and drives the RAS, MEK and ERK, the PI3K and AKT, and the JAK and STAT5 pathways. The result is relentless proliferation, resistance to apoptosis, and an excess of maturing granulocytes: the high white cell count of chronic myeloid leukaemia.";
+const CML_C4="Imatinib enters the ATP pocket of the kinase domain and locks it in an inactive shape. ATP can no longer bind, phosphorylation stops, signalling falls silent, and the leukaemic cells stop dividing and die. Response is followed by BCR-ABL1 transcripts on the International Scale.";
+const CML_C4R="A T315I gatekeeper mutation blocks the pocket, so imatinib cannot bind and the kinase keeps signalling. Nilotinib, dasatinib and bosutinib fail as well. Ponatinib is built to fit despite the bulky isoleucine, and it shuts the kinase down.";
+function buildCml(api){
+  const{scene,ren}=api;const BG=0x0a0e1c;ren.setClearColor(BG);scene.fog=new T.Fog(BG,30,95);scene.environment=envMap(ren);
+  scene.add(new T.HemisphereLight(0xe6ecff,0x20182a,.75));const k1=new T.DirectionalLight(0xfff2e6,2.3);k1.position.set(6,12,10);scene.add(k1);const k2=new T.DirectionalLight(0x8fb0ff,1.2);k2.position.set(-9,4,-8);scene.add(k2);
+  const R=rng(922),dum=new T.Object3D();
+  const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.05},o||{}));
+  const WB=34;const C9=new T.Color(0x5f86d6),C22=new T.Color(0xd9a05a),CABL=new T.Color(0x39e6ff),CBCR=new T.Color(0xff8a2a);
+  // ---------- chromosomes ----------
+  function piece(y0,y1,col,pinch){const g=new T.Group();const n=Math.max(2,Math.round(Math.abs(y1-y0)/.34));
+    for(const sg of[-1,1])for(let i=0;i<n;i++){const a=y0+(y1-y0)*i/n,b=y0+(y1-y0)*(i+1)/n,m=(a+b)/2;const pn=pinch!=null?Math.exp(-Math.pow((m-pinch)/.35,2)):0;
+      const c=col.clone().multiplyScalar(i%2?1:.72);const h=new T.Mesh(new T.CylinderGeometry(.2,.2,Math.abs(b-a)*1.02,14),M(c,{roughness:.5}));h.position.set(sg*(.25-.17*pn),m,0);g.add(h);
+      if(i===0||i===n-1){const s=new T.Mesh(new T.SphereGeometry(.2,14,10),M(col.clone().multiplyScalar(.85)));s.position.set(sg*(.25-.17*pn),i?b:a,0);g.add(s)}}
+    return g}
+  const ring=(col,y,gl)=>{const m=new T.Mesh(new T.TorusGeometry(.62,.1,10,28),M(col,{emissive:col,emissiveIntensity:gl||.9}));m.rotation.x=Math.PI/2;m.position.set(0,y,0);return m};
+  // chromosome 9: body above breakpoint (y 0..5.2, centromere at 3.1), tip below (y -2.1..0)
+  const body9=new T.Group(),tip9=new T.Group(),body22=new T.Group(),tip22=new T.Group();
+  const ch9=piece(0,5.4,C9,3.2);body9.add(ch9);const tp9=piece(-2.2,0,C9);tip9.add(tp9);const abl=ring(CABL,-.9);tip9.add(abl);
+  const ch22=piece(0,3.4,C22,2.1);body22.add(ch22);const tp22=piece(-2.9,0,C22);tip22.add(tp22);const bcr=ring(CBCR,.7);body22.add(bcr);
+  const X9=-3.2,X22=3.2,BY=-1.2;
+  body9.position.set(X9,BY,0);body22.position.set(X22,BY,0);scene.add(body9,body22,tip9,tip22);
+  const fuse=new T.Mesh(new T.SphereGeometry(1,24,16),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));scene.add(fuse);
+  // ---------- BCR-ABL1 tetramer (world B) ----------
+  const CX=new V3(WB-6,0,0);const kinM=M(0x6b7aa0,{roughness:.4}),coilM=M(0xff8a2a,{roughness:.4,emissive:0x331400}),pockM=M(0x0a1a22,{roughness:.9}),phM=M(0xffe14a,{emissive:0xffc400,emissiveIntensity:1.2}),atpM=M(0xe9b84a,{emissive:0x7a4a00,emissiveIntensity:.8});
+  const gateM=M(0xff3b3b,{emissive:0x701010,emissiveIntensity:.8});
+  const PH=[[1.9,.95,.15],[2.45,.3,.55],[2.35,-.25,-.6]];
+  const U=[];for(let i=0;i<4;i++){const g=new T.Group();scene.add(g);
+    const coil=new T.Mesh(new T.CylinderGeometry(.13,.13,1.5,10),coilM);coil.rotation.z=Math.PI/2;coil.position.x=.8;g.add(coil);
+    for(let k=0;k<3;k++){const rr=new T.Mesh(new T.TorusGeometry(.17,.04,6,12),coilM);rr.rotation.y=Math.PI/2;rr.position.x=.25+k*.5;g.add(rr)}
+    const nl=new T.Mesh(new T.SphereGeometry(.5,20,14),kinM);nl.position.set(1.95,.5,0);g.add(nl);
+    const cl=new T.Mesh(new T.SphereGeometry(.78,22,16),kinM);cl.scale.set(1,.85,.95);cl.position.set(2.15,-.3,0);g.add(cl);
+    const pk=new T.Mesh(new T.SphereGeometry(.26,14,10),pockM);pk.position.set(2.72,.2,0);pk.scale.set(.9,.8,1.1);g.add(pk);
+    const gate=new T.Mesh(new T.SphereGeometry(.2,14,10),gateM);gate.position.set(2.62,.32,0);gate.visible=false;g.add(gate);
+    const phs=PH.map(p=>{const s=new T.Mesh(new T.SphereGeometry(.14,12,8),phM);s.position.set(p[0],p[1],p[2]);s.scale.setScalar(.001);g.add(s);return s});
+    const atp=new T.Group();atp.position.set(2.72,.3,0);const a1=new T.Mesh(new T.SphereGeometry(.19,12,8),atpM);atp.add(a1);for(let k=0;k<3;k++){const p=new T.Mesh(new T.SphereGeometry(.07,8,6),phM);p.position.set(.2+k*.13,.05*k,0);atp.add(p)}atp.scale.setScalar(.001);g.add(atp);
+    U.push({g,gate,phs,atp,ang:i*Math.PI/2+.5,d0:new V3((R()-.5)*14,(R()-.5)*3,(R()-.5)*10),r0:R()*6.3,pocket:new V3()})}
+  // ---------- signalling lanes and nucleus ----------
+  const NUC=new V3(WB+8,0,0);
+  const nucM=new T.Mesh(new T.SphereGeometry(3.1,36,24),M(0x6a5a9a,{transparent:true,opacity:.35,roughness:.3,depthWrite:false}));nucM.position.copy(NUC);scene.add(nucM);
+  const chrM=M(0x8a78c8,{emissive:0x000000,roughness:.5}),chr=new T.Mesh(new T.IcosahedronGeometry(1.7,3),chrM);{const p=chr.geometry.attributes.position;for(let i=0;i<p.count;i++){const v=new V3().fromBufferAttribute(p,i),k=1+.18*Math.sin(v.x*3.1+v.y*2.3)*Math.cos(v.z*2.7);p.setXYZ(i,v.x*k,v.y*k,v.z*k)}chr.geometry.computeVertexNormals()}chr.position.copy(NUC);scene.add(chr);
+  const halo=new T.Mesh(new T.TorusGeometry(3.8,.07,8,60),new T.MeshBasicMaterial({color:0xffd24a,transparent:true,opacity:0}));halo.position.copy(NUC);halo.rotation.x=Math.PI/2;scene.add(halo);
+  const LN=[{c:0x5be07a,z:5,y:2.2,n:'RAS · MEK · ERK',nm:['RAS','RAF','MEK','ERK']},{c:0x6aa8ff,z:0,y:-3.6,n:'PI3K · AKT',nm:['PI3K','AKT','mTOR']},{c:0xff5fd0,z:-5,y:3,n:'JAK · STAT5',nm:['JAK2','STAT5']}];
+  const start=CX.clone().add(new V3(1.5,.4,0));
+  LN.forEach((l,i)=>{const e=NUC.clone().add(new V3(-3.1,0,0).applyAxisAngle(new V3(0,1,0),(i-1)*.45));l.curve=new T.CatmullRomCurve3([start,new V3(CX.x+5,l.y*.55,l.z*.45),new V3(CX.x+10,l.y,l.z*.8),new V3(e.x-1.2,l.y*.35,l.z*.45),e]);
+    l.mat=M(l.c,{emissive:l.c,emissiveIntensity:.15,transparent:true,opacity:.85});l.tube=new T.Mesh(new T.TubeGeometry(l.curve,60,.07,8),l.mat);scene.add(l.tube);
+    l.nodes=l.nm.slice(0,-1).map((_,k)=>{const u=(k+1)/l.nm.length*.78+.06,m=new T.Mesh(new T.OctahedronGeometry(.3),M(l.c,{emissive:l.c,emissiveIntensity:.5}));m.position.copy(l.curve.getPoint(u));scene.add(m);return m})});
+  const NP=30,pI=new T.InstancedMesh(new T.SphereGeometry(.13,10,8),new T.MeshBasicMaterial({color:0xffffff}),NP);pI.frustumCulled=false;scene.add(pI);
+  const PL=[];for(let i=0;i<NP;i++)PL.push({l:i%3,ph:R()});
+  const NDU=110,dI=new T.InstancedMesh(new T.SphereGeometry(.07,6,5),new T.MeshBasicMaterial({color:0x9fb4ff,transparent:true,opacity:.5}),NDU);dI.frustumCulled=false;scene.add(dI);
+  const DU=[];for(let i=0;i<NDU;i++)DU.push({p:new V3(WB+(R()-.3)*34,(R()-.5)*14,(R()-.5)*22),ph:R()*6,s:R()*.6+.5});
+  // ---------- drugs ----------
+  const imaM=M(0xf0fbff,{emissive:0x1fa8a0,emissiveIntensity:.55,roughness:.3}),ponM=M(0xc18bff,{emissive:0x6a2bd0,emissiveIntensity:.6,roughness:.3});
+  const drugGeo=new T.CapsuleGeometry(.11,.34,4,10);
+  const mkDrug=m=>{const d=new T.Mesh(drugGeo,m);scene.add(d);return d};
+  const IM=[],PO=[];for(let i=0;i<10;i++){IM.push({m:mkDrug(imaM),ph:R()*6,off:new V3((R()-.5)*7,5+R()*4,(R()-.5)*7),u:i<4?i:-1})}
+  for(let i=0;i<4;i++)PO.push({m:mkDrug(ponM),off:new V3((R()-.5)*6,6+R()*2,(R()-.5)*6),u:i});
+  // ---------- story ----------
+  let mode='ima';const ST=[['Two chromosomes',0,.17],['Translocation',.17,.36],['Fusion kinase',.36,.56],['Signalling',.56,.78],['TKI action',.78,1]];
+  const MODES={ima:{name:'Imatinib (TKI)',caps:[CML_C0,CML_C1,CML_C2,CML_C3,CML_C4]},
+    res:{name:'T315I resistance',title:'T315I gatekeeper mutation',info:'T315I replaces threonine with a bulky isoleucine at the gatekeeper position of the ABL1 kinase domain. Imatinib, nilotinib, dasatinib and bosutinib can no longer bind. Ponatinib was designed to bind despite T315I. Find the mutation by kinase domain sequencing when response is lost.',caps:[CML_C0,CML_C1,CML_C2,CML_C3,CML_C4R]}};
+  const VIEWS=[{tx:new V3(0,.9,0),r:12.5,ph:1.4,th:.05},{tx:new V3(0,.4,0),r:12.5,ph:1.4,th:.05},{tx:CX.clone().add(new V3(1.2,0,0)),r:11,ph:.95,th:.1},{tx:new V3(WB+3,0,0),r:23,ph:1.0,th:.1},{tx:CX.clone().add(new V3(1.5,0,0)),r:11,ph:.85,th:.2}];
+  const UI=storyUI(api,{dur:48,stages:ST,modes:MODES,modeLabel:'Compare',onMode:m=>{mode=m}});let lastSt=-1,fitA=0;
+  const L=(title,text,fn,r,st)=>({title,text,r:r||3.5,pos:()=>st.includes(UI.stage())?fn():null,kicker:'CML'});
+  const v=(x,y,z)=>new V3(x,y,z);
+  api.labels=[
+    L('Chromosome 9','Normal chromosome 9, with ABL1 at 9q34 near the end of the long arm.',()=>v(X9,BY+4.8,0),3.4,[0]),
+    L('ABL1 (9q34)','Encodes a non-receptor tyrosine kinase. In the normal cell its activity is autoinhibited and tightly controlled.',()=>tip9.position.clone().add(v(0,-.9,0)),3.2,[0]),
+    L('Chromosome 22','A small acrocentric chromosome. BCR lies at 22q11.',()=>v(X22,BY+3.4,0),3.4,[0]),
+    L('BCR (22q11)','BCR contributes a coiled-coil oligomerisation domain and the Y177 docking site for GRB2 to the fusion protein.',()=>body22.position.clone().add(v(0,.7,0)),3.2,[0]),
+    L('Philadelphia chromosome','Derivative chromosome 22, der(22): the shortened chromosome 22 that carries BCR::ABL1. Seen by karyotype in about 90–95% of CML, or by FISH or PCR when the translocation is cryptic.',()=>body22.position.clone().add(v(0,2.9,0)),3.6,[1]),
+    L('BCR::ABL1 fusion','The breakpoint in BCR (M-bcr) gives e13a2 or e14a2 transcripts and the p210 protein. The ABL1 kinase domain is always retained.',()=>v(X22,BY-.5,0),3.4,[1]),
+    L('Reciprocal ABL1-BCR','The reciprocal derivative, der(9), carries the opposite junction. It has no oncogenic role of its own.',()=>v(X9,BY+3.3,0),3.2,[1]),
+    L('Coiled-coil domain','Tetramerisation through the BCR coiled-coil domain brings the kinase domains together, so they transphosphorylate.',()=>CX.clone().add(v(0,.7,0)),3.6,[2]),
+    L('ABL1 kinase domain','Contains the ATP pocket. In BCR-ABL1 the SH3 and SH2 autoinhibition and the myristoyl brake are lost.',()=>U[0].g.localToWorld(v(2.1,.7,0)),3.4,[2]),
+    L('ATP pocket','Kinase sites bind ATP and transfer its terminal phosphate to tyrosine. This pocket is the target of imatinib and the other ATP-competitive TKIs.',()=>U[0].g.localToWorld(v(2.72,.5,0)),3.2,[2,4]),
+    L('Autophosphorylation','Phosphotyrosines (yellow, such as Y177 and Y412) create docking sites for GRB2, CRKL, STAT5 and PI3K.',()=>U[2].g.localToWorld(v(2.4,.9,.1)),3.4,[2]),
+    L('RAS · MEK · ERK','GRB2/SOS recruits RAS: proliferation.',()=>LN[0].curve.getPoint(.55),4,[3]),
+    L('PI3K · AKT','Survival signals: BAD is inhibited and BCL-XL is raised, so cells resist apoptosis.',()=>LN[1].curve.getPoint(.55),4,[3]),
+    L('JAK · STAT5','STAT5 drives cytokine-independent growth and survival.',()=>LN[2].curve.getPoint(.55),4,[3]),
+    L('Proliferating nucleus','A clone with unchecked division and impaired apoptosis expands in the marrow and spills immature granulocytes into the blood.',()=>NUC.clone().add(v(0,3.3,0)),4,[3]),
+    L('Imatinib','The first TKI (STI571). It binds the inactive conformation of the ABL1 kinase and blocks ATP. About 70–90% reach a complete cytogenetic response.',()=>IM[0].m.position.clone(),3.6,[4]),
+    L('T315I gatekeeper','The large isoleucine blocks access to the back of the pocket and removes a hydrogen bond used by imatinib, nilotinib, dasatinib and bosutinib.',()=>U[0].g.localToWorld(v(2.62,.55,0)),3.2,[4]),
+    L('Ponatinib','A third-generation TKI with a slim alkyne linker that passes the isoleucine. Active against T315I, with cardiovascular toxicity to weigh.',()=>PO[0].m.position.clone(),3.6,[4])];
+  api.labels.forEach(l=>{const o=l.pos;if(/Imatinib$/.test(l.title)||l.title==='Ponatinib'||l.title==='T315I gatekeeper')l.pos=()=>{const r=o();if(!r)return null;if(l.title==='Imatinib'&&mode==='res'&&UI.t<.8)return null;if(l.title==='Ponatinib'&&(mode!=='res'||UI.t<.9))return null;if(l.title==='T315I gatekeeper'&&mode!=='res')return null;return r}});
+  const sigAt=t=>mode==='res'?1-ease(seg(t,.945,.99)):1-ease(seg(t,.86,.93));
+  return{focus:()=>api.orbit.st.r,fx:p=>{p.range=1.2;p.bloom=.06},tick(dt,now){UI.update(dt);const t=UI.t,res=mode==='res';
+    const si=UI.stage();if(si!==lastSt){lastSt=si;if(UI.playing)api.orbit.flyTo(VIEWS[si],1.5)}
+    {const a=api.stage.clientWidth/Math.max(1,api.stage.clientHeight);if(Math.abs(a-fitA)>.01){fitA=a;api.cam.fov=a<1.25?2*Math.atan(Math.tan(20*Math.PI/180)*1.25/a)*180/Math.PI:40;api.cam.updateProjectionMatrix()}}
+    // --- chromosomes ---
+    const cut=ease(seg(t,.17,.19)),mv=ease(seg(t,.2,.28)),jn=ease(seg(t,.27,.33)),s=Math.sin(Math.PI*mv);
+    tip9.position.set(lerp(X9,X22,mv),BY-.22*cut-1.3*s,-1.5*s);tip22.position.set(lerp(X22,X9,mv),BY-.22*cut,1.5*s);
+    const g1=1+.5*Math.sin(now*3)*jn;abl.material.emissiveIntensity=.9+.8*jn*g1;bcr.material.emissiveIntensity=.9+.8*jn*g1;
+    fuse.position.set(X22,BY-.35,0);fuse.scale.setScalar(.01+jn*1.1*(1-seg(t,.33,.36)*.6));fuse.material.opacity=.22*Math.sin(Math.PI*jn)*(t<.36?1:0)+0;
+    const vis=t<.372;[body9,body22,tip9,tip22,fuse].forEach(o=>o.visible=vis);
+    // --- protein ---
+    const gather=ease(seg(t,.38,.47)),act=ease(seg(t,.47,.55)),sig=sigAt(t)*ease(seg(t,.5,.58));
+    const act2=Math.min(1,act)*(res?1:1-ease(seg(t,.84,.9)));
+    const ph=act2*(res?1-ease(seg(t,.95,.99)):1),atpS=(res?(1-ease(seg(t,.95,.99))):(1-ease(seg(t,.82,.88))))*act;
+    kinM.color.lerpColors(new T.Color(0x6b7aa0),new T.Color(0x34d4ff),Math.min(1,ph));kinM.emissive.setRGB(0,.12*ph,.18*ph);
+    U.forEach((u,i)=>{const a=u.ang,rr=gather;const pos=CX.clone().add(u.d0.clone().multiplyScalar(1-rr)).add(v(0,Math.sin(now*.8+i)*.12,0));u.g.position.copy(pos);u.g.rotation.set(0,lerp(u.r0,-a,rr),0);
+      u.gate.visible=res&&t>.34;u.phs.forEach((p,k)=>p.scale.setScalar(Math.max(.001,ph*(.9+.1*Math.sin(now*4+k+i)))));
+      const bob=Math.sin(now*3+i)*.05;u.atp.scale.setScalar(Math.max(.001,atpS));u.atp.position.set(2.72+bob+(1-atpS)*.9,.3+(1-atpS)*.7,0);
+      u.pocket.copy(u.g.localToWorld(v(2.72,.3,0)))});
+    // --- lanes ---
+    LN.forEach((l,i)=>{l.mat.emissiveIntensity=.12+.8*sig;l.nodes.forEach((n,k)=>{n.material.emissiveIntensity=.2+1.2*sig*(.6+.4*Math.sin(now*4+k));n.rotation.y=now*(.8+k*.2)})});
+    PL.forEach((p,i)=>{const l=LN[p.l],u=(p.ph+now*.16*(1+p.l*.1))%1;if(sig<.03){dum.position.set(0,-99,0);dum.scale.setScalar(0)}else{dum.position.copy(l.curve.getPoint(u));dum.scale.setScalar(sig*(.7+.5*Math.sin(Math.PI*u)))}dum.rotation.set(0,0,0);dum.updateMatrix();pI.setMatrixAt(i,dum.matrix);});
+    pI.instanceMatrix.needsUpdate=true;
+    DU.forEach((d,i)=>{dum.position.set(d.p.x+Math.sin(now*.3*d.s+d.ph)*.8,d.p.y+Math.cos(now*.25*d.s+d.ph)*.6,d.p.z+Math.sin(now*.2*d.s+d.ph*2)*.7);dum.scale.setScalar(1);dum.rotation.set(0,0,0);dum.updateMatrix();dI.setMatrixAt(i,dum.matrix)});dI.instanceMatrix.needsUpdate=true;
+    chrM.emissive.setRGB(.55*sig,.4*sig,.05*sig);chrM.color.setRGB(.54+.2*sig,.47+.1*sig,.78-.35*sig);
+    const nsc=1+.04*sig*Math.sin(now*4);nucM.scale.setScalar(nsc);chr.scale.setScalar(1+.05*sig*Math.sin(now*4+1));halo.material.opacity=.55*sig*(.5+.5*Math.sin(now*3));halo.scale.setScalar(1+.12*(.5+.5*Math.sin(now*3)));
+    // --- drugs ---
+    IM.forEach((d,i)=>{const hv=d.off.clone().add(CX).add(v(Math.sin(now*.7+d.ph)*.4,Math.sin(now*.9+d.ph)*.4,0));let p;
+      if(d.u>=0){const pk=U[d.u].pocket,up=v(0,0,0);
+        if(!res){const a=ease(seg(t,.79+d.u*.012,.86+d.u*.012));p=hv.clone().lerp(pk.clone().add(v(0,.05,0)),a);d.m.rotation.set(0,0,lerp(.4,Math.PI/2,a))}
+        else{const stop=pk.clone().add(v(.6,1.1,0)),a=ease(seg(t,.79+d.u*.012,.86)),r=ease(seg(t,.87,.93));p=hv.clone().lerp(stop,a).lerp(hv.clone().add(v(3,3,0)),r);if(a>.95&&r<.1)p.x+=Math.sin(now*30)*.06;d.m.rotation.set(0,0,.5)}}
+      else{p=hv;d.m.rotation.set(now*.5+d.ph,0,now*.3)}
+      d.m.position.copy(p);d.m.visible=t>.77});
+    PO.forEach((d,i)=>{const hv=d.off.clone().add(CX);const pk=U[d.u].pocket;const a=ease(seg(t,.91+i*.01,.965));d.m.position.copy(hv.lerp(pk.clone().add(v(0,.05,0)),a));d.m.rotation.set(0,0,lerp(.3,Math.PI/2,a));d.m.visible=res&&t>.9});
+  }}}
+
 const SCENES={
+  cml:{aria:'3D model of chronic myeloid leukaemia: the Philadelphia chromosome, the BCR-ABL1 fusion kinase, its signalling and tyrosine kinase inhibitor action',build:buildCml,labels:true,cam:{target:new V3(0,.9,0),r:12.5,th:.05,ph:1.4,phMin:.1,phMax:2.2,rMin:3,rMax:50}},
   ttp:{aria:'3D model of thrombotic thrombocytopenic purpura: ADAMTS13 deficiency, ultra-large VWF, platelet-rich microthrombi and schistocytes',build:buildTTP,labels:true,cam:{target:new V3(9.5,-1,0),r:10,th:.35,ph:1.25,phMin:.2,phMax:1.9,rMin:2.5,rMax:40}},
   sickle:{aria:'3D model of sickle cell anaemia: HbS polymerisation, red cell sickling and blockage of a small vessel',build:buildSickle,labels:true,cam:{target:new V3(0,0,0),r:6.5,th:.35,ph:1.1,phMin:.2,phMax:1.9,rMin:2.5,rMax:34}},
   haemo:{aria:'3D model of haematopoiesis: a stem cell in the bone marrow niche giving rise to red cells, platelets, white cells and lymphocytes',build:buildHaemo,labels:true,cam:{target:new V3(0,5,0),r:20,th:.12,ph:1.42,phMin:.3,phMax:1.8,rMin:4,rMax:44}},
