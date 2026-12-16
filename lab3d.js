@@ -30,11 +30,11 @@ function Orbit(cam,el,o){
   const outside=e=>{if(!el.contains(e.target))engaged=false};document.addEventListener('pointerdown',outside);
   self.dispose=()=>document.removeEventListener('pointerdown',outside);
   self.zoom=f=>{fly=null;st.r=clamp(st.r*f,o.rMin,o.rMax)};
-  self.flyTo=(to,d)=>{let dth=(to.th===undefined?st.th:to.th)-st.th;dth=Math.atan2(Math.sin(dth),Math.cos(dth));
-    fly={a:{tx:st.tx.clone(),r:st.r,th:st.th,ph:st.ph},b:{tx:(to.tx||st.tx).clone(),r:to.r===undefined?st.r:to.r,th:st.th+dth,ph:to.ph===undefined?st.ph:to.ph},t:0,d:d||.9}};
+  self.flyTo=(to,d,arc)=>{let dth=(to.th===undefined?st.th:to.th)-st.th;dth=Math.atan2(Math.sin(dth),Math.cos(dth));
+    fly={a:{tx:st.tx.clone(),r:st.r,th:st.th,ph:st.ph},b:{tx:(to.tx||st.tx).clone(),r:to.r===undefined?st.r:to.r,th:st.th+dth,ph:to.ph===undefined?st.ph:to.ph},t:0,d:d||.9,arc:arc||0}};
   self.reset=()=>self.flyTo({tx:o.target,r:o.r,th:o.th,ph:o.ph});
   self.update=dt=>{
-    if(fly){fly.t+=dt/fly.d;const u=ease(c01(fly.t));st.tx.lerpVectors(fly.a.tx,fly.b.tx,u);st.r=lerp(fly.a.r,fly.b.r,u);st.th=lerp(fly.a.th,fly.b.th,u);st.ph=lerp(fly.a.ph,fly.b.ph,u);if(fly.t>=1)fly=null}
+    if(fly){fly.t+=dt/fly.d;const u=ease(c01(fly.t));st.tx.lerpVectors(fly.a.tx,fly.b.tx,u);st.r=lerp(fly.a.r,fly.b.r,u)+fly.arc*Math.sin(Math.PI*u);st.th=lerp(fly.a.th,fly.b.th,u);st.ph=lerp(fly.a.ph,fly.b.ph,u);if(fly.t>=1)fly=null}
     else if(self.auto&&!self.busy){idle+=dt;if(idle>1.2)st.th+=dt*.22}
     const s=Math.sin(st.ph);cam.position.set(st.tx.x+st.r*s*Math.sin(st.th),st.tx.y+st.r*Math.cos(st.ph),st.tx.z+st.r*s*Math.cos(st.th));cam.lookAt(st.tx)};
   return self}
@@ -78,6 +78,8 @@ void main(){float d=texture2D(tD,vUv).x;float z=-perspectiveDepthToViewZ(d,near,
     const u=comp.uniforms;u.tC.value=main.texture;u.tD.value=main.depthTexture;u.tH.value=h2.texture;u.tQ.value=q2.texture;u.tB.value=b2.texture;
     u.near.value=cam.near;u.far.value=cam.far;u.focus.value=self.focus;u.range.value=self.range;u.bloom.value=self.bloom;u.time.value=(t||0)%10;
     pass(comp,null)};
+  self.target=main;
+  self.compile=()=>{if(!ren.compileAsync)return Promise.resolve();const ps=[];[blur,comp].forEach(m=>{quad.material=m;ps.push(ren.compileAsync(qs,oc))});return Promise.all(ps)};
   self.dispose=()=>{[main,h1,h2,q1,q2,b1,b2].forEach(r=>r.dispose());blur.dispose();comp.dispose();quad.geometry.dispose()};
   return self}
 
@@ -135,7 +137,7 @@ function mount(host,name){
   const ro=new ResizeObserver(resize);ro.observe(stage);resize();
   const pv=new V3();
   function place(){if(!api.showLabels)return;const vis=[];for(const it of LB){const{L,b}=it;const p=L.pos();let ok=!!p;if(ok){pv.copy(p).project(cam);ok=pv.z<1&&Math.abs(pv.x)<1.02&&Math.abs(pv.y)<1.02}
-    if(!ok){if(!b.hidden){b.hidden=true;L.ln.style.display=L.dt.style.display='none'}continue}if(b.hidden){b.hidden=false;L.ln.style.display=L.dt.style.display=''}
+    if(!ok){if(!b.hidden){b.hidden=true;L.ln.style.display=L.dt.style.display='none'}continue}if(b.hidden){b.hidden=false;L.ln.style.display=L.dt.style.display='';b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
     if(!it.w){it.w=b.offsetWidth;it.h=b.offsetHeight}it.ax=(pv.x+1)/2*W;it.ay=(1-pv.y)/2*H;const right=it.ax<W*.58;it.side=right?1:-1;
     it.x=right?it.ax+34:it.ax-34-it.w;it.y=it.ay-38-it.h;if(it.y<4)it.y=it.ay+22;if(it.x<4)it.x=4;if(it.x+it.w>W-4)it.x=W-4-it.w;vis.push(it)}
     vis.sort((a,b)=>a.y-b.y);for(let i=0;i<vis.length;i++){const A=vis[i];for(let j=0;j<i;j++){const B=vis[j];if(A.x<B.x+B.w+6&&B.x<A.x+A.w+6&&A.y<B.y+B.h+3&&B.y<A.y+A.h+3)A.y=B.y+B.h+3}
@@ -145,11 +147,14 @@ function mount(host,name){
       const on=A.b.classList.contains('on');A.L.ln.classList.toggle('on',on);A.L.dt.classList.toggle('on',on)}}
   let raf=0,vis=true,last=performance.now(),dead=false;
   function frame(now){raf=0;if(!host.isConnected){dispose();return}const fake=window.__l3t;if(slow&&fake===undefined&&now-last<30){if(vis&&!document.hidden)raf=requestAnimationFrame(frame);return}let dt=Math.min(.05,(now-last)/1000);last=now;if(fake!==undefined){now=fake*1000;dt=window.__l3dt||1/24}S.tick(dt,now/1000);orbit.update(dt);if(post&&post.on){post.focus=S.focus?S.focus():orbit.st.r;if(S.fx)S.fx(post);post.render(scene,cam,now/1000)}else{ren.setRenderTarget(null);ren.render(scene,cam)}place();if(vis&&!document.hidden)raf=requestAnimationFrame(frame)}
-  function go(){if(!raf&&!dead){last=performance.now();raf=requestAnimationFrame(frame)}}
+  let held=!!(def.precompile&&ren.compileAsync);
+  function go(){if(!raf&&!dead&&!held){last=performance.now();raf=requestAnimationFrame(frame)}}
   const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)go()});io.observe(stage);
   const onVis=()=>{if(!document.hidden&&vis)go()};document.addEventListener('visibilitychange',onVis);
   function dispose(){if(dead)return;dead=true;if(NARR.owner===api)NARR.stop();io.disconnect();ro.disconnect();orbit.dispose();document.removeEventListener('visibilitychange',onVis);document.removeEventListener('keydown',keyEsc);document.documentElement.classList.remove('l3-lock');
     scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})});if(post)post.dispose();ren.dispose();try{ren.forceContextLoss()}catch(_){}}
+  // optional: compile every shader in the background before the first frame, so the page never freezes and later steps do not stutter
+  api.ready=held?new Promise(res=>{if(S.prep)S.prep();const t=performance.now();Promise.all([(post&&post.on&&post.target?ren.setRenderTarget(post.target):0,ren.compileAsync(scene,cam)),(ren.setRenderTarget(null),post&&post.on?post.compile():0)]).catch(()=>{}).then(()=>{api.compileMs=Math.round(performance.now()-t);held=false;go();res()})}):Promise.resolve();
   host._l3=api;go();return api}
 
 /* ================= PLATELET ================= */
@@ -2219,6 +2224,21 @@ function buildCml(api){
 /* ================= FLOWEDU "START HERE": a 10-step guided tour of the cytometer =================
    Driven from flowedu.html: api.S.setStep(i). Timing follows the FlowEdu voice clip t<i> that is playing
    (English or Egyptian Arabic, window.__fea), or a built-in clock when the voice is off. */
+/* Narration sync: for each step, points where the voice says a key phrase. [tour position (0-1), English second, Egyptian second].
+   Times come from word-level speech recognition of the FlowEdu clips t0-t9 (English and the Egyptian Arabic voice). */
+const FE_SYNC=[
+ [[.17,6.7,7.9],[.2,7.7,8.7],[.3,10.6,11.7],[.46,17.4,19.9],[.68,31.6,30.2],[.9,34.6,34.2]],
+ [[.1,2.4,2.6],[.32,5.9,5.4],[.5,9.9,7.9],[.58,12.6,10],[.68,17.7,14.8],[.97,24.8,20.9]],
+ [[.03,1.4,1.4],[.22,4.9,5.2],[.4,11.9,12.8],[.7,20.1,19.8],[.85,25.8,24.5],[.95,32.1,28.6]],
+ [[.06,2.3,2.3],[.1,2.8,2.8],[.2,9.5,7.9],[.24,11.9,10.3],[.26,14.5,12.9],[.28,18.3,17.1],[.5,23.9,22.4],[.58,26.3,24.8],[.72,29.2,26.6],[.86,30.5,27.2],[.93,32.7,29.5]],
+ [[.12,2.6,2.4],[.28,12.4,11.5],[.31,13.2,12],[.34,13.9,12.6],[.4,15.9,14.7],[.56,21.5,20.6],[.97,28.7,26.5]],
+ [[.05,1.5,.9],[.12,10.4,8.5],[.32,15.2,11.6],[.56,21.6,18.7],[.62,25.7,23],[.66,27.6,27.3],[.7,30,28.6],[.84,32.6,30.7]],
+ [[.13,8.2,8.4],[.3,14.6,14.3],[.38,15.7,15.9],[.52,19.7,19.3],[.66,23.3,22.6],[.78,28.8,27.7]],
+ [[.12,4,2.7],[.3,7.1,7.2],[.45,15.1,14.7],[.74,20.8,19.6]],
+ [[.1,3.5,2.3],[.18,10.7,9.2],[.36,19.1,16.8],[.52,22.1,20.2],[.72,33.1,29.9],[.84,37.6,34.3]],
+ [[.03,2.1,1.8],[.1,2.6,2.3],[.167,3.9,3.7],[.333,6.6,6.9],[.5,9.7,11],[.667,14.3,14.7],[.733,17.3,17.4],[.92,29.3,28.9]]];
+function feSyncU(step,lang,t,dur){const C=FE_SYNC[step]||[],j=lang==='eg'?2:1,P=[[0,0]];C.forEach(c=>{if(c[j]>P[P.length-1][0]&&c[j]<dur)P.push([c[j],c[0]])});P.push([dur,1]);
+  for(let i=1;i<P.length;i++)if(t<=P[i][0]){const a=P[i-1],b=P[i];return lerp(a[1],b[1],(t-a[0])/Math.max(1e-3,b[0]-a[0]))}return 1}
 function buildFeStart(api){
   const{scene,ren,cam}=api;const BG=0x060912;ren.setClearColor(BG);scene.fog=new T.Fog(BG,34,84);scene.environment=envMap(ren);
   scene.add(new T.HemisphereLight(0xdfe8ff,0x0c0e18,.66));const k1=new T.DirectionalLight(0xffffff,2.0);k1.position.set(6,12,9);scene.add(k1);const k2=new T.DirectionalLight(0x7fa0ff,1.05);k2.position.set(-9,4,-6);scene.add(k2);
@@ -2308,7 +2328,10 @@ function buildFeStart(api){
   const SCR=new V3(8.2,5.6,-3.2),scr=new T.Group();scr.position.copy(SCR);scr.rotation.y=-.38;scene.add(scr);
   scr.add(new T.Mesh(new T.BoxGeometry(8.5,4.4,.25),metal(0x1a2030)));{const f=new T.Mesh(new T.PlaneGeometry(8,4),new T.MeshBasicMaterial({map:tex,toneMapped:false}));f.position.z=.14;scr.add(f)}
   {const st=new T.Mesh(new T.CylinderGeometry(.12,.16,9.6,12),metal(0x2a3550));st.position.set(0,-6.8,-.2);scr.add(st)}
-  tube([new V3(8.9,-.6,0),new V3(9.6,-4,1),new V3(9.2,-5.6,-2),SCR.clone().add(new V3(.6,-3.2,-1.2)),SCR.clone().add(new V3(.4,-2.2,-.4))],.05,cab);
+  const scCab=tube([new V3(8.9,-.6,0),new V3(9.6,-4,1),new V3(9.2,-5.6,-2),SCR.clone().add(new V3(.6,-3.2,-1.2)),SCR.clone().add(new V3(.4,-2.2,-.4))],.05,cab);
+  const NSG=18,sgI=new T.InstancedMesh(new T.SphereGeometry(.09,10,8),new T.MeshBasicMaterial({color:0x9ff0ff,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false}),NSG);sgI.frustumCulled=false;sgI.count=0;scene.add(sgI);const SG=[];
+  const flare=(c,sc)=>{const m=new T.Sprite(new T.SpriteMaterial({map:DOT,color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));m.scale.setScalar(sc);scene.add(m);return m};
+  const flA=flare(0x5ab8ff,1.6),flI=flare(0x8fd0ff,1.2);flA.position.set(-8.35,0,0);flI.position.set(0,0,0);
   // ---- magnified cell: CD proteins, antibodies and fluorochromes ----
   const HC=new V3(-7.2,6.4,5.2),hero=new T.Group();hero.position.copy(HC);hero.scale.setScalar(.001);hero.visible=false;scene.add(hero);const RH=1.55;
   {const bump=noiseTex(256,77,1600);const m=new T.Mesh(new T.SphereGeometry(RH,72,48),rimify(new T.MeshPhysicalMaterial({color:0x7d8fd6,emissive:0x2a3170,emissiveIntensity:.35,roughness:.5,sheen:.6,sheenColor:new T.Color(0xc8d4ff),bumpMap:bump,bumpScale:.9,envMapIntensity:.8,transparent:true,opacity:.92}),0xaabbff,.5,2.6));hero.add(m);
@@ -2342,7 +2365,7 @@ function buildFeStart(api){
     neu:{n:'Neutrophils',c:'#f5a742',h:0xe2a56a,r:.3,fsc:.62,ssc:.7,cd45:.56,g:4,o:0},bla:{n:'Blasts',c:'#ff5a6e',h:0xd9647a,r:.26,fsc:.46,ssc:.16,cd45:.36,g:2,o:4}};
   const typeFor=(m,h)=>m==='blasts'?(h<.72?'bla':h<.85?'lym':h<.96?'neu':'mono'):m==='scatter'?(h<.5?'lym':'neu'):(h<.6?'neu':h<.9?'lym':'mono');
   let mode='normal',EV=[],nEv=0,ROWS=[];
-  const addEv=(k,dbl)=>{const t=TY[k],w=(mode==='high'?.17:.1)*(k==='neu'?1.25:1);const e={k,fx:clamp(t.fsc*(dbl?1.75:1)+gs()*w,.03,.97),fy:clamp(t.ssc*(dbl?1.25:1)+gs()*w*1.2,.03,.97),cx:clamp(t.cd45+gs()*w,.03,.97),age:0,dbl};EV.push(e);if(EV.length>460)EV.shift();nEv++;
+  const addEv=(k,dbl)=>{if(SG.length<NSG)SG.push({t:0});const t=TY[k],w=(mode==='high'?.17:.1)*(k==='neu'?1.25:1);const e={k,fx:clamp(t.fsc*(dbl?1.75:1)+gs()*w,.03,.97),fy:clamp(t.ssc*(dbl?1.25:1)+gs()*w*1.2,.03,.97),cx:clamp(t.cd45+gs()*w,.03,.97),age:0,dbl};EV.push(e);if(EV.length>460)EV.shift();nEv++;
     ROWS.push([nEv,Math.round(e.fx*262143),Math.round(e.fy*262143),Math.round(Math.pow(10,e.cx*4.6)),Math.round(Math.pow(10,(t.o?.82:.18+R()*.12)*4.6)),k]);if(ROWS.length>40)ROWS.shift()};
   const seed=()=>{EV=[];for(let i=0;i<120;i++)addEv(typeFor(mode,R()),mode==='high'&&R()<.15);EV.forEach(e=>e.age=9)};seed();
   const NSL=10,CAP=NSL*2,bumpN=noiseTex(128,31,900);
@@ -2376,6 +2399,12 @@ function buildFeStart(api){
     [['Forward scatter (FSC) →','fx'],['CD45 FITC →','cx']].forEach(([lab,key],p)=>{const X=p*512+80,Y=74,W=400,H=370;frame(X,Y,W,H,lab,'Side scatter (SSC) →');
       for(const e of EV){cx.fillStyle=TY[e.k].c;cx.globalAlpha=e.age<.6?1:.8;const s=e.age<.6?12:6;cx.fillRect(X+e[key]*W-s/2,Y+H-e.fy*H-s/2,s,s)}cx.globalAlpha=1;
       const seen={};EV.forEach(e=>seen[e.k]=1);for(const k in seen){const t=TY[k];tag(t.n,X+clamp((key==='fx'?t.fsc:t.cd45)*W+24,6,W-130),Y+H-t.ssc*H-20,t.c,'left',15)}})}
+  // on-screen pointer: [tour position, x, y] in screen pixels, timed to the narration
+  const FOC={5:[[.05,370,235],[.32,370,412],[.62,526,350],[.66,464,278],[.7,422,169],[.84,328,341]],6:[[.13,189,221],[.3,525,221],[.38,600,306],[.52,861,221],[.78,189,221]],
+    7:[[.12,300,250],[.3,828,262],[.45,750,440],[.74,750,440]],8:[[.18,223,337],[.36,210,300],[.52,836,148],[.72,215,456]],4:[[.56,512,140]]};let fx0=-1,fy0=0,fa=0;
+  function focusRing(u){const F=FOC[stp];let tg=null;if(F)F.forEach(f=>{if(u>=f[0]&&u-f[0]<.14)tg=f});fa=lerp(fa,tg?1:0,.3);if(fa<.03){fx0=-1;return}
+    if(tg){if(fx0<0){fx0=tg[1];fy0=tg[2]}fx0=lerp(fx0,tg[1],.3);fy0=lerp(fy0,tg[2],.3)}const ph=performance.now()/1000,r=30+5*Math.sin(ph*6);
+    cx.save();cx.globalAlpha=fa;cx.strokeStyle='#7ee8ff';cx.shadowColor='#7ee8ff';cx.shadowBlur=16;cx.lineWidth=3.5;cx.beginPath();cx.arc(fx0,fy0,r,0,7);cx.stroke();cx.lineWidth=2;cx.globalAlpha=fa*.5;cx.beginPath();cx.arc(fx0,fy0,r+12+6*Math.sin(ph*6+1),0,7);cx.stroke();cx.restore()}
   let stp=0;
   function draw(u){cx.setTransform(CS,0,0,CS,0,0);cx.fillStyle='#101a33';cx.fillRect(0,0,1024,512);
     if(stp===0)livePlots(u,'Acquiring: one dot per cell');
@@ -2439,7 +2468,7 @@ function buildFeStart(api){
       N.forEach((n,i)=>{const[x,y]=P[i],on=pr>i,pul=on&&pr<i+1.2?1+.08*Math.sin(u*80):1;cx.save();cx.translate(x,y);cx.scale(pul,pul);cx.fillStyle=on?'#16233a':'#0d1530';cx.strokeStyle=on?n[2]:'#38496a';cx.lineWidth=3;cx.beginPath();cx.arc(0,0,44,0,7);cx.fill();cx.stroke();
         cx.fillStyle=on?n[2]:'#5d6c8f';cx.font='800 30px system-ui,sans-serif';cx.textAlign='center';cx.fillText(i+1,0,11);cx.restore();cx.fillStyle=on?'#fff':'#5d6c8f';cx.font='700 19px system-ui,sans-serif';cx.textAlign='center';cx.fillText(n[0],x,y+(i%2?-62:72));cx.font='500 14px system-ui,sans-serif';cx.fillStyle=on?'#c9d6f5':'#5d6c8f';cx.fillText(n[1],x,y+(i%2?-42:92))});
       if(pr>4.4){cx.globalAlpha=c01(pr-4.4);[['Beginner','1 · 3 · 16','#46e08a'],['Intermediate','2 4 5 6 11 15 17','#ffb020'],['Advanced','7 8 9 10 12 13 14','#ff5a5a']].forEach((l,i)=>{const y=330+i*44;cx.fillStyle='#16233a';cx.fillRect(470,y,330,34);cx.fillStyle=l[2];cx.fillRect(470,y,6,34);cx.font='700 15px system-ui,sans-serif';cx.textAlign='left';cx.fillText(l[0],486,y+23);cx.fillStyle='#c9d6f5';cx.font='500 15px system-ui,sans-serif';cx.fillText('cases '+l[1],600,y+23)});cx.globalAlpha=1}}
-    tex.needsUpdate=true}
+    focusRing(u);tex.needsUpdate=true}
   // pulse display: live traces of the detector signals, with height, width and area marked on the latest pulse
   const PB=[];let pT=0,lastPk=-1;
   function drawPulse(u){const c=px;c.setTransform(CS,0,0,CS,0,0);c.fillStyle='#0b1226';c.fillRect(0,0,1024,512);c.fillStyle='#0b1328';c.fillRect(0,0,1024,44);c.fillStyle='#ff8aa6';c.font='700 15px system-ui,sans-serif';c.textAlign='left';c.fillText('DETECTOR',22,28);c.fillStyle='#eaf0fa';c.font='600 18px system-ui,sans-serif';c.fillText('Each flash of light becomes an electrical pulse',122,29);
@@ -2450,7 +2479,7 @@ function buildFeStart(api){
     let pk=-1,pv=0;for(let i=PB.length-1;i>=0;i--){const p=PB[i];if(pT-p.t>WIN*.92)break;if(p.g>pv&&pT-p.t>.25){pv=p.g;pk=i}else if(pk>=0&&p.g<pv*.15)break}
     let fell=false;for(let j=pk+1;j<PB.length;j++)if(PB[j].g<pv*.4){fell=true;break}if(pk>=0&&fell&&pv>.12)lastPk=PB[pk].t;else{pk=PB.findIndex(q=>q.t===lastPk);pv=pk>=0?PB[pk].g:0}
     if(pk>=0&&pv>.12){const p=PB[pk],half=pv/2;let a=pk,b=pk;while(a>0&&PB[a].g>half)a--;while(b<PB.length-1&&PB[b].g>half)b++;let a0=pk,b0=pk;while(a0>0&&PB[a0].g>pv*.05)a0--;while(b0<PB.length-1&&PB[b0].g>pv*.05)b0++;
-      const sa=c01((u-.18)/.06),sh=c01((u-.28)/.05),sw=c01((u-.34)/.05);
+      const sh=c01((u-.27)/.03),sa=c01((u-.305)/.03),sw=c01((u-.335)/.03);
       if(sa>0){c.globalAlpha=sa;c.beginPath();c.moveTo(tx(PB[a0].t),ty(0,1));for(let i=a0;i<=b0;i++)c.lineTo(tx(PB[i].t),ty(PB[i].g,1));c.lineTo(tx(PB[b0].t),ty(0,1));c.closePath();c.fillStyle='rgba(77,255,122,.28)';c.fill();c.font='800 26px system-ui,sans-serif';c.fillStyle='#b8ffcc';c.textAlign='center';c.fillText('A',tx(p.t),ty(pv*.35,1));c.globalAlpha=1}
       if(sh>0){c.globalAlpha=sh;const x=tx(p.t)+0;c.strokeStyle='#ffd36b';c.lineWidth=2.5;c.beginPath();c.moveTo(x,ty(0,1));c.lineTo(x,ty(pv,1));c.stroke();c.fillStyle='#ffd36b';c.font='800 24px system-ui,sans-serif';c.textAlign='left';c.fillText('H',x+10,ty(pv,1)+18);c.globalAlpha=1}
       if(sw>0){c.globalAlpha=sw;c.strokeStyle='#7ee8ff';c.lineWidth=2.5;const xa=tx(PB[a].t),xb=tx(PB[b].t),y=ty(half,1);c.beginPath();c.moveTo(xa,y);c.lineTo(xb,y);c.moveTo(xa,y-8);c.lineTo(xa,y+8);c.moveTo(xb,y-8);c.lineTo(xb,y+8);c.stroke();c.fillStyle='#7ee8ff';c.font='800 24px system-ui,sans-serif';c.textAlign='right';c.fillText('W',xa-8,y+8);c.globalAlpha=1}}
@@ -2458,55 +2487,60 @@ function buildFeStart(api){
     ptex.needsUpdate=true}
   // ---- labels shown per step ----
   const LBL=[
-    {s:[0],title:'Patient sample',r:7,p:()=>TB.clone().add(new V3(0,2.4,0)),text:'A tube of blood or marrow cells, already mixed with antibodies that carry fluorescent dyes.'},
-    {s:[0,9],title:'Flow cell',r:8,p:()=>new V3(0,2.4,0),text:'The cells stream through this glass channel in single file and cross the laser one by one.'},
-    {s:[0,9],title:'Laser',r:8,p:()=>new V3(-9.4,.8,0),text:'A 488 nm blue laser. Clinical instruments add red (633 nm) and violet (405 nm) lasers for more colours.'},
-    {s:[0,9],title:'Detectors',r:8,p:()=>new V3(XP+1.4,.8,Z2),text:'Photomultiplier tubes, one for side scatter and one for each colour.'},
-    {s:[0,9],title:'Screen: dot plots',r:9,p:()=>SCR.clone().add(new V3(0,2.35,0)),text:'Each dot is one cell. Clusters of dots are populations of similar cells.'},
-    {s:[1],title:'Sheath fluid',r:7,p:()=>new V3(1.7,6.5,.3),text:'Saline that flows faster than the sample and squeezes it into a thin core, without mixing (laminar flow).'},
-    {s:[1],title:'Sample needle',r:7,p:()=>new V3(.25,7.9,0),text:'Injects the stained cells into the centre of the sheath stream.'},
-    {s:[1],title:'Single file',r:5,p:()=>new V3(0,2.3,.2),text:'Hydrodynamic focusing: the core is about one cell wide, so each cell reaches the laser alone.'},
-    {s:[2],title:'Forward scatter: size',r:7,p:()=>new V3(8.4,1.3,0),text:'Light going straight on. Roughly proportional to cell size.'},
-    {s:[2],title:'Side scatter: granularity',r:7,p:()=>new V3(XP+1.2,.9,Z1),text:'Light bounced out sideways, collected at 90 degrees. Rises with granules and nuclear complexity.'},
-    {s:[2],title:'Laser meets cell',r:5,p:()=>new V3(0,0,.4),text:'The interrogation point. Light is scattered only while a cell is inside the beam.'},
-    {s:[3],title:'CD19',r:5,p:()=>hero.localToWorld(PT[0].d.clone().multiplyScalar(RH+.4)),text:'A B-cell protein. The green antibody (anti-CD19, labelled with FITC) sticks only to it.'},
-    {s:[3],title:'CD34',r:5,p:()=>hero.localToWorld(PT[7].d.clone().multiplyScalar(RH+.4)),text:'A stem cell and blast protein. The orange antibody (anti-CD34, labelled with PE) sticks only to it.'},
-    {s:[3],title:'Antibody + dye',r:5,p:()=>hero.localToWorld(PT[3].d.clone().multiplyScalar(RH+.95)),text:'Y-shaped antibody: the two arms grab one CD protein; the stem carries the fluorochrome.'},
-    {s:[3,7],title:'Dichroic mirrors',r:6,p:()=>new V3(0,.7,Z1),text:'Each mirror reflects one colour and lets the rest pass, so every colour reaches its own detector.'},
-    {s:[3,7],title:'Green detector (FITC)',r:6,p:()=>new V3(XP+1.4,.7,Z2),text:'Bandpass filter 530/30 nm, then a photomultiplier tube.'},
-    {s:[3,7],title:'Orange detector (PE)',r:6,p:()=>new V3(0,.7,Z3+.8),text:'Bandpass filter 585/42 nm, then a photomultiplier tube.'},
-    {s:[7],title:'Spill-over',r:5,p:()=>new V3(.2,.5,(Z2+Z3)/2),text:'Part of the green FITC light passes the orange filter. Compensation subtracts it.'},
-    {s:[4],title:'Electronics',r:6,p:()=>EB.clone().add(new V3(0,1,0)),text:'Turn every pulse into numbers: height, area and width for each detector.'}];
-  api.labels=LBL.map(L=>({title:L.title,r:L.r,kicker:'Start here',text:L.text,pos:()=>L.s.indexOf(stp)>=0?L.p():null}));
+    {s:[0],at:.68,title:'Patient sample',r:7,p:()=>TB.clone().add(new V3(0,2.4,0)),text:'A tube of blood or marrow cells, already mixed with antibodies that carry fluorescent dyes.'},
+    {s:[0,9],at:.17,title:'Flow cell',r:8,p:()=>new V3(0,2.4,0),text:'The cells stream through this glass channel in single file and cross the laser one by one.'},
+    {s:[0,9],at:.2,title:'Laser',r:8,p:()=>new V3(-9.4,.8,0),text:'A 488 nm blue laser. Clinical instruments add red (633 nm) and violet (405 nm) lasers for more colours.'},
+    {s:[0,9],at:.3,title:'Detectors',r:8,p:()=>new V3(XP+1.4,.8,Z2),text:'Photomultiplier tubes, one for side scatter and one for each colour.'},
+    {s:[0,9],at:.32,title:'Screen: dot plots',r:9,p:()=>SCR.clone().add(new V3(0,2.35,0)),text:'Each dot is one cell. Clusters of dots are populations of similar cells.'},
+    {s:[1],at:.1,title:'Sheath fluid',r:7,p:()=>new V3(1.7,6.5,.3),text:'Saline that flows faster than the sample and squeezes it into a thin core, without mixing (laminar flow).'},
+    {s:[1],at:.03,title:'Sample needle',r:7,p:()=>new V3(.25,7.9,0),text:'Injects the stained cells into the centre of the sheath stream.'},
+    {s:[1],at:.33,title:'Single file',r:5,p:()=>new V3(0,2.3,.2),text:'Hydrodynamic focusing: the core is about one cell wide, so each cell reaches the laser alone.'},
+    {s:[2],at:.22,title:'Forward scatter: size',r:7,p:()=>new V3(8.4,1.3,0),text:'Light going straight on. Roughly proportional to cell size.'},
+    {s:[2],at:.4,title:'Side scatter: granularity',r:7,p:()=>new V3(XP+1.2,.9,Z1),text:'Light bounced out sideways, collected at 90 degrees. Rises with granules and nuclear complexity.'},
+    {s:[2],at:.03,title:'Laser meets cell',r:5,p:()=>new V3(0,0,.4),text:'The interrogation point. Light is scattered only while a cell is inside the beam.'},
+    {s:[3],at:.24,title:'CD19',r:5,p:()=>hero.localToWorld(PT[0].d.clone().multiplyScalar(RH+.4)),text:'A B-cell protein. The green antibody (anti-CD19, labelled with FITC) sticks only to it.'},
+    {s:[3],at:.26,title:'CD34',r:5,p:()=>hero.localToWorld(PT[7].d.clone().multiplyScalar(RH+.4)),text:'A stem cell and blast protein. The orange antibody (anti-CD34, labelled with PE) sticks only to it.'},
+    {s:[3],at:.5,title:'Antibody + dye',r:5,p:()=>hero.localToWorld(PT[3].d.clone().multiplyScalar(RH+.95)),text:'Y-shaped antibody: the two arms grab one CD protein; the stem carries the fluorochrome.'},
+    {s:[3,7],at:.86,title:'Dichroic mirrors',r:6,p:()=>new V3(0,.7,Z1),text:'Each mirror reflects one colour and lets the rest pass, so every colour reaches its own detector.'},
+    {s:[3,7],at:.88,title:'Green detector (FITC)',r:6,p:()=>new V3(XP+1.4,.7,Z2),text:'Bandpass filter 530/30 nm, then a photomultiplier tube.'},
+    {s:[3,7],at:.9,title:'Orange detector (PE)',r:6,p:()=>new V3(0,.7,Z3+.8),text:'Bandpass filter 585/42 nm, then a photomultiplier tube.'},
+    {s:[7],at:.12,title:'Spill-over',r:5,p:()=>new V3(.2,.5,(Z2+Z3)/2),text:'Part of the green FITC light passes the orange filter. Compensation subtracts it.'},
+    {s:[4],at:0,title:'Electronics',r:6,p:()=>EB.clone().add(new V3(0,1,0)),text:'Turn every pulse into numbers: height, area and width for each detector.'}];
+  const labOn=L=>L.s.indexOf(stp)>=0&&(L.at===undefined||uNow>=(stp===7&&L.s.length>1?0:L.at));
+  api.labels=LBL.map(L=>({title:L.title,r:L.r,kicker:'Start here',text:L.text,pos:()=>labOn(L)?L.p():null}));
+  // pointer: a glowing ring that flies to whatever the voice is naming
+  const ringTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.strokeStyle='#fff';x.lineWidth=7;x.shadowColor='#7ee8ff';x.shadowBlur=14;x.beginPath();x.arc(64,64,44,0,7);x.stroke();x.lineWidth=3;x.beginPath();x.arc(64,64,30,0,7);x.stroke();const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t})();
+  const ptr=new T.Sprite(new T.SpriteMaterial({map:ringTex,color:0x9ff0ff,transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending,opacity:0}));ptr.renderOrder=10;scene.add(ptr);let ptrT=null;const ptrP=new V3();
+  let uNow=0;
   // ---- camera: one or more views per step; fit = width and height that must stay on screen ----
   const VIEWS=[
     [{at:0,tx:new V3(1.4,3.4,1.2),fit:[27,22],th:.78,ph:1.2,orb:.05},{at:.68,tx:TB.clone().add(new V3(.6,.4,0)),fit:[6.5,6],th:.35,ph:1.3}],
     [{at:0,tx:new V3(0,6.2,0),fit:[11,9],th:.5,ph:1.02},{at:.32,tx:new V3(0,1.6,0),fit:[5,6.4],th:.6,ph:1.32},{at:.66,tx:new V3(0,.8,0),fit:[5.4,6],th:.2,ph:1.38}],
     [{at:0,tx:new V3(.5,.2,2.4),fit:[21,11],th:.62,ph:.9},{at:.22,tx:new V3(4.6,0,0),fit:[11,5],th:.3,ph:1.05},{at:.4,tx:new V3(1.8,0,3),fit:[8,5],th:1.15,ph:1},{at:.7,tx:SCR.clone(),fit:[9.4,5.2],th:-.38,ph:1.5}],
-    [{at:0,tx:HC.clone(),fit:[7,7],th:.4,ph:1.3},{at:.55,tx:HC.clone(),fit:[7.4,7.4],th:1.05,ph:1.15},{at:.86,tx:new V3(1.2,0,6),fit:[10,7],th:.85,ph:.75}],
+    [{at:0,tx:new V3(0,.15,0),fit:[1.4,1.4],th:.5,ph:1.32},{at:.06,tx:HC.clone(),fit:[7,7],th:.4,ph:1.3},{at:.55,tx:HC.clone(),fit:[7.4,7.4],th:1.05,ph:1.15},{at:.86,tx:new V3(1.2,0,6),fit:[10,7],th:.85,ph:.75}],
     [{at:0,tx:new V3(4,-1.2,7),fit:[14,10],th:.9,ph:1.05},{at:.12,tx:PP.clone(),fit:[6,3.3],th:.62,ph:1.5},{at:.56,tx:SCR.clone(),fit:[9.4,5.2],th:-.38,ph:1.5}],
     [{at:0,tx:SCR.clone(),fit:[9.4,5.2],th:-.38,ph:1.5}],
     [{at:0,tx:SCR.clone(),fit:[9.4,5.2],th:-.38,ph:1.5}],
     [{at:0,tx:new V3(.6,0,6.8),fit:[8.5,6],th:.95,ph:.8},{at:.3,tx:SCR.clone(),fit:[9.4,5.2],th:-.38,ph:1.5}],
     [{at:0,tx:SCR.clone(),fit:[9.4,5.2],th:-.38,ph:1.5}],
-    [{at:0,tx:new V3(1.4,3.4,1.2),fit:[27,22],th:-.2,ph:1.15,orb:.06},{at:.25,tx:SCR.clone(),fit:[9.4,5.2],th:-.38,ph:1.5}]];
+    [{at:0,tx:new V3(1.4,3.4,1.2),fit:[27,22],th:-.2,ph:1.15},{at:.1,tx:SCR.clone(),fit:[9.4,5.2],th:-.38,ph:1.5},{at:.92,tx:new V3(1.4,3.4,1.2),fit:[27,22],th:.5,ph:1.15,orb:.06}]];
   // on narrow screens (phones held upright) the camera moves across the monitor so its text stays readable
   const PAN={2:[[.7,-1.8,4.6],[.8,-1.8,4.6],[.86,2,4.6]],4:[[.56,-1.6,5.2],[.72,-1.6,5.2],[.84,1.6,5.2]],5:[[0,-1,5.6],[.72,-1,5.6],[.78,1.7,4.8],[.92,-1,5.6]],
     6:[[0,-2.5,3.9],[.3,-2.5,3.9],[.37,.1,3.9],[.51,.1,3.9],[.57,2.7,3.9],[.76,2.7,3.9],[.82,0,8.4]],7:[[.3,-1.9,4.5],[.44,-1.9,4.5],[.5,1.9,4.5]],
-    8:[[0,-2.1,4.4],[.49,-2.1,4.4],[.56,1.9,4.4],[.71,1.9,4.4],[.75,-2.1,4.4],[.86,0,8.4]],9:[[.25,-2.6,4.8],[.45,0,4.8],[.62,2.4,4.8],[.8,0,8.4]]};
+    8:[[0,-2.1,4.4],[.49,-2.1,4.4],[.56,1.9,4.4],[.71,1.9,4.4],[.75,-2.1,4.4],[.86,0,8.4]],9:[[.1,-2.6,4.8],[.3,-1,4.8],[.5,1,4.8],[.68,2.4,4.8],[.8,0,8.4]]};
   const RV=new V3(Math.cos(-.38),0,-Math.sin(-.38));let touched=false;
   const panAt=(k,u)=>{const P=PAN[k];if(!P||u<P[0][0])return null;let i=0;while(i<P.length-1&&u>=P[i+1][0])i++;const a=P[i],b=P[Math.min(i+1,P.length-1)];if(a===b)return[a[1],a[2]];const f=ease(c01((u-a[0])/Math.max(.001,b[0]-a[0])));return[lerp(a[1],b[1],f),lerp(a[2],b[2],f)]};
   const tanH=Math.tan(cam.fov*Math.PI/360);
   const rFor=v=>Math.max(v.fit[1]/(2*tanH),v.fit[0]/(2*tanH*Math.max(.3,cam.aspect)))*1.04;
   let vi=-1,tl=0,DUR=32,lastNow=null,F=0,drawT=0,orbSpin=0;
   const goView=(i,d)=>{const v=VIEWS[stp][i];vi=i;orbSpin=v.orb||0;touched=false;const pn=v.tx.equals(SCR)&&cam.aspect<1.25?panAt(stp,Math.max(v.at,tl/DUR)):null;
-    api.orbit.flyTo(pn?{tx:SCR.clone().addScaledVector(RV,pn[0]),r:pn[1]/(2*tanH*cam.aspect)*1.06,th:v.th,ph:v.ph}:{tx:v.tx,r:rFor(v),th:v.th,ph:v.ph},d===undefined?1.8:d)};
+    const dist=api.orbit.st.tx.distanceTo(v.tx);api.orbit.flyTo(pn?{tx:SCR.clone().addScaledVector(RV,pn[0]),r:pn[1]/(2*tanH*cam.aspect)*1.06,th:v.th,ph:v.ph}:{tx:v.tx,r:rFor(v),th:v.th,ph:v.ph},d===undefined?(dist>8?2.4:1.8):d,d===0||dist<6?0:Math.min(9,dist*.32))};
   api.orbit.reset=()=>goView(Math.max(0,vi));
   const ctl={setStep(i){stp=clamp(i|0,0,9);tl=0;vi=-1;mode='normal';seed();PB.length=0},step:()=>stp,seek(u){tl=c01(u)*DUR}};
   api.S=ctl;let lastAspect=0;
-  return{ctl,focus:()=>api.orbit.st.r,fx:P=>{P.range=1.6;P.bloom=.32},tick(dt,now){
+  return{ctl,prep(){hero.visible=ring.visible=zl.visible=pan.visible=true;sweep.material.opacity=.01},focus:()=>api.orbit.st.r,fx:P=>{P.range=stp===3||stp===1?.9:stp===2?1.2:1.6;P.bloom=stp===3?.45:.34},tick(dt,now){
     const A=window.__fea;let u;
-    if(A&&A.au&&A.key==='t'+stp&&A.au.duration>0&&!isNaN(A.au.duration)){u=c01(A.au.currentTime/A.au.duration);tl=u*DUR}else{tl+=dt;if(tl>DUR+8)tl=0;u=c01(tl/DUR)}
+    if(A&&A.au&&A.key==='t'+stp&&A.au.duration>0&&!isNaN(A.au.duration)){u=c01(feSyncU(stp,A.lang,A.au.currentTime,A.au.duration));tl=u*DUR}else{tl+=dt;if(tl>DUR+8)tl=0;u=c01(tl/DUR)}
     let want=0;VIEWS[stp].forEach((v,i)=>{if(u>=v.at)want=i});if(want!==vi)goView(want,vi<0&&lastNow===null?0:undefined);
     if(Math.abs(cam.aspect-lastAspect)>.02){lastAspect=cam.aspect;if(vi>=0)goView(vi,.4)}
     if(orbSpin&&!api.orbit.busy)api.orbit.st.th+=dt*orbSpin;
@@ -2537,8 +2571,14 @@ function buildFeStart(api){
     leak.material.opacity=stp===7&&u>.08&&u<.72?.25+.5*gr+.15*Math.sin(now*6):0;
     beamG.material.opacity=.1+.25*any;pBlue.position.set(0,0,.3);pBlue.intensity=6*any;ebLed.material.color.setHex(gr>.2?0x7dffa0:0x2a6a40);
     PB.push({t:pT+=dn,g:gr,f:fsc});while(PB.length&&pT-PB[0].t>4.6)PB.shift();
+    flA.scale.setScalar(1.3+.5*Math.sin(now*7)*.2+any*.8);flI.scale.setScalar(.4+any*2.2);flI.material.opacity=.25+.75*any;
+    for(let i=SG.length-1;i>=0;i--){SG[i].t+=dn/.75;if(SG[i].t>=1)SG.splice(i,1)}sgI.count=SG.length;SG.forEach((g,i)=>{scCab.getPointAt(g.t,tmp);dum.position.copy(tmp);dum.scale.setScalar(1-.4*g.t);dum.updateMatrix();sgI.setMatrixAt(i,dum.matrix)});sgI.instanceMatrix.needsUpdate=true;
+    // pointer follows the item the voice has just named
+    uNow=u;{let tg=null,best=-1;LBL.forEach(L=>{if(L.at!==undefined&&L.s.indexOf(stp)>=0&&u>=L.at&&u-L.at<.1&&L.at>best){best=L.at;tg=L}});
+      if(tg!==ptrT){ptrT=tg;if(tg&&ptr.material.opacity<.05)ptrP.copy(tg.p())}const want=tg?1:0;ptr.material.opacity=lerp(ptr.material.opacity,want*.9,Math.min(1,dt*5));
+      if(tg){ptrP.lerp(tg.p(),Math.min(1,dt*4));ptr.position.copy(ptrP);const dd=cam.position.distanceTo(ptrP);ptr.scale.setScalar(dd*.085*(1+.12*Math.sin(now*6)))}ptr.visible=ptr.material.opacity>.02}
     // magnified cell (step 3)
-    const hv=stp===3?1:0,hs=lerp(hero.scale.x,hv?1:.001,Math.min(1,dt*4));hero.scale.setScalar(hs);hero.visible=hs>.02;ring.visible=zl.visible=hero.visible;ring.scale.setScalar(hs);
+    const hv=stp===3&&u>=.05?1:0,hs=lerp(hero.scale.x,hv?1:.001,Math.min(1,dt*4));hero.scale.setScalar(hs);hero.visible=hs>.02;ring.visible=zl.visible=hero.visible;ring.scale.setScalar(hs);
     if(hero.visible){hero.rotation.y+=dt*.12;ring.lookAt(cam.position);
       const zp=[new V3(0,0,0)];for(let k=0;k<4;k++){const an=k/4*6.283+.6;zp.push(tmp2.set(Math.cos(an),Math.sin(an),0).applyQuaternion(ring.quaternion).multiplyScalar(RH*1.75*hs).add(HC).clone())}
       const lp=[];for(let k=1;k<=4;k++)lp.push(zp[0],zp[k]);zl.geometry.setFromPoints(lp);zl.computeLineDistances();
@@ -2562,7 +2602,7 @@ function buildFeStart(api){
     if(lastNow!==null&&dust){const p=duG.attributes.position;for(let i=0;i<NDu;i++){let y=p.getY(i)+dt*.12;if(y>15)y=-5;p.setY(i,y)}p.needsUpdate=true}}}}
 
 const SCENES={
-  festart:{aria:'3D guided tour of a flow cytometer for beginners: sample, fluidics, laser, scatter, fluorescence, pulses, dot plots, gating and compensation',build:buildFeStart,labels:true,flowedu:true,cam:{target:new V3(1.2,3.2,1.5),r:30,th:.78,ph:1.16,phMin:.1,phMax:1.75,rMin:2.5,rMax:60}},
+  festart:{aria:'3D guided tour of a flow cytometer for beginners: sample, fluidics, laser, scatter, fluorescence, pulses, dot plots, gating and compensation',build:buildFeStart,labels:true,flowedu:true,precompile:true,cam:{target:new V3(1.2,3.2,1.5),r:30,th:.78,ph:1.16,phMin:.1,phMax:1.75,rMin:2.5,rMax:60}},
   thal:{aria:'3D model of thalassaemia: globin chain imbalance, precipitation of excess chains, ineffective erythropoiesis in the marrow and red cell clearance in the spleen and liver',build:buildThal,labels:true,cam:{target:new V3(0,1.6,0),r:17.5,th:.12,ph:1.36,phMin:.2,phMax:1.9,rMin:3,rMax:40}},
   cml:{aria:'3D model of chronic myeloid leukaemia: the Philadelphia chromosome, the BCR-ABL1 fusion kinase, its signalling and tyrosine kinase inhibitor action',build:buildCml,labels:true,cam:{target:new V3(0,.9,0),r:12.5,th:.05,ph:1.4,phMin:.1,phMax:2.2,rMin:3,rMax:50}},
   ttp:{aria:'3D model of thrombotic thrombocytopenic purpura: ADAMTS13 deficiency, ultra-large VWF, platelet-rich microthrombi and schistocytes',build:buildTTP,labels:true,cam:{target:new V3(9.5,-1,0),r:10,th:.35,ph:1.25,phMin:.2,phMax:1.9,rMin:2.5,rMax:40}},
