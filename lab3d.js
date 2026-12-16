@@ -144,7 +144,7 @@ function mount(host,name){
       A.L.ln.setAttribute('points',A.ax.toFixed(1)+','+A.ay.toFixed(1)+' '+ex.toFixed(1)+','+ey.toFixed(1)+' '+fx.toFixed(1)+','+ey.toFixed(1));A.L.dt.setAttribute('cx',A.ax.toFixed(1));A.L.dt.setAttribute('cy',A.ay.toFixed(1));
       const on=A.b.classList.contains('on');A.L.ln.classList.toggle('on',on);A.L.dt.classList.toggle('on',on)}}
   let raf=0,vis=true,last=performance.now(),dead=false;
-  function frame(now){raf=0;if(!host.isConnected){dispose();return}const fake=window.__l3t;let dt=Math.min(.05,(now-last)/1000);last=now;if(fake!==undefined){now=fake*1000;dt=window.__l3dt||1/24}S.tick(dt,now/1000);orbit.update(dt);if(post&&post.on){post.focus=S.focus?S.focus():orbit.st.r;if(S.fx)S.fx(post);post.render(scene,cam,now/1000)}else{ren.setRenderTarget(null);ren.render(scene,cam)}place();if(vis&&!document.hidden)raf=requestAnimationFrame(frame)}
+  function frame(now){raf=0;if(!host.isConnected){dispose();return}const fake=window.__l3t;if(slow&&fake===undefined&&now-last<30){if(vis&&!document.hidden)raf=requestAnimationFrame(frame);return}let dt=Math.min(.05,(now-last)/1000);last=now;if(fake!==undefined){now=fake*1000;dt=window.__l3dt||1/24}S.tick(dt,now/1000);orbit.update(dt);if(post&&post.on){post.focus=S.focus?S.focus():orbit.st.r;if(S.fx)S.fx(post);post.render(scene,cam,now/1000)}else{ren.setRenderTarget(null);ren.render(scene,cam)}place();if(vis&&!document.hidden)raf=requestAnimationFrame(frame)}
   function go(){if(!raf&&!dead){last=performance.now();raf=requestAnimationFrame(frame)}}
   const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)go()});io.observe(stage);
   const onVis=()=>{if(!document.hidden&&vis)go()};document.addEventListener('visibilitychange',onVis);
@@ -1743,7 +1743,7 @@ function buildThal(api){
   const M=(g,m,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(g,m);o.position.set(x||0,y||0,z||0);o.scale.set(sx,sy===undefined?sx:sy,sz===undefined?sx:sz);return o};
   const hideI=(I,i)=>I.setMatrixAt(i,HID);
   const frac=x=>x-Math.floor(x),hsh=(i,c)=>frac(Math.sin(i*127.1+c*311.7)*43758.5453);
-  const C_A=new T.Color(0xf0503c),C_B=new T.Color(0x3f8cff),C_HC=new T.Color(0xa8741e),tc=new T.Color();
+  const C_DEG=new T.Color(0x666060),C_SH0=new T.Color(0x9a88cc),C_SH1=new T.Color(0xe0607a),C_EB0=new T.Color(0x8c7ac8),C_EBM=new T.Color(0xb07a9a),C_EBN=new T.Color(0xd86a86),ISL=new V3(20,0,0),C_A=new T.Color(0xf0503c),C_B=new T.Color(0x3f8cff),C_HC=new T.Color(0xa8741e),tc=new T.Color();
   let mode='maj';
   const GENES={maj:[4,0],trait:[4,1],hbh:[1,2],norm:[4,2]},NUM={maj:[40,5],trait:[40,24],hbh:[12,40],norm:[40,40]};
   /* ===== zone A: the erythroblast ===== */
@@ -1853,9 +1853,15 @@ function buildThal(api){
     L('Sinus slit','Red cells must fold through 1–3 µm slits between the endothelial cells of the venous sinus. Rigid cells and cells with inclusions are held back.',()=>new V3(XC,SLY[3],0),5,[4]),
     L('Spleen','Splenomegaly comes from work hypertrophy, extramedullary haemopoiesis and pooling of red cells. Hypersplenism worsens the anaemia and raises the transfusion need.',()=>spleen.position.clone(),9,[4]),
     L('Liver and iron','Hepatomegaly from extramedullary haemopoiesis and iron. Erythroferrone from the expanded erythroid marrow suppresses hepcidin, so more iron is absorbed; each transfused unit adds about 200–250 mg of iron. Iron collects in the liver, heart and endocrine glands, so chelation is needed.',()=>liver.position.clone(),9,[4])];
-  const P=new V3(),Q=new V3(),eu=new T.Euler(),qq=new T.Quaternion();
+  const P=new V3(),Q=new V3(),eu=new T.Euler(),qq=new T.Quaternion(),ZAX=new V3(0,0,1);
+  // draw only the part of the story near the camera (three zones far apart along x)
+  const ZX=[0,XB,XC],ZONE=[[],[],[]],Z_OF={[cI.id]:0,[mI.id]:0,[rI.id]:0,[eI.id]:1,[tI.id]:2,[nI.id]:2,[dI.id]:2,[feI.id]:2};
+  EB.forEach(e=>e.fr.forEach(f=>{Z_OF[f.m.id]=1}));RET.forEach(m=>{Z_OF[m.id]=1});
+  scene.children.forEach(o=>{if(o.isLight)return;let z=Z_OF[o.id];if(z===undefined){const x=o.position.x;z=x<10?0:x<30?1:2}ZONE[z].push(o);o.traverse(c=>c.layers.set(z+1))});
+  const zoneVis=()=>{const tx=api.orbit.st.tx.x,r=api.orbit.st.r;for(let k=0;k<3;k++){if(Math.abs(tx-ZX[k])<6+r*.5)api.cam.layers.enable(k+1);else api.cam.layers.disable(k+1)}};
   return{focus:()=>api.orbit.st.r,fx:p=>{p.range=1.2;p.bloom=.04},tick(dt,now){UI.update(dt);const t=UI.t;
     const si=UI.stage();if(si!==lastSt){lastSt=si;if(UI.playing)api.orbit.flyTo(VIEWS[si],1.6)}
+    zoneVis();
     {const a=api.stage.clientWidth/Math.max(1,api.stage.clientHeight);if(Math.abs(a-fitA)>.01){fitA=a;api.cam.fov=a<1.25?2*Math.atan(Math.tan(20*Math.PI/180)*1.25/a)*180/Math.PI:40;api.cam.updateProjectionMatrix()}}
     const maj=mode==='maj';
     /* zone A */
@@ -1865,12 +1871,12 @@ function buildThal(api){
       let s=.5*Math.min(1,.25+u*1.5);tc.copy(c.a?C_A:C_B);eu.set(c.rx+now*.4,c.ry+now*.3,0);
       if(c.tet!==null){const T_=TETS[c.tet],v=ease(seg(t,T_.f,T_.f+.03));Q.copy(TET[c.slot]).applyAxisAngle(UP,now*.5+T_.ph);Q.add(T_.c);Q.x+=Math.sin(now*.6+T_.ph)*.12;Q.y+=Math.sin(now*.8+T_.ph)*.12;P.lerp(Q,v);s*=1-.2*v;eu.set(c.slot*1.6*v+c.rx*(1-v),now*.5*v+c.ry*(1-v),c.slot*.9)}
       else if(c.site!==null){const v=ease(seg(t,.37+c.j*.003,.47+c.j*.003));Q.copy(SITES[c.site]).add(c.off);P.lerp(Q,v);tc.lerp(C_HC,v);s*=1-.3*v}
-      else if(c.deg){const v=seg(t,.38+c.j*.004,.46+c.j*.004);s*=Math.max(.001,1-v);tc.lerp(new T.Color(0x666060),v)}
+      else if(c.deg){const v=seg(t,.38+c.j*.004,.46+c.j*.004);s*=Math.max(.001,1-v);tc.lerp(C_DEG,v)}
       dum.position.copy(P);dum.quaternion.setFromEuler(eu);dum.scale.setScalar(s);dum.updateMatrix();cI.setMatrixAt(i,dum.matrix);cI.setColorAt(i,tc)});
     cI.instanceMatrix.needsUpdate=true;cI.instanceColor.needsUpdate=true;
     barA.scale.y=Math.max(.01,made[0]*.085);barA.position.y=BY+barA.scale.y/2;barB.scale.y=Math.max(.01,made[1]*.085);barB.position.y=BY+barB.scale.y/2;
     // cell colour: more haemoglobin = pinker
-    {const hb=seg(t,.1,.5)*({norm:1,trait:.75,hbh:.55,maj:.3}[mode]);shM.color.setHex(0x9a88cc).lerp(new T.Color(0xe0607a),hb)}
+    {const hb=seg(t,.1,.5)*({norm:1,trait:.75,hbh:.55,maj:.3}[mode]);shM.color.copy(C_SH0).lerp(C_SH1,hb)}
     // mRNA
     for(let i=0;i<NM;i++){const isA=i<24,g=isA?(i%4):(i-24)%2,on=isA?(ga===4||g===3):(gb===2||(gb===1&&g===1));if(!on||t>.4){hideI(mI,i);continue}
       const gp=isA?GPOS.a[g]:GPOS.b[g],dst=polyPts[isA?'a':'b'][i%6],u=frac(now*.35+i*.173);P.copy(gp).lerp(NUC,ease(Math.min(1,u*2)));if(u>.5)P.copy(NUC).lerp(dst,ease((u-.5)*2));dum.position.copy(P);dum.scale.setScalar(Math.sin(Math.PI*u)+.2);dum.quaternion.identity();dum.updateMatrix();mI.setMatrixAt(i,dum.matrix)}
@@ -1880,13 +1886,13 @@ function buildThal(api){
     /* zone B */
     const die=FATE[mode];let order=0;
     EB.forEach((e,i)=>{const dies=die.includes(i);const k=dies?order++:0;e.g.position.copy(e.p);e.g.position.x+=Math.sin(now*.8+e.ph)*.05;e.g.position.y+=Math.sin(now+e.ph)*.05;
-      const mat_=seg(t,.56,.66);e.sm.color.setHex(0x8c7ac8).lerp(new T.Color(maj?0xb07a9a:0xd86a86),mat_);
+      const mat_=seg(t,.56,.66);e.sm.color.copy(C_EB0).lerp(maj?C_EBM:C_EBN,mat_);
       if(dies){const ds=.57+k*.018,inc=seg(t,ds,ds+.03),bleb=ease(seg(t,ds+.03,ds+.06)),eat=ease(seg(t,ds+.06,ds+.11));
         e.inc.forEach(c=>{c.visible=inc>0;c.scale.setScalar(.15*inc+.001)});e.g.visible=bleb<1;e.g.scale.setScalar(Math.max(.001,1-.55*bleb));e.n.scale.setScalar(.46*(1-.3*bleb));
-        e.fr.forEach(f=>{f.m.visible=bleb>0&&eat<1;P.copy(e.p).addScaledVector(f.d,1+bleb*.5);P.lerp(new V3(XB,0,0),eat);f.m.position.copy(P);f.m.scale.setScalar(.27*(1-eat)+.001)});RET[i].visible=false}
+        e.fr.forEach(f=>{f.m.visible=bleb>0&&eat<1;P.copy(e.p).addScaledVector(f.d,1+bleb*.5);P.lerp(ISL,eat);f.m.position.copy(P);f.m.scale.setScalar(.27*(1-eat)+.001)});RET[i].visible=false}
       else{e.inc.forEach(c=>c.visible=false);e.fr.forEach(f=>f.m.visible=false);const ext=ease(seg(t,.62,.66)),out=ease(seg(t,.66,.74));
-        e.g.visible=true;e.g.scale.setScalar(1);e.s.visible=ext<1;e.n.position.set(0,0,0).lerp(new V3(XB,0,0).sub(e.p).multiplyScalar(.75),ext);e.n.scale.setScalar(.46*(1-ext*.6));e.n.visible=out<.9;
-        const R_=RET[i];R_.visible=ext>0;P.copy(e.p).add(new V3(0,0,.2));Q.set(e.p.x+(i-4)*.4,SY,-.6);P.lerp(Q,out);if(t>.74)P.x+=(now*1.2+i*1.7)%10-3;R_.position.copy(P);R_.rotation.set(1.2,now*.5+i,.3);R_.scale.setScalar(RS0*(maj?.78:.95)*Math.max(.001,ext))}});
+        e.g.visible=true;e.g.scale.setScalar(1);e.s.visible=ext<1;e.n.position.copy(ISL).sub(e.p).multiplyScalar(.75*ext);e.n.scale.setScalar(.46*(1-ext*.6));e.n.visible=out<.9;
+        const R_=RET[i];R_.visible=ext>0;P.copy(e.p);P.z+=.2;Q.set(e.p.x+(i-4)*.4,SY,-.6);P.lerp(Q,out);if(t>.74)P.x+=(now*1.2+i*1.7)%10-3;R_.position.copy(P);R_.rotation.set(1.2,now*.5+i,.3);R_.scale.setScalar(RS0*(maj?.78:.95)*Math.max(.001,ext))}});
     XEB.forEach((g,i)=>{const lim={maj:10,hbh:4,trait:0,norm:0}[mode];g.scale.setScalar(i<lim?Math.max(.001,ease(seg(t,.6+i*.008,.68+i*.008))):.001);g.rotation.y=now*.3+i});
     {const n={maj:24,trait:6,hbh:10,norm:4}[mode];for(let i=0;i<NE;i++){if(i>=n||t<.54){hideI(eI,i);continue}const u=frac(now*.25+i/n);P.set(XB-11+u*9,-4.5+Math.sin(i*2.1)*1.6+u*3,(hsh(i,1)-.5)*2);dum.position.copy(P);dum.scale.setScalar(Math.sin(Math.PI*u)+.2);dum.quaternion.identity();dum.updateMatrix();eI.setMatrixAt(i,dum.matrix)}eI.instanceMatrix.needsUpdate=true}
     /* zone C */
@@ -1906,7 +1912,7 @@ function buildThal(api){
           if(pit>0)Q.lerp(mac,pit);dum.position.copy(Q);dum.scale.setScalar((mode==='maj'?.16:.075)*(1-eat)*(1-pit*.7)+.001);dum.quaternion.identity();dum.updateMatrix();dI.setMatrixAt(id,dum.matrix)}});
       I.instanceMatrix.needsUpdate=true;O.instanceMatrix.needsUpdate=true;if(I.instanceColor)I.instanceColor.needsUpdate=true;dI.instanceMatrix.needsUpdate=true}
     {const g=ease(seg(t,.78,.95)),f={maj:.55,hbh:.4,trait:.04,norm:0}[mode];spleen.scale.setScalar(1+g*f);liver.scale.setScalar(1+g*f*.6);
-      const fe=maj?ease(seg(t,.86,.99)):0;FE.forEach((p,i)=>{if(fe*NFe<=i){hideI(feI,i);return}P.copy(p).multiply(liver.scale).applyAxisAngle(new V3(0,0,1),liver.rotation.z).add(liver.position);dum.position.copy(P);dum.scale.setScalar(.12);dum.quaternion.identity();dum.updateMatrix();feI.setMatrixAt(i,dum.matrix)});feI.instanceMatrix.needsUpdate=true}
+      const fe=maj?ease(seg(t,.86,.99)):0;FE.forEach((p,i)=>{if(fe*NFe<=i){hideI(feI,i);return}P.copy(p).multiply(liver.scale).applyAxisAngle(ZAX,liver.rotation.z).add(liver.position);dum.position.copy(P);dum.scale.setScalar(.12);dum.quaternion.identity();dum.updateMatrix();feI.setMatrixAt(i,dum.matrix)});feI.instanceMatrix.needsUpdate=true}
   }}}
 
 /* ================= SICKLE CELL ================= */
