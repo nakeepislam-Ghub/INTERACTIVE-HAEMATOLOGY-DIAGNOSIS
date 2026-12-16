@@ -1703,6 +1703,212 @@ function buildHaemo(api){
     // blood in the sinusoid
     BL.forEach((b,i)=>{const x=((b.x+now*.9+15)%30)-15;dum.position.set(x,VY+b.y+Math.sin(now+b.ph)*.15,VZ+b.z);dum.rotation.set(now*.6+b.ph,b.ph,now*.4);dum.scale.setScalar(RBCS*.9);dum.updateMatrix();bl.setMatrixAt(i,dum.matrix)});bl.instanceMatrix.needsUpdate=true}}}
 
+/* ================= THALASSAEMIA: GLOBIN CHAIN IMBALANCE ================= */
+const TH_CAPS=/*TH_CAPS*/{
+maj:[
+"In the erythroblast, four α-globin genes on chromosome 16 and two β-globin genes on chromosome 11 normally make equal numbers of α and β chains, which pair at once into haemoglobin A, α₂β₂. In β thalassaemia major both β genes are mutated, so β chains are absent (β⁰) or very few (β⁺), while α chains are still made at the normal rate.",
+"Watch the two bars. α chains keep coming, but there are almost no β partners, so little haemoglobin A is made. Each cell holds less haemoglobin, which is why the red cells are small and pale: microcytic and hypochromic. The unpaired α chains pile up in the cytoplasm.",
+"Free α chains cannot form a stable tetramer. They oxidise to hemichromes and precipitate as inclusion bodies on the inner face of the membrane. Their haem and free iron generate reactive oxygen species, which damage membrane proteins such as protein 4.1 and band 3 and make the cell rigid.",
+"This is an erythroblastic island in the marrow. Most erythroblasts loaded with α-chain inclusions die by apoptosis before they mature, and the central macrophage eats them. This is ineffective erythropoiesis, the core of β thalassaemia. Anaemia raises erythropoietin, so the erythroid marrow expands and deforms the bones, yet few cells reach the blood. Cells that still make γ chains have less excess α and survive better, so HbF rises.",
+"The few red cells that escape carry rigid inclusions. Macrophages in the spleen and liver pit out the inclusions or destroy the whole cell, so haemolysis adds to the anaemia. The spleen and liver enlarge from this work and from extramedullary haemopoiesis. Ineffective erythropoiesis also suppresses hepcidin, so iron absorption rises; with transfusions this leads to iron overload."],
+trait:[
+"In β thalassaemia trait one β gene is mutated and the other is normal. β chain output is about half of normal, while all four α genes work.",
+"α chains are made somewhat faster than β chains, so there is a mild excess of α chains. Less haemoglobin A is made, and the cells are small: low MCV and MCH, with a normal or slightly low haemoglobin. HbA₂, α₂δ₂, is typically raised above 3.5%, the key diagnostic test.",
+"The small excess of free α chains is mostly broken down by proteolytic enzymes in the erythroblast, so only a few small inclusions form.",
+"Ineffective erythropoiesis is mild: almost all erythroblasts mature and leave the marrow. The marrow is not greatly expanded and there are no bone changes.",
+"The red cells survive nearly normally. There is no significant splenomegaly and no iron overload, so iron should not be given unless iron deficiency is proved. The film shows microcytes, target cells and basophilic stippling."],
+hbh:[
+"In HbH disease three of the four α-globin genes are deleted or inactive. α chains are scarce, while both β genes work normally.",
+"Now β chains are in excess. Without α partners, four β chains join to form HbH, β₄ (the blue clusters). In the fetus the excess γ chains form Hb Bart's, γ₄. Both bind oxygen very tightly and release little of it to the tissues.",
+"Unlike free α chains, β₄ tetramers are soluble, so little precipitates in the erythroblast. HbH is unstable, though: it oxidises and precipitates as the red cell ages in the circulation.",
+"Because the erythroblasts are spared, ineffective erythropoiesis is much milder than in β thalassaemia. Most erythroblasts mature and reach the blood, and marrow expansion is modest.",
+"As the cells age, HbH precipitates into many small inclusions; stained with brilliant cresyl blue they give a golf-ball appearance. The spleen removes these cells, so the anaemia is mainly haemolytic and the spleen enlarges. Oxidant drugs and infection make haemolysis worse."],
+norm:[
+"A normal erythroblast. Four α-globin genes on chromosome 16 and two β-globin genes on chromosome 11 make α and β chains in equal numbers.",
+"The ratio of α to β chain synthesis is close to one. Each α chain meets a β partner at once, giving αβ dimers and then haemoglobin A, α₂β₂. No chains are left over.",
+"With no free chains there is no precipitation. The cell fills with soluble haemoglobin, and the membrane stays flexible.",
+"In the erythroblastic island, erythroblasts mature around a central macrophage, which takes up the extruded nuclei. Nearly all of them reach the blood as reticulocytes: erythropoiesis is effective.",
+"Normal red cells are flexible and fold through the slits of the splenic sinuses. They live about 120 days, and the spleen stays small."]};
+function chainGeo(seed){const r=rng(seed),gs=[],H=[];
+  for(let i=0;i<5;i++){const c=fib(5,i,seed).multiplyScalar(.3),d=new V3(r()-.5,r()-.5,r()-.5).normalize(),L=.5+r()*.35;H.push([c.clone().addScaledVector(d,-L/2),c.clone().addScaledVector(d,L/2),L])}
+  H.forEach(([a,b,L],i)=>{const g=new T.TubeGeometry(helixCurve(a,b,r()*6,L*2.6,.08,0),Math.round(L*40),.065,6);const sh=.82+r()*.3;g.userData.col=[sh,sh,sh];gs.push(g);
+    if(i<4){const n=H[i+1][0],l=new T.TubeGeometry(new T.CatmullRomCurve3([b,new V3().lerpVectors(b,n,.5).multiplyScalar(1.3),n]),12,.03,5);l.userData.col=[.7,.7,.7];gs.push(l)}});
+  return mergeGeos(gs)}
+function buildThal(api){
+  const{scene,ren}=api;const BG=0x110a14;ren.setClearColor(BG);scene.fog=new T.Fog(BG,30,95);scene.environment=envMap(ren);
+  scene.add(new T.HemisphereLight(0xf2f0ff,0x2a1018,.7));const k1=new T.DirectionalLight(0xfff0e6,2.4);k1.position.set(5,10,12);scene.add(k1);const k2=new T.DirectionalLight(0x90b0ff,1.3);k2.position.set(-8,3,-7);scene.add(k2);
+  const R=rng(7311),dum=new T.Object3D(),HID=new T.Matrix4().makeScale(0,0,0);
+  const SPH=new T.SphereGeometry(1,40,28),SPHL=new T.SphereGeometry(1,14,10),CYL=new T.CylinderGeometry(1,1,1,16);
+  const mat=(c,o)=>rimify(new T.MeshPhysicalMaterial(Object.assign({color:c,roughness:.42,sheen:.6,sheenColor:new T.Color(0xffd0d8),clearcoat:.2},o||{})),0xffb0c0,.18,3);
+  const M=(g,m,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(g,m);o.position.set(x||0,y||0,z||0);o.scale.set(sx,sy===undefined?sx:sy,sz===undefined?sx:sz);return o};
+  const hideI=(I,i)=>I.setMatrixAt(i,HID);
+  const frac=x=>x-Math.floor(x),hsh=(i,c)=>frac(Math.sin(i*127.1+c*311.7)*43758.5453);
+  const C_A=new T.Color(0xf0503c),C_B=new T.Color(0x3f8cff),C_HC=new T.Color(0xa8741e),tc=new T.Color();
+  let mode='maj';
+  const GENES={maj:[4,0],trait:[4,1],hbh:[1,2],norm:[4,2]},NUM={maj:[40,5],trait:[40,24],hbh:[12,40],norm:[40,40]};
+  /* ===== zone A: the erythroblast ===== */
+  const CR=3;const cb=noiseTex(128,9,500);cb.repeat.set(3,2);
+  const shM=mat(0x9a88cc,{transparent:true,opacity:.24,roughness:.3,bumpMap:cb,bumpScale:.8});const shell=M(SPH,shM,0,0,0,CR);shell.renderOrder=2;scene.add(shell);
+  const NUC=new V3(-1.35,.25,-.6);const nb=noiseTex(128,4,900);nb.repeat.set(2,2);
+  scene.add(M(SPH,new T.MeshStandardMaterial({color:0x5a3a9a,roughness:.6,bumpMap:nb,bumpScale:2.5,emissive:0x2a1050,emissiveIntensity:.35}),NUC.x,NUC.y,NUC.z,1.2,1.12,1.15));
+  // polysomes: an mRNA thread with ribosomes
+  const POLY={a:new V3(.7,1.05,1.05),b:new V3(.7,-1.05,1.05)};
+  const riboM=new T.MeshStandardMaterial({color:0xe8dcc0,roughness:.5,emissive:0x302010,emissiveIntensity:.3});
+  const polyPts={};
+  ['a','b'].forEach(k=>{const c=POLY[k],pts=[];for(let i=0;i<=24;i++){const u=i/24;pts.push(new V3(c.x-1+u*2,c.y+Math.sin(u*7)*.18,c.z+Math.cos(u*5)*.2))}const cu=new T.CatmullRomCurve3(pts);
+    scene.add(new T.Mesh(new T.TubeGeometry(cu,60,.025,5),new T.MeshStandardMaterial({color:k==='a'?0xffb0a0:0xa8c8ff,emissive:k==='a'?0x802010:0x103080,emissiveIntensity:.6})));
+    polyPts[k]=[];for(let i=0;i<6;i++){const p=cu.getPoint(.08+i*.168);polyPts[k].push(p);const g=new T.Group();g.add(M(SPHL,riboM,0,.07,0,.15,.12,.15),M(SPHL,riboM,0,-.09,0,.11,.09,.11));g.position.copy(p);scene.add(g)}});
+  // the gene panel (schematic loci) above the cell
+  const GY=[5.15,4.45],chrM=new T.MeshStandardMaterial({color:0x8a7ea8,roughness:.55});
+  const GPOS={a:[],b:[]};const bandM=[],crosses=[];
+  const rod=(x0,x1,y)=>{const m=new T.Mesh(new T.CapsuleGeometry(.17,x1-x0,6,16),chrM);m.rotation.z=Math.PI/2;m.position.set((x0+x1)/2,y,0);scene.add(m)};
+  GY.forEach(y=>{rod(-4.6,-1.4,y);rod(1.4,4.6,y);[-3.4,-2.6].forEach(x=>GPOS.a.push(new V3(x,y,0)));GPOS.b.push(new V3(2.9,y,0))});
+  const mkBand=(p,c)=>{const m=new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.2,roughness:.35});const b=new T.Mesh(CYL,m);b.rotation.z=Math.PI/2;b.position.copy(p);b.scale.set(.215,.36,.215);scene.add(b);bandM.push({m,c:new T.Color(c)});
+    const xm=new T.MeshBasicMaterial({color:0xff3030}),x=new T.Group();[1,-1].forEach(s=>{const q=new T.Mesh(new T.BoxGeometry(.62,.07,.07),xm);q.rotation.z=s*.78;x.add(q)});x.position.copy(p).add(new V3(0,0,.3));x.visible=false;scene.add(x);crosses.push(x)};
+  GPOS.a.forEach(p=>mkBand(p,0xff5a46));GPOS.b.forEach(p=>mkBand(p,0x4aa0ff));
+  const setGenes=()=>{const[ga,gb]=GENES[mode];const onA=[[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]];const aOn=ga===4?[0,1,2,3]:[3];const bOn=gb===2?[0,1]:gb===1?[1]:[];
+    for(let i=0;i<6;i++){const on=i<4?aOn.includes(i):bOn.includes(i-4),B=bandM[i];B.m.color.copy(on?B.c:new T.Color(0x2c2a34));B.m.emissive.copy(on?B.c:new T.Color(0));crosses[i].visible=!on}};
+  // mRNA dots flowing from active genes to their polysome
+  const NM=36,mI=new T.InstancedMesh(new T.SphereGeometry(.06,8,6),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthWrite:false,blending:T.AdditiveBlending}),NM);mI.frustumCulled=false;mI.renderOrder=1;scene.add(mI);
+  for(let i=0;i<NM;i++)mI.setColorAt(i,i<24?new T.Color(0xff8a70):new T.Color(0x80b8ff));mI.instanceColor.needsUpdate=true;
+  // ratio bars
+  const BX=-5.6,BY=-2.7;scene.add(M(new T.BoxGeometry(1.7,.12,.8),new T.MeshStandardMaterial({color:0x4a4058,roughness:.6}),BX,BY-.06,0,1));
+  const barA=M(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({color:0xf0503c,emissive:0x701808,emissiveIntensity:.5,roughness:.4}),BX-.4,BY,0,.5,.01,.5),barB=M(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({color:0x3f8cff,emissive:0x0a2a70,emissiveIntensity:.5,roughness:.4}),BX+.4,BY,0,.5,.01,.5);scene.add(barA,barB);
+  // chains
+  const cyto=()=>{for(;;){const p=new V3((R()*2-1)*2.3,(R()*2-1)*2.3,(R()*2-1)*2.3);if(p.length()<2.35&&p.distanceTo(NUC)>1.55)return p.add(new V3(.25,0,0))}};
+  const NC=80,cI=new T.InstancedMesh(chainGeo(3),new T.MeshStandardMaterial({vertexColors:true,roughness:.38,envMapIntensity:.9}),NC);cI.frustumCulled=false;scene.add(cI);
+  for(let i=0;i<NC;i++)cI.setColorAt(i,C_A);
+  const CH=[];for(let i=0;i<NC;i++){const a=i<40;CH.push({a,src:polyPts[a?'a':'b'][i%6],home:cyto(),ph:R()*6,rx:R()*6,ry:R()*6})}
+  const TC=[];for(let i=0;i<24;i++)TC.push(cyto().multiplyScalar(.95));
+  const TET=[[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]].map(v=>new V3(...v).normalize().multiplyScalar(.27));
+  const SITES=[];for(let i=0;i<6;i++){const a=-.9+i*.55,d=new V3(Math.cos(a)*.75,Math.sin(a*1.7)*.55,.62).normalize();SITES.push(d.multiplyScalar(2.45).add(new V3(.3,0,0)))}
+  // inclusion blobs at the membrane
+  const incM=new T.MeshStandardMaterial({color:0x6e4312,roughness:.75,emissive:0x1e0e00,emissiveIntensity:.4,bumpMap:nb,bumpScale:3});
+  const INC=SITES.map((s,k)=>{const g=new T.Group();for(let j=0;j<6;j++){const q=fib(6,j,k).multiplyScalar(.2);g.add(M(SPHL,incM,q.x,q.y,q.z,.2+R()*.12))}g.position.copy(s);g.scale.setScalar(.001);scene.add(g);return g});
+  const NR=36,rI=new T.InstancedMesh(new T.SphereGeometry(.05,8,6),new T.MeshBasicMaterial({color:0xfff2a0,transparent:true,opacity:.95,depthWrite:false,blending:T.AdditiveBlending}),NR);rI.frustumCulled=false;rI.renderOrder=1;scene.add(rI);const RS=[];for(let i=0;i<NR;i++)RS.push({s:i%6,d:new V3(R()-.5,R()-.5,R()-.5).normalize(),ph:R()});
+  let TETS=[];
+  function plan(){const[na,nb]=NUM[mode];TETS=[];CH.forEach(c=>{c.on=false;c.tet=null;c.site=null;c.deg=false});
+    const A=CH.slice(0,na),B=CH.slice(40,40+nb);A.forEach((c,i)=>{c.on=true;c.tb=.02+.31*(i+.5)/na+(R()-.5)*.004});B.forEach((c,i)=>{c.on=true;c.tb=.02+.31*(i+.5)/nb+(R()-.5)*.004});
+    const n=Math.min(na>>1,nb>>1);let k=0;
+    for(;k<n;k++){const mem=[A[2*k],A[2*k+1],B[2*k],B[2*k+1]];TETS.push({c:TC[k%24],ph:R()*6,f:Math.max(...mem.map(m=>m.tb))+.025});mem.forEach((m,j)=>{m.tet=TETS.length-1;m.slot=j})}
+    const xb=B.slice(2*n);for(let j=0;j+3<xb.length;j+=4){const mem=xb.slice(j,j+4);TETS.push({c:TC[(k++)%24],ph:R()*6,f:Math.max(...mem.map(m=>m.tb))+.025});mem.forEach((m,q)=>{m.tet=TETS.length-1;m.slot=q})}
+    A.slice(2*n).forEach((c,j)=>{c.j=j;if(mode==='maj'||(mode==='trait'&&j<4)){c.site=j%(mode==='maj'?6:1);c.off=new V3(R()-.5,R()-.5,R()-.5).multiplyScalar(.5)}else c.deg=true})}
+  /* ===== zone B: erythroblastic island in the marrow ===== */
+  const XB=20,EBR=3.4;const macM=mat(0xe2c6a8,{roughness:.6,sheen:.3,bumpMap:cb,bumpScale:2});
+  const lumpy=(seed,amp)=>{const g=new T.SphereGeometry(1,48,32),p=g.attributes.position,v=new V3(),r=rng(seed),L=[];for(let i=0;i<7;i++)L.push([fib(7,i,seed).clone(),.15+r()*.25]);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);let e=0;for(const[d,a]of L)e+=a*Math.exp(-(1-v.dot(d))*7);v.multiplyScalar(1+e*amp);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g};
+  scene.add(M(lumpy(5,1),macM,XB,0,-.3,1.55));
+  const EBP=[];for(let i=0;i<8;i++){const a=i/8*6.283+.2;EBP.push(new V3(XB+Math.cos(a)*EBR,Math.sin(a)*EBR*.92,0))}
+  EBP.forEach(p=>{const m=new T.Mesh(CYL,macM);stretch(m,new V3(XB,0,-.3),p.clone().lerp(new V3(XB,0,0),.25));m.scale.x=m.scale.z=.17;scene.add(m)});
+  const EB=EBP.map((p,i)=>{const sm=mat(0x8c7ac8,{roughness:.4}),g=new T.Group(),s=M(SPH,sm,0,0,0,.8),n=M(SPHL,new T.MeshStandardMaterial({color:0x3a1a6a,roughness:.55,bumpMap:nb,bumpScale:2}),0,0,0,.46);g.add(s,n);g.position.copy(p);scene.add(g);
+    const fr=[];for(let j=0;j<5;j++){const f=M(SPHL,sm,0,0,0,.25);f.visible=false;scene.add(f);fr.push({m:f,d:fib(5,j,i).multiplyScalar(.75)})}
+    const inc=[];for(let j=0;j<4;j++){const q=fib(4,j,i*3).multiplyScalar(.7);const c=M(SPHL,incM,q.x,q.y,q.z+.15,.15);c.visible=false;g.add(c);inc.push(c)}
+    return{p,g,s,n,sm,fr,inc,ph:R()*6}});
+  const XEB=[];for(let i=0;i<10;i++){const a=i/10*6.283,g=new T.Group(),sm=mat(0x8070c0,{roughness:.4});g.add(M(SPHL,sm,0,0,0,.58),M(SPHL,new T.MeshStandardMaterial({color:0x3a1a6a}),0,0,0,.36));g.position.set(XB+Math.cos(a)*5.6,Math.sin(a)*5,-.8+R()*.6);g.scale.setScalar(.001);scene.add(g);XEB.push(g)}
+  const FATE={maj:[0,1,2,4,5,7],trait:[3],hbh:[6],norm:[]};
+  // sinusoid above the island
+  const SY=6.6;{const v=M(new T.CylinderGeometry(1.1,1.1,26,40,1,true),mat(0xff7a86,{transparent:true,opacity:.16,depthWrite:false,side:T.DoubleSide}),XB,SY,-.6,1);v.rotation.z=Math.PI/2;v.renderOrder=1;scene.add(v)}
+  const rg=rbcGeo(36,22,'disc'),tg=rbcGeo(36,22,'target');rg.computeBoundingBox();const RS0=1.25/(rg.boundingBox.max.x-rg.boundingBox.min.x);
+  const reticM=mat(0xd8607a,{roughness:.45});const RET=EB.map(()=>{const m=new T.Mesh(rg,reticM);m.visible=false;scene.add(m);return m});
+  const NE=24,eI=new T.InstancedMesh(new T.SphereGeometry(.09,8,6),new T.MeshBasicMaterial({color:0xffa040}),NE);eI.frustumCulled=false;scene.add(eI);
+  /* ===== zone C: splenic red pulp, with spleen and liver behind ===== */
+  const XC=40;const stM=mat(0xc98a98,{roughness:.5});
+  for(let k=0;k<7;k++){const y=-2.7+k*.9,m=new T.Mesh(new T.CapsuleGeometry(.31,4.2,6,14),stM);m.rotation.x=Math.PI/2;m.position.set(XC,y,0);scene.add(m)}
+  const SLY=[];for(let k=0;k<6;k++)SLY.push(-2.25+k*.9);
+  const MAC=[new V3(XC-2.3,1.9,-.5),new V3(XC-2.7,-1.7,.4),new V3(XC-4.6,.2,-1.4)];
+  MAC.forEach((p,i)=>scene.add(M(lumpy(11+i,1.1),macM,p.x,p.y,p.z,1.05)));
+  const NRB=18,tI=new T.InstancedMesh(tg,mat(0xffffff,{roughness:.45}),NRB),nI=new T.InstancedMesh(rg,mat(0xffffff,{roughness:.45}),NRB);tI.frustumCulled=nI.frustumCulled=false;scene.add(tI,nI);
+  for(let i=0;i<NRB;i++){tI.setColorAt(i,C_A);nI.setColorAt(i,C_A)}
+  const tgB=new T.Box3().setFromBufferAttribute(tg.attributes.position),TS0=1.1/(tgB.max.x-tgB.min.x);
+  const NDOT=NRB*6,dI=new T.InstancedMesh(SPHL,new T.MeshStandardMaterial({color:0x4a2a6a,roughness:.6,emissive:0x100818}),NDOT);dI.frustumCulled=false;scene.add(dI);
+  const RC=[];for(let i=0;i<NRB;i++)RC.push({sl:i%6,dy:(R()-.5)*.5,dz:(R()-.5)*1.8,ph:R()*6,rot:R()*6});
+  // organs in the background
+  const spG=new T.SphereGeometry(1,64,40);{const p=spG.attributes.position,v=new V3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);p.setXYZ(i,v.x*2.7,v.y*1.2*(1-.35*v.x*v.x)+.7*(1-v.x*v.x),v.z*.8)}spG.computeVertexNormals()}
+  const lvG=new T.SphereGeometry(1,64,40);{const p=lvG.attributes.position,v=new V3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const u=(v.x+1)/2;p.setXYZ(i,v.x*3.4,v.y*1.5*(1-.55*u)+.4*u,v.z*1.7*(1-.4*u))}lvG.computeVertexNormals()}
+  const orgM=c=>mat(c,{roughness:.55,transparent:true,opacity:.55,bumpMap:cb,bumpScale:1.5});
+  const spleen=new T.Mesh(spG,orgM(0x7a2a4a));spleen.position.set(XC+5.5,-1.2,-9);spleen.rotation.z=-.5;scene.add(spleen);
+  const liver=new T.Mesh(lvG,orgM(0x8a3a2a));liver.position.set(XC-8.5,3.6,-10);liver.rotation.z=.15;scene.add(liver);
+  const NFe=40,feI=new T.InstancedMesh(SPHL,new T.MeshStandardMaterial({color:0xc06010,emissive:0x803000,emissiveIntensity:.8}),NFe);feI.frustumCulled=false;scene.add(feI);const FE=[];for(let i=0;i<NFe;i++)FE.push(new V3((R()*2-1)*2.4,(R()*2-1)*.8,.9+R()*.5));
+  /* ===== story ===== */
+  const ST=[['Globin genes',0,.18],['Chain imbalance',.18,.36],['Precipitation',.36,.54],['Ineffective erythropoiesis',.54,.76],['Spleen and liver',.76,1]];
+  const MODES={maj:{name:'β thalassaemia major',title:'β thalassaemia major',info:'Two mutated β genes (β⁰ or severe β⁺). Severe anaemia from 6 to 12 months of age as HbF falls, transfusion dependence, hepatosplenomegaly, bone changes and iron overload. HbF is raised and HbA is absent or low.',caps:TH_CAPS.maj},
+    trait:{name:'β thalassaemia trait',title:'β thalassaemia trait (minor)',info:'One mutated β gene. Mild microcytic anaemia or none, a normal or raised red cell count, and HbA₂ above 3.5%. Symptomless. Important for genetic counselling.',caps:TH_CAPS.trait},
+    hbh:{name:'HbH disease (α)',title:'HbH disease',info:'Three of four α genes lost (--/-α). Moderate microcytic haemolytic anaemia with splenomegaly. HbH (β₄) 5–30% on electrophoresis or HPLC, and golf-ball inclusions with brilliant cresyl blue.',caps:TH_CAPS.hbh},
+    norm:{name:'Normal',title:'Normal',info:'Balanced α and β chain synthesis (α:β close to 1). Every chain finds a partner and the cell fills with haemoglobin A.',caps:TH_CAPS.norm}};
+  const VIEWS=[{tx:new V3(0,1.6,0),r:17.5,ph:1.36,th:.12},{tx:new V3(-1.4,1.2,0),r:17.5,ph:1.34,th:.3},{tx:new V3(.4,0,.4),r:9.5,ph:1.2,th:-.12},{tx:new V3(XB,.9,0),r:16.5,ph:1.32,th:.1},{tx:new V3(XC-1.5,.6,-3),r:19,ph:1.3,th:.3}];
+  const UI=storyUI(api,{dur:46,stages:ST,modes:MODES,modeLabel:'Compare',onMode:m=>{mode=m;setGenes();plan()}});setGenes();plan();let lastSt=-1,fitA=0;
+  const L=(title,text,fn,r,st)=>({title,text,r:r||4.5,pos:()=>st.includes(UI.stage())?fn():null,kicker:'Thalassaemia'});
+  api.labels=[
+    L('α-globin genes','Two genes on each chromosome 16 (HBA2 and HBA1), four in all. Deletions are the usual cause of α thalassaemia: one gene lost is a silent carrier, two lost is α thalassaemia trait, three lost is HbH disease, and four lost is Hb Bart\'s hydrops fetalis. A schematic of the gene loci, drawn outside the nucleus for clarity.',()=>new V3(-3,5.6,0),6,[0,1]),
+    L('β-globin gene','One HBB gene on each chromosome 11. Over 300 mutations, mostly point mutations, reduce (β⁺) or abolish (β⁰) its output; about 20 cause most cases. Two affected genes give β thalassaemia major or intermedia; one gives the trait.',()=>new V3(2.9,5.6,0),6,[0,1]),
+    L('Polysome','Ribosomes reading globin mRNA. Each new chain takes up a haem and folds. α-haemoglobin-stabilising protein (AHSP) holds a free α chain briefly until a β partner arrives.',()=>POLY.a.clone(),5,[0,1]),
+    L('α : β chain ratio','The number of α (red) and β (blue) chains made so far. In globin chain synthesis studies the α:β ratio is about 1 in normal people, about 2 in β thalassaemia trait and much higher in β thalassaemia major.',()=>new V3(BX,BY+2.2,0),6,[1]),
+    L('Haemoglobin tetramer','HbA is α₂β₂, built from two stable αβ dimers. In HbH disease the spare β chains form β₄ tetramers (all blue).',()=>{const T_=TETS[0];return T_&&UI.t>T_.f?T_.c.clone():null},4,[1,2]),
+    L('Inclusion body','Precipitated α chains and hemichromes bound to the inner face of the membrane. They are seen in marrow erythroblasts with methyl violet staining, and in blood red cells after splenectomy.',()=>mode==='maj'||mode==='trait'?SITES[0].clone():null,3.5,[2]),
+    L('Reactive oxygen species','Haem, hemin and free iron from the degraded α chains drive oxygen radical formation (Fenton reaction). Membrane proteins and lipids are oxidised; the cell loses potassium and water, gains calcium and becomes rigid.',()=>mode==='maj'?SITES[2].clone():null,3.5,[2]),
+    L('Central macrophage','The nurse cell of the erythroblastic island. It supplies iron, takes up the extruded nuclei and, in β thalassaemia, engulfs the erythroblasts that die.',()=>new V3(XB,0,0),6,[3]),
+    L('Dying erythroblast','Apoptosis of erythroblasts carrying α-chain inclusions, from the polychromatic stage onwards. In β thalassaemia major a large share of erythroid output is destroyed inside the marrow.',()=>mode==='maj'?EBP[1].clone():null,5,[3]),
+    L('Erythropoietin','Anaemia and tissue hypoxia raise EPO from the kidney. The erythroid marrow expands several-fold, widening the marrow cavities (hair-on-end skull, frontal bossing, overgrown maxilla), and haemopoiesis restarts in the liver and spleen.',()=>new V3(XB-6,-3,0),6,[3]),
+    L('Reticulocyte','The cells that survive lose their nucleus and cross the sinusoid wall. In β thalassaemia major the reticulocyte count is low for the degree of anaemia, a sign of ineffective erythropoiesis.',()=>new V3(XB+2,SY,-.6),6,[3]),
+    L('Splenic macrophage','Macrophages in the red pulp cords remove rigid red cells with inclusions: either the inclusion is pitted out or the whole cell is eaten (extravascular haemolysis). Kupffer cells in the liver do the same.',()=>MAC[0].clone(),5,[4]),
+    L('Sinus slit','Red cells must fold through 1–3 µm slits between the endothelial cells of the venous sinus. Rigid cells and cells with inclusions are held back.',()=>new V3(XC,SLY[3],0),5,[4]),
+    L('Spleen','Splenomegaly comes from work hypertrophy, extramedullary haemopoiesis and pooling of red cells. Hypersplenism worsens the anaemia and raises the transfusion need.',()=>spleen.position.clone(),9,[4]),
+    L('Liver and iron','Hepatomegaly from extramedullary haemopoiesis and iron. Erythroferrone from the expanded erythroid marrow suppresses hepcidin, so more iron is absorbed; each transfused unit adds about 200–250 mg of iron. Iron collects in the liver, heart and endocrine glands, so chelation is needed.',()=>liver.position.clone(),9,[4])];
+  const P=new V3(),Q=new V3(),eu=new T.Euler(),qq=new T.Quaternion();
+  return{focus:()=>api.orbit.st.r,fx:p=>{p.range=1.2;p.bloom=.04},tick(dt,now){UI.update(dt);const t=UI.t;
+    const si=UI.stage();if(si!==lastSt){lastSt=si;if(UI.playing)api.orbit.flyTo(VIEWS[si],1.6)}
+    {const a=api.stage.clientWidth/Math.max(1,api.stage.clientHeight);if(Math.abs(a-fitA)>.01){fitA=a;api.cam.fov=a<1.25?2*Math.atan(Math.tan(20*Math.PI/180)*1.25/a)*180/Math.PI:40;api.cam.updateProjectionMatrix()}}
+    const maj=mode==='maj';
+    /* zone A */
+    const[ga,gb]=GENES[mode];let made=[0,0];
+    CH.forEach((c,i)=>{if(!c.on||t<c.tb){hideI(cI,i);return}made[c.a?0:1]++;
+      const u=ease(seg(t,c.tb,c.tb+.035));P.lerpVectors(c.src,c.home,u);P.x+=Math.sin(now*.9+c.ph)*.08;P.y+=Math.sin(now*1.1+c.ph*2)*.08;P.z+=Math.sin(now*.7+c.ph*3)*.08;
+      let s=.5*Math.min(1,.25+u*1.5);tc.copy(c.a?C_A:C_B);eu.set(c.rx+now*.4,c.ry+now*.3,0);
+      if(c.tet!==null){const T_=TETS[c.tet],v=ease(seg(t,T_.f,T_.f+.03));Q.copy(TET[c.slot]).applyAxisAngle(UP,now*.5+T_.ph);Q.add(T_.c);Q.x+=Math.sin(now*.6+T_.ph)*.12;Q.y+=Math.sin(now*.8+T_.ph)*.12;P.lerp(Q,v);s*=1-.2*v;eu.set(c.slot*1.6*v+c.rx*(1-v),now*.5*v+c.ry*(1-v),c.slot*.9)}
+      else if(c.site!==null){const v=ease(seg(t,.37+c.j*.003,.47+c.j*.003));Q.copy(SITES[c.site]).add(c.off);P.lerp(Q,v);tc.lerp(C_HC,v);s*=1-.3*v}
+      else if(c.deg){const v=seg(t,.38+c.j*.004,.46+c.j*.004);s*=Math.max(.001,1-v);tc.lerp(new T.Color(0x666060),v)}
+      dum.position.copy(P);dum.quaternion.setFromEuler(eu);dum.scale.setScalar(s);dum.updateMatrix();cI.setMatrixAt(i,dum.matrix);cI.setColorAt(i,tc)});
+    cI.instanceMatrix.needsUpdate=true;cI.instanceColor.needsUpdate=true;
+    barA.scale.y=Math.max(.01,made[0]*.085);barA.position.y=BY+barA.scale.y/2;barB.scale.y=Math.max(.01,made[1]*.085);barB.position.y=BY+barB.scale.y/2;
+    // cell colour: more haemoglobin = pinker
+    {const hb=seg(t,.1,.5)*({norm:1,trait:.75,hbh:.55,maj:.3}[mode]);shM.color.setHex(0x9a88cc).lerp(new T.Color(0xe0607a),hb)}
+    // mRNA
+    for(let i=0;i<NM;i++){const isA=i<24,g=isA?(i%4):(i-24)%2,on=isA?(ga===4||g===3):(gb===2||(gb===1&&g===1));if(!on||t>.4){hideI(mI,i);continue}
+      const gp=isA?GPOS.a[g]:GPOS.b[g],dst=polyPts[isA?'a':'b'][i%6],u=frac(now*.35+i*.173);P.copy(gp).lerp(NUC,ease(Math.min(1,u*2)));if(u>.5)P.copy(NUC).lerp(dst,ease((u-.5)*2));dum.position.copy(P);dum.scale.setScalar(Math.sin(Math.PI*u)+.2);dum.quaternion.identity();dum.updateMatrix();mI.setMatrixAt(i,dum.matrix)}
+    mI.instanceMatrix.needsUpdate=true;
+    const ig=ease(seg(t,.42,.52));INC.forEach((g,k)=>{const sz=maj?1:(mode==='trait'&&k===0?.45:0);g.scale.setScalar(Math.max(.001,ig*sz));g.rotation.y=now*.1+k});
+    RS.forEach((r,i)=>{if(!maj||ig<.05||t>.6){hideI(rI,i);return}const u=frac(now*.8+r.ph);dum.position.copy(SITES[r.s]).addScaledVector(r.d,.25+u*.9);dum.scale.setScalar(ig*Math.sin(Math.PI*u)*1.4+.001);dum.quaternion.identity();dum.updateMatrix();rI.setMatrixAt(i,dum.matrix)});rI.instanceMatrix.needsUpdate=true;
+    /* zone B */
+    const die=FATE[mode];let order=0;
+    EB.forEach((e,i)=>{const dies=die.includes(i);const k=dies?order++:0;e.g.position.copy(e.p);e.g.position.x+=Math.sin(now*.8+e.ph)*.05;e.g.position.y+=Math.sin(now+e.ph)*.05;
+      const mat_=seg(t,.56,.66);e.sm.color.setHex(0x8c7ac8).lerp(new T.Color(maj?0xb07a9a:0xd86a86),mat_);
+      if(dies){const ds=.57+k*.018,inc=seg(t,ds,ds+.03),bleb=ease(seg(t,ds+.03,ds+.06)),eat=ease(seg(t,ds+.06,ds+.11));
+        e.inc.forEach(c=>{c.visible=inc>0;c.scale.setScalar(.15*inc+.001)});e.g.visible=bleb<1;e.g.scale.setScalar(Math.max(.001,1-.55*bleb));e.n.scale.setScalar(.46*(1-.3*bleb));
+        e.fr.forEach(f=>{f.m.visible=bleb>0&&eat<1;P.copy(e.p).addScaledVector(f.d,1+bleb*.5);P.lerp(new V3(XB,0,0),eat);f.m.position.copy(P);f.m.scale.setScalar(.27*(1-eat)+.001)});RET[i].visible=false}
+      else{e.inc.forEach(c=>c.visible=false);e.fr.forEach(f=>f.m.visible=false);const ext=ease(seg(t,.62,.66)),out=ease(seg(t,.66,.74));
+        e.g.visible=true;e.g.scale.setScalar(1);e.s.visible=ext<1;e.n.position.set(0,0,0).lerp(new V3(XB,0,0).sub(e.p).multiplyScalar(.75),ext);e.n.scale.setScalar(.46*(1-ext*.6));e.n.visible=out<.9;
+        const R_=RET[i];R_.visible=ext>0;P.copy(e.p).add(new V3(0,0,.2));Q.set(e.p.x+(i-4)*.4,SY,-.6);P.lerp(Q,out);if(t>.74)P.x+=(now*1.2+i*1.7)%10-3;R_.position.copy(P);R_.rotation.set(1.2,now*.5+i,.3);R_.scale.setScalar(RS0*(maj?.78:.95)*Math.max(.001,ext))}});
+    XEB.forEach((g,i)=>{const lim={maj:10,hbh:4,trait:0,norm:0}[mode];g.scale.setScalar(i<lim?Math.max(.001,ease(seg(t,.6+i*.008,.68+i*.008))):.001);g.rotation.y=now*.3+i});
+    {const n={maj:24,trait:6,hbh:10,norm:4}[mode];for(let i=0;i<NE;i++){if(i>=n||t<.54){hideI(eI,i);continue}const u=frac(now*.25+i/n);P.set(XB-11+u*9,-4.5+Math.sin(i*2.1)*1.6+u*3,(hsh(i,1)-.5)*2);dum.position.copy(P);dum.scale.setScalar(Math.sin(Math.PI*u)+.2);dum.quaternion.identity();dum.updateMatrix();eI.setMatrixAt(i,dum.matrix)}eI.instanceMatrix.needsUpdate=true}
+    /* zone C */
+    {const thal=mode!=='norm',I=thal?tI:nI,O=thal?nI:tI,cyc=now*.11;let di=0;
+      RC.forEach((c,i)=>{const q=cyc+i/NRB,u=frac(q),h=hsh(i,Math.floor(q)),sy=SLY[c.sl];
+        const fate=mode==='maj'?(h<.45?2:h<.7?1:0):mode==='hbh'?(h<.3?2:h<.6?1:0):mode==='trait'?(h<.06?2:0):0;
+        const x=XC-10+u*16,mac=MAC[c.sl<3?0:1];let sc=thal?TS0*(mode==='trait'?.8:.85):RS0*1.05,sq=1-.65*Math.exp(-(((x-XC)/.6)**2));
+        P.set(x,lerp(sy+c.dy,sy,seg(x,XC-3,XC-.4)),lerp(c.dz,0,seg(x,XC-3,XC-.4))*(x<XC?1:1)+0);if(x>XC)P.z=lerp(0,c.dz,seg(x,XC,XC+3));P.y+=Math.sin(now+c.ph)*.06;
+        let eat=0;if(fate===2){eat=ease(seg(x,XC-3.2,XC-1.2));P.lerp(mac,eat);sc*=Math.max(.001,1-eat)}
+        dum.position.copy(P);dum.quaternion.setFromEuler(eu.set(0,0,Math.PI/2));qq.setFromAxisAngle(UP,c.rot+(fate===2?now:0));dum.quaternion.premultiply(qq);
+        dum.scale.set(sc,sc*(fate===2?1:sq),sc*(fate===2?1:sq));dum.updateMatrix();I.setMatrixAt(i,dum.matrix);hideI(O,i);
+        tc.setHex(thal?(mode==='trait'?0xd8505e:0xe0788a):0xc02a38);I.setColorAt(i,tc);
+        // inclusions riding on the cell
+        const nd=mode==='maj'?2:mode==='hbh'?6:0,pit=fate===1?ease(seg(x,XC-1.8,XC-.6)):0;
+        for(let j=0;j<6;j++){const id=i*6+j;if(j>=nd||eat>.95||(fate===0&&mode==='maj'&&j>0)){hideI(dI,id);continue}
+          const a=j*1.05+c.ph,rr=mode==='maj'?.18:.3;Q.set(Math.cos(a)*rr*(sc/TS0),.17,Math.sin(a)*rr*(sc/TS0));Q.applyQuaternion(dum.quaternion);Q.add(P);
+          if(pit>0)Q.lerp(mac,pit);dum.position.copy(Q);dum.scale.setScalar((mode==='maj'?.16:.075)*(1-eat)*(1-pit*.7)+.001);dum.quaternion.identity();dum.updateMatrix();dI.setMatrixAt(id,dum.matrix)}});
+      I.instanceMatrix.needsUpdate=true;O.instanceMatrix.needsUpdate=true;if(I.instanceColor)I.instanceColor.needsUpdate=true;dI.instanceMatrix.needsUpdate=true}
+    {const g=ease(seg(t,.78,.95)),f={maj:.55,hbh:.4,trait:.04,norm:0}[mode];spleen.scale.setScalar(1+g*f);liver.scale.setScalar(1+g*f*.6);
+      const fe=maj?ease(seg(t,.86,.99)):0;FE.forEach((p,i)=>{if(fe*NFe<=i){hideI(feI,i);return}P.copy(p).multiply(liver.scale).applyAxisAngle(new V3(0,0,1),liver.rotation.z).add(liver.position);dum.position.copy(P);dum.scale.setScalar(.12);dum.quaternion.identity();dum.updateMatrix();feI.setMatrixAt(i,dum.matrix)});feI.instanceMatrix.needsUpdate=true}
+  }}}
+
 /* ================= SICKLE CELL ================= */
 const HS_CAPS=/*HS_CAPS*/[
 "Inside a red cell the haemoglobin tetramers float freely, packed at about 340 grams per litre. In sickle cell anaemia a single point mutation changes the sixth amino acid of beta globin from glutamic acid to valine. While the cell is oxygenated, this HbS behaves almost like HbA and the cell is a normal biconcave disc.",
@@ -1795,6 +2001,7 @@ function buildSickle(api){
     const isch=hu?0:ease(seg(t,.86,1));tis.material.emissiveIntensity=.3;tis.material.color.setRGB(.42-.14*isch,.48-.2*isch,.63-.3*isch);tis.material.opacity=.18+.12*isch}}}
 
 const SCENES={
+  thal:{aria:'3D model of thalassaemia: globin chain imbalance, precipitation of excess chains, ineffective erythropoiesis in the marrow and red cell clearance in the spleen and liver',build:buildThal,labels:true,cam:{target:new V3(0,1.6,0),r:17.5,th:.12,ph:1.36,phMin:.2,phMax:1.9,rMin:3,rMax:40}},
   sickle:{aria:'3D model of sickle cell anaemia: HbS polymerisation, red cell sickling and blockage of a small vessel',build:buildSickle,labels:true,cam:{target:new V3(0,0,0),r:6.5,th:.35,ph:1.1,phMin:.2,phMax:1.9,rMin:2.5,rMax:34}},
   haemo:{aria:'3D model of haematopoiesis: a stem cell in the bone marrow niche giving rise to red cells, platelets, white cells and lymphocytes',build:buildHaemo,labels:true,cam:{target:new V3(0,5,0),r:20,th:.12,ph:1.42,phMin:.3,phMax:1.8,rMin:4,rMax:44}},
   flowcyt:{aria:'3D model of a flow cytometer',build:buildFlow,labels:true,cam:{target:new V3(1.5,1.2,2.5),r:23,th:.7,ph:1.12,phMin:.1,phMax:1.6,rMin:3,rMax:45}},
