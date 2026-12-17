@@ -22,45 +22,89 @@ const DYES=[
 const SPILL=[[1,.22,.012,0],[.018,1,.14,.004],[0,.01,1,.06],[0,0,.04,1]];
 /* the three values the learner sets by hand */
 const CPAIRS=[{f:0,t:1,label:'FITC → PE'},{f:1,t:2,label:'PE → PerCP-Cy5.5'},{f:2,t:3,label:'PerCP-Cy5.5 → APC'}];
-const MK=['CD45','CD19','CD10','CD34','CD20','CD5','CD3','CD13'];
+const MK=['CD45','CD34','CD117','HLA-DR','CD13','CD33','CD19','CD10','CD20','CD5','CD3','cCD3','CD7','CD11c','CD25','CD103','CD38','CD138','CD56'],NM=MK.length;
 const MKINFO={CD45:'All white cells (leucocyte common antigen). Dim on blasts.',CD19:'B-cell lineage, from early precursors to mature B cells.',
   CD10:'Common ALL antigen; also on germinal-centre B cells and mature neutrophils.',CD34:'Stem cells and many blasts. Usually a dim antigen.',
   CD20:'Mature B cells (bright). Dim on CLL, absent on most B-lymphoblasts.',CD5:'T cells; aberrant on CLL and mantle cell lymphoma B cells.',
-  CD3:'T-cell lineage.',CD13:'Myeloid: granulocytes and monocytes.'};
+  CD3:'Surface CD3: mature T cells. Usually negative on T-lymphoblasts.',CD13:'Myeloid: blasts, promyelocytes, granulocytes and monocytes.',
+  CD117:'KIT receptor: myeloblasts, promyelocytes and mast cells. Not on mature neutrophils.',CD33:'Myeloid: blasts, monocytes (bright) and granulocytes. Very bright in APL.',
+  'HLA-DR':'Class II antigen: myeloblasts, monocytes and B cells. Typically absent in APL.',cCD3:'Cytoplasmic CD3: the defining T-lineage marker. The cells must be fixed and permeabilised.',
+  CD7:'T and NK cells. Bright on T-lymphoblasts; sometimes aberrant on AML blasts.',CD11c:'Monocytes, granulocytes and NK cells. Bright on hairy cells.',
+  CD25:'IL-2 receptor alpha: activated T cells and hairy cells.',CD103:'Integrin alpha E: hairy cells (bright). Rare on other B-cell neoplasms.',
+  CD38:'Very bright on plasma cells; dimmer on precursors and activated cells.',CD138:'Syndecan-1: the most specific plasma-cell marker.',
+  CD56:'NK cells. Aberrant on neoplastic plasma cells and some AML.'};
 const mi=m=>MK.indexOf(m);
 
 /* ---------- populations ---------- */
 /* fsc/ssc are relative (0-1); ag are antigen copies in arbitrary units. kind: leu, debris, rbc */
 const POPS={
-  lymT:{name:'T lymphocytes',kind:'leu',col:'#4f9bff',fsc:.27,ssc:.065,ag:{CD45:9000,CD3:6000,CD5:5200}},
-  lymB:{name:'B lymphocytes',kind:'leu',col:'#33c3ff',fsc:.27,ssc:.065,ag:{CD45:8000,CD19:2600,CD20:7000}},
-  nk:{name:'NK cells',kind:'leu',col:'#7a8cff',fsc:.29,ssc:.08,ag:{CD45:8500}},
-  mono:{name:'Monocytes',kind:'leu',col:'#2fd09a',fsc:.44,ssc:.2,ag:{CD45:6000,CD13:3200}},
-  gran:{name:'Neutrophils',kind:'leu',col:'#ffb020',fsc:.49,ssc:.52,ag:{CD45:3000,CD13:4200,CD10:2600}},
-  eos:{name:'Eosinophils',kind:'leu',col:'#ff8a3d',fsc:.5,ssc:.66,ag:{CD45:5000,CD13:1500}},
-  blast:{name:'B-lymphoblasts',kind:'leu',col:'#ff3b5c',fsc:.31,ssc:.075,ag:{CD45:550,CD19:2100,CD10:3600,CD34:950,CD20:60}},
-  hgon:{name:'Haematogones',kind:'leu',col:'#ff8aa6',fsc:.27,ssc:.06,ag:{CD45:2600,CD19:2200,CD10:2400,CD34:300,CD20:1200}},
+  lymT:{name:'T lymphocytes',kind:'leu',col:'#4f9bff',fsc:.27,ssc:.065,ag:{CD45:9000,CD3:6000,cCD3:6000,CD5:5200,CD7:4200,CD38:300}},
+  lymB:{name:'B lymphocytes',kind:'leu',col:'#33c3ff',fsc:.27,ssc:.065,ag:{CD45:8000,CD19:2600,CD20:7000,'HLA-DR':5000,CD38:300}},
+  nk:{name:'NK cells',kind:'leu',col:'#7a8cff',fsc:.29,ssc:.08,ag:{CD45:8500,CD7:3500,CD56:3000,CD11c:900,CD38:1500}},
+  mono:{name:'Monocytes',kind:'leu',col:'#2fd09a',fsc:.44,ssc:.2,ag:{CD45:6000,CD13:3200,CD33:6000,'HLA-DR':4500,CD11c:5000,CD38:900}},
+  gran:{name:'Neutrophils',kind:'leu',col:'#ffb020',fsc:.49,ssc:.52,ag:{CD45:3000,CD13:4200,CD10:2600,CD33:1200,CD11c:2200}},
+  eos:{name:'Eosinophils',kind:'leu',col:'#ff8a3d',fsc:.5,ssc:.66,ag:{CD45:5000,CD13:1500,CD33:900,CD11c:1500}},
+  blast:{name:'B-lymphoblasts',kind:'leu',col:'#ff3b5c',fsc:.31,ssc:.075,ag:{CD45:550,CD19:2100,CD10:3600,CD34:950,CD20:60,'HLA-DR':5000,CD38:1600}},
+  hgon:{name:'Haematogones',kind:'leu',col:'#ff8aa6',fsc:.27,ssc:.06,ag:{CD45:2600,CD19:2200,CD10:2400,CD34:300,CD20:1200,'HLA-DR':4000,CD38:2500}},
   nrbc:{name:'Nucleated red cells',kind:'leu',col:'#9b5f6a',fsc:.25,ssc:.05,ag:{}},
-  cll:{name:'CLL cells',kind:'leu',col:'#ff3b5c',fsc:.25,ssc:.055,ag:{CD45:7500,CD19:1900,CD5:950,CD20:650}},
+  cll:{name:'CLL cells',kind:'leu',col:'#ff3b5c',fsc:.25,ssc:.055,ag:{CD45:7500,CD19:1900,CD5:950,CD20:650,'HLA-DR':4000}},
+  myb:{name:'Myeloblasts',kind:'leu',col:'#ff3b5c',fsc:.33,ssc:.1,ag:{CD45:700,CD34:2200,CD117:1600,'HLA-DR':3800,CD13:1800,CD33:2400,CD38:1200}},
+  apl:{name:'Abnormal promyelocytes',kind:'leu',col:'#ff3b5c',fsc:.45,ssc:.42,ag:{CD45:1100,CD33:9000,CD13:1600,CD117:900,CD38:1000}},
+  tbl:{name:'T-lymphoblasts',kind:'leu',col:'#ff3b5c',fsc:.3,ssc:.07,ag:{CD45:1400,cCD3:3500,CD7:8000,CD5:2500,CD34:900,CD10:500,CD38:1500}},
+  hcl:{name:'Hairy cells',kind:'leu',col:'#ff3b5c',fsc:.38,ssc:.14,ag:{CD45:11000,CD19:3000,CD20:12000,CD11c:9000,CD25:2500,CD103:2200,'HLA-DR':5000}},
+  pc:{name:'Plasma cells (clonal)',kind:'leu',col:'#ff3b5c',fsc:.4,ssc:.13,ag:{CD45:120,CD38:12000,CD138:5000,CD56:3500}},
   debris:{name:'Debris and platelets',kind:'debris',col:'#7d8799',fsc:.04,ssc:.03,ag:{}},
   rbc:{name:'Red cells (not lysed)',kind:'rbc',col:'#c0392b',fsc:.22,ssc:.045,ag:{}}};
+/* Cases. ar = [title, story] in Egyptian Arabic for on-screen text. coach = case hint line (English text; Arabic audio to come).
+   Marker patterns of the new cases are teaching approximations, pending Dr Abeer's review. */
 const SAMPLES=[
   {id:'ball',title:'Bone marrow · child, 4 years',story:'Pallor, bone pain and bruising for three weeks. Blood film shows blasts.',
+   ar:['نخاع عظم · طفل، 4 سنين','شحوب وألم في العضم وكدمات من 3 أسابيع. في الـ blood film فيه blasts.'],
    mix:{blast:.46,hgon:.03,lymT:.08,lymB:.02,mono:.04,gran:.27,nrbc:.07,eos:.01,nk:.02},target:['blast'],targetName:'the blasts',
    need:[['CD19'],['CD10','CD34']],needTxt:'a B-lineage marker (CD19) and an immaturity marker (CD10 or CD34)',
    ideal:'CD45 · CD19 · CD10 · CD34',dx:'ball'},
+  {id:'aml',title:'Bone marrow · woman, 58 years',story:'Fever, gum bleeding and tiredness for two weeks. Pancytopenia; the marrow is full of blasts, a few with Auer rods.',
+   ar:['نخاع عظم · ست، 58 سنة','سخونية ونزيف من اللثة وتعب من أسبوعين. نقص في كل الخلايا، والنخاع مليان blasts، وفي شوية منهم Auer rods.'],
+   mix:{myb:.55,gran:.12,mono:.03,lymT:.1,lymB:.02,nk:.02,nrbc:.15,eos:.01},target:['myb'],targetName:'the blasts',
+   need:[['CD13','CD33','CD117'],['CD34','CD117','HLA-DR']],needTxt:'a myeloid marker (CD13, CD33 or CD117) and an immaturity marker (CD34, CD117 or HLA-DR)',
+   ideal:'CD45 · CD34 · CD117 · CD33',dx:'aml',coach:'c32'},
+  {id:'apl',title:'Bone marrow · woman, 32 years',story:'Gum bleeding and large bruises. Low fibrinogen and high D-dimer (DIC). Heavily granular cells, some with bundles of Auer rods.',
+   ar:['نخاع عظم · ست، 32 سنة','نزيف من اللثة وكدمات كبيرة. الفيبرينوجين واطي والـ D-dimer عالي (DIC). خلايا مليانة حبيبات، وفي منها حزم Auer rods.'],
+   mix:{apl:.72,gran:.05,mono:.01,lymT:.1,lymB:.02,nk:.02,nrbc:.07,eos:.01},target:['apl'],targetName:'the abnormal promyelocytes',
+   need:[['CD33','CD13','CD117'],['HLA-DR','CD34']],needTxt:'a myeloid marker (CD33 or CD13) and HLA-DR or CD34, to show they are absent',
+   ideal:'CD45 · CD33 · CD34 · HLA-DR',dx:'apl',coach:'c33',okCoach:'c37'},
+  {id:'tall',title:'Peripheral blood · boy, 15 years',story:'Breathlessness and a mediastinal mass on the chest X-ray. White cells 180 × 10⁹/L, mostly blasts.',
+   ar:['دم طرفي · ولد، 15 سنة','نهجان وكتلة في المنصف في أشعة الصدر. الكرات البيضا 180 × 10⁹/L، ومعظمها blasts.'],
+   mix:{tbl:.72,lymT:.06,lymB:.01,nk:.01,mono:.03,gran:.17},target:['tbl'],targetName:'the blasts',
+   need:[['cCD3'],['CD7','CD5']],needTxt:'cytoplasmic CD3 (cCD3, the T-lineage marker) and CD7 or CD5',
+   ideal:'CD45 · cCD3 · CD7 · CD34',dx:'tall',coach:'c34'},
   {id:'cll',title:'Peripheral blood · man, 68 years',story:'Routine count: lymphocytes 38 × 10⁹/L. Small lymph nodes in the neck. Smudge cells on the film.',
+   ar:['دم طرفي · راجل، 68 سنة','عدّ دم روتيني: الـ lymphocytes ‏38 × 10⁹/L. غدد ليمفاوية صغيرة في الرقبة، وsmudge cells في الفيلم.'],
    mix:{cll:.8,lymT:.06,nk:.02,mono:.03,gran:.09},target:['cll'],targetName:'the abnormal lymphocytes',
    need:[['CD19'],['CD5']],needTxt:'a B-cell marker (CD19) and CD5',ideal:'CD45 · CD19 · CD5 · CD20',dx:'cll'},
+  {id:'hcl',title:'Peripheral blood · man, 52 years',story:'Massive spleen, pancytopenia and almost no monocytes. Dry tap on marrow aspiration. Cells with hair-like projections on the film.',
+   ar:['دم طرفي · راجل، 52 سنة','طحال كبير جداً، ونقص في كل الخلايا، والـ monocytes تقريباً مش موجودة. سحب النخاع طلع dry tap. خلايا ليها بروزات زي الشعر في الفيلم.'],
+   mix:{hcl:.35,lymT:.2,lymB:.03,nk:.05,gran:.35,eos:.02},target:['hcl'],targetName:'the hairy cells',
+   need:[['CD19','CD20'],['CD103','CD25','CD11c']],needTxt:'a B-cell marker (CD19 or CD20) and a hairy-cell marker (CD103, CD25 or CD11c)',
+   ideal:'CD45 · CD19 · CD103 · CD25 (or CD11c)',dx:'hcl',coach:'c35'},
+  {id:'pcm',title:'Bone marrow · man, 66 years',story:'Back pain, anaemia, high calcium and a monoclonal band on serum protein electrophoresis.',
+   ar:['نخاع عظم · راجل، 66 سنة','ألم في الضهر، وأنيميا، وكالسيوم عالي، وband وحيدة النسيلة (monoclonal) في الـ serum protein electrophoresis.'],
+   mix:{pc:.3,gran:.38,lymT:.1,lymB:.03,mono:.04,nk:.02,nrbc:.05,eos:.02},target:['pc'],targetName:'the plasma cells',
+   need:[['CD38','CD138'],['CD56','CD19']],needTxt:'plasma-cell markers (CD38 or CD138) and an aberrancy marker (CD56 or CD19)',
+   ideal:'CD45 · CD38 · CD138 · CD56',dx:'pcm',coach:'c36'},
   {id:'norm',title:'Peripheral blood · healthy donor',story:'Training sample from a healthy adult. Can you prove it is normal?',
+   ar:['دم طرفي · متبرع سليم','عينة تدريب من شخص بالغ سليم. تقدر تثبت إنها طبيعية؟'],
    mix:{lymT:.2,lymB:.04,nk:.04,mono:.07,gran:.62,eos:.03},target:['lymT','lymB','nk'],targetName:'the lymphocytes',
    need:[['CD3','CD19']],needTxt:'T- and B-cell markers (CD3, CD19)',ideal:'CD45 · CD3 · CD19 · CD13',dx:'norm'}];
 const DX=[
   {id:'ball',t:'B-lymphoblastic leukaemia',why:'CD45 dim blasts with low SSC that carry CD19 with CD10 and CD34, and lack CD20: immature B cells (common B-ALL pattern).'},
+  {id:'tall',t:'T-lymphoblastic leukaemia',why:'CD45 dim blasts that carry cytoplasmic CD3 and bright CD7 (often CD5, CD34 or CD1a) but lack surface CD3 and B markers. Often a mediastinal mass.'},
+  {id:'aml',t:'Acute myeloid leukaemia',why:'CD45 dim, low-SSC blasts with CD34, CD117 and HLA-DR plus myeloid CD13/CD33, and no B or T lineage markers. Confirm myeloid lineage with MPO.'},
+  {id:'apl',t:'Acute promyelocytic leukaemia',why:'High-SSC cells with bright CD33 and CD117, but CD34 and HLA-DR negative: abnormal promyelocytes. An emergency (DIC): start ATRA at once and confirm PML::RARA, t(15;17).'},
   {id:'cll',t:'Chronic lymphocytic leukaemia',why:'A monotonous small B-cell population, CD19+ with aberrant CD5 and dim CD20, CD10 negative. In practice add CD23, CD200 and light chains.'},
   {id:'mcl',t:'Mantle cell lymphoma',why:'Also CD5+ B cells, but CD20 is bright and CD23 is usually negative. Confirm with cyclin D1 or t(11;14).'},
-  {id:'aml',t:'Acute myeloid leukaemia',why:'Blasts would be CD13/CD33/CD117 positive and lack B-lineage markers.'},
-  {id:'tall',t:'T-lymphoblastic leukaemia',why:'Blasts would carry cytoplasmic CD3 and CD7, often CD1a or CD34.'},
+  {id:'hcl',t:'Hairy cell leukaemia',why:'Large B cells (CD19, bright CD20) with bright CD11c, CD25 and CD103, and very few monocytes. Confirm with annexin A1 or BRAF V600E.'},
+  {id:'pcm',t:'Plasma cell myeloma',why:'CD45-negative cells with very bright CD38 and CD138 (plasma cells), aberrant CD56 and loss of CD19. Confirm clonality with cytoplasmic kappa or lambda.'},
   {id:'norm',t:'No abnormal population (normal)',why:'Normal proportions: neutrophils, monocytes, T cells more than B cells, all with their expected maturation pattern.'}];
 
 /* ---------- voice coach ---------- */
@@ -94,7 +138,14 @@ const LINES={"c01":["Welcome to the virtual cytometer. You will prepare a sample
 "c28":["Over-compensated. The population is pushed below the negatives. Reduce the value.","over-compensated. المجموعة نزلت تحت السالبين. قلّل القيمة."],
 "c29":["Correct. The medians of the positive and negative populations now line up.","مظبوط. الـ median بتاع الموجب والسالب بقوا على نفس الخط."],
 "c30":["Correct diagnosis. You prepared, ran, gated and read this sample yourself.","تشخيص صح. إنت حضّرت العينة وشغّلتها وعملت gating وقريتها بنفسك."],
-"c31":["Not quite. Look again at which markers the gated cells carry.","مش بالظبط. بص تاني على الـ markers اللي على الخلايا اللي عملتلها gate."]};
+"c31":["Not quite. Look again at which markers the gated cells carry.","مش بالظبط. بص تاني على الـ markers اللي على الخلايا اللي عملتلها gate."],
+/* new case hints (2026-12-16): English audio not made yet, Arabic to be recorded by the user (see project-files vcyto/coach-lines-c32-c37.md) */
+"c32":["This marrow is full of blasts. Find their lineage: myeloid markers such as CD13, CD33 and CD117, with CD34 for immaturity.","النخاع ده مليان blasts. اعرف هما من أنهي lineage: markers الـ myeloid زي CD13 وCD33 وCD117، ومعاهم CD34 للـ immaturity."],
+"c33":["Bleeding with DIC is a warning sign. Look at the side scatter, and check whether CD34 and HLA-DR are present or absent.","النزيف مع الـ DIC علامة خطر. بص على الـ side scatter، وشوف CD34 وHLA-DR موجودين ولا مش موجودين."],
+"c34":["A mediastinal mass in a teenager. The T-lineage marker is cytoplasmic CD3, so the cells must be permeabilised. Add CD7 too.","كتلة في المنصف عند مراهق. الـ marker بتاع الـ T-lineage هو الـ CD3 اللي جوه السيتوبلازم، فلازم نعمل permeabilisation للخلايا. وضيف CD7 كمان."],
+"c35":["Notice the missing monocytes. Use a B-cell marker with the hairy-cell trio: CD11c, CD25 and CD103.","خد بالك إن الـ monocytes مش موجودة. استخدم marker للـ B cells ومعاه التلاتي بتاع الـ hairy cell: CD11c وCD25 وCD103."],
+"c36":["Plasma cells lose CD45. Use CD38 and CD138 to find them, and CD56 or CD19 to show that they are abnormal.","الـ plasma cells بتفقد الـ CD45. استخدم CD38 وCD138 عشان تلاقيهم، وCD56 أو CD19 عشان تثبت إنهم مش طبيعيين."],
+"c37":["Correct. This is acute promyelocytic leukaemia, a medical emergency. Start ATRA at once, even before the genetic result.","صح. ده acute promyelocytic leukaemia، وده طوارئ. ابدأ ATRA فوراً، حتى قبل ما نتيجة الجينات تطلع."]};
 const Coach={mode:'en',au:null,last:{},packs:{},cur:null,
   init(){let m=null;try{m=localStorage.getItem('vc_voice')}catch(e){}if(!m){const f=window.__fea;m=f&&f.lang==='eg'?'eg':'en'}this.mode=m;this.btn()},
   btn(){const b=$('#vcvoice');if(!b)return;const n=innerWidth<640;b.textContent=this.mode==='off'?(n?'🔇':'🔇 Coach: muted'):this.mode==='eg'?(n?'🔊 مصري':'🔊 المدرّب: مصري'):(n?'🔊 EN':'🔊 Coach: English');b.title='Voice coach: English, Egyptian Arabic or muted';b.setAttribute('aria-pressed',this.mode!=='off')},
@@ -121,14 +172,14 @@ const st={stage:0,reached:0,sample:null,panel:[null,null,null,null],lyse:true,wa
 function makePool(){const S=st.sample,R=rng(1234+SAMPLES.indexOf(S)*77+st.flow*13);
   const mix=Object.assign({},S.mix);mix.debris=.25;if(!st.lyse)mix.rbc=7.5;
   const keys=Object.keys(mix),tot=keys.reduce((s,k)=>s+mix[k],0),cum=[];let c=0;keys.forEach(k=>{c+=mix[k]/tot;cum.push(c)});
-  const N=POOL,pop=new Uint8Array(N),dbl=new Uint8Array(N),fsc=new Float32Array(N),ssc=new Float32Array(N),ag=new Float32Array(N*8),nz=new Float32Array(N*8),pid=keys.map(k=>Object.keys(POPS).indexOf(k));
+  const N=POOL,pop=new Uint8Array(N),dbl=new Uint8Array(N),fsc=new Float32Array(N),ssc=new Float32Array(N),ag=new Float32Array(N*NM),nz=new Float32Array(N*8),pid=keys.map(k=>Object.keys(POPS).indexOf(k));
   const dblRate=[.02,.05,.14][st.flow],cvw=[1,1.15,1.6][st.flow];
   const PK=Object.keys(POPS);
   for(let i=0;i<N;i++){const r=R();let j=0;while(j<cum.length-1&&r>cum[j])j++;const p=POPS[keys[j]];pop[i]=pid[j];
     const isD=p.kind!=='debris'&&R()<dblRate;dbl[i]=isD?1:0;
     const sz=p.kind==='debris'?Math.exp(.55*gauss(R)):Math.exp(.09*cvw*gauss(R));
     fsc[i]=p.fsc*sz*(isD?1.95:1);ssc[i]=p.ssc*Math.exp((p.kind==='debris'?.5:.14*cvw)*gauss(R))*(isD?1.8:1);
-    for(let m=0;m<8;m++){const a=p.ag[MK[m]]||0;ag[i*8+m]=a?a*Math.exp(.32*cvw*gauss(R))*(isD?1.9:1):0;nz[i*8+m]=gauss(R)}}
+    for(let m=0;m<NM;m++){const a=p.ag[MK[m]]||0;ag[i*NM+m]=a?a*Math.exp(.32*cvw*gauss(R))*(isD?1.9:1):0}for(let m=0;m<8;m++)nz[i*8+m]=gauss(R)}
   st.pool={N,pop,dbl,fsc,ssc,ag,nz,PK,R2:rng(99)};st.ptr=Math.min(st.ptr,N);measure()}
 
 /* ---------- instrument: measured values for the current settings ---------- */
@@ -143,7 +194,7 @@ function measure(){const P=st.pool;if(!P)return;const N=P.N;if(!M||M.N!==N)M={N,
   for(let i=0;i<N;i++){const fs=P.fsc[i],ss=P.ssc[i],d=P.dbl[i];
     const fa=Math.min(MAX,fs*170000*gS*(1+.03*P.nz[i*8+7]));const fh=Math.min(MAX,fs*170000*gS*(d?.56:.93)*(1+.035*P.nz[i*8+6]));
     M.fa[i]=fa;M.fh[i]=fh;M.sa[i]=Math.min(MAX,ss*210000*gS*(1+.04*P.nz[i*8+5]));
-    const T=[0,0,0,0];for(let c=0;c<4;c++){const m=chan[c];T[c]=(m>=0?P.ag[i*8+m]*DYES[c].bright:0)+35+170*ss+(m>=0?bg:0)}
+    const T=[0,0,0,0];for(let c=0;c<4;c++){const m=chan[c];T[c]=(m>=0?P.ag[i*NM+m]*DYES[c].bright:0)+35+170*ss+(m>=0?bg:0)}
     for(let c=0;c<4;c++){let o=0;for(let k=0;k<4;k++)o+=T[k]*SPILL[k][c];o*=gF;o=o*(1+.06*cvw*P.nz[i*8+c])+Math.sqrt(o)*1.4*P.nz[i*8+((c+3)&7)]+18*P.nz[i*8+((c+4)&7)];M.raw[i*4+c]=Math.min(MAX,o)}}
   recomp();threshold()}
 function recomp(){CINV=compMatrix();const N=M.N;for(let i=0;i<N;i++){for(let c=0;c<4;c++){let v=0;for(let k=0;k<4;k++)v+=M.raw[i*4+k]*CINV[k][c];M.c[i*4+c]=v}}}
@@ -217,6 +268,10 @@ const CSS=`
 .vc-sec{background:#0f1a2e;border:1px solid #223049;border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .vc-samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .vc-samples button{text-align:left;padding:11px 13px;border-radius:12px;border:1px solid #2b3a55;background:#111c30;color:#dfe8f7;cursor:pointer;font:13px/1.45 system-ui,sans-serif}
+.vc-demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;color:#9fb0cc;font-size:13px}.vc-demo-row span{flex:1 1 100%}
+#vcdemo{flex:none;padding:8px 12px;border-bottom:1px solid #6b2140;background:linear-gradient(180deg,#3a0f22,#240a16)}#vcdemo .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#vcdemo .lb{flex:1;color:#ffb3c6;font-size:12px;letter-spacing:.04em;text-transform:uppercase;min-width:140px}
+#vcdemo p{margin:6px 0 0;color:#fff;font-size:14.5px;line-height:1.5}#vcdemo .vcb{padding:5px 10px;font-size:12.5px}
+#vcw.demo #vcm,#vcw.demo #vcsteps{pointer-events:none}#vcw.demo #vcm .vc-foot{opacity:.55}
 .vc-samples button b{display:block;color:#fff;font-size:14px;margin-bottom:3px}.vc-samples button.on{border-color:#ff5a82;background:rgba(155,18,54,.22);box-shadow:0 0 0 1px #ff5a82 inset}
 .vc-pgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}@media(max-width:820px){.vc-pgrid{grid-template-columns:1fr}}
 .vc-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(max-width:420px){.vc-slots{grid-template-columns:1fr}}
@@ -311,7 +366,7 @@ function fit(){if(!ov||!ov.classList.contains('on'))return;const v=window.visual
 if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}addEventListener('resize',fit);
 function open(){build();ov.classList.add('on');document.documentElement.style.overflow='hidden';scrollTo(0,scrollY);fit();
   let seen=null;try{seen=localStorage.getItem('vc_seen')}catch(e){}go(st.stage||0);let bs=null;try{bs=localStorage.getItem('vc_brief')}catch(e){}if(!bs)showBrief();clearInterval(taskI);taskI=setInterval(taskTick,700);if(!seen){try{localStorage.setItem('vc_seen','1')}catch(e){}Coach.say('c01');setTimeout(()=>{if(!st.sample)Coach.say('c02')},9500)}else if(!st.sample)Coach.say('c02')}
-function close(){clearInterval(taskI);ov.classList.remove('on');document.documentElement.style.overflow='';Coach.stopAudio();st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}
+function close(){Demo.stop(1);clearInterval(taskI);ov.classList.remove('on');document.documentElement.style.overflow='';Coach.stopAudio();st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}
 function navState(){$$('#vcsteps button').forEach((b,i)=>{b.classList.toggle('on',i===st.stage);b.disabled=i>st.reached;b.classList.toggle('ok',i<st.reached&&i!==st.stage)})}
 function go(i){if(i>st.reached)return;if(st.stage===1&&i!==1){st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}st.stage=i;st.vis[i]=1;navState();mEl.scrollTop=0;[stPrep,stRun,stComp,stGate,stDx][i]();task()}
 function reach(i){if(i>st.reached){st.reached=i}navState()}
@@ -361,10 +416,11 @@ const BRIEF={
   ft:'حوالي 10 لـ 15 دقيقة. الشريط اللي فوق بيقولك دايماً تعمل إيه دلوقتي، وبيعلّم ✓ على كل مهمة لما تخلص. والمدرّب الصوتي بيعلّق على اختياراتك.',go:'ابدأ الخطوة 1',re:'كمّل',lg:'English'}};
 function showBrief(){const b=$('#vcbrief');if(!b)return;const L=tlang(),B=BRIEF[L],ar=L==='ar';b.dir=ar?'rtl':'ltr';
   b.innerHTML='<div class="bx"><h2>'+B.h+'</h2><p class="ld">'+esc(B.ld)+'</p><ol>'+B.st.map((x,i)=>'<li><b class="k">'+(i+1)+'</b><span><strong>'+esc(x[0])+':</strong> '+esc(x[1])+'</span></li>').join('')+'</ol><p class="ft">'+esc(B.ft)+'</p>'+
+  '<p class="ft" style="margin-top:10px">'+(ar?'أول مرة؟ اتفرّج على مثال محلول بيشتغل لوحده:':'First time? Watch a worked example that plays by itself:')+'</p><div class="bt" style="margin-bottom:8px">'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(DEMOS[k].lab[ar?1:0])+'</button>').join('')+'</div>'+
   '<div class="bt"><button type="button" class="vcb" id="vcblg">'+B.lg+'</button><button type="button" class="vcb pri" id="vcbgo">'+(st.reached>0||st.sample?B.re:B.go)+'</button></div></div>';
-  b.hidden=false;$('#vcbgo').onclick=hideBrief;$('#vcblg').onclick=()=>{setTL(L==='ar'?'en':'ar');showBrief()};$('#vcbgo').focus()}
+  b.hidden=false;$('#vcbgo').onclick=hideBrief;$$('[data-demo]',b).forEach(x=>x.onclick=()=>Demo.start(x.dataset.demo));$('#vcblg').onclick=()=>{setTL(L==='ar'?'en':'ar');showBrief()};$('#vcbgo').focus()}
 function hideBrief(){const b=$('#vcbrief');if(b)b.hidden=true;try{localStorage.setItem('vc_brief','1')}catch(e){}}
-function setTL(l){TL=l;try{localStorage.setItem('vc_tlang',l)}catch(e){}task()}
+function setTL(l){TL=l;try{localStorage.setItem('vc_tlang',l)}catch(e){}task();if(st.stage===0&&mEl&&!Demo.on)stPrep();Demo.cap()}
 function task(){const el=$('#vctask');if(!el)return;const L=tlang(),ar=L==='ar',j=ar?1:0,T=TASKS[st.stage];let mn=false;try{mn=localStorage.getItem('vc_tmin')==='1'}catch(e){}
   el.dir=ar?'rtl':'ltr';el.classList.toggle('min',mn);
   el.innerHTML='<div class="r1"><b class="n">'+(ar?'الخطوة '+(st.stage+1)+' من 5':'Step '+(st.stage+1)+' of 5')+'</b><span class="t">'+esc(T.t[j])+'</span><span class="pc"></span>'+
@@ -390,8 +446,9 @@ function panelCheck(){const S=st.sample,P=st.panel,out=[];if(!S)return out;const
   out.push(st.lyse?{ok:1,t:'Red cells lysed.'}:{bad:1,t:'Red cells not lysed: they will flood the run.'});
   out.push(st.wash?{ok:1,t:'Washed: no free antibody left.'}:{bad:1,t:'Not washed: higher background on every colour.'});
   return out}
-function stPrep(){const S=st.sample;
-  mEl.innerHTML='<div class="vc-pad"><div class="vc-sec"><h3>1 · Choose the sample</h3><div class="vc-samples">'+SAMPLES.map((s,i)=>'<button type="button" data-i="'+i+'" class="'+(S===s?'on':'')+'"><b>'+esc(s.title)+'</b>'+esc(s.story)+'</button>').join('')+'</div></div>'+
+function stPrep(){const S=st.sample,AR=tlang()==='ar';
+  mEl.innerHTML='<div class="vc-pad"><div class="vc-sec"><h3>1 · Choose the sample</h3><div class="vc-samples">'+SAMPLES.map((s,i)=>'<button type="button" data-i="'+i+'" class="'+(S===s?'on':'')+'"'+(AR?' dir="rtl"':'')+'><b>'+esc(AR?s.ar[0]:s.title)+'</b>'+esc(AR?s.ar[1]:s.story)+'</button>').join('')+'</div>'+
+  '<div class="vc-demo-row"><span>'+(AR?'أمثلة محلولة بتشتغل لوحدها:':'Worked examples that play by themselves:')+'</span>'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(AR?DEMOS[k].lab[1]:DEMOS[k].lab[0])+'</button>').join('')+'</div></div>'+
   '<div class="vc-pgrid"><div class="vc-sec"><h3>2 · Build your 4-colour panel</h3><p class="vc-sub">Each detector reads one dye. Brighter dyes (more ★) make weakly expressed antigens visible. Tap a marker, then a detector, or use the menus.</p>'+
   '<div class="vc-chips" id="vcchips">'+MK.map(m=>'<button type="button" class="vc-chip" data-m="'+m+'">'+m+'</button>').join('')+'</div><div class="vc-info" id="vcmi">'+esc(MKINFO.CD45)+'</div>'+
   '<div class="vc-slots">'+DYES.map((d,c)=>'<label class="vc-slot" style="--c:'+d.col+'" data-c="'+c+'"><i></i><b>'+d.name+'</b><small>emission '+d.em+' · brightness '+'★'.repeat(d.stars)+'☆'.repeat(4-d.stars)+'</small><select data-c="'+c+'" aria-label="Marker on '+d.name+'"><option value="">none</option>'+MK.map(m=>'<option'+(st.panel[c]===m?' selected':'')+'>'+m+'</option>').join('')+'</select></label>').join('')+'</div></div>'+
@@ -401,7 +458,8 @@ function stPrep(){const S=st.sample;
   '<h3 style="margin-top:10px">Panel check</h3><ul class="vc-chk" id="vcchk"></ul></div></div>'+
   '<div class="vc-foot"><button type="button" class="vcb pri" id="vcgo">Load the tube and run ▶</button></div></div>';
   let arm=null;const chips=$('#vcchips'),mi_=$('#vcmi');
-  $$('.vc-samples button').forEach(b=>b.onclick=()=>{st.sample=SAMPLES[+b.dataset.i];$$('.vc-samples button').forEach(x=>x.classList.toggle('on',x===b));resetRun();upd()});
+  $$('.vc-samples button').forEach(b=>b.onclick=()=>{st.sample=SAMPLES[+b.dataset.i];$$('.vc-samples button').forEach(x=>x.classList.toggle('on',x===b));resetRun();upd();if(st.sample.coach&&!Demo.on)Coach.say(st.sample.coach,1)});
+  $$('.vc-demo-row [data-demo]').forEach(b=>b.onclick=()=>Demo.start(b.dataset.demo));
   chips.onclick=e=>{const b=e.target.closest('.vc-chip');if(!b)return;arm=arm===b.dataset.m?null:b.dataset.m;mi_.innerHTML='<b>'+b.dataset.m+'</b>: '+esc(MKINFO[b.dataset.m])+(arm?' <i style="color:#ff8aa6">Now tap a detector.</i>':'');upd()};
   $$('.vc-slot').forEach(l=>l.addEventListener('click',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='OPTION'||!arm)return;e.preventDefault();assign(+l.dataset.c,arm);arm=null}));
   $$('.vc-slot select').forEach(s=>s.onchange=()=>assign(+s.dataset.c,s.value||null));
@@ -696,13 +754,13 @@ function stGate(){if(!M){go(1);return}recomp();reach(4);
 /* ---------------------------------------------------------------- 5 DIAGNOSE */
 function stDx(){if(!M){go(1);return}recomp();gateSets();const idx=st.gates[2]?GS.s[3]:GS.s[2];
   mEl.innerHTML='<div class="vc-pad"><div class="vc-sec"><h3>Read your gated cells</h3><p class="vc-sub">'+(st.gates[2]?'Histograms of the '+fmt(idx.length)+' cells inside your target gate.':'You have no target gate, so these are all single cells.')+' The dashed line marks 10³, a usual positive cut-off.</p><div class="vc-hg" id="vchg"></div></div>'+
-  '<div class="vc-sec"><h3>What is your diagnosis?</h3><p class="vc-sub">'+esc(st.sample.title)+'. '+esc(st.sample.story)+'</p><div class="vc-dx" id="vcdx">'+DX.map(d=>'<button type="button" data-d="'+d.id+'">'+esc(d.t)+'</button>').join('')+'</div></div>'+
+  '<div class="vc-sec"><h3>What is your diagnosis?</h3><p class="vc-sub"'+(tlang()==='ar'?' dir="rtl"':'')+'>'+(tlang()==='ar'?esc(st.sample.ar[0])+'. '+esc(st.sample.ar[1]):esc(st.sample.title)+'. '+esc(st.sample.story))+'</p><div class="vc-dx" id="vcdx">'+DX.map(d=>'<button type="button" data-d="'+d.id+'">'+esc(d.t)+'</button>').join('')+'</div></div>'+
   '<div class="vc-sec" id="vcrep" hidden></div><div class="vc-foot"><button type="button" class="vcb" id="vcback4">← Gating</button></div></div>';
   const hg=$('#vchg');st.panel.forEach((m,c)=>{if(!m)return;const w=document.createElement('div');w.innerHTML='<canvas></canvas>';hg.appendChild(w);const cv=w.firstChild;requestAnimationFrame(()=>hist(cv,idx,c,m))});
   $('#vcback4').onclick=()=>go(3);
   $('#vcdx').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.dxPick=b.dataset.d;const ok=st.dxPick===st.sample.dx;
     $$('#vcdx button').forEach(x=>{const d=DX.find(q=>q.id===x.dataset.d);x.classList.toggle('ok',x.dataset.d===st.sample.dx&&(ok||x===b));x.classList.toggle('no',x===b&&!ok);
-      x.innerHTML=esc(d.t)+((x===b||(ok&&x.dataset.d===st.sample.dx))?'<small>'+esc(d.why)+'</small>':'')});Coach.say(ok?'c30':'c31',1);report()};
+      x.innerHTML=esc(d.t)+((x===b||(ok&&x.dataset.d===st.sample.dx))?'<small>'+esc(d.why)+'</small>':'')});Coach.say(ok?(st.sample.okCoach||'c30'):'c31',1);report()};
   if(st.dxPick)$('#vcdx [data-d="'+st.dxPick+'"]').click()}
 function hist(cv,idx,c,m){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=r.width|0,h=r.height|0;cv.width=w*d;cv.height=h*d;const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);
   const B=60,n=new Array(B).fill(0);let pos=0;idx.forEach(i=>{const v=M.c[i*4+c],u=bx(v);n[clamp(Math.floor(u*B),0,B-1)]++;if(v>1000)pos++});const mx=Math.max(1,...n),L=8,R=w-8,T=22,Bm=h-18;
@@ -717,6 +775,82 @@ function report(){const ck=panelCheck(),pOk=ck.filter(x=>x.ok).length,gok=st.gok
   try{const k='vc_best_'+st.sample.id,b=+localStorage.getItem(k)||0;if(tot>b)localStorage.setItem(k,tot)}catch(e){}
   $('#vcagain').onclick=()=>{const i=(SAMPLES.indexOf(st.sample)+1)%SAMPLES.length;st.sample=SAMPLES[i];resetRun();st.comp=[0,0,0];go(0)};$('#vcsame').onclick=()=>go(1)}
 
-window.VCyto={open,close,_:{st,get M(){return M},go,POPS,SAMPLES,Coach,makePool,recorded,gateSets,get G3D(){return G3D}}};
+
+/* ---------------------------------------------------------------- worked examples (auto-play) */
+/* The app runs one case by itself through all five steps, using the same controls a student uses.
+   Captions are on-screen text (English or Egyptian Arabic, following the task-bar language); the coach voice speaks its usual lines. */
+const DEMOS={
+ aml:{lab:['Example 1: AML','مثال 1: AML'],s:'aml',panel:['CD33','CD34','CD45','CD117'],p4:['CD34','CD117'],c:{
+  intro:['Worked example 1: acute myeloid leukaemia. The app does every step by itself. Watch, pause, or stop and try it yourself at any time.','مثال محلول 1: AML. البرنامج هيعمل كل خطوة لوحده. اتفرّج، وتقدر توقّف أو تجرّب بنفسك في أي وقت.'],
+  sample:['Step 1: choose the sample. A woman of 58 with fever, bleeding gums and pancytopenia. Her marrow is full of blasts: which lineage are they?','الخطوة 1: نختار العينة. ست عندها 58 سنة، سخونية ونزيف لثة ونقص في كل الخلايا. النخاع مليان blasts: يا ترى من أنهي lineage؟'],
+  panel:['Build the panel: CD45 to find the blasts, CD34 and CD117 for immaturity, CD33 for myeloid lineage. CD45 is dim on blasts, so it goes on PerCP-Cy5.5, not on the weak FITC.','نعمل الـ panel: ‏CD45 عشان نلاقي الـ blasts، وCD34 وCD117 للـ immaturity، وCD33 للـ myeloid lineage. الـ CD45 ضعيف على الـ blasts، فبنحطه على PerCP-Cy5.5 مش على الـ FITC الضعيف.'],
+  run:['Step 2: the tube runs. Each cell crosses the laser and becomes one dot. On CD45 against SSC the blasts make a cloud with dim CD45 and low SSC, below the neutrophils.','الخطوة 2: الأنبوبة شغالة. كل خلية بتعدّي قدام الليزر وبتبقى نقطة. على CD45 قصاد SSC الـ blasts بتعمل سحابة الـ CD45 فيها ضعيف والـ SSC واطي، تحت الـ neutrophils.'],
+  g2:['Gate 3 takes the blasts: dim CD45 and low side scatter.','الـ Gate 3 بياخد الـ blasts: ‏CD45 ضعيف و side scatter واطي.'],
+  p4:['Plot 4 shows the gated blasts: CD34 and CD117 positive, so they are immature myeloid cells.','الرسم 4 بيوري الـ blasts اللي اخترناها: CD34 وCD117 موجبين، يعني خلايا myeloid غير ناضجة.'],
+  dx:['Step 5: read the histograms. CD33, CD34 and CD117 are positive and there are no B or T markers: acute myeloid leukaemia.','الخطوة 5: نقرا الـ histograms. ‏CD33 وCD34 وCD117 موجبين ومفيش markers للـ B ولا الـ T: يبقى acute myeloid leukaemia.']}},
+ cll:{lab:['Example 2: CLL','مثال 2: CLL'],s:'cll',panel:['CD45','CD5','CD19','CD20'],p4:['CD19','CD5'],c:{
+  intro:['Worked example 2: chronic lymphocytic leukaemia. The app does every step by itself. Watch, pause, or stop and try it yourself at any time.','مثال محلول 2: CLL. البرنامج هيعمل كل خطوة لوحده. اتفرّج، وتقدر توقّف أو تجرّب بنفسك في أي وقت.'],
+  sample:['Step 1: choose the sample. A man of 68 with lymphocytes of 38 × 10⁹/L, small neck nodes and smudge cells. Are these lymphocytes a clone of B cells?','الخطوة 1: نختار العينة. راجل عنده 68 سنة، الـ lymphocytes ‏38 × 10⁹/L، وغدد صغيرة في الرقبة، وsmudge cells. يا ترى الـ lymphocytes دي clone من الـ B cells؟'],
+  panel:['Build the panel: CD45 for gating, CD19 for B cells, then CD5 and CD20. CD5 and CD20 are dim on CLL cells, so they go on the bright dyes PE and APC.','نعمل الـ panel: ‏CD45 للـ gating، وCD19 للـ B cells، وبعدين CD5 وCD20. الـ CD5 والـ CD20 ضعاف على خلايا الـ CLL، فبنحطهم على الصبغات القوية PE وAPC.'],
+  run:['Step 2: the tube runs. Most dots are small lymphocytes: bright CD45 and low side scatter.','الخطوة 2: الأنبوبة شغالة. معظم النقط lymphocytes صغيرة: ‏CD45 قوي و side scatter واطي.'],
+  g2:['Gate 3 takes the lymphocytes: bright CD45 and low side scatter.','الـ Gate 3 بياخد الـ lymphocytes: ‏CD45 قوي و side scatter واطي.'],
+  p4:['Plot 4: CD19 against CD5. The B cells also carry CD5, the signature of CLL.','الرسم 4: ‏CD19 قصاد CD5. الـ B cells شايلة CD5 كمان، ودي بصمة الـ CLL.'],
+  dx:['Step 5: CD19 positive with CD5 and dim CD20: chronic lymphocytic leukaemia. In real practice add CD23, CD200 and kappa or lambda.','الخطوة 5: ‏CD19 موجب ومعاه CD5 و CD20 ضعيف: يبقى chronic lymphocytic leukaemia. في الشغل الحقيقي بنضيف CD23 وCD200 وkappa أو lambda.']}}};
+const DC={tube:['Lyse the red cells and wash once. Every panel check is green, so we load the tube.','نعمل lyse للكرات الحمرا وwash مرة واحدة. كل الـ panel check أخضر، فنحمّل الأنبوبة.'],
+  comp:['Step 3: compensation. For each pair of dyes we raise the value until the positive beads sit level with the negative beads.','الخطوة 3: الـ compensation. في كل زوج صبغات بنزوّد القيمة لحد ما الـ beads الموجبة تبقى على نفس مستوى السالبة.'],
+  g0:['Step 4: gating. Gate 1 keeps the cells and leaves out the debris near the corner.','الخطوة 4: الـ gating. الـ Gate 1 بيحتفظ بالخلايا ويسيب الفتافيت اللي في الركن.'],
+  g1:['Gate 2 keeps the single cells on the diagonal and drops the doublets below it.','الـ Gate 2 بيحتفظ بالخلايا المفردة على الخط القطري ويشيل الـ doublets اللي تحته.'],
+  rev:['“Reveal true identity” colours each dot by its real cell type. The red cloud inside the gate is the abnormal population.','زرار “Reveal true identity” بيلوّن كل نقطة بنوع الخلية الحقيقي. السحابة الحمرا جوه الـ gate هي المجموعة الغريبة.'],
+  end:['Done: 100 points. Now it is your turn. Choose any sample and run it yourself.','خلصنا: 100 درجة. دلوقتي دورك. اختار أي عينة وشغّلها بنفسك.']};
+const Demo={on:false,paused:false,skip:false,id:null,txt:null,
+  el(){return $('#vcdemo')},
+  cap(t){if(t)this.txt=t;const e=this.el();if(!e||!this.on||!this.txt)return;const ar=tlang()==='ar';const p=e.querySelector('p');p.textContent=this.txt[ar?1:0];p.dir=ar?'rtl':'ltr';
+    e.querySelector('.lb').textContent=(ar?'مثال محلول · ':'Worked example · ')+DEMOS[this.id].lab[ar?1:0].replace(/^.*?: /,'');
+    e.querySelector('[data-d="p"]').textContent=this.paused?(ar?'▶ كمّل':'▶ Play'):(ar?'⏸ وقّف':'⏸ Pause');e.querySelector('[data-d="n"]').textContent=ar?'⏭ التالي':'⏭ Next';e.querySelector('[data-d="x"]').textContent=ar?'✕ جرّب بنفسك':'✕ Try it myself'},
+  async wait(ms){const t0=performance.now();let used=0,last=t0;this.skip=false;
+    while(true){if(!this.on)throw 'stop';const n=performance.now();if(!this.paused)used+=n-last;last=n;if(this.skip||used>=ms)break;await new Promise(r=>setTimeout(r,80))}this.skip=false},
+  async until(f,max){const t0=performance.now();while(!f()){if(!this.on)throw 'stop';if(performance.now()-t0>max)break;await new Promise(r=>setTimeout(r,150))}},
+  async say(k,ms){const t=DEMOS[this.id].c[k]||DC[k];this.cap(t);await this.wait(ms||Math.max(4500,t[0].length*62))},
+  start(id){if(!DEMOS[id])return;this.stop(1);hideBrief();this.on=true;this.paused=false;this.id=id;const w=$('#vcw');w.classList.add('demo');
+    let e=this.el();if(!e){e=document.createElement('div');e.id='vcdemo';e.setAttribute('aria-live','polite');e.innerHTML='<div class="r"><b class="lb"></b><button type="button" class="vcb" data-d="p"></button><button type="button" class="vcb" data-d="n"></button><button type="button" class="vcb pri" data-d="x"></button></div><p></p>';
+      $('#vctask').after(e);e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset.d;if(d==='p')this.pause(!this.paused);else if(d==='n'){this.skip=true;if(this.paused)this.pause(false)}else this.stop()}}
+    e.hidden=false;this.run().catch(x=>{if(x!=='stop')console.error(x)})},
+  pause(v){this.paused=v;if(st.stage===1&&!st.done){st.running=!v;if(window.__vcpbtn)window.__vcpbtn();if(!v)startLoop()}if(v)Coach.stopAudio();this.cap()},
+  stop(silent){if(!this.on)return;this.on=false;this.paused=false;const w=$('#vcw');if(w)w.classList.remove('demo');const e=this.el();if(e)e.hidden=true;if(!silent&&ov&&ov.classList.contains('on')){Coach.stopAudio();resetRun();st.sample=null;st.panel=[null,null,null,null];st.reached=0;go(0)}},
+  async run(){const D=DEMOS[this.id],S=SAMPLES.find(x=>x.id===D.s);
+    /* fresh state */
+    st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}st.stage=0;st.sample=null;st.panel=[null,null,null,null];st.lyse=true;st.wash=true;st.flow=1;st.thr=9000;st.sv=50;st.fv=50;st.comp=[0,0,0];st.reveal=false;st.back=false;st.p4=[null,null];st.q=[.42,.42];resetRun();st.reached=0;go(0);
+    await this.say('intro',6000);
+    $('.vc-samples button[data-i="'+SAMPLES.indexOf(S)+'"]').click();await this.say('sample');
+    this.cap(D.c.panel);sc('.vc-slots');for(let c=0;c<4;c++){const sl=$('.vc-slot select[data-c="'+c+'"]');sl.value=D.panel[c];sl.dispatchEvent(new Event('change'));await this.wait(1300)}
+    await this.wait(Math.max(3000,D.c.panel[0].length*62-5200));
+    sc('#vcchk');await this.say('tube',4500);$('#vcgo').click();
+    this.cap(D.c.run);await this.until(()=>st.done,90000);await this.wait(2500);
+    $('#vcnext2').click();this.cap(DC.comp);await this.wait(4500);
+    for(let k=0;k<3;k++){$('#vcctab button[data-k="'+k+'"]').click();await this.wait(900);const p=CPAIRS[k],tv=Math.round(SPILL[p.f][p.t]*1000)/10,sl=$('#vccs');
+      for(let j=1;j<=12;j++){sl.value=Math.round(tv*j/12*10)/10;sl.dispatchEvent(new Event('input'));await this.wait(130)}sl.dispatchEvent(new Event('change'));await this.wait(2200)}
+    $('#vcnext3').click();await this.wait(600);
+    for(let k=0;k<3;k++){this.cap(k===2?D.c.g2:DC['g'+k]);await this.wait(1800);st.gates[k]=autoGate(k);go(3);sc('.vc-card[data-k="'+k+'"]');gFeed(k);await this.wait(k===2?4200:3600)}
+    st.p4=D.p4.slice();st.q=[bx(1000),bx(1000)];go(3);sc('.vc-card[data-k="3"]');this.cap(D.c.p4);await this.wait(Math.max(5000,D.c.p4[0].length*62));
+    $('#vcrev').click();sc('.vc-card[data-k="2"]');this.cap(DC.rev);await this.wait(6000);$('#vcrev').click();
+    $('#vcnext4').click();this.cap(D.c.dx);await this.wait(Math.max(5500,D.c.dx[0].length*62));
+    $('#vcdx [data-d="'+S.dx+'"]').click();await this.wait(3500);const r=$('#vcrep');if(r)r.scrollIntoView({behavior:'smooth',block:'nearest'});
+    this.cap(DC.end);const pb=this.el().querySelector('[data-d="p"]'),nb=this.el().querySelector('[data-d="n"]');pb.hidden=nb.hidden=true;
+    await this.until(()=>false,600000)}};
+function sc(q){const e=$(q);if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}
+function gFeed(k){const r=gateEval(k);st.gok=st.gok||[0,0,0];st.gok[k]=r.ok?1:0;if(r.id)Coach.say(r.id,1)}
+/* gate drawn by the demo: chosen from the true populations so that it passes the same checks a student's gate must pass */
+function q_(a,p){if(!a.length)return 0;const b=Float32Array.from(a).sort();return b[Math.min(b.length-1,Math.max(0,Math.floor(p*b.length)))]}
+function autoGate(k){gateSets();const X=GS.X[k],Y=GS.Y[k],par=GS.s[k];
+  if(k===1){const sg=par.filter(i=>!st.pool.dbl[i]);const xs=sg.map(i=>X.f(i)),rs=sg.map(i=>Y.f(i)/Math.max(1e-4,X.f(i)));
+    const x0=q_(xs,.002)*.9,x1=Math.min(1,q_(xs,.998)*1.08),r0=q_(rs,.01)*.985,r1=q_(rs,.995)*1.03;return{t:'poly',pts:[[x0,x0*r0],[x1,x1*r0],[x1,Math.min(1.01,x1*r1)],[x0,x0*r1]]}}
+  const want=k===0?(i=>kindOf(i)==='leu'):isTarget,W=par.filter(want);let best=null,bs=-1;
+  for(const lo of [.002,.01,.02,.04,.07])for(const pad of [.03,.015,0]){const xs=W.map(i=>X.f(i)),ys=W.map(i=>Y.f(i));
+    const G={t:'rect',x0:q_(xs,lo)-pad,x1:Math.min(1.01,q_(xs,1-lo)+pad),y0:q_(ys,lo)-pad,y1:Math.min(1.01,q_(ys,1-lo)+pad)};
+    const ins=par.filter(i=>inGate(G,X.f(i),Y.f(i)));const tI=ins.filter(want).length,pur=tI/Math.max(1,ins.length),rec=tI/Math.max(1,W.length);
+    let sc=k===0?(pur>.95&&rec>=.9?2+rec:pur+rec*.5):(pur>=.85&&rec>=.8?2+rec+pur:pur+rec*.5);if(k===0){const deb=ins.filter(i=>kindOf(i)==='debris').length/Math.max(1,ins.length);if(deb>.05)sc-=1}
+    if(sc>bs){bs=sc;best=G}}return best}
+
+window.VCyto={open,close,demo:id=>{open();Demo.start(id)},_:{Demo,autoGate,gateEval,panelCheck,DX,st,get M(){return M},go,POPS,SAMPLES,Coach,makePool,recorded,gateSets,get G3D(){return G3D}}};
 if(window.__vcpending){window.__vcpending=0;open()}
 })();
