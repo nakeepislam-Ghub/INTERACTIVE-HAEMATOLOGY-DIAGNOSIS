@@ -252,7 +252,8 @@ function drawGate(g,pl,G,label,col){if(!G)return;g.save();g.strokeStyle=col||'#f
 const CSS=`
 #vcov{position:fixed;inset:0;z-index:2147483300;background:rgba(4,7,14,.86);display:none;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8eefb}
 #vcov.on{display:flex}#vcw{position:relative;flex:1;min-width:0;max-width:100%;display:flex;flex-direction:column;background:#0b1322;min-height:0}
-@media(min-width:900px) and (min-height:600px){#vcov{padding:12px}#vcw{border:1px solid #26364f;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
+#vcov{height:100vh;height:100dvh}#vcw{overflow:hidden}
+@media(max-height:500px){#vctask .now,#vctask ul{display:none}#vctask{padding:4px 10px}#vcw>header{padding:4px 8px}#vccoach p{font-size:12.5px}#vcdemo .lb{display:none}#vcdemo p{font-size:13px;margin-top:2px}#vcdemo{padding:4px 10px}}
 #vcw>header{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #223049;background:#0d1729;flex-wrap:wrap}
 #vcw>header .tt{font-weight:800;font-size:15px;color:#fff;white-space:nowrap}#vcw>header .tt i{font-style:normal;color:#ff8aa6;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
 #vcsteps{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}#vcsteps::-webkit-scrollbar{display:none}
@@ -263,7 +264,7 @@ const CSS=`
 .vcb{font:600 13px system-ui,sans-serif;padding:7px 13px;border-radius:999px;border:1px solid #38496a;background:#16233a;color:#e8eefb;cursor:pointer;white-space:nowrap}
 .vcb:hover{border-color:#ff5a82}.vcb.pri{background:linear-gradient(90deg,#9b1236,#5b2a86);border-color:transparent;color:#fff}.vcb:disabled{opacity:.45;cursor:default}
 .vcb:focus-visible,#vcsteps button:focus-visible{outline:2px solid #ff8aa6;outline-offset:2px}
-#vcx{background:none;border:0;color:#9fb0cc;font-size:24px;line-height:1;cursor:pointer;padding:0 6px}
+#vcx{flex:none;font-weight:800;border-color:#ff5a82!important;color:#fff;background:linear-gradient(90deg,#8a1538,#5b2a86)!important}#vcfs{flex:none;font-size:15px;line-height:1;padding:5px 9px}#vcfs[hidden]{display:none}
 #vcm{flex:1;min-height:0;overflow:auto;position:relative}
 .vc-pad{padding:14px 16px 90px;max-width:1280px;margin:0 auto}
 .vc-pad h3{margin:.2rem 0 .5rem;font-size:15px;color:#fff}.vc-sub{color:#9fb0cc;font-size:13px;margin:.1rem 0 .6rem}
@@ -358,20 +359,29 @@ let ov,mEl,raf=0,last3=0,plotLive=null,pulseEv=-1,sel=null,ringEvs=[],evalT=0,G3
 const STEPS=['Prepare','Run','Compensate','Gate','Diagnose'];
 function build(){if(ov)return;const s=document.createElement('style');s.id='vccss';s.textContent=CSS;document.head.appendChild(s);
   ov=document.createElement('div');ov.id='vcov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Virtual flow cytometer');
-  ov.innerHTML='<div id="vcw"><header><div class="tt"><i>FlowEdu lab</i><span>Virtual cytometer</span></div><nav id="vcsteps" aria-label="Steps">'+STEPS.map((t,i)=>'<button type="button" data-s="'+i+'"><b>'+(i+1)+'</b>'+t+'</button>').join('')+
-  '</nav><button type="button" class="vcb" id="vcvoice"></button><button type="button" id="vcx" aria-label="Close">&times;</button></header><div id="vctask" aria-live="polite"></div><div id="vcm"></div><div id="vcbrief" role="dialog" aria-label="Mission" hidden></div>'+
+  ov.innerHTML='<div id="vcw"><header><button type="button" class="vcb" id="vcx" aria-label="Back to FlowEdu" title="Back to FlowEdu (Esc)">← Back</button><div class="tt"><i>FlowEdu lab</i><span>Virtual cytometer</span></div><nav id="vcsteps" aria-label="Steps">'+STEPS.map((t,i)=>'<button type="button" data-s="'+i+'"><b>'+(i+1)+'</b>'+t+'</button>').join('')+
+  '</nav><button type="button" class="vcb" id="vcvoice"></button><button type="button" class="vcb" id="vcfs" aria-label="Full screen" title="Full screen">⛶</button></header><div id="vctask" aria-live="polite"></div><div id="vcm"></div><div id="vcbrief" role="dialog" aria-label="Mission" hidden></div>'+
   '<div id="vccoach" aria-live="polite"><div class="av" aria-hidden="true">🧑‍🔬</div><div><p></p><small></small></div><button type="button" class="cx" aria-label="Hide coach">&times;</button></div></div>';
   document.body.appendChild(ov);mEl=$('#vcm');
-  $('#vcx').onclick=close;$('#vcvoice').onclick=()=>Coach.cycle();$('#vccoach .cx').onclick=()=>{$('#vccoach').classList.remove('on');Coach.stopAudio()};
+  $('#vcx').onclick=()=>close();$('#vcfs').onclick=()=>FS.toggle();document.addEventListener('fullscreenchange',()=>FS.btn());document.addEventListener('webkitfullscreenchange',()=>FS.btn());FS.btn();$('#vcvoice').onclick=()=>Coach.cycle();$('#vccoach .cx').onclick=()=>{$('#vccoach').classList.remove('on');Coach.stopAudio()};
   $('#vcsteps').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)go(+b.dataset.s)};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')){if(!$('#vcbrief').hidden){hideBrief();return}close()}});Coach.init()}
+/* full screen: Fullscreen API where it exists (Android, desktop, iPad); on iPhone the fixed overlay already fills the screen */
+const FS={de:document.documentElement,
+  api(){return !!(this.de.requestFullscreen||this.de.webkitRequestFullscreen)},
+  is(){return !!(document.fullscreenElement||document.webkitFullscreenElement)},
+  enter(){if(!this.api()||this.is())return;this.mine=1;try{const p=this.de.requestFullscreen?this.de.requestFullscreen({navigationUI:'hide'}):this.de.webkitRequestFullscreen();if(p&&p.catch)p.catch(()=>{this.mine=0})}catch(e){this.mine=0}},
+  exit(){if(!this.is()||!this.mine)return;this.mine=0;try{const p=document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}},
+  toggle(){if(this.is()){this.mine=1;this.exit()}else this.enter();setTimeout(()=>this.btn(),300)},
+  btn(){const b=$('#vcfs');if(!b)return;b.hidden=!this.api();const on=this.is();b.textContent=on?'🗗':'⛶';b.title=on?'Leave full screen':'Full screen';b.setAttribute('aria-pressed',on);setTimeout(fit,80)}};
+addEventListener('popstate',()=>{if(ov&&ov.classList.contains('on')&&!(history.state&&history.state.vc))close(1)});
 /* the FlowEdu page can be wider than a phone screen; pin the dialog to the visible viewport */
 function fit(){if(!ov||!ov.classList.contains('on'))return;const v=window.visualViewport;if(!v||document.documentElement.scrollWidth<=innerWidth+1&&Math.abs(v.width-innerWidth)<2){ov.style.left=ov.style.top=ov.style.width=ov.style.height='';ov.style.right=ov.style.bottom='';return}
   ov.style.right=ov.style.bottom='auto';ov.style.left=v.offsetLeft+'px';ov.style.top=v.offsetTop+'px';ov.style.width=v.width+'px';ov.style.height=v.height+'px'}
 if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}addEventListener('resize',fit);
-function open(){build();ov.classList.add('on');document.documentElement.style.overflow='hidden';scrollTo(0,scrollY);fit();
+function open(){build();const was=ov.classList.contains('on');ov.classList.add('on');if(!was){FS.enter();try{if(!(history.state&&history.state.vc))history.pushState({vc:1},'')}catch(e){}}document.documentElement.style.overflow='hidden';scrollTo(0,scrollY);fit();
   let seen=null;try{seen=localStorage.getItem('vc_seen')}catch(e){}go(st.stage||0);let bs=null;try{bs=localStorage.getItem('vc_brief')}catch(e){}if(!bs)showBrief();clearInterval(taskI);taskI=setInterval(taskTick,700);if(!seen){try{localStorage.setItem('vc_seen','1')}catch(e){}Coach.say('c01');setTimeout(()=>{if(!st.sample)Coach.say('c02')},9500)}else if(!st.sample)Coach.say('c02')}
-function close(){Demo.stop(1);clearInterval(taskI);ov.classList.remove('on');document.documentElement.style.overflow='';Coach.stopAudio();st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}
+function close(fromPop){if(!ov||!ov.classList.contains('on'))return;FS.exit();if(!fromPop){try{if(history.state&&history.state.vc)history.back()}catch(e){}}Demo.stop(1);clearInterval(taskI);ov.classList.remove('on');document.documentElement.style.overflow='';Coach.stopAudio();st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}
 function navState(){$$('#vcsteps button').forEach((b,i)=>{b.classList.toggle('on',i===st.stage);b.disabled=i>st.reached;b.classList.toggle('ok',i<st.reached&&i!==st.stage)})}
 function go(i){if(i>st.reached)return;if(st.stage===1&&i!==1){st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}st.stage=i;st.vis[i]=1;navState();mEl.scrollTop=0;[stPrep,stRun,stComp,stGate,stDx][i]();const f=mEl.firstElementChild;if(f)f.classList.add('vc-in');task()}
 function reach(i){if(i>st.reached){st.reached=i}navState()}
@@ -422,7 +432,7 @@ const BRIEF={
   ft:'حوالي 10 لـ 15 دقيقة. الشريط اللي فوق بيقولك دايماً تعمل إيه دلوقتي، وبيعلّم ✓ على كل مهمة لما تخلص. والمدرّب الصوتي بيعلّق على اختياراتك.',go:'ابدأ الخطوة 1',re:'كمّل',lg:'English'}};
 function showBrief(){const b=$('#vcbrief');if(!b)return;const L=tlang(),B=BRIEF[L],ar=L==='ar';b.dir=ar?'rtl':'ltr';
   b.innerHTML='<div class="bx"><h2>'+B.h+'</h2><p class="ld">'+esc(B.ld)+'</p><ol>'+B.st.map((x,i)=>'<li><b class="k">'+(i+1)+'</b><span><strong>'+esc(x[0])+':</strong> '+esc(x[1])+'</span></li>').join('')+'</ol><p class="ft">'+esc(B.ft)+'</p>'+
-  '<p class="ft" style="margin-top:10px" dir="ltr">First time? Watch a worked example that plays by itself:</p><div class="bt" style="margin-bottom:8px" dir="ltr">'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(DEMOS[k].lab[0])+'</button>').join('')+'</div>'+
+  '<p class="ft" style="margin-top:10px" dir="ltr">First time? Watch a worked example that plays by itself:</p><div class="bt" style="margin-bottom:8px" dir="ltr">'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(DEMOS[k].lab)+'</button>').join('')+'</div>'+
   '<div class="bt"><button type="button" class="vcb pri" id="vcbgo">'+(st.reached>0||st.sample?B.re:B.go)+'</button></div></div>';
   b.hidden=false;$('#vcbgo').onclick=hideBrief;$$('[data-demo]',b).forEach(x=>x.onclick=()=>Demo.start(x.dataset.demo));$('#vcbgo').focus()}
 function hideBrief(){const b=$('#vcbrief');if(b)b.hidden=true;try{localStorage.setItem('vc_brief','1')}catch(e){}}
@@ -454,7 +464,7 @@ function panelCheck(){const S=st.sample,P=st.panel,out=[];if(!S)return out;const
   return out}
 function stPrep(){const S=st.sample,AR=false;/* sample list and worked examples stay in English (user's choice 2026-12-17) */
   mEl.innerHTML='<div class="vc-pad"><div class="vc-sec"><h3>1 · Choose the sample</h3><div class="vc-samples">'+SAMPLES.map((s,i)=>'<button type="button" data-i="'+i+'" class="'+(S===s?'on':'')+'"'+(AR?' dir="rtl"':'')+'><b>'+esc(AR?s.ar[0]:s.title)+'</b>'+esc(AR?s.ar[1]:s.story)+'</button>').join('')+'</div>'+
-  '<div class="vc-demo-row"><span>'+(AR?'أمثلة محلولة بتشتغل لوحدها:':'Worked examples that play by themselves:')+'</span>'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(AR?DEMOS[k].lab[1]:DEMOS[k].lab[0])+'</button>').join('')+'</div></div>'+
+  '<div class="vc-demo-row"><span>'+(AR?'أمثلة محلولة بتشتغل لوحدها:':'Worked examples that play by themselves:')+'</span>'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(DEMOS[k].lab)+'</button>').join('')+'</div></div>'+
   '<div class="vc-pgrid"><div class="vc-sec"><h3>2 · Build your 4-colour panel</h3><p class="vc-sub">Each detector reads one dye. Brighter dyes (more ★) make weakly expressed antigens visible. Tap a marker, then a detector, or use the menus.</p>'+
   '<div class="vc-chips" id="vcchips">'+MK.map(m=>'<button type="button" class="vc-chip" data-m="'+m+'">'+m+'</button>').join('')+'</div><div class="vc-info" id="vcmi">'+esc(MKINFO.CD45)+'</div>'+
   '<div class="vc-slots">'+DYES.map((d,c)=>'<label class="vc-slot" style="--c:'+d.col+'" data-c="'+c+'"><i></i><b>'+d.name+'</b><small>emission '+d.em+' · brightness '+'★'.repeat(d.stars)+'☆'.repeat(4-d.stars)+'</small><select data-c="'+c+'" aria-label="Marker on '+d.name+'"><option value="">none</option>'+MK.map(m=>'<option'+(st.panel[c]===m?' selected':'')+'>'+m+'</option>').join('')+'</select></label>').join('')+'</div></div>'+
@@ -785,73 +795,88 @@ function report(){const ck=panelCheck(),pOk=ck.filter(x=>x.ok).length,gok=st.gok
 
 
 /* ---------------------------------------------------------------- worked examples (auto-play) */
-/* The app runs one case by itself through all five steps, using the same controls a student uses.
-   Captions are on-screen text (English or Egyptian Arabic, following the task-bar language); the coach voice speaks its usual lines. */
+/* The app runs one case by itself through all five steps with the controls a student uses. A continuous voice narration
+   (lines c38-c64, English voice Kokoro af_heart; Egyptian voice when recorded) explains every step; the caption shows the same words. */
+const NAR={"c38":"Worked example one: acute myeloid leukaemia. I will run the whole test for you, step by step. Watch, and press pause at any time.",
+"c39":"Our patient is a woman of fifty-eight with fever, bleeding gums and low blood counts. Her marrow is full of blasts. The question is: what lineage are these blasts?",
+"c40":"We build a four-colour panel. CD45 separates blasts from mature cells. CD34 and CD117 mark immature cells, and CD33 marks the myeloid lineage.",
+"c41":"Weak antigens need bright dyes. CD45 is dim on blasts, so we keep it away from FITC, the weakest dye, and put it on PerCP-Cy5.5.",
+"c42":"Next we lyse the red cells, because they outnumber white cells about a thousand to one. Then we wash once to remove unbound antibody. Every check is green, so we load the tube.",
+"c43":"The tube is running. Sheath fluid squeezes the sample into a narrow core stream, so the cells pass the laser one at a time.",
+"c44":"Each cell scatters light. Forward scatter tells us its size, and side scatter tells us how granular it is. The dyes glow, and each detector measures one colour.",
+"c45":"Watch the plot of CD45 against side scatter. The blasts gather as a cloud with dim CD45 and low side scatter, below the granular neutrophils.",
+"c46":"We collect twenty thousand events. That is enough to describe even a small abnormal population.",
+"c47":"Step three is compensation. Every dye leaks a little light into the next detector. If we ignore it, single-positive cells look falsely double positive.",
+"c48":"We use beads stained with one dye at a time. We raise the value until the positive beads sit level with the negative beads in the neighbouring detector.",
+"c49":"All three pairs now line up. The data are clean, so we can gate.",
+"c50":"Step four is gating. The first gate keeps whole cells, and leaves out debris and dead fragments near the corner of the plot.",
+"c51":"The second gate compares pulse area with pulse height. Single cells lie on the diagonal. Doublets, two cells stuck together, fall below it, so we drop them.",
+"c52":"The third gate selects the blasts: dim CD45 and low side scatter. This is the classic blast gate.",
+"c53":"Now we read only the gated blasts. They are positive for both CD34 and CD117. These are immature myeloid cells.",
+"c54":"Reveal true identity colours each dot by its real cell type. The gate holds almost only the abnormal cells, so our gating was accurate.",
+"c55":"Finally, the histograms. CD33, CD34 and CD117 are positive, and there are no B or T lineage markers. The diagnosis is acute myeloid leukaemia. In practice, we confirm with MPO and genetic studies.",
+"c56":"That is the whole test, from tube to diagnosis. Now it is your turn: choose a sample and run it yourself.",
+"c57":"Worked example two: chronic lymphocytic leukaemia. I will run the whole test for you, step by step. Watch, and press pause at any time.",
+"c58":"Our patient is a man of sixty-eight. His lymphocytes are thirty-eight thousand per microlitre, with small neck nodes and smudge cells. Is this a clone of B cells?",
+"c59":"We choose CD45 for gating, CD19 to mark B cells, and CD5 and CD20 to define the CLL pattern.",
+"c60":"CD5 and CD20 are dim on CLL cells, so they go on the bright dyes, PE and APC.",
+"c61":"Watch the plot of CD45 against side scatter. Most dots are small lymphocytes, with bright CD45 and low side scatter.",
+"c62":"The third gate selects the lymphocytes: bright CD45 and low side scatter.",
+"c63":"Now CD19 against CD5. Most B cells also carry CD5, a T-cell marker. This aberrant co-expression is the signature of CLL.",
+"c64":"The cells are CD19 positive, with CD5 and dim CD20. The diagnosis is chronic lymphocytic leukaemia. In practice, we add CD23, CD200 and kappa or lambda to prove clonality."};
 const DEMOS={
- aml:{lab:['Example 1: AML','مثال 1: AML'],s:'aml',panel:['CD33','CD34','CD45','CD117'],p4:['CD34','CD117'],c:{
-  intro:['Worked example 1: acute myeloid leukaemia. The app does every step by itself. Watch, pause, or stop and try it yourself at any time.','مثال محلول 1: AML. البرنامج هيعمل كل خطوة لوحده. اتفرّج، وتقدر توقّف أو تجرّب بنفسك في أي وقت.'],
-  sample:['Step 1: choose the sample. A woman of 58 with fever, bleeding gums and pancytopenia. Her marrow is full of blasts: which lineage are they?','الخطوة 1: نختار العينة. ست عندها 58 سنة، سخونية ونزيف لثة ونقص في كل الخلايا. النخاع مليان blasts: يا ترى من أنهي lineage؟'],
-  panel:['Build the panel: CD45 to find the blasts, CD34 and CD117 for immaturity, CD33 for myeloid lineage. CD45 is dim on blasts, so it goes on PerCP-Cy5.5, not on the weak FITC.','نعمل الـ panel: ‏CD45 عشان نلاقي الـ blasts، وCD34 وCD117 للـ immaturity، وCD33 للـ myeloid lineage. الـ CD45 ضعيف على الـ blasts، فبنحطه على PerCP-Cy5.5 مش على الـ FITC الضعيف.'],
-  run:['Step 2: the tube runs. Each cell crosses the laser and becomes one dot. On CD45 against SSC the blasts make a cloud with dim CD45 and low SSC, below the neutrophils.','الخطوة 2: الأنبوبة شغالة. كل خلية بتعدّي قدام الليزر وبتبقى نقطة. على CD45 قصاد SSC الـ blasts بتعمل سحابة الـ CD45 فيها ضعيف والـ SSC واطي، تحت الـ neutrophils.'],
-  g2:['Gate 3 takes the blasts: dim CD45 and low side scatter.','الـ Gate 3 بياخد الـ blasts: ‏CD45 ضعيف و side scatter واطي.'],
-  p4:['Plot 4 shows the gated blasts: CD34 and CD117 positive, so they are immature myeloid cells.','الرسم 4 بيوري الـ blasts اللي اخترناها: CD34 وCD117 موجبين، يعني خلايا myeloid غير ناضجة.'],
-  dx:['Step 5: read the histograms. CD33, CD34 and CD117 are positive and there are no B or T markers: acute myeloid leukaemia.','الخطوة 5: نقرا الـ histograms. ‏CD33 وCD34 وCD117 موجبين ومفيش markers للـ B ولا الـ T: يبقى acute myeloid leukaemia.']}},
- cll:{lab:['Example 2: CLL','مثال 2: CLL'],s:'cll',panel:['CD45','CD5','CD19','CD20'],p4:['CD19','CD5'],c:{
-  intro:['Worked example 2: chronic lymphocytic leukaemia. The app does every step by itself. Watch, pause, or stop and try it yourself at any time.','مثال محلول 2: CLL. البرنامج هيعمل كل خطوة لوحده. اتفرّج، وتقدر توقّف أو تجرّب بنفسك في أي وقت.'],
-  sample:['Step 1: choose the sample. A man of 68 with lymphocytes of 38 × 10⁹/L, small neck nodes and smudge cells. Are these lymphocytes a clone of B cells?','الخطوة 1: نختار العينة. راجل عنده 68 سنة، الـ lymphocytes ‏38 × 10⁹/L، وغدد صغيرة في الرقبة، وsmudge cells. يا ترى الـ lymphocytes دي clone من الـ B cells؟'],
-  panel:['Build the panel: CD45 for gating, CD19 for B cells, then CD5 and CD20. CD5 and CD20 are dim on CLL cells, so they go on the bright dyes PE and APC.','نعمل الـ panel: ‏CD45 للـ gating، وCD19 للـ B cells، وبعدين CD5 وCD20. الـ CD5 والـ CD20 ضعاف على خلايا الـ CLL، فبنحطهم على الصبغات القوية PE وAPC.'],
-  run:['Step 2: the tube runs. Most dots are small lymphocytes: bright CD45 and low side scatter.','الخطوة 2: الأنبوبة شغالة. معظم النقط lymphocytes صغيرة: ‏CD45 قوي و side scatter واطي.'],
-  g2:['Gate 3 takes the lymphocytes: bright CD45 and low side scatter.','الـ Gate 3 بياخد الـ lymphocytes: ‏CD45 قوي و side scatter واطي.'],
-  p4:['Plot 4: CD19 against CD5. The B cells also carry CD5, the signature of CLL.','الرسم 4: ‏CD19 قصاد CD5. الـ B cells شايلة CD5 كمان، ودي بصمة الـ CLL.'],
-  dx:['Step 5: CD19 positive with CD5 and dim CD20: chronic lymphocytic leukaemia. In real practice add CD23, CD200 and kappa or lambda.','الخطوة 5: ‏CD19 موجب ومعاه CD5 و CD20 ضعيف: يبقى chronic lymphocytic leukaemia. في الشغل الحقيقي بنضيف CD23 وCD200 وkappa أو lambda.']}}};
-const DC={tube:['Lyse the red cells and wash once. Every panel check is green, so we load the tube.','نعمل lyse للكرات الحمرا وwash مرة واحدة. كل الـ panel check أخضر، فنحمّل الأنبوبة.'],
-  comp:['Step 3: compensation. For each pair of dyes we raise the value until the positive beads sit level with the negative beads.','الخطوة 3: الـ compensation. في كل زوج صبغات بنزوّد القيمة لحد ما الـ beads الموجبة تبقى على نفس مستوى السالبة.'],
-  g0:['Step 4: gating. Gate 1 keeps the cells and leaves out the debris near the corner.','الخطوة 4: الـ gating. الـ Gate 1 بيحتفظ بالخلايا ويسيب الفتافيت اللي في الركن.'],
-  g1:['Gate 2 keeps the single cells on the diagonal and drops the doublets below it.','الـ Gate 2 بيحتفظ بالخلايا المفردة على الخط القطري ويشيل الـ doublets اللي تحته.'],
-  rev:['“Reveal true identity” colours each dot by its real cell type. The red cloud inside the gate is the abnormal population.','زرار “Reveal true identity” بيلوّن كل نقطة بنوع الخلية الحقيقي. السحابة الحمرا جوه الـ gate هي المجموعة الغريبة.'],
-  end:['Done: 100 points. Now it is your turn. Choose any sample and run it yourself.','خلصنا: 100 درجة. دلوقتي دورك. اختار أي عينة وشغّلها بنفسك.']};
-const Demo={on:false,paused:false,skip:false,id:null,txt:null,
+ aml:{lab:'Example 1: AML',s:'aml',panel:['CD33','CD34','CD45','CD117'],p4:['CD34','CD117'],n:{intro:'c38',sample:'c39',panel:'c40',dye:'c41',run3:'c45',g2:'c52',p4:'c53',dx:'c55'}},
+ cll:{lab:'Example 2: CLL',s:'cll',panel:['CD45','CD5','CD19','CD20'],p4:['CD19','CD5'],n:{intro:'c57',sample:'c58',panel:'c59',dye:'c60',run3:'c61',g2:'c62',p4:'c63',dx:'c64'}}};
+const Demo={on:false,paused:false,skip:false,id:null,txt:null,au:null,packs:{},
   el(){return $('#vcdemo')},
-  cap(t){const nw=t&&t!==this.txt;if(t)this.txt=t;const e=this.el();if(!e||!this.on||!this.txt)return;const ar=false;const p=e.querySelector('p');if(nw&&p.textContent){p.classList.add('fd');clearTimeout(this.fT);this.fT=setTimeout(()=>{p.textContent=this.txt[0];p.classList.remove('fd')},230)}else p.textContent=this.txt[ar?1:0];p.dir=ar?'rtl':'ltr';
-    e.querySelector('.lb').textContent=(ar?'مثال محلول · ':'Worked example · ')+DEMOS[this.id].lab[ar?1:0].replace(/^.*?: /,'');
-    e.querySelector('[data-d="p"]').textContent=this.paused?(ar?'▶ كمّل':'▶ Play'):(ar?'⏸ وقّف':'⏸ Pause');e.querySelector('[data-d="n"]').textContent=ar?'⏭ التالي':'⏭ Next';e.querySelector('[data-d="x"]').textContent=ar?'✕ جرّب بنفسك':'✕ Try it myself'},
-  async wait(ms){const t0=performance.now();let used=0,last=t0;this.skip=false;
-    while(true){if(!this.on)throw 'stop';const n=performance.now();if(!this.paused)used+=n-last;last=n;if(this.skip||used>=ms)break;await new Promise(r=>setTimeout(r,80))}this.skip=false},
-  async until(f,max){const t0=performance.now();while(!f()){if(!this.on)throw 'stop';if(performance.now()-t0>max)break;await new Promise(r=>setTimeout(r,150))}},
-  async say(k,ms){const t=DEMOS[this.id].c[k]||DC[k];this.cap(t);await this.wait(ms||this.read(t))},
-  start(id){if(!DEMOS[id])return;this.stop(1);hideBrief();this.on=true;this.paused=false;this.id=id;const w=$('#vcw');w.classList.add('demo');
+  pack(L){return this.packs[L]||(this.packs[L]=fetch(L==='eg'?'vcyto-demo-eg.json':'vcyto-demo-en.json').then(r=>r.ok?r.json():{}).catch(()=>({})))},
+  cap(t){const nw=t&&t!==this.txt;if(t)this.txt=t;const e=this.el();if(!e||!this.on||!this.txt)return;const p=e.querySelector('p');
+    if(nw&&p.textContent){p.classList.add('fd');clearTimeout(this.fT);this.fT=setTimeout(()=>{p.textContent=this.txt;p.classList.remove('fd')},200)}else p.textContent=this.txt;
+    e.querySelector('.lb').textContent='Worked example · '+DEMOS[this.id].lab.replace(/^.*?: /,'');
+    e.querySelector('[data-d="p"]').textContent=this.paused?'▶ Play':'⏸ Pause';e.querySelector('[data-d="n"]').textContent='⏭ Next';e.querySelector('[data-d="x"]').textContent='✕ Try it myself'},
+  async wait(ms){let used=0,last=performance.now();
+    while(true){if(!this.on)throw 'stop';const n=performance.now();if(!this.paused)used+=n-last;last=n;if(this.skip||used>=ms)break;await new Promise(r=>setTimeout(r,50))}},
+  async until(f,max){const t0=performance.now();while(!f()){if(!this.on)throw 'stop';if(performance.now()-t0>max)break;await new Promise(r=>setTimeout(r,100))}},
+  stopAu(){if(this.au){try{this.au.onended=null;this.au.pause()}catch(e){}this.au=null}},
+  /* one narration line: caption + voice; resolves when the voice ends (or after reading time when muted) */
+  async say(id){if(!this.on)throw 'stop';this.skip=false;const t=NAR[id];this.cap(t);this.stopAu();const mode=Coach.mode;
+    if(mode==='off'||window.__vcmute){await this.wait(Math.max(2500,t.length*58));this.skip=false;return}
+    let b=null;if(mode==='eg'){const d=await this.pack('eg');b=d&&d[id]}if(!b){const d=await this.pack('en');b=d&&d[id]}
+    if(!b){await this.wait(Math.max(2500,t.length*58));this.skip=false;return}
+    const a=new Audio('data:audio/mpeg;base64,'+b);this.au=a;let end=false;a.onended=()=>{end=true};a.onerror=()=>{end=true};
+    try{await a.play()}catch(e){end=true;await this.wait(Math.max(2500,t.length*58))}
+    while(!end){if(!this.on){this.stopAu();throw 'stop'}if(this.skip){this.stopAu();break}await new Promise(r=>setTimeout(r,60))}
+    this.skip=false;await this.wait(250)},
+  /* run a narration line and an on-screen action at the same time */
+  async both(id,act){await Promise.all([this.say(id),act()])},
+  start(id){if(!DEMOS[id])return;this.stop(1);hideBrief();this.on=true;this.paused=false;this.id=id;const w=$('#vcw');w.classList.add('demo');$('#vccoach').classList.remove('on');Coach.stopAudio();
     let e=this.el();if(!e){e=document.createElement('div');e.id='vcdemo';e.setAttribute('aria-live','polite');e.innerHTML='<div class="r"><b class="lb"></b><button type="button" class="vcb" data-d="p"></button><button type="button" class="vcb" data-d="n"></button><button type="button" class="vcb pri" data-d="x"></button></div><p></p>';
       $('#vctask').after(e);e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset.d;if(d==='p')this.pause(!this.paused);else if(d==='n'){this.skip=true;if(this.paused)this.pause(false)}else this.stop()}}
-    e.hidden=false;this.run().catch(x=>{if(x!=='stop')console.error(x)})},
-  pause(v){this.paused=v;if(st.stage===1&&!st.done){st.running=!v;if(window.__vcpbtn)window.__vcpbtn();if(!v)startLoop()}if(v)Coach.stopAudio();this.cap()},
-  stop(silent){if(!this.on)return;this.on=false;this.paused=false;const w=$('#vcw');if(w)w.classList.remove('demo');const e=this.el();if(e)e.hidden=true;if(!silent&&ov&&ov.classList.contains('on')){Coach.stopAudio();resetRun();st.sample=null;st.panel=[null,null,null,null];st.reached=0;go(0)}},
-  /* coach line spoken by the demo; resolves when the voice ends (or after a short pause when muted / not recorded) */
-  async voice(id){if(!this.on)throw 'stop';Coach.say(id,'demo');const box=$('#vccoach');await this.wait(700);
-    if(Coach.mode==='off'||window.__vcmute){await this.wait(1800);return}await this.until(()=>!box.classList.contains('talk')||this.skip,14000);await this.wait(350)},
-  read(t){return Math.min(9000,Math.max(3200,t[0].length*55))},
-  async run(){const D=DEMOS[this.id],S=SAMPLES.find(x=>x.id===D.s);
-    /* fresh state */
+    e.hidden=false;e.querySelector('[data-d="p"]').hidden=e.querySelector('[data-d="n"]').hidden=false;this.txt=null;e.querySelector('p').textContent='';this.pack('en');if(Coach.mode==='eg')this.pack('eg');
+    this.run().catch(x=>{if(x!=='stop')console.error(x)})},
+  pause(v){this.paused=v;if(st.stage===1&&!st.done){st.running=!v;if(window.__vcpbtn)window.__vcpbtn();if(!v)startLoop()}if(this.au){try{v?this.au.pause():this.au.play()}catch(e){}}this.cap()},
+  stop(silent){if(!this.on)return;this.on=false;this.paused=false;this.stopAu();const w=$('#vcw');if(w)w.classList.remove('demo');const e=this.el();if(e)e.hidden=true;if(!silent&&ov&&ov.classList.contains('on')){Coach.stopAudio();resetRun();st.sample=null;st.panel=[null,null,null,null];st.reached=0;go(0)}},
+  async run(){const D=DEMOS[this.id],N=D.n,S=SAMPLES.find(x=>x.id===D.s);
     st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}st.stage=0;st.sample=null;st.panel=[null,null,null,null];st.lyse=true;st.wash=true;st.flow=1;st.thr=9000;st.sv=50;st.fv=50;st.comp=[0,0,0];st.reveal=false;st.back=false;st.p4=[null,null];st.q=[.42,.42];resetRun();st.reached=0;go(0);
-    await this.say('intro');
-    sc('.vc-samples');await this.wait(500);$('.vc-samples button[data-i="'+SAMPLES.indexOf(S)+'"]').click();await this.say('sample');
-    sc('.vc-slots');this.cap(D.c.panel);await this.wait(900);
-    for(let c=0;c<4;c++){const sl=$('.vc-slot select[data-c="'+c+'"]');sl.value=D.panel[c];sl.dispatchEvent(new Event('change'));await this.wait(900)}
-    await this.wait(Math.max(1500,this.read(D.c.panel)-4500));await this.voice('c08');
-    sc('#vcchk');this.cap(DC.tube);await this.wait(this.read(DC.tube));
-    $('#vcgo').click();this.cap(D.c.run);await this.voice('c10');
-    await this.until(()=>st.done,90000);await this.voice('c18');
-    $('#vcnext2').click();this.cap(DC.comp);await this.voice('c26');
-    for(let k=0;k<3;k++){$('#vcctab button[data-k="'+k+'"]').click();await this.wait(600);const p=CPAIRS[k],tv=Math.round(SPILL[p.f][p.t]*1000)/10,sl=$('#vccs');
-      for(let j=1;j<=16;j++){const e=j/16,v=tv*(1-Math.pow(1-e,3));sl.value=Math.round(v*10)/10;sl.dispatchEvent(new Event('input'));await this.wait(70)}sl.dispatchEvent(new Event('change'));await this.wait(1200)}
-    await this.voice('c29');
-    $('#vcnext3').click();await this.wait(500);
-    for(let k=0;k<3;k++){const t=k===2?D.c.g2:DC['g'+k];sc('.vc-card[data-k="'+k+'"]');this.cap(t);await this.wait(1400);
-      await this.drawGate(k);gateUI.fb(k);for(let j=k+1;j<3;j++)gateUI.fb(j);await this.wait(Math.max(1500,this.read(t)-1400));if(k===2)await this.voice('c23')}
-    st.p4=D.p4.slice();st.q=[bx(1000),bx(1000)];sc('.vc-card[data-k="3"]');gateUI.p4();this.cap(D.c.p4);await this.wait(this.read(D.c.p4));
-    sc('.vc-card[data-k="2"]');$('#vcrev').click();this.cap(DC.rev);await this.wait(this.read(DC.rev));$('#vcrev').click();
-    $('#vcnext4').click();this.cap(D.c.dx);await this.wait(this.read(D.c.dx));
-    $('#vcdx [data-d="'+S.dx+'"]').click();Coach.say(S.okCoach||'c30','demo');await this.wait(1500);const r=$('#vcrep');if(r)r.scrollIntoView({behavior:'smooth',block:'nearest'});
-    this.cap(DC.end);const pb=this.el().querySelector('[data-d="p"]'),nb=this.el().querySelector('[data-d="n"]');pb.hidden=nb.hidden=true;
+    sc('.vc-samples');await this.say(N.intro);
+    await this.both(N.sample,async()=>{await this.wait(600);$('.vc-samples button[data-i="'+SAMPLES.indexOf(S)+'"]').click()});
+    sc('.vc-slots');
+    await this.both(N.panel,async()=>{for(let c=0;c<4;c++){await this.wait(1500);const sl=$('.vc-slot select[data-c="'+c+'"]');sl.value=D.panel[c];sl.dispatchEvent(new Event('change'))}});
+    await this.say(N.dye);
+    sc('#vcchk');await this.say('c42');
+    $('#vcgo').click();await this.say('c43');await this.say('c44');await this.say(N.run3);await this.say('c46');
+    await this.until(()=>st.done,90000);
+    $('#vcnext2').click();await this.say('c47');
+    await this.both('c48',async()=>{for(let k=0;k<3;k++){$('#vcctab button[data-k="'+k+'"]').click();await this.wait(500);const p=CPAIRS[k],tv=Math.round(SPILL[p.f][p.t]*1000)/10,sl=$('#vccs');
+      for(let j=1;j<=16;j++){const e=j/16,v=tv*(1-Math.pow(1-e,3));sl.value=Math.round(v*10)/10;sl.dispatchEvent(new Event('input'));await this.wait(60)}sl.dispatchEvent(new Event('change'));await this.wait(900)}});
+    await this.say('c49');
+    $('#vcnext3').click();await this.wait(300);
+    for(const [k,id] of [[0,'c50'],[1,'c51'],[2,N.g2]]){sc('.vc-card[data-k="'+k+'"]');await this.both(id,async()=>{await this.wait(1200);await this.drawGate(k);gateUI.fb(k);for(let j=k+1;j<3;j++)gateUI.fb(j)})}
+    st.p4=D.p4.slice();st.q=[bx(1000),bx(1000)];sc('.vc-card[data-k="3"]');gateUI.p4();await this.say(N.p4);
+    sc('.vc-card[data-k="2"]');$('#vcrev').click();await this.say('c54');$('#vcrev').click();
+    $('#vcnext4').click();await this.both(N.dx,async()=>{await this.wait(5500);$('#vcdx [data-d="'+S.dx+'"]').click()});
+    const r=$('#vcrep');if(r)r.scrollIntoView({behavior:'smooth',block:'nearest'});
+    const e=this.el();e.querySelector('[data-d="p"]').hidden=e.querySelector('[data-d="n"]').hidden=true;await this.say('c56');
     await this.until(()=>false,600000)},
   /* the gate grows smoothly from its centre to its final shape */
   async drawGate(k){const G=autoGate(k),N=14;
