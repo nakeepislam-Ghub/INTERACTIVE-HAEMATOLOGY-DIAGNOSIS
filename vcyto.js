@@ -416,11 +416,11 @@ const BRIEF={
   ft:'حوالي 10 لـ 15 دقيقة. الشريط اللي فوق بيقولك دايماً تعمل إيه دلوقتي، وبيعلّم ✓ على كل مهمة لما تخلص. والمدرّب الصوتي بيعلّق على اختياراتك.',go:'ابدأ الخطوة 1',re:'كمّل',lg:'English'}};
 function showBrief(){const b=$('#vcbrief');if(!b)return;const L=tlang(),B=BRIEF[L],ar=L==='ar';b.dir=ar?'rtl':'ltr';
   b.innerHTML='<div class="bx"><h2>'+B.h+'</h2><p class="ld">'+esc(B.ld)+'</p><ol>'+B.st.map((x,i)=>'<li><b class="k">'+(i+1)+'</b><span><strong>'+esc(x[0])+':</strong> '+esc(x[1])+'</span></li>').join('')+'</ol><p class="ft">'+esc(B.ft)+'</p>'+
-  '<p class="ft" style="margin-top:10px">'+(ar?'أول مرة؟ اتفرّج على مثال محلول بيشتغل لوحده:':'First time? Watch a worked example that plays by itself:')+'</p><div class="bt" style="margin-bottom:8px">'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(DEMOS[k].lab[ar?1:0])+'</button>').join('')+'</div>'+
+  '<p class="ft" style="margin-top:10px" dir="ltr">First time? Watch a worked example that plays by itself:</p><div class="bt" style="margin-bottom:8px" dir="ltr">'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(DEMOS[k].lab[0])+'</button>').join('')+'</div>'+
   '<div class="bt"><button type="button" class="vcb" id="vcblg">'+B.lg+'</button><button type="button" class="vcb pri" id="vcbgo">'+(st.reached>0||st.sample?B.re:B.go)+'</button></div></div>';
   b.hidden=false;$('#vcbgo').onclick=hideBrief;$$('[data-demo]',b).forEach(x=>x.onclick=()=>Demo.start(x.dataset.demo));$('#vcblg').onclick=()=>{setTL(L==='ar'?'en':'ar');showBrief()};$('#vcbgo').focus()}
 function hideBrief(){const b=$('#vcbrief');if(b)b.hidden=true;try{localStorage.setItem('vc_brief','1')}catch(e){}}
-function setTL(l){TL=l;try{localStorage.setItem('vc_tlang',l)}catch(e){}task();if(st.stage===0&&mEl&&!Demo.on)stPrep();Demo.cap()}
+function setTL(l){TL=l;try{localStorage.setItem('vc_tlang',l)}catch(e){}task()}
 function task(){const el=$('#vctask');if(!el)return;const L=tlang(),ar=L==='ar',j=ar?1:0,T=TASKS[st.stage];let mn=false;try{mn=localStorage.getItem('vc_tmin')==='1'}catch(e){}
   el.dir=ar?'rtl':'ltr';el.classList.toggle('min',mn);
   el.innerHTML='<div class="r1"><b class="n">'+(ar?'الخطوة '+(st.stage+1)+' من 5':'Step '+(st.stage+1)+' of 5')+'</b><span class="t">'+esc(T.t[j])+'</span><span class="pc"></span>'+
@@ -446,7 +446,7 @@ function panelCheck(){const S=st.sample,P=st.panel,out=[];if(!S)return out;const
   out.push(st.lyse?{ok:1,t:'Red cells lysed.'}:{bad:1,t:'Red cells not lysed: they will flood the run.'});
   out.push(st.wash?{ok:1,t:'Washed: no free antibody left.'}:{bad:1,t:'Not washed: higher background on every colour.'});
   return out}
-function stPrep(){const S=st.sample,AR=tlang()==='ar';
+function stPrep(){const S=st.sample,AR=false;/* sample list and worked examples stay in English (user's choice 2026-12-17) */
   mEl.innerHTML='<div class="vc-pad"><div class="vc-sec"><h3>1 · Choose the sample</h3><div class="vc-samples">'+SAMPLES.map((s,i)=>'<button type="button" data-i="'+i+'" class="'+(S===s?'on':'')+'"'+(AR?' dir="rtl"':'')+'><b>'+esc(AR?s.ar[0]:s.title)+'</b>'+esc(AR?s.ar[1]:s.story)+'</button>').join('')+'</div>'+
   '<div class="vc-demo-row"><span>'+(AR?'أمثلة محلولة بتشتغل لوحدها:':'Worked examples that play by themselves:')+'</span>'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(AR?DEMOS[k].lab[1]:DEMOS[k].lab[0])+'</button>').join('')+'</div></div>'+
   '<div class="vc-pgrid"><div class="vc-sec"><h3>2 · Build your 4-colour panel</h3><p class="vc-sub">Each detector reads one dye. Brighter dyes (more ★) make weakly expressed antigens visible. Tap a marker, then a detector, or use the menus.</p>'+
@@ -754,7 +754,7 @@ function stGate(){if(!M){go(1);return}recomp();reach(4);
 /* ---------------------------------------------------------------- 5 DIAGNOSE */
 function stDx(){if(!M){go(1);return}recomp();gateSets();const idx=st.gates[2]?GS.s[3]:GS.s[2];
   mEl.innerHTML='<div class="vc-pad"><div class="vc-sec"><h3>Read your gated cells</h3><p class="vc-sub">'+(st.gates[2]?'Histograms of the '+fmt(idx.length)+' cells inside your target gate.':'You have no target gate, so these are all single cells.')+' The dashed line marks 10³, a usual positive cut-off.</p><div class="vc-hg" id="vchg"></div></div>'+
-  '<div class="vc-sec"><h3>What is your diagnosis?</h3><p class="vc-sub"'+(tlang()==='ar'?' dir="rtl"':'')+'>'+(tlang()==='ar'?esc(st.sample.ar[0])+'. '+esc(st.sample.ar[1]):esc(st.sample.title)+'. '+esc(st.sample.story))+'</p><div class="vc-dx" id="vcdx">'+DX.map(d=>'<button type="button" data-d="'+d.id+'">'+esc(d.t)+'</button>').join('')+'</div></div>'+
+  '<div class="vc-sec"><h3>What is your diagnosis?</h3><p class="vc-sub">'+esc(st.sample.title)+'. '+esc(st.sample.story)+'</p><div class="vc-dx" id="vcdx">'+DX.map(d=>'<button type="button" data-d="'+d.id+'">'+esc(d.t)+'</button>').join('')+'</div></div>'+
   '<div class="vc-sec" id="vcrep" hidden></div><div class="vc-foot"><button type="button" class="vcb" id="vcback4">← Gating</button></div></div>';
   const hg=$('#vchg');st.panel.forEach((m,c)=>{if(!m)return;const w=document.createElement('div');w.innerHTML='<canvas></canvas>';hg.appendChild(w);const cv=w.firstChild;requestAnimationFrame(()=>hist(cv,idx,c,m))});
   $('#vcback4').onclick=()=>go(3);
@@ -804,7 +804,7 @@ const DC={tube:['Lyse the red cells and wash once. Every panel check is green, s
   end:['Done: 100 points. Now it is your turn. Choose any sample and run it yourself.','خلصنا: 100 درجة. دلوقتي دورك. اختار أي عينة وشغّلها بنفسك.']};
 const Demo={on:false,paused:false,skip:false,id:null,txt:null,
   el(){return $('#vcdemo')},
-  cap(t){if(t)this.txt=t;const e=this.el();if(!e||!this.on||!this.txt)return;const ar=tlang()==='ar';const p=e.querySelector('p');p.textContent=this.txt[ar?1:0];p.dir=ar?'rtl':'ltr';
+  cap(t){if(t)this.txt=t;const e=this.el();if(!e||!this.on||!this.txt)return;const ar=false;const p=e.querySelector('p');p.textContent=this.txt[ar?1:0];p.dir=ar?'rtl':'ltr';
     e.querySelector('.lb').textContent=(ar?'مثال محلول · ':'Worked example · ')+DEMOS[this.id].lab[ar?1:0].replace(/^.*?: /,'');
     e.querySelector('[data-d="p"]').textContent=this.paused?(ar?'▶ كمّل':'▶ Play'):(ar?'⏸ وقّف':'⏸ Pause');e.querySelector('[data-d="n"]').textContent=ar?'⏭ التالي':'⏭ Next';e.querySelector('[data-d="x"]').textContent=ar?'✕ جرّب بنفسك':'✕ Try it myself'},
   async wait(ms){const t0=performance.now();let used=0,last=t0;this.skip=false;
