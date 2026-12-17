@@ -148,12 +148,12 @@ const LINES={"c01":["Welcome to the virtual cytometer. You will prepare a sample
 "c37":["Correct. This is acute promyelocytic leukaemia, a medical emergency. Start ATRA at once, even before the genetic result.","صح. ده acute promyelocytic leukaemia، وده طوارئ. ابدأ ATRA فوراً، حتى قبل ما نتيجة الجينات تطلع."]};
 const Coach={mode:'en',au:null,last:{},packs:{},cur:null,
   init(){let m=null;try{m=localStorage.getItem('vc_voice')}catch(e){}if(!m){const f=window.__fea;m=f&&f.lang==='eg'?'eg':'en'}this.mode=m;this.btn()},
-  btn(){const b=$('#vcvoice');if(!b)return;const n=innerWidth<640;b.textContent=this.mode==='off'?(n?'🔇':'🔇 Coach: muted'):this.mode==='eg'?(n?'🔊 مصري':'🔊 المدرّب: مصري'):(n?'🔊 EN':'🔊 Coach: English');b.title='Voice coach: English, Egyptian Arabic or muted';b.setAttribute('aria-pressed',this.mode!=='off')},
+  btn(){const b=$('#vcvoice');if(!b)return;const n=innerWidth<640;b.textContent=this.mode==='off'?(n?'🔇':'🔇 Coach: muted'):this.mode==='eg'?(n?'🔊 EG':'🔊 Coach: Egyptian'):(n?'🔊 EN':'🔊 Coach: English');b.title='Voice coach: English, Egyptian Arabic or muted';b.setAttribute('aria-pressed',this.mode!=='off')},
   cycle(){this.mode=this.mode==='en'?'eg':this.mode==='eg'?'off':'en';try{localStorage.setItem('vc_voice',this.mode)}catch(e){}this.btn();if(this.mode==='off')this.stopAudio();else if(this.cur)this.say(this.cur,1)},
   pack(L){if(this.packs[L])return this.packs[L];return this.packs[L]=fetch(L==='eg'?'vcyto-audio-eg.json':'vcyto-audio.json').then(r=>r.ok?r.json():{}).catch(()=>({}))},
   stopAudio(){if(this.au){try{this.au.pause()}catch(e){}this.au=null}},
-  say(id,force){const L=LINES[id];if(!L)return;const now=performance.now();if(!force&&this.last[id]&&now-this.last[id]<15000&&this.cur===id)return;this.last[id]=now;this.cur=id;
-    const box=$('#vccoach');if(!box)return;const ar=this.mode==='eg';const p=box.querySelector('p');p.textContent=ar?L[1]:L[0];p.dir=ar?'rtl':'ltr';box.classList.remove('pop');void box.offsetWidth;box.classList.add('on','pop');box.dataset.id=id;clearTimeout(this.hT);const hide=ms=>{clearTimeout(this.hT);this.hT=setTimeout(()=>{if(this.cur===id&&!box.classList.contains('talk'))box.classList.remove('on')},ms)};this.hide=hide;hide(12000);
+  say(id,force){const L=LINES[id];if(!L)return;if(Demo.on&&force!=='demo')return;const now=performance.now();if(!force&&this.last[id]&&now-this.last[id]<15000&&this.cur===id)return;this.last[id]=now;this.cur=id;
+    const box=$('#vccoach');if(!box)return;const ar=this.mode==='eg';const p=box.querySelector('p');p.textContent=L[0];p.dir='ltr';box.classList.remove('pop');void box.offsetWidth;box.classList.add('on','pop');box.dataset.id=id;clearTimeout(this.hT);const hide=ms=>{clearTimeout(this.hT);this.hT=setTimeout(()=>{if(this.cur===id&&!box.classList.contains('talk'))box.classList.remove('on')},ms)};this.hide=hide;hide(12000);
     this.stopAudio();if(this.mode==='off'||window.__vcmute)return;const lang=ar?'eg':'en';
     this.pack(lang).then(d=>{if(this.cur!==id||this.mode==='off')return;const b=d&&d[id];if(!b){if(ar)box.querySelector('small').textContent='Arabic voice for this line is not recorded yet';return}box.querySelector('small').textContent='';
       const a=new Audio('data:audio/mpeg;base64,'+b);this.au=a;box.classList.add('talk');clearTimeout(this.hT);a.onended=a.onpause=()=>{box.classList.remove('talk');this.hide(5000)};a.play().catch(()=>box.classList.remove('talk'))})}};
@@ -222,10 +222,12 @@ Plot.prototype.toU=function(px,py){return[(px-this.ml)/this.pw,1-(py-this.mt)/th
 Plot.prototype.draw=function(idx,X,Y,o){o=o||{};this.size();const g=this.cv.getContext('2d'),d=this.dpr;g.setTransform(d,0,0,d,0,0);
   g.fillStyle='#0a1220';g.fillRect(0,0,this.w,this.h);g.fillStyle='#050a14';g.fillRect(this.ml,this.mt,this.pw,this.ph);
   const bw=Math.max(1,Math.round(this.pw*d/1.6)),bh=Math.max(1,Math.round(this.ph*d/1.6));
-  const cnt=new Uint16Array(bw*bh),cr=o.reveal?new Float32Array(bw*bh*3):null,hi=o.hi?new Uint8Array(bw*bh):null;let mx=1;const P=st.pool;
+  const nb=bw*bh;if(!this.bf||this.bf.n!==nb){this.bf={n:nb,cnt:new Uint16Array(nb),cr:null,hi:null,im:null}}const B=this.bf;B.cnt.fill(0);
+  if(o.reveal){if(!B.cr)B.cr=new Float32Array(nb*3);else B.cr.fill(0)}if(o.hi){if(!B.hi)B.hi=new Uint8Array(nb);else B.hi.fill(0)}
+  const cnt=B.cnt,cr=o.reveal?B.cr:null,hi=o.hi?B.hi:null;let mx=1;const P=st.pool;
   for(let j=0;j<idx.length;j++){const i=idx[j];const x=X.f(i),y=Y.f(i);const bxi=Math.floor(clamp(x,0,.9999)*bw),byi=Math.floor((1-clamp(y,0,.9999))*bh);if(x<-.02||y<-.02)continue;const b=byi*bw+bxi;const v=++cnt[b];if(v>mx)mx=v;
     if(cr){const c=PKC[P.PK[P.pop[i]]];cr[b*3]+=c[0];cr[b*3+1]+=c[1];cr[b*3+2]+=c[2]}if(hi&&o.hi(i))hi[b]=1}
-  const im=g.createImageData(bw,bh),D=im.data,lm=Math.log(mx+1);
+  if(!B.im||B.im.width!==bw||B.im.height!==bh)B.im=g.createImageData(bw,bh);const im=B.im,D=im.data,lm=Math.log(mx+1);D.fill(0);
   for(let b=0;b<bw*bh;b++){const v=cnt[b];if(!v)continue;let r,gg,bb;if(hi&&hi[b]){r=255;gg=60;bb=230}else if(cr){r=cr[b*3]/v;gg=cr[b*3+1]/v;bb=cr[b*3+2]/v}else{const c=CMAP[Math.min(255,Math.round(255*Math.log(v+1)/lm*1.05))];r=c[0];gg=c[1];bb=c[2]}D[b*4]=r;D[b*4+1]=gg;D[b*4+2]=bb;D[b*4+3]=255}
   if(!this.tmp)this.tmp=document.createElement('canvas');const t=this.tmp;t.width=bw;t.height=bh;t.getContext('2d').putImageData(im,0,0);
   g.imageSmoothingEnabled=false;g.drawImage(t,this.ml,this.mt,this.pw,this.ph);
@@ -268,10 +270,13 @@ const CSS=`
 .vc-sec{background:#0f1a2e;border:1px solid #223049;border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .vc-samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .vc-samples button{text-align:left;padding:11px 13px;border-radius:12px;border:1px solid #2b3a55;background:#111c30;color:#dfe8f7;cursor:pointer;font:13px/1.45 system-ui,sans-serif}
+@keyframes vcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#vcm>.vc-in{animation:vcin .45s ease-out both}
+#vcdemo p{transition:opacity .25s}#vcdemo p.fd{opacity:0}
 .vc-demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;color:#9fb0cc;font-size:13px}.vc-demo-row span{flex:1 1 100%}
 #vcdemo{flex:none;padding:8px 12px;border-bottom:1px solid #6b2140;background:linear-gradient(180deg,#3a0f22,#240a16)}#vcdemo .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#vcdemo .lb{flex:1;color:#ffb3c6;font-size:12px;letter-spacing:.04em;text-transform:uppercase;min-width:140px}
 #vcdemo p{margin:6px 0 0;color:#fff;font-size:14.5px;line-height:1.5}#vcdemo .vcb{padding:5px 10px;font-size:12.5px}
-#vcw.demo #vcm,#vcw.demo #vcsteps{pointer-events:none}#vcw.demo #vcm .vc-foot{opacity:.55}
+#vcw.demo #vcm,#vcw.demo #vcsteps{pointer-events:none}
+@media(max-width:640px){#vcw.demo #vctask .now,#vcw.demo #vctask ul{display:none}#vcdemo{padding:6px 10px}#vcdemo .lb{display:none}#vcdemo .r{flex-wrap:nowrap;justify-content:flex-end}#vcdemo p{font-size:13.5px;margin-top:4px}}#vcw.demo #vcm .vc-foot{opacity:.55}
 .vc-samples button b{display:block;color:#fff;font-size:14px;margin-bottom:3px}.vc-samples button.on{border-color:#ff5a82;background:rgba(155,18,54,.22);box-shadow:0 0 0 1px #ff5a82 inset}
 .vc-pgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}@media(max-width:820px){.vc-pgrid{grid-template-columns:1fr}}
 .vc-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(max-width:420px){.vc-slots{grid-template-columns:1fr}}
@@ -368,14 +373,15 @@ function open(){build();ov.classList.add('on');document.documentElement.style.ov
   let seen=null;try{seen=localStorage.getItem('vc_seen')}catch(e){}go(st.stage||0);let bs=null;try{bs=localStorage.getItem('vc_brief')}catch(e){}if(!bs)showBrief();clearInterval(taskI);taskI=setInterval(taskTick,700);if(!seen){try{localStorage.setItem('vc_seen','1')}catch(e){}Coach.say('c01');setTimeout(()=>{if(!st.sample)Coach.say('c02')},9500)}else if(!st.sample)Coach.say('c02')}
 function close(){Demo.stop(1);clearInterval(taskI);ov.classList.remove('on');document.documentElement.style.overflow='';Coach.stopAudio();st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}
 function navState(){$$('#vcsteps button').forEach((b,i)=>{b.classList.toggle('on',i===st.stage);b.disabled=i>st.reached;b.classList.toggle('ok',i<st.reached&&i!==st.stage)})}
-function go(i){if(i>st.reached)return;if(st.stage===1&&i!==1){st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}st.stage=i;st.vis[i]=1;navState();mEl.scrollTop=0;[stPrep,stRun,stComp,stGate,stDx][i]();task()}
+function go(i){if(i>st.reached)return;if(st.stage===1&&i!==1){st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}}st.stage=i;st.vis[i]=1;navState();mEl.scrollTop=0;[stPrep,stRun,stComp,stGate,stDx][i]();const f=mEl.firstElementChild;if(f)f.classList.add('vc-in');task()}
 function reach(i){if(i>st.reached){st.reached=i}navState()}
 function resetRun(){st.ptr=0;st.done=false;st.running=false;st.pool=null;M=null;st.gates=[null,null,null];st.compOk=[false,false,false];st.dxPick=null;st.reached=Math.min(st.reached,1);st.said={};st.vis=st.vis.map((v,i)=>i<=st.stage?v:0);st.runIssues=undefined;navState()}
 
 /* ---------------------------------------------------------------- mission + "what you do now" bar */
 /* Text only on screen (EN or Egyptian Arabic); the coach lines are unchanged. Each task is [EN, AR, done(), optional] */
 let taskI=0,taskSig='',TL=null;
-function tlang(){if(TL)return TL;let v=null;try{v=localStorage.getItem('vc_tlang')}catch(e){}return TL=v==='ar'||v==='en'?v:(Coach.mode==='eg'?'ar':'en')}
+/* all on-screen text is English (user's choice 2026-12-17); the Egyptian Arabic voice is an audio option only */
+function tlang(){return 'en'}
 const gk=k=>!!(st.gok&&st.gok[k]);
 const TASKS=[
  {t:['Prepare the tube','حضّر الأنبوبة'],
@@ -416,15 +422,15 @@ const BRIEF={
   ft:'حوالي 10 لـ 15 دقيقة. الشريط اللي فوق بيقولك دايماً تعمل إيه دلوقتي، وبيعلّم ✓ على كل مهمة لما تخلص. والمدرّب الصوتي بيعلّق على اختياراتك.',go:'ابدأ الخطوة 1',re:'كمّل',lg:'English'}};
 function showBrief(){const b=$('#vcbrief');if(!b)return;const L=tlang(),B=BRIEF[L],ar=L==='ar';b.dir=ar?'rtl':'ltr';
   b.innerHTML='<div class="bx"><h2>'+B.h+'</h2><p class="ld">'+esc(B.ld)+'</p><ol>'+B.st.map((x,i)=>'<li><b class="k">'+(i+1)+'</b><span><strong>'+esc(x[0])+':</strong> '+esc(x[1])+'</span></li>').join('')+'</ol><p class="ft">'+esc(B.ft)+'</p>'+
-  '<p class="ft" style="margin-top:10px">'+(ar?'أول مرة؟ اتفرّج على مثال محلول بيشتغل لوحده:':'First time? Watch a worked example that plays by itself:')+'</p><div class="bt" style="margin-bottom:8px">'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(DEMOS[k].lab[ar?1:0])+'</button>').join('')+'</div>'+
-  '<div class="bt"><button type="button" class="vcb" id="vcblg">'+B.lg+'</button><button type="button" class="vcb pri" id="vcbgo">'+(st.reached>0||st.sample?B.re:B.go)+'</button></div></div>';
-  b.hidden=false;$('#vcbgo').onclick=hideBrief;$$('[data-demo]',b).forEach(x=>x.onclick=()=>Demo.start(x.dataset.demo));$('#vcblg').onclick=()=>{setTL(L==='ar'?'en':'ar');showBrief()};$('#vcbgo').focus()}
+  '<p class="ft" style="margin-top:10px" dir="ltr">First time? Watch a worked example that plays by itself:</p><div class="bt" style="margin-bottom:8px" dir="ltr">'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(DEMOS[k].lab[0])+'</button>').join('')+'</div>'+
+  '<div class="bt"><button type="button" class="vcb pri" id="vcbgo">'+(st.reached>0||st.sample?B.re:B.go)+'</button></div></div>';
+  b.hidden=false;$('#vcbgo').onclick=hideBrief;$$('[data-demo]',b).forEach(x=>x.onclick=()=>Demo.start(x.dataset.demo));$('#vcbgo').focus()}
 function hideBrief(){const b=$('#vcbrief');if(b)b.hidden=true;try{localStorage.setItem('vc_brief','1')}catch(e){}}
-function setTL(l){TL=l;try{localStorage.setItem('vc_tlang',l)}catch(e){}task();if(st.stage===0&&mEl&&!Demo.on)stPrep();Demo.cap()}
+function setTL(l){TL=l;try{localStorage.setItem('vc_tlang',l)}catch(e){}task()}
 function task(){const el=$('#vctask');if(!el)return;const L=tlang(),ar=L==='ar',j=ar?1:0,T=TASKS[st.stage];let mn=false;try{mn=localStorage.getItem('vc_tmin')==='1'}catch(e){}
   el.dir=ar?'rtl':'ltr';el.classList.toggle('min',mn);
   el.innerHTML='<div class="r1"><b class="n">'+(ar?'الخطوة '+(st.stage+1)+' من 5':'Step '+(st.stage+1)+' of 5')+'</b><span class="t">'+esc(T.t[j])+'</span><span class="pc"></span>'+
-  '<button type="button" data-b="m" title="'+(ar?'المهمة':'Mission')+'">🎯<span class="lb"> '+(ar?'المهمة':'Mission')+'</span></button><button type="button" data-b="l" title="'+(ar?'English text':'النص بالعربي')+'">'+(ar?'EN':'ع')+'</button><button type="button" data-b="c" aria-expanded="'+!mn+'" title="'+(ar?'إخفاء/إظهار':'Hide or show the tasks')+'">'+(mn?'▾':'▴')+'</button></div>'+
+  '<button type="button" data-b="m" title="'+(ar?'المهمة':'Mission')+'">🎯<span class="lb"> '+(ar?'المهمة':'Mission')+'</span></button><button type="button" data-b="c" aria-expanded="'+!mn+'" title="'+(ar?'إخفاء/إظهار':'Hide or show the tasks')+'">'+(mn?'▾':'▴')+'</button></div>'+
   '<p class="now"><b>'+(ar?'إنت هتعمل إيه دلوقتي: ':'What you do now: ')+'</b>'+esc(T.now[j])+'</p><ul></ul>';
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;if(k==='m')showBrief();else if(k==='l')setTL(ar?'en':'ar');else if(k==='c'){try{localStorage.setItem('vc_tmin',mn?'0':'1')}catch(e){}task()}};
   taskSig='';taskTick()}
@@ -446,7 +452,7 @@ function panelCheck(){const S=st.sample,P=st.panel,out=[];if(!S)return out;const
   out.push(st.lyse?{ok:1,t:'Red cells lysed.'}:{bad:1,t:'Red cells not lysed: they will flood the run.'});
   out.push(st.wash?{ok:1,t:'Washed: no free antibody left.'}:{bad:1,t:'Not washed: higher background on every colour.'});
   return out}
-function stPrep(){const S=st.sample,AR=tlang()==='ar';
+function stPrep(){const S=st.sample,AR=false;/* sample list and worked examples stay in English (user's choice 2026-12-17) */
   mEl.innerHTML='<div class="vc-pad"><div class="vc-sec"><h3>1 · Choose the sample</h3><div class="vc-samples">'+SAMPLES.map((s,i)=>'<button type="button" data-i="'+i+'" class="'+(S===s?'on':'')+'"'+(AR?' dir="rtl"':'')+'><b>'+esc(AR?s.ar[0]:s.title)+'</b>'+esc(AR?s.ar[1]:s.story)+'</button>').join('')+'</div>'+
   '<div class="vc-demo-row"><span>'+(AR?'أمثلة محلولة بتشتغل لوحدها:':'Worked examples that play by themselves:')+'</span>'+Object.keys(DEMOS).map(k=>'<button type="button" class="vcb" data-demo="'+k+'">▶ '+esc(AR?DEMOS[k].lab[1]:DEMOS[k].lab[0])+'</button>').join('')+'</div></div>'+
   '<div class="vc-pgrid"><div class="vc-sec"><h3>2 · Build your 4-colour panel</h3><p class="vc-sub">Each detector reads one dye. Brighter dyes (more ★) make weakly expressed antigens visible. Tap a marker, then a detector, or use the menus.</p>'+
@@ -561,7 +567,7 @@ function selCard(){const b=$('.vc-sel');if(!b||!sel)return;b.hidden=false;const 
 /* ---------------------------------------------------------------- 3D instrument */
 function make3D(host){const T=window.THREE;const cv=document.createElement('canvas');cv.className='gl';host.prepend(cv);let ren;
   try{ren=new T.WebGLRenderer({canvas:cv,antialias:!SLOW,powerPreference:'high-performance'})}catch(e){cv.remove();return null}
-  ren.setPixelRatio(Math.min(devicePixelRatio||1,SLOW?1.25:1.75));ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.1;
+  ren.setPixelRatio(Math.min(devicePixelRatio||1,SLOW?1:1.5));ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.1;
   const scene=new T.Scene();scene.background=new T.Color(0x060912);scene.fog=new T.Fog(0x060912,26,60);
   const cam=new T.PerspectiveCamera(36,1,.1,120);
   scene.add(new T.HemisphereLight(0xa8c8ff,0x201020,.75));const dl=new T.DirectionalLight(0xffffff,1.2);dl.position.set(6,10,8);scene.add(dl);
@@ -611,17 +617,17 @@ function make3D(host){const T=window.THREE;const cv=document.createElement('canv
   const lbs=host.querySelector('.vc-lbs');const LB=[['Laser 488 nm',-8.6,1,0],['Flow cell',.9,5.2,0],['Core stream (your sample)',0,-2.6,0,1],['Sheath fluid',2.7,-6.6,0],['FSC detector (size)',5.4,1.1,0],['Collection lens',0,1.3,2.4]]
     .concat(PM.map((p,k)=>[p.n,(k-2)*1.75,.75,6.6,0,'#'+p.c.toString(16).padStart(6,'0')])).map(a=>{const d=document.createElement('div');d.className='vc-lb'+(a[5]?' col':'');if(a[5])d.style.setProperty('--c',a[5]);d.textContent=a[0];lbs.appendChild(d);return{d,p:new T.Vector3(a[1],a[2],a[3])}});
   /* orbit */
-  const O={th:.55,ph:1.16,r:16,tx:new T.Vector3(-.4,-.2,2)};let W=0,H=0;
-  function resize(){const r=host.getBoundingClientRect();W=Math.max(1,r.width|0);H=Math.max(1,r.height|0);ren.setSize(W,H,false);cam.aspect=W/H;cam.fov=W<H?52:36;O.r=W<H?21:16;cam.updateProjectionMatrix()}
+  const O={th:.55,ph:1.16,r:16,tx:new T.Vector3(-.4,-.2,2)};let W=0,H=0,lastIn=0,rendered=0;
+  function resize(){const r=host.getBoundingClientRect();W=Math.max(1,r.width|0);H=Math.max(1,r.height|0);ren.setSize(W,H,false);cam.aspect=W/H;cam.fov=W<H?52:36;O.r=W<H?21:16;cam.updateProjectionMatrix();rendered=0}
   const ro=new ResizeObserver(resize);ro.observe(host);resize();
   const ptr=new Map();let drag=null,moved=0;
   cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;drag={x:e.clientX,y:e.clientY};const t=host.querySelector('.vc-tip3');if(t)t.remove()});
-  cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];
+  cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;lastIn=performance.now();const p=ptr.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];
     if(ptr.size===2){const a=[...ptr.values()],d0=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);ptr.set(e.pointerId,[e.clientX,e.clientY]);const b=[...ptr.values()],d1=Math.hypot(b[0][0]-b[1][0],b[0][1]-b[1][1]);if(d0>0)O.r=clamp(O.r*d0/d1,6,48);moved=99;return}
     ptr.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);O.th-=dx*.006;O.ph=clamp(O.ph-dy*.006,.2,1.65)});
   const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(moved<7&&drag)pick(e.clientX,e.clientY);drag=null};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('wheel',e=>{e.preventDefault();O.r=clamp(O.r*(e.deltaY>0?1.1:.9),6,48)},{passive:false});
+  cv.addEventListener('wheel',e=>{e.preventDefault();O.r=clamp(O.r*(e.deltaY>0?1.1:.9),6,48);lastIn=performance.now()},{passive:false});
   const rc=new T.Raycaster(),mv=new T.Vector2();
   function pick(x,y){const r=cv.getBoundingClientRect();mv.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);rc.setFromCamera(mv,cam);inst.computeBoundingSphere();const h=rc.intersectObject(inst);if(!h.length)return;const id=h[0].instanceId%NS,s=slots[id];if(!s.on)return;
     sel={slot:id,ev:s.ev,crossed:s.y>=0};selCard();if(sel.crossed)drawLive();O.tx.lerp(new T.Vector3(0,0,1),.4);O.r=Math.max(9,O.r*.75)}
@@ -645,8 +651,9 @@ function make3D(host){const T=window.THREE;const cv=document.createElement('canv
     spot.material.opacity=.45+.1*Math.sin(performance.now()/120);
     if(sel&&sel.slot>=0&&slots[sel.slot]&&slots[sel.slot].on){const s=slots[sel.slot];ring.visible=true;ring.position.set(s.x,s.y,s.z);ring.lookAt(cam.position)}else ring.visible=false;
     const cx=O.tx.x+O.r*Math.sin(O.ph)*Math.sin(O.th),cy=O.tx.y+O.r*Math.cos(O.ph),cz=O.tx.z+O.r*Math.sin(O.ph)*Math.cos(O.th);cam.position.set(cx,cy,cz);cam.lookAt(O.tx);
+    const busy=running||n>0||flash.material.opacity>0||performance.now()-lastIn<400||sel;if(!busy&&rendered)return;rendered=1;
     ren.render(scene,cam);
-    const v=new T.Vector3();for(const L of LB){v.copy(L.p).project(cam);if(v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05){L.d.style.display='none';continue}L.d.style.display='';L.d.style.transform='translate('+((v.x+1)/2*W-L.d.offsetWidth/2).toFixed(0)+'px,'+((1-v.y)/2*H-10).toFixed(0)+'px)'}}
+    const v=new T.Vector3();for(const L of LB){v.copy(L.p).project(cam);if(v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05){L.d.style.display='none';continue}if(L.d.style.display)L.d.style.display='';if(!L.w)L.w=L.d.offsetWidth||80;const t='translate('+((v.x+1)/2*W-L.w/2).toFixed(0)+'px,'+((1-v.y)/2*H-10).toFixed(0)+'px)';if(t!==L.t){L.t=t;L.d.style.transform=t}}}
   function cross(s){const i=s.ev;flash.material.color.set(0xffffff);flash.material.opacity=1;flash.position.set(s.x,0,s.z);
     if(M){fwdM.opacity=clamp(M.fa[i]/120000,.15,1);sideM.opacity=clamp(M.sa[i]/90000,.15,1);pm[0].v=clamp(M.sa[i]/110000,.1,1);let best=-1,bv=0;
       for(let c=0;c<4;c++){const u=st.panel[c]?clamp((bx(M.raw[i*4+c])-.3)/.6,0,1):0;pm[c+1].v=u;if(u>bv){bv=u;best=c}}if(best>=0&&bv>.25)flash.material.color.set(DYES[best].col)}}
@@ -688,7 +695,7 @@ function stComp(){if(!M){go(1);return}reach(3);CINV=compMatrix();if(!beadSet.len
   if(!st.said.c26){st.said.c26=1;Coach.say('c26',1)}show()}
 
 /* ---------------------------------------------------------------- 4 GATE */
-let GS=null;
+let GS=null,gateUI=null;
 function gateSets(){const r=recorded(),X=[param('FSC-A'),param('FSC-A'),st.panel.indexOf('CD45')>=0?param('CD45'):param('FSC-A')],Y=[param('SSC-A'),param('FSC-H'),param('SSC-A')];
   const s0=r,s1=s0.filter(i=>inGate(st.gates[0],X[0].f(i),Y[0].f(i))),s2=s1.filter(i=>inGate(st.gates[1],X[1].f(i),Y[1].f(i))),s3=s2.filter(i=>inGate(st.gates[2],X[2].f(i),Y[2].f(i)));
   const inT=new Uint8Array(M.N);if(st.gates[2])s3.forEach(i=>inT[i]=1);GS={X,Y,s:[s0,s1,s2,s3],inT};return GS}
@@ -724,6 +731,7 @@ function stGate(){if(!M){go(1);return}recomp();reach(4);
     g.textAlign='left';g.fillText(pct(n[0]/N),p.ml+5,p.mt+15);g.textAlign='right';g.fillText(pct(n[1]/N),p.ml+p.pw-5,p.mt+15);g.textAlign='left';g.fillText(pct(n[2]/N),p.ml+5,p.mt+p.ph-6);g.textAlign='right';g.fillText(pct(n[3]/N),p.ml+p.pw-5,p.mt+p.ph-6);
     cards[3].querySelector('.vc-st').textContent=(st.gates[2]?'Cells in your target gate: ':'No target gate yet, showing all single cells: ')+fmt(idx.length)+'. Upper right = positive for both.'}
   function all(from){gateSets();for(let k=from;k<4;k++)draw(k)}
+  gateUI={all,fb:(k,say)=>fb(k,say),p4:()=>{$$('.vc-card[data-k="3"] select').forEach(x=>x.value=st.p4[+x.dataset.a]);draw(3)}};
   function fb(k,say){const r=gateEval(k),el=cards[k].querySelector('.vc-fb');el.className='vc-fb '+(r.c||'');el.textContent=r.t;st.gok=st.gok||[0,0,0];st.gok[k]=r.ok?1:0;if(say&&r.id)Coach.say(r.id,1)}
   cards.forEach((c,k)=>{const cv=c.querySelector('canvas'),pl=plots[k];
     if(k<3)c.querySelector('header').onclick=e=>{const b=e.target.closest('.vc-tool');if(!b)return;if(b.dataset.t==='clr'){st.gates[k]=null;all(k);fb(k);for(let j=k+1;j<3;j++)fb(j);return}st.gtool[k]=b.dataset.t;draw(k)};
@@ -754,7 +762,7 @@ function stGate(){if(!M){go(1);return}recomp();reach(4);
 /* ---------------------------------------------------------------- 5 DIAGNOSE */
 function stDx(){if(!M){go(1);return}recomp();gateSets();const idx=st.gates[2]?GS.s[3]:GS.s[2];
   mEl.innerHTML='<div class="vc-pad"><div class="vc-sec"><h3>Read your gated cells</h3><p class="vc-sub">'+(st.gates[2]?'Histograms of the '+fmt(idx.length)+' cells inside your target gate.':'You have no target gate, so these are all single cells.')+' The dashed line marks 10³, a usual positive cut-off.</p><div class="vc-hg" id="vchg"></div></div>'+
-  '<div class="vc-sec"><h3>What is your diagnosis?</h3><p class="vc-sub"'+(tlang()==='ar'?' dir="rtl"':'')+'>'+(tlang()==='ar'?esc(st.sample.ar[0])+'. '+esc(st.sample.ar[1]):esc(st.sample.title)+'. '+esc(st.sample.story))+'</p><div class="vc-dx" id="vcdx">'+DX.map(d=>'<button type="button" data-d="'+d.id+'">'+esc(d.t)+'</button>').join('')+'</div></div>'+
+  '<div class="vc-sec"><h3>What is your diagnosis?</h3><p class="vc-sub">'+esc(st.sample.title)+'. '+esc(st.sample.story)+'</p><div class="vc-dx" id="vcdx">'+DX.map(d=>'<button type="button" data-d="'+d.id+'">'+esc(d.t)+'</button>').join('')+'</div></div>'+
   '<div class="vc-sec" id="vcrep" hidden></div><div class="vc-foot"><button type="button" class="vcb" id="vcback4">← Gating</button></div></div>';
   const hg=$('#vchg');st.panel.forEach((m,c)=>{if(!m)return;const w=document.createElement('div');w.innerHTML='<canvas></canvas>';hg.appendChild(w);const cv=w.firstChild;requestAnimationFrame(()=>hist(cv,idx,c,m))});
   $('#vcback4').onclick=()=>go(3);
@@ -804,39 +812,52 @@ const DC={tube:['Lyse the red cells and wash once. Every panel check is green, s
   end:['Done: 100 points. Now it is your turn. Choose any sample and run it yourself.','خلصنا: 100 درجة. دلوقتي دورك. اختار أي عينة وشغّلها بنفسك.']};
 const Demo={on:false,paused:false,skip:false,id:null,txt:null,
   el(){return $('#vcdemo')},
-  cap(t){if(t)this.txt=t;const e=this.el();if(!e||!this.on||!this.txt)return;const ar=tlang()==='ar';const p=e.querySelector('p');p.textContent=this.txt[ar?1:0];p.dir=ar?'rtl':'ltr';
+  cap(t){const nw=t&&t!==this.txt;if(t)this.txt=t;const e=this.el();if(!e||!this.on||!this.txt)return;const ar=false;const p=e.querySelector('p');if(nw&&p.textContent){p.classList.add('fd');clearTimeout(this.fT);this.fT=setTimeout(()=>{p.textContent=this.txt[0];p.classList.remove('fd')},230)}else p.textContent=this.txt[ar?1:0];p.dir=ar?'rtl':'ltr';
     e.querySelector('.lb').textContent=(ar?'مثال محلول · ':'Worked example · ')+DEMOS[this.id].lab[ar?1:0].replace(/^.*?: /,'');
     e.querySelector('[data-d="p"]').textContent=this.paused?(ar?'▶ كمّل':'▶ Play'):(ar?'⏸ وقّف':'⏸ Pause');e.querySelector('[data-d="n"]').textContent=ar?'⏭ التالي':'⏭ Next';e.querySelector('[data-d="x"]').textContent=ar?'✕ جرّب بنفسك':'✕ Try it myself'},
   async wait(ms){const t0=performance.now();let used=0,last=t0;this.skip=false;
     while(true){if(!this.on)throw 'stop';const n=performance.now();if(!this.paused)used+=n-last;last=n;if(this.skip||used>=ms)break;await new Promise(r=>setTimeout(r,80))}this.skip=false},
   async until(f,max){const t0=performance.now();while(!f()){if(!this.on)throw 'stop';if(performance.now()-t0>max)break;await new Promise(r=>setTimeout(r,150))}},
-  async say(k,ms){const t=DEMOS[this.id].c[k]||DC[k];this.cap(t);await this.wait(ms||Math.max(4500,t[0].length*62))},
+  async say(k,ms){const t=DEMOS[this.id].c[k]||DC[k];this.cap(t);await this.wait(ms||this.read(t))},
   start(id){if(!DEMOS[id])return;this.stop(1);hideBrief();this.on=true;this.paused=false;this.id=id;const w=$('#vcw');w.classList.add('demo');
     let e=this.el();if(!e){e=document.createElement('div');e.id='vcdemo';e.setAttribute('aria-live','polite');e.innerHTML='<div class="r"><b class="lb"></b><button type="button" class="vcb" data-d="p"></button><button type="button" class="vcb" data-d="n"></button><button type="button" class="vcb pri" data-d="x"></button></div><p></p>';
       $('#vctask').after(e);e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset.d;if(d==='p')this.pause(!this.paused);else if(d==='n'){this.skip=true;if(this.paused)this.pause(false)}else this.stop()}}
     e.hidden=false;this.run().catch(x=>{if(x!=='stop')console.error(x)})},
   pause(v){this.paused=v;if(st.stage===1&&!st.done){st.running=!v;if(window.__vcpbtn)window.__vcpbtn();if(!v)startLoop()}if(v)Coach.stopAudio();this.cap()},
   stop(silent){if(!this.on)return;this.on=false;this.paused=false;const w=$('#vcw');if(w)w.classList.remove('demo');const e=this.el();if(e)e.hidden=true;if(!silent&&ov&&ov.classList.contains('on')){Coach.stopAudio();resetRun();st.sample=null;st.panel=[null,null,null,null];st.reached=0;go(0)}},
+  /* coach line spoken by the demo; resolves when the voice ends (or after a short pause when muted / not recorded) */
+  async voice(id){if(!this.on)throw 'stop';Coach.say(id,'demo');const box=$('#vccoach');await this.wait(700);
+    if(Coach.mode==='off'||window.__vcmute){await this.wait(1800);return}await this.until(()=>!box.classList.contains('talk')||this.skip,14000);await this.wait(350)},
+  read(t){return Math.min(9000,Math.max(3200,t[0].length*55))},
   async run(){const D=DEMOS[this.id],S=SAMPLES.find(x=>x.id===D.s);
     /* fresh state */
     st.running=false;stopLoop();if(G3D){G3D.dispose();G3D=null}st.stage=0;st.sample=null;st.panel=[null,null,null,null];st.lyse=true;st.wash=true;st.flow=1;st.thr=9000;st.sv=50;st.fv=50;st.comp=[0,0,0];st.reveal=false;st.back=false;st.p4=[null,null];st.q=[.42,.42];resetRun();st.reached=0;go(0);
-    await this.say('intro',6000);
-    $('.vc-samples button[data-i="'+SAMPLES.indexOf(S)+'"]').click();await this.say('sample');
-    this.cap(D.c.panel);sc('.vc-slots');for(let c=0;c<4;c++){const sl=$('.vc-slot select[data-c="'+c+'"]');sl.value=D.panel[c];sl.dispatchEvent(new Event('change'));await this.wait(1300)}
-    await this.wait(Math.max(3000,D.c.panel[0].length*62-5200));
-    sc('#vcchk');await this.say('tube',4500);$('#vcgo').click();
-    this.cap(D.c.run);await this.until(()=>st.done,90000);await this.wait(2500);
-    $('#vcnext2').click();this.cap(DC.comp);await this.wait(4500);
-    for(let k=0;k<3;k++){$('#vcctab button[data-k="'+k+'"]').click();await this.wait(900);const p=CPAIRS[k],tv=Math.round(SPILL[p.f][p.t]*1000)/10,sl=$('#vccs');
-      for(let j=1;j<=12;j++){sl.value=Math.round(tv*j/12*10)/10;sl.dispatchEvent(new Event('input'));await this.wait(130)}sl.dispatchEvent(new Event('change'));await this.wait(2200)}
-    $('#vcnext3').click();await this.wait(600);
-    for(let k=0;k<3;k++){this.cap(k===2?D.c.g2:DC['g'+k]);await this.wait(1800);st.gates[k]=autoGate(k);go(3);sc('.vc-card[data-k="'+k+'"]');gFeed(k);await this.wait(k===2?4200:3600)}
-    st.p4=D.p4.slice();st.q=[bx(1000),bx(1000)];go(3);sc('.vc-card[data-k="3"]');this.cap(D.c.p4);await this.wait(Math.max(5000,D.c.p4[0].length*62));
-    $('#vcrev').click();sc('.vc-card[data-k="2"]');this.cap(DC.rev);await this.wait(6000);$('#vcrev').click();
-    $('#vcnext4').click();this.cap(D.c.dx);await this.wait(Math.max(5500,D.c.dx[0].length*62));
-    $('#vcdx [data-d="'+S.dx+'"]').click();await this.wait(3500);const r=$('#vcrep');if(r)r.scrollIntoView({behavior:'smooth',block:'nearest'});
+    await this.say('intro');
+    sc('.vc-samples');await this.wait(500);$('.vc-samples button[data-i="'+SAMPLES.indexOf(S)+'"]').click();await this.say('sample');
+    sc('.vc-slots');this.cap(D.c.panel);await this.wait(900);
+    for(let c=0;c<4;c++){const sl=$('.vc-slot select[data-c="'+c+'"]');sl.value=D.panel[c];sl.dispatchEvent(new Event('change'));await this.wait(900)}
+    await this.wait(Math.max(1500,this.read(D.c.panel)-4500));await this.voice('c08');
+    sc('#vcchk');this.cap(DC.tube);await this.wait(this.read(DC.tube));
+    $('#vcgo').click();this.cap(D.c.run);await this.voice('c10');
+    await this.until(()=>st.done,90000);await this.voice('c18');
+    $('#vcnext2').click();this.cap(DC.comp);await this.voice('c26');
+    for(let k=0;k<3;k++){$('#vcctab button[data-k="'+k+'"]').click();await this.wait(600);const p=CPAIRS[k],tv=Math.round(SPILL[p.f][p.t]*1000)/10,sl=$('#vccs');
+      for(let j=1;j<=16;j++){const e=j/16,v=tv*(1-Math.pow(1-e,3));sl.value=Math.round(v*10)/10;sl.dispatchEvent(new Event('input'));await this.wait(70)}sl.dispatchEvent(new Event('change'));await this.wait(1200)}
+    await this.voice('c29');
+    $('#vcnext3').click();await this.wait(500);
+    for(let k=0;k<3;k++){const t=k===2?D.c.g2:DC['g'+k];sc('.vc-card[data-k="'+k+'"]');this.cap(t);await this.wait(1400);
+      await this.drawGate(k);gateUI.fb(k);for(let j=k+1;j<3;j++)gateUI.fb(j);await this.wait(Math.max(1500,this.read(t)-1400));if(k===2)await this.voice('c23')}
+    st.p4=D.p4.slice();st.q=[bx(1000),bx(1000)];sc('.vc-card[data-k="3"]');gateUI.p4();this.cap(D.c.p4);await this.wait(this.read(D.c.p4));
+    sc('.vc-card[data-k="2"]');$('#vcrev').click();this.cap(DC.rev);await this.wait(this.read(DC.rev));$('#vcrev').click();
+    $('#vcnext4').click();this.cap(D.c.dx);await this.wait(this.read(D.c.dx));
+    $('#vcdx [data-d="'+S.dx+'"]').click();Coach.say(S.okCoach||'c30','demo');await this.wait(1500);const r=$('#vcrep');if(r)r.scrollIntoView({behavior:'smooth',block:'nearest'});
     this.cap(DC.end);const pb=this.el().querySelector('[data-d="p"]'),nb=this.el().querySelector('[data-d="n"]');pb.hidden=nb.hidden=true;
-    await this.until(()=>false,600000)}};
+    await this.until(()=>false,600000)},
+  /* the gate grows smoothly from its centre to its final shape */
+  async drawGate(k){const G=autoGate(k),N=14;
+    if(G.t==='rect'){const cx=(G.x0+G.x1)/2,cy=(G.y0+G.y1)/2;for(let j=1;j<=N;j++){const e=1-Math.pow(1-j/N,3);st.gates[k]={t:'rect',x0:cx+(G.x0-cx)*e,x1:cx+(G.x1-cx)*e,y0:cy+(G.y0-cy)*e,y1:cy+(G.y1-cy)*e};gateUI.all(k);await this.wait(40)}}
+    else{const c=G.pts.reduce((a,p)=>[a[0]+p[0]/G.pts.length,a[1]+p[1]/G.pts.length],[0,0]);for(let j=1;j<=N;j++){const e=1-Math.pow(1-j/N,3);st.gates[k]={t:'poly',pts:G.pts.map(p=>[c[0]+(p[0]-c[0])*e,c[1]+(p[1]-c[1])*e])};gateUI.all(k);await this.wait(40)}}
+    st.gates[k]=G;gateUI.all(k)}};
 function sc(q){const e=$(q);if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}
 function gFeed(k){const r=gateEval(k);st.gok=st.gok||[0,0,0];st.gok[k]=r.ok?1:0;if(r.id)Coach.say(r.id,1)}
 /* gate drawn by the demo: chosen from the true populations so that it passes the same checks a student's gate must pass */
