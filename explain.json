@@ -12256,6 +12256,59 @@
      "say": "At the far right is a neutrophil."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s10-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.26,
+     "y": 0.35,
+     "box": [
+      0.26,
+      0.35,
+      0.08,
+      0.15
+     ],
+     "say": "الخلية المستطيلة اللي زي الهلال دي sickle cell: ناعمة وكثيفة ومدببة من الطرفين."
+    },
+    {
+     "t": 7.07,
+     "x": 0.87,
+     "y": 0.21,
+     "box": [
+      0.87,
+      0.21,
+      0.13,
+      0.08
+     ],
+     "say": "وده خلية شكلها زي القارب."
+    },
+    {
+     "t": 9.75,
+     "x": 0.33,
+     "y": 0.23,
+     "box": [
+      0.33,
+      0.23,
+      0.08,
+      0.08
+     ],
+     "say": "خلايا كتير حرفها مسنن زي دي، ودي من الجفاف. فرّق بين الـ sickle cells الحقيقية وأشكال الجفاف في الـ monolayer الرفيع."
+    },
+    {
+     "t": 20.69,
+     "x": 0.94,
+     "y": 0.73,
+     "box": [
+      0.94,
+      0.73,
+      0.1,
+      0.1
+     ],
+     "say": "وعلى أقصى اليمين neutrophil."
+    }
+   ]
   }
  },
  "img/ab-s13.jpg": {
@@ -12297,6 +12350,47 @@
       0.12
      ],
      "say": "Use the fine focus to check whether they lie inside the red cells or on top of the film."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s13-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.55,
+     "box": [
+      0.5,
+      0.55,
+      0.7,
+      0.6
+     ],
+     "say": "كرات الدم الحمرا hypochromic و microcytic، وفيه اختلاف كبير في الحجم والشكل: target cells و teardrop وأشكال بيضاوية وكسور."
+    },
+    {
+     "t": 10.35,
+     "x": 0.35,
+     "y": 0.41,
+     "box": [
+      0.35,
+      0.41,
+      0.07,
+      0.07
+     ],
+     "say": "النقط الغامقة المدورة دي شكلها أكبر وأوضح من الـ Howell-Jolly bodies."
+    },
+    {
+     "t": 15.75,
+     "x": 0.59,
+     "y": 0.31,
+     "box": [
+      0.59,
+      0.31,
+      0.07,
+      0.12
+     ],
+     "say": "استخدم الـ fine focus علشان تتأكد هي جوه كرات الدم ولا فوق الفيلم."
     }
    ]
   }
@@ -12342,6 +12436,47 @@
      "say": "At the lower left is a segmented neutrophil."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s20-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.55,
+      0.45
+     ],
+     "say": "أغلب كرات الدم هنا elliptocytes بيضاوية أو مستطيلة وناعمة، ومعاها شوية خلايا شكلها زي العصاية."
+    },
+    {
+     "t": 8.03,
+     "x": 0.27,
+     "y": 0.36,
+     "box": [
+      0.27,
+      0.36,
+      0.09,
+      0.09
+     ],
+     "say": "ومحتفظين بالشحوب اللي في النص ولونهم طبيعي."
+    },
+    {
+     "t": 11.53,
+     "x": 0.41,
+     "y": 0.74,
+     "box": [
+      0.41,
+      0.74,
+      0.1,
+      0.09
+     ],
+     "say": "وتحت على الشمال segmented neutrophil."
+    }
+   ]
   }
  },
  "img/cc-b1-bite-blister.jpg": {
@@ -12385,6 +12520,47 @@
      "say": "The x marks echinocytes. This picture of oxidative haemolysis is also seen in G 6 P D deficiency after an oxidant."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-bite-blister-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.12,
+     "y": 0.5,
+     "box": [
+      0.12,
+      0.5,
+      0.07,
+      0.13
+     ],
+     "say": "النجوم بتشاور على bite cells: كرات دم حمرا كأن حد قضم حتة من حرفها."
+    },
+    {
+     "t": 5.91,
+     "x": 0.33,
+     "y": 0.57,
+     "box": [
+      0.33,
+      0.57,
+      0.07,
+      0.13
+     ],
+     "say": "والسهم بيشاور على blister cell، الهيموجلوبين متزق في ناحية واحدة."
+    },
+    {
+     "t": 10.55,
+     "x": 0.69,
+     "y": 0.77,
+     "box": [
+      0.69,
+      0.77,
+      0.07,
+      0.13
+     ],
+     "say": "والعلامة x على echinocytes. الصورة دي بتاعة oxidative haemolysis، وبنشوفها كمان في نقص الـ G6PD بعد التعرض لمادة مؤكسدة."
+    }
+   ]
   }
  },
  "img/cc-b1-heinz-bodies.jpg": {
@@ -12416,6 +12592,35 @@
      "say": "They are shown here with a supravital stain."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-heinz-bodies-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.12,
+     "box": [
+      0.5,
+      0.12,
+      0.08,
+      0.12
+     ],
+     "say": "الأسهم بتشاور على Heinz bodies: نقط غامقة من هيموجلوبين متكسر ومترسب."
+    },
+    {
+     "t": 5.95,
+     "x": 0.55,
+     "y": 0.48,
+     "box": [
+      0.55,
+      0.48,
+      0.08,
+      0.12
+     ],
+     "say": "وهي ظاهرة هنا بالـ supravital stain."
+    }
+   ]
   }
  },
  "img/cc-b1-cold-agglutinin-slides.jpg": {
@@ -12445,6 +12650,35 @@
       0.75
      ],
      "say": "On the right, after warming the sample to thirty seven degrees, the agglutination weakens and the film looks smooth."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-cold-agglutinin-slides-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.34,
+     "y": 0.45,
+     "box": [
+      0.34,
+      0.45,
+      0.4,
+      0.75
+     ],
+     "say": "على الشمال، الفيلم اللي اتعمل في درجة حرارة الغرفة شكله محبب لأن كرات الدم متلزقة في بعض."
+    },
+    {
+     "t": 6.55,
+     "x": 0.79,
+     "y": 0.45,
+     "box": [
+      0.79,
+      0.45,
+      0.4,
+      0.75
+     ],
+     "say": "على اليمين، بعد ما سخنّا العينة لسبعة وتلاتين درجة، التلزق قل والفيلم بقى ناعم."
     }
    ]
   }
@@ -12490,6 +12724,47 @@
      "say": "Here is a second basophil. This picture is typical of chronic myeloid leukaemia."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s25-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.8,
+      0.8
+     ],
+     "say": "كل مراحل نضج الـ granulocytes موجودة من غير فجوة: promyelocytes و myelocytes و metamyelocytes و band forms و segmented neutrophils."
+    },
+    {
+     "t": 10.52,
+     "x": 0.21,
+     "y": 0.63,
+     "box": [
+      0.21,
+      0.63,
+      0.1,
+      0.1
+     ],
+     "say": "الخلية الغامقة المليانة حبيبات خشنة دي basophil."
+    },
+    {
+     "t": 14.4,
+     "x": 0.84,
+     "y": 0.57,
+     "box": [
+      0.84,
+      0.57,
+      0.1,
+      0.1
+     ],
+     "say": "وده basophil تاني. والصورة دي نموذجية للـ CML."
+    }
+   ]
   }
  },
  "img/ab-s01.jpg": {
@@ -12519,6 +12794,35 @@
       0.16
      ],
      "say": "Look at the rim of this lower-left blast: small rounded blebs project from it. They are the clue to the megakaryocytic lineage."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s01-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.28,
+     "y": 0.43,
+     "box": [
+      0.28,
+      0.43,
+      0.14,
+      0.14
+     ],
+     "say": "دي blasts كبيرة وغير ناضجة، الكروماتين مفتوح والسيتوبلازم أزرق رمادي فاتح."
+    },
+    {
+     "t": 6.19,
+     "x": 0.35,
+     "y": 0.67,
+     "box": [
+      0.35,
+      0.67,
+      0.16,
+      0.16
+     ],
+     "say": "بص على حرف البلاست اللي تحت على الشمال: طالع منه blebs صغيرة مدورة. دي العلامة إنها من سلالة الـ megakaryocyte."
     }
    ]
   }
@@ -12576,6 +12880,59 @@
      "say": "And this lower blast looks folded or binucleate."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s02-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.12,
+     "box": [
+      0.25,
+      0.12,
+      0.3,
+      0.15
+     ],
+     "say": "فوق على الشمال مجموعة megakaryoblasts بأشكال مختلفة."
+    },
+    {
+     "t": 4.23,
+     "x": 0.43,
+     "y": 0.3,
+     "box": [
+      0.43,
+      0.3,
+      0.14,
+      0.14
+     ],
+     "say": "البلاست ده في النص على الشمال نواته بفصّين."
+    },
+    {
+     "t": 8.05,
+     "x": 0.85,
+     "y": 0.5,
+     "box": [
+      0.85,
+      0.5,
+      0.25,
+      0.15
+     ],
+     "say": "وهنا تلات blasts على اليمين، حروفهم مش منتظمة وفيها تبرعم خفيف."
+    },
+    {
+     "t": 13.19,
+     "x": 0.67,
+     "y": 0.84,
+     "box": [
+      0.67,
+      0.84,
+      0.15,
+      0.1
+     ],
+     "say": "والبلاست اللي تحت ده شكله مطوي أو فيه نواتين."
+    }
+   ]
   }
  },
  "img/ab-s03.jpg": {
@@ -12617,6 +12974,47 @@
       0.12
      ],
      "say": "Several have irregular margins with small peripheral blebs. Immunophenotyping is needed to confirm the megakaryocytic lineage."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s03-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.8
+     ],
+     "say": "ده شيت كثيف من blasts بأشكال مختلفة، الكروماتين ناعم ومفتوح، والنواة كبيرة بالنسبة للسيتوبلازم."
+    },
+    {
+     "t": 7.18,
+     "x": 0.65,
+     "y": 0.65,
+     "box": [
+      0.65,
+      0.65,
+      0.15,
+      0.15
+     ],
+     "say": "النوى مدورة أو فيها تجويف أو مشقوقة أو بفصّين."
+    },
+    {
+     "t": 11.68,
+     "x": 0.375,
+     "y": 0.31,
+     "box": [
+      0.375,
+      0.31,
+      0.13,
+      0.12
+     ],
+     "say": "وكذا واحدة حروفها مش منتظمة وفيها blebs صغيرة. لازم immunophenotyping علشان نأكد إنها من سلالة الـ megakaryocyte."
     }
    ]
   }
@@ -12662,6 +13060,47 @@
      "say": "Here is a segmented neutrophil. One field cannot give a blast count, so count two hundred cells in blood or five hundred in marrow."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s04-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.81,
+     "y": 0.25,
+     "box": [
+      0.81,
+      0.25,
+      0.12,
+      0.12
+     ],
+     "say": "فوق على اليمين blast غير ناضج، الكروماتين مفتوح والسيتوبلازم قليل."
+    },
+    {
+     "t": 5.37,
+     "x": 0.8,
+     "y": 0.83,
+     "box": [
+      0.8,
+      0.83,
+      0.15,
+      0.13
+     ],
+     "say": "تحت على اليمين خلية بنواة واحدة بيضاوية على جنب: precursor نخاعي بينضج أو blast."
+    },
+    {
+     "t": 11.55,
+     "x": 0.55,
+     "y": 0.65,
+     "box": [
+      0.55,
+      0.65,
+      0.12,
+      0.12
+     ],
+     "say": "وده segmented neutrophil. حقل واحد مش كفاية لعد البلاستس، فاعد ميتين خلية في الدم أو خمسمية في النخاع."
+    }
+   ]
   }
  },
  "img/ab-s06.jpg": {
@@ -12703,6 +13142,47 @@
       0.14
      ],
      "say": "More basophilic erythroid precursors lie at the lower right. Check B 12 and folate, because severe megaloblastic anaemia can look the same."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s06-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.58,
+     "y": 0.25,
+     "box": [
+      0.58,
+      0.25,
+      0.22,
+      0.17
+     ],
+     "say": "فوق مجموعة blasts كبيرة لونها أزرق غامق، شبه الـ proerythroblasts، وفيها تبرعم في السيتوبلازم."
+    },
+    {
+     "t": 7.23,
+     "x": 0.12,
+     "y": 0.74,
+     "box": [
+      0.12,
+      0.74,
+      0.12,
+      0.1
+     ],
+     "say": "تحت على الشمال blast فيه vacuoles."
+    },
+    {
+     "t": 9.63,
+     "x": 0.72,
+     "y": 0.87,
+     "box": [
+      0.72,
+      0.87,
+      0.14,
+      0.14
+     ],
+     "say": "وتحت على اليمين erythroid precursors زرقا تانية. اعمل B12 و folate، لأن الـ megaloblastic anaemia الشديدة ممكن تبان بنفس الشكل."
     }
    ]
   }
@@ -12748,6 +13228,47 @@
      "say": "The field is sparse, so look for the bilobed nuclei: they are the clue."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s11-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.28,
+     "y": 0.31,
+     "box": [
+      0.28,
+      0.31,
+      0.14,
+      0.12
+     ],
+     "say": "الـ promyelocyte ده غير طبيعي، نواته بفصّين زي الفراشة، والسيتوبلازم فاتح من غير حبيبات خشنة. ده شكل الـ microgranular APL."
+    },
+    {
+     "t": 10.49,
+     "x": 0.51,
+     "y": 0.14,
+     "box": [
+      0.51,
+      0.14,
+      0.1,
+      0.12
+     ],
+     "say": "وده blast تاني مستطيل ونواته مطوية."
+    },
+    {
+     "t": 14.09,
+     "x": 0.5,
+     "y": 0.6,
+     "box": [
+      0.5,
+      0.6,
+      0.8,
+      0.5
+     ],
+     "say": "الحقل فيه خلايا قليلة، فدوّر على النوى اللي بفصّين: هي العلامة."
+    }
+   ]
   }
  },
  "img/ab-s12.jpg": {
@@ -12791,6 +13312,47 @@
      "say": "The red cells are stacked because this is a thick area. Check the thin monolayer before calling rouleaux."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s12-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.55,
+     "y": 0.48,
+     "box": [
+      0.55,
+      0.48,
+      0.13,
+      0.13
+     ],
+     "say": "دي monoblasts: خلايا كبيرة، السيتوبلازم كتير وأزرق رمادي، والنواة مدورة والكروماتين ناعم."
+    },
+    {
+     "t": 7.81,
+     "x": 0.75,
+     "y": 0.52,
+     "box": [
+      0.75,
+      0.52,
+      0.12,
+      0.12
+     ],
+     "say": "البلاست ده في النص على اليمين فيه vacuoles صغيرة."
+    },
+    {
+     "t": 11.43,
+     "x": 0.4,
+     "y": 0.75,
+     "box": [
+      0.4,
+      0.75,
+      0.4,
+      0.25
+     ],
+     "say": "كرات الدم متراصة فوق بعض لأن ده مكان سميك. بص على الـ monolayer الرفيع قبل ما تقول rouleaux."
+    }
+   ]
   }
  },
  "img/ab-s15.jpg": {
@@ -12832,6 +13394,47 @@
       0.2
      ],
      "say": "The small shiny rings inside the red cells come from the fixative. They are not malaria."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s15-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.47,
+     "y": 0.35,
+     "box": [
+      0.47,
+      0.35,
+      0.16,
+      0.14
+     ],
+     "say": "دي promyelocytes كبيرة وغير طبيعية، الكروماتين ناعم ومفتوح، والنواة مدورة أو شبه الكلية."
+    },
+    {
+     "t": 7.61,
+     "x": 0.4,
+     "y": 0.74,
+     "box": [
+      0.4,
+      0.74,
+      0.2,
+      0.18
+     ],
+     "say": "الحبيبات والـ Auer rods صعب تظهر في الصورة، فغيابها عمره ما يستبعد الـ APL."
+    },
+    {
+     "t": 13.75,
+     "x": 0.55,
+     "y": 0.5,
+     "box": [
+      0.55,
+      0.5,
+      0.3,
+      0.2
+     ],
+     "say": "الحلقات الصغيرة اللامعة جوه كرات الدم جاية من المثبّت، ومش ملاريا."
     }
    ]
   }
@@ -12889,6 +13492,59 @@
      "say": "Two overlapping folded monocytic cells lie at the lower left. Promonocytes count as blast equivalents."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s22-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.62,
+     "y": 0.11,
+     "box": [
+      0.62,
+      0.11,
+      0.18,
+      0.15
+     ],
+     "say": "فوق promonocyte كبير، نواته مطوية وفيه كذا vacuole."
+    },
+    {
+     "t": 4.65,
+     "x": 0.51,
+     "y": 0.36,
+     "box": [
+      0.51,
+      0.36,
+      0.1,
+      0.12
+     ],
+     "say": "ودي خلية monocytic تانية نواتها مطوية."
+    },
+    {
+     "t": 8.35,
+     "x": 0.57,
+     "y": 0.52,
+     "box": [
+      0.57,
+      0.52,
+      0.12,
+      0.12
+     ],
+     "say": "وفي النص خلية في حالة انقسام شكلها زي النجمة."
+    },
+    {
+     "t": 13.05,
+     "x": 0.29,
+     "y": 0.78,
+     "box": [
+      0.29,
+      0.78,
+      0.16,
+      0.14
+     ],
+     "say": "وتحت على الشمال خليتين monocytic فوق بعض نواهم مطوية. والـ promonocytes بتتحسب مع البلاستس."
+    }
+   ]
   }
  },
  "img/ab-s23.jpg": {
@@ -12930,6 +13586,47 @@
       0.13
      ],
      "say": "This kidney-shaped, folded nucleus is another typical form."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s23-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.85
+     ],
+     "say": "ده شيت كثيف من promyelocytes غير طبيعية، الكروماتين مفتوح والسيتوبلازم قليل من غير حبيبات خشنة."
+    },
+    {
+     "t": 8.45,
+     "x": 0.28,
+     "y": 0.78,
+     "box": [
+      0.28,
+      0.78,
+      0.2,
+      0.13
+     ],
+     "say": "بص على النوى اللي بفصّين زي الفراشة دي: هي أهم علامة للـ microgranular APL."
+    },
+    {
+     "t": 15.29,
+     "x": 0.37,
+     "y": 0.51,
+     "box": [
+      0.37,
+      0.51,
+      0.14,
+      0.13
+     ],
+     "say": "والنواة المطوية اللي شبه الكلية دي شكل تاني نموذجي."
     }
    ]
   }
@@ -12975,6 +13672,47 @@
      "say": "This grey angular object is debris under the coverslip, not a cell."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s24-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.46,
+     "y": 0.37,
+     "box": [
+      0.46,
+      0.37,
+      0.2,
+      0.12
+     ],
+     "say": "الـ promyelocytes دي غير طبيعية، الكروماتين مفتوح والنواة بفصّين أو شبه الكلية."
+    },
+    {
+     "t": 6.75,
+     "x": 0.34,
+     "y": 0.61,
+     "box": [
+      0.34,
+      0.61,
+      0.12,
+      0.12
+     ],
+     "say": "وهنا شمال النص خلية فاتحة نواتها بفصّين."
+    },
+    {
+     "t": 10.77,
+     "x": 0.79,
+     "y": 0.5,
+     "box": [
+      0.79,
+      0.5,
+      0.1,
+      0.1
+     ],
+     "say": "والحاجة الرمادي اللي ليها زوايا دي وسخ تحت الـ coverslip، مش خلية."
+    }
+   ]
   }
  },
  "img/ab-s07.jpg": {
@@ -13018,6 +13756,47 @@
      "say": "Here is another one. Compare the clumped chromatin with the A L L slide, where fragile blasts also smudge."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s07-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.47,
+     "box": [
+      0.25,
+      0.47,
+      0.16,
+      0.12
+     ],
+     "say": "دي lymphocytes صغيرة ناضجة، الكروماتين غامق ومتكتل زي الكورة، والسيتوبلازم قليل جدا."
+    },
+    {
+     "t": 7.17,
+     "x": 0.43,
+     "y": 0.64,
+     "box": [
+      0.43,
+      0.64,
+      0.12,
+      0.1
+     ],
+     "say": "دي smudge cell، وبنشوف منها كتير في الحقل."
+    },
+    {
+     "t": 10.51,
+     "x": 0.17,
+     "y": 0.22,
+     "box": [
+      0.17,
+      0.22,
+      0.1,
+      0.1
+     ],
+     "say": "ودي واحدة تانية. قارن الكروماتين المتكتل ده بشريحة الـ ALL، اللي فيها البلاستس برضه بتتكسر."
+    }
+   ]
   }
  },
  "img/ab-s08.jpg": {
@@ -13049,6 +13828,35 @@
      "say": "At the upper right is a smudge cell. This is the same case as slide seven."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s08-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.8
+     ],
+     "say": "عشرات الـ lymphocytes الصغيرة المدورة الغامقة المتشابهة منتشرين في الحقل."
+    },
+    {
+     "t": 5.57,
+     "x": 0.67,
+     "y": 0.21,
+     "box": [
+      0.67,
+      0.21,
+      0.12,
+      0.1
+     ],
+     "say": "فوق على اليمين smudge cell. ودي نفس حالة شريحة سبعة."
+    }
+   ]
   }
  },
  "img/ab-s21.jpg": {
@@ -13078,6 +13886,35 @@
       0.12
      ],
      "say": "Here is a second hairy cell at the lower left. The red cells around them are crenated."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s21-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.53,
+     "y": 0.29,
+     "box": [
+      0.53,
+      0.29,
+      0.12,
+      0.12
+     ],
+     "say": "الخلية الليمفاوية دي نواتها بيضاوية، والكروماتين شكله زي الإسفنج، والسيتوبلازم أزرق رمادي فاتح وحواليه بروزات رفيعة زي الشعر."
+    },
+    {
+     "t": 10.59,
+     "x": 0.33,
+     "y": 0.7,
+     "box": [
+      0.33,
+      0.7,
+      0.12,
+      0.12
+     ],
+     "say": "وده hairy cell تاني تحت على الشمال. وكرات الدم اللي حواليهم حروفها مسننة."
     }
    ]
   }
@@ -13123,6 +13960,47 @@
      "say": "If this is peripheral blood it is plasma cell leukaemia; if it is a marrow aspirate it fits myeloma."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s09-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.47,
+     "y": 0.41,
+     "box": [
+      0.47,
+      0.41,
+      0.15,
+      0.12
+     ],
+     "say": "دي plasma cells غير طبيعية، النواة على جنب والسيتوبلازم كتير ولونه أزرق غامق."
+    },
+    {
+     "t": 6.39,
+     "x": 0.76,
+     "y": 0.54,
+     "box": [
+      0.76,
+      0.54,
+      0.12,
+      0.12
+     ],
+     "say": "وكذا واحدة فيها منطقة فاتحة جنب النواة، دي الـ Golgi zone."
+    },
+    {
+     "t": 10.73,
+     "x": 0.5,
+     "y": 0.3,
+     "box": [
+      0.5,
+      0.3,
+      0.4,
+      0.3
+     ],
+     "say": "لو دي عينة دم يبقى plasma cell leukaemia، ولو عينة نخاع تبقى مع الـ myeloma."
+    }
+   ]
   }
  },
  "img/ab-s16.jpg": {
@@ -13152,6 +14030,35 @@
       0.35
      ],
      "say": "The surrounding area is thick. Cohesive clusters raise the question of infiltration, including metastatic tumour."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s16-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.65,
+     "y": 0.7,
+     "box": [
+      0.65,
+      0.7,
+      0.6,
+      0.5
+     ],
+     "say": "تحت على اليمين تجمع كثيف من خلايا كبيرة بأشكال مختلفة فوق بعض، الكروماتين مفتوح والـ nucleoli خفيفة."
+    },
+    {
+     "t": 8.89,
+     "x": 0.3,
+     "y": 0.3,
+     "box": [
+      0.3,
+      0.3,
+      0.4,
+      0.35
+     ],
+     "say": "المنطقة اللي حواليه سميكة. والتجمعات المتماسكة دي بتخلينا نفكر في infiltration، ومنها الأورام المنتشرة."
     }
    ]
   }
@@ -13185,6 +14092,35 @@
      "say": "The bright spot near the bottom is a reflection from the lamp."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s17-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.8,
+      0.3
+     ],
+     "say": "على قوة تكبير صغيرة، فيه كذا جزيرة خلوية كثيفة لونها بنفسجي غامق وسط خلفية مليانة كرات دم حمرا."
+    },
+    {
+     "t": 7.89,
+     "x": 0.55,
+     "y": 0.74,
+     "box": [
+      0.55,
+      0.74,
+      0.15,
+      0.12
+     ],
+     "say": "والبقعة المنورة اللي تحت دي انعكاس من لمبة الميكروسكوب."
+    }
+   ]
   }
  },
  "img/ab-s19.jpg": {
@@ -13214,6 +14150,35 @@
       0.15
      ],
      "say": "It is bordered by large round clear spaces: marrow fat cells, or air bubbles."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s19-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.9,
+      0.2
+     ],
+     "say": "فيه خط من الخلايا لونه بنفسجي غامق معدي في نص الحقل."
+    },
+    {
+     "t": 4.49,
+     "x": 0.45,
+     "y": 0.68,
+     "box": [
+      0.45,
+      0.68,
+      0.3,
+      0.15
+     ],
+     "say": "وحواليه مساحات فاضية مدورة كبيرة: خلايا دهون من النخاع أو فقاعات هوا."
     }
    ]
   }
@@ -13247,6 +14212,35 @@
      "say": "Here is another clump. Warming the sample to thirty seven degrees weakens the agglutination."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-cold-agglutinin-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.77,
+     "y": 0.44,
+     "box": [
+      0.77,
+      0.44,
+      0.2,
+      0.2
+     ],
+     "say": "التكتلات المش منتظمة دي كرات دم حمرا متلزقة، في فيلم معمول في درجة حرارة الغرفة."
+    },
+    {
+     "t": 6.39,
+     "x": 0.36,
+     "y": 0.46,
+     "box": [
+      0.36,
+      0.46,
+      0.15,
+      0.15
+     ],
+     "say": "وده تكتل تاني. لما بنسخن العينة لسبعة وتلاتين درجة التلزق بيقل."
+    }
+   ]
   }
  },
  "img/cc-b1-pf-rings.jpg": {
@@ -13276,6 +14270,35 @@
       0.12
      ],
      "say": "The lower arrow points to another ring."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-pf-rings-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.8,
+     "y": 0.1,
+     "box": [
+      0.8,
+      0.1,
+      0.1,
+      0.12
+     ],
+     "say": "السهم اللي فوق بيشاور على ring form صغير ورقيق من الـ Plasmodium falciparum جوه كرة دم حجمها طبيعي."
+    },
+    {
+     "t": 8.41,
+     "x": 0.72,
+     "y": 0.75,
+     "box": [
+      0.72,
+      0.75,
+      0.1,
+      0.12
+     ],
+     "say": "والسهم اللي تحت بيشاور على ring تاني."
     }
    ]
   }
@@ -13309,6 +14332,35 @@
      "say": "The lower arrow points to a ring form."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-pf-gametocyte-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.55,
+     "y": 0.22,
+     "box": [
+      0.55,
+      0.22,
+      0.14,
+      0.1
+     ],
+     "say": "السهم اللي فوق بيشاور على gametocyte شكله زي الهلال أو الموزة، ودي علامة الـ Plasmodium falciparum."
+    },
+    {
+     "t": 8.17,
+     "x": 0.64,
+     "y": 0.81,
+     "box": [
+      0.64,
+      0.81,
+      0.1,
+      0.12
+     ],
+     "say": "والسهم اللي تحت بيشاور على ring form."
+    }
+   ]
   }
  },
  "img/cc-b1-beta-thal.jpg": {
@@ -13338,6 +14390,35 @@
       0.14
      ],
      "say": "A target cell has a central spot of haemoglobin inside the pale zone."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-beta-thal-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.85
+     ],
+     "say": "في الـ beta thalassaemia كرات الدم hypochromic، ومعاها target cells وشوية أشكال مش منتظمة."
+    },
+    {
+     "t": 7.13,
+     "x": 0.32,
+     "y": 0.42,
+     "box": [
+      0.32,
+      0.42,
+      0.1,
+      0.14
+     ],
+     "say": "الـ target cell فيها نقطة هيموجلوبين في النص جوه المنطقة الفاتحة."
     }
    ]
   }
@@ -13371,6 +14452,35 @@
      "say": "In the centre is a lymphocyte. The golf-ball inclusions of H b H need a supravital stain and are not seen here."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-hbh-film-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.85
+     ],
+     "say": "في الـ HbH disease كرات الدم hypochromic، ومعاها target cells و poikilocytes وخلايا حروفها مسننة."
+    },
+    {
+     "t": 8.17,
+     "x": 0.56,
+     "y": 0.49,
+     "box": [
+      0.56,
+      0.49,
+      0.1,
+      0.12
+     ],
+     "say": "في النص lymphocyte. والـ inclusions اللي شكلها زي كورة الجولف في الـ HbH محتاجة supravital stain ومش باينة هنا."
+    }
+   ]
   }
  },
  "img/cc-b1-elliptocytosis.jpg": {
@@ -13388,6 +14498,23 @@
       0.85
      ],
      "say": "In hereditary elliptocytosis most red cells are oval or elongated elliptocytes."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-elliptocytosis-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.85
+     ],
+     "say": "في الـ hereditary elliptocytosis أغلب كرات الدم بيضاوية أو مستطيلة."
     }
    ]
   }
@@ -13433,6 +14560,47 @@
      "say": "Fine chromatin, the patient's age and flow cytometry settle the diagnosis."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/ab-s26-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.44,
+     "y": 0.38,
+     "box": [
+      0.44,
+      0.38,
+      0.1,
+      0.1
+     ],
+     "say": "الـ lymphoblasts دي النواة كبيرة جدا بالنسبة للسيتوبلازم، والكروماتين ناعم ومتساوي، مش متكتل زي الـ CLL."
+    },
+    {
+     "t": 9.15,
+     "x": 0.57,
+     "y": 0.32,
+     "box": [
+      0.57,
+      0.32,
+      0.12,
+      0.1
+     ],
+     "say": "ده blast متكسر. الـ lymphoblasts الضعيفة بتتكسر زي خلايا الـ CLL بالظبط."
+    },
+    {
+     "t": 15.77,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.85
+     ],
+     "say": "الكروماتين الناعم وسن المريض والـ flow cytometry هم اللي بيحسموا التشخيص."
+    }
+   ]
   }
  },
  "img/cc-b1-satellitism.jpg": {
@@ -13464,6 +14632,35 @@
      "say": "It is an in vitro artefact of E D T A blood that can give a falsely low platelet count. Always check the film."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-satellitism-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.45,
+     "y": 0.56,
+     "box": [
+      0.45,
+      0.56,
+      0.14,
+      0.16
+     ],
+     "say": "الصفائح عاملة حلقة حوالين الـ neutrophil ده. ده اسمه platelet satellitism."
+    },
+    {
+     "t": 5.61,
+     "x": 0.88,
+     "y": 0.2,
+     "box": [
+      0.88,
+      0.2,
+      0.12,
+      0.14
+     ],
+     "say": "ده artefact بيحصل في أنبوبة الـ EDTA وممكن يدي عدد صفائح قليل غلط. بص على الفيلم دايما."
+    }
+   ]
   }
  },
  "img/cc-b1-mcl-flower.jpg": {
@@ -13481,6 +14678,23 @@
       0.25
      ],
      "say": "This mantle cell lymphoma cell in the blood has a lobulated, flower-like nucleus."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-b1-mcl-flower-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.48,
+     "box": [
+      0.5,
+      0.48,
+      0.3,
+      0.25
+     ],
+     "say": "خلية الـ mantle cell lymphoma دي في الدم نواتها مفصصة وشكلها زي الوردة."
     }
    ]
   }

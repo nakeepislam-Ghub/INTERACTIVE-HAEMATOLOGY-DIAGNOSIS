@@ -65,6 +65,67 @@
       "say": "Both are A P L, a medical emergency. Never exclude it on a photograph: check the coagulation screen, and confirm P M L R A R A by FISH or R T P C R."
      }
     ]
+   },
+   "ar": {
+    "audio": "audio/cmp/cmp01-ar.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "على الشمال APL الكلاسيكي. دي promyelocytes كبيرة وغير طبيعية، الكروماتين بتاعها مفتوح، والنواة مدورة أو شكلها زي الكلية شوية.",
+      "on": "img/ab-s15.jpg",
+      "x": 0.47,
+      "y": 0.35,
+      "box": [
+       0.47,
+       0.35,
+       0.16,
+       0.14
+      ]
+     },
+     {
+      "t": 11.47,
+      "say": "على اليمين النوع الـ microgranular، يعني M3v. بص على النوى اللي فيها فصّين وشكلها زي الفراشة. النواة المطوية دي هي أهم علامة.",
+      "on": "img/ab-s23.jpg",
+      "x": 0.28,
+      "y": 0.78,
+      "box": [
+       0.28,
+       0.78,
+       0.2,
+       0.13
+      ]
+     },
+     {
+      "t": 23.15,
+      "say": "في الـ M3v الحبيبات صغيرة جدا ومش باينة، فالسيتوبلازم شكله فاضي تقريبا، وممكن الفيلم يتلخبط مع الـ monocytic leukaemia أو الـ ALL.",
+      "on": "img/ab-s23.jpg",
+      "x": 0.37,
+      "y": 0.51,
+      "box": [
+       0.37,
+       0.51,
+       0.14,
+       0.13
+      ]
+     },
+     {
+      "t": 33.55,
+      "say": "الحلقات الصغيرة اللامعة جوه كرات الدم الحمرا في الفيلمين جاية من المثبّت، ومش طفيل ملاريا.",
+      "on": "img/ab-s15.jpg",
+      "x": 0.55,
+      "y": 0.5,
+      "box": [
+       0.55,
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "t": 40.19,
+      "say": "الاتنين APL، ودي حالة طوارئ. عمرك ما تستبعدها من صورة. اعمل coagulation screen، وأكد الـ PML::RARA بالـ FISH أو الـ RT-PCR."
+     }
+    ]
    }
   },
   {
@@ -130,6 +191,67 @@
      {
       "t": 29.41,
       "say": "The rule: M 5 a has at least eighty percent monoblasts, while M 5 b has more promonocytes. Promonocytes count as blast equivalents."
+     }
+    ]
+   },
+   "ar": {
+    "audio": "audio/cmp/cmp02-ar.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "على الشمال M5a. دي monoblasts: خلايا كبيرة، السيتوبلازم كتير ولونه أزرق رمادي، والنواة مدورة والكروماتين ناعم زي الدانتيل.",
+      "on": "img/ab-s12.jpg",
+      "x": 0.55,
+      "y": 0.48,
+      "box": [
+       0.55,
+       0.48,
+       0.13,
+       0.13
+      ]
+     },
+     {
+      "t": 11.65,
+      "say": "البلاست ده فيه vacuoles صغيرة في السيتوبلازم.",
+      "on": "img/ab-s12.jpg",
+      "x": 0.75,
+      "y": 0.52,
+      "box": [
+       0.75,
+       0.52,
+       0.12,
+       0.12
+      ]
+     },
+     {
+      "t": 15.21,
+      "say": "على اليمين M5b. الـ promonocyte ده نواته مطوية وفيه كذا vacuole. في الـ M5b بنشوف promonocytes و monocytes بنوى مطوية أكتر.",
+      "on": "img/ab-s22.jpg",
+      "x": 0.62,
+      "y": 0.11,
+      "box": [
+       0.62,
+       0.11,
+       0.18,
+       0.15
+      ]
+     },
+     {
+      "t": 26.27,
+      "say": "وهنا خلية في حالة انقسام في النص.",
+      "on": "img/ab-s22.jpg",
+      "x": 0.57,
+      "y": 0.52,
+      "box": [
+       0.57,
+       0.52,
+       0.12,
+       0.12
+      ]
+     },
+     {
+      "t": 29.45,
+      "say": "القاعدة: الـ M5a فيها monoblasts ثمانين في المية أو أكتر، والـ M5b فيها promonocytes أكتر. والـ promonocytes بتتحسب مع البلاستس."
      }
     ]
    }
@@ -199,6 +321,67 @@
       "say": "Fine chromatin, the patient's age and flow cytometry settle the diagnosis."
      }
     ]
+   },
+   "ar": {
+    "audio": "audio/cmp/cmp03-ar.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "على الشمال CLL. دي lymphocytes صغيرة وناضجة، الكروماتين بتاعها غامق ومتكتل زي الكورة، والسيتوبلازم قليل جدا.",
+      "on": "img/ab-s07.jpg",
+      "x": 0.25,
+      "y": 0.47,
+      "box": [
+       0.25,
+       0.47,
+       0.16,
+       0.12
+      ]
+     },
+     {
+      "t": 10.43,
+      "say": "دي smudge cell. خلايا الـ CLL ضعيفة وبتتكسر وإحنا بنفرد الفيلم.",
+      "on": "img/ab-s07.jpg",
+      "x": 0.43,
+      "y": 0.64,
+      "box": [
+       0.43,
+       0.64,
+       0.12,
+       0.1
+      ]
+     },
+     {
+      "t": 16.17,
+      "say": "على اليمين ALL. هنا كمان فيه smudge cells، لأن الـ lymphoblasts برضه ضعيفة وبتتكسر. يعني الـ smudge cells لوحدها مش معناها CLL.",
+      "on": "img/ab-s26.jpg",
+      "x": 0.57,
+      "y": 0.32,
+      "box": [
+       0.57,
+       0.32,
+       0.12,
+       0.1
+      ]
+     },
+     {
+      "t": 26.95,
+      "say": "بص على الكروماتين بدالها. الـ lymphoblast ده الكروماتين بتاعه ناعم ومتساوي، مش متكتل زي الـ CLL.",
+      "on": "img/ab-s26.jpg",
+      "x": 0.44,
+      "y": 0.38,
+      "box": [
+       0.44,
+       0.38,
+       0.1,
+       0.1
+      ]
+     },
+     {
+      "t": 35.03,
+      "say": "الكروماتين الناعم، وسن المريض، والـ flow cytometry هم اللي بيحسموا التشخيص."
+     }
+    ]
    }
   },
   {
@@ -251,6 +434,54 @@
      {
       "t": 25.68,
       "say": "The film alone cannot separate them safely. Flow cytometry, strong M P O and the P M L R A R A test decide, and A P L must be excluded urgently."
+     }
+    ]
+   },
+   "ar": {
+    "audio": "audio/cmp/cmp04-ar.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "الفيلمين فيهم نوى مطوية، فسهل يتلخبطوا. على الشمال microgranular APL: نوى بفصّين زي الفراشة، والسيتوبلازم قليل.",
+      "on": "img/ab-s23.jpg",
+      "x": 0.28,
+      "y": 0.78,
+      "box": [
+       0.28,
+       0.78,
+       0.2,
+       0.13
+      ]
+     },
+     {
+      "t": 10.89,
+      "say": "على اليمين AML M5b: الـ promonocyte ده نواته مطوية، بس السيتوبلازم أكتر ولونه أزرق رمادي وفيه vacuoles.",
+      "on": "img/ab-s22.jpg",
+      "x": 0.62,
+      "y": 0.11,
+      "box": [
+       0.62,
+       0.11,
+       0.18,
+       0.15
+      ]
+     },
+     {
+      "t": 21.04,
+      "say": "والخليتين دول كمان نواهم مطوية.",
+      "on": "img/ab-s22.jpg",
+      "x": 0.29,
+      "y": 0.78,
+      "box": [
+       0.29,
+       0.78,
+       0.16,
+       0.14
+      ]
+     },
+     {
+      "t": 24.28,
+      "say": "الفيلم لوحده مش كفاية يفرق بينهم بأمان. الـ flow cytometry والـ MPO القوي وتحليل الـ PML::RARA هم اللي بيحسموا، ولازم نستبعد الـ APL بسرعة."
      }
     ]
    }
@@ -307,6 +538,54 @@
       "say": "Morphology of M 7 overlaps with monocytic leukaemia, so immunophenotyping, for example C D 41 and C D 61, is needed to assign the lineage."
      }
     ]
+   },
+   "ar": {
+    "audio": "audio/cmp/cmp05-ar.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "على الشمال AML M7. الـ megakaryoblasts أشكالها مختلفة، الكروماتين مفتوح، والنواة مدورة أو فيها تجويف أو بفصّين.",
+      "on": "img/ab-s03.jpg",
+      "x": 0.65,
+      "y": 0.65,
+      "box": [
+       0.65,
+       0.65,
+       0.15,
+       0.15
+      ]
+     },
+     {
+      "t": 10.53,
+      "say": "بص على حرف البلاست ده، مش منتظم وفيه blebs صغيرة. الـ blebs دي بتشاور على إنها من سلالة الـ megakaryocyte.",
+      "on": "img/ab-s03.jpg",
+      "x": 0.375,
+      "y": 0.31,
+      "box": [
+       0.375,
+       0.31,
+       0.13,
+       0.12
+      ]
+     },
+     {
+      "t": 19.15,
+      "say": "على اليمين AML M5a. الـ monoblasts السيتوبلازم بتاعها كتير وأزرق رمادي، والكروماتين ناعم، ومن غير blebs.",
+      "on": "img/ab-s12.jpg",
+      "x": 0.55,
+      "y": 0.48,
+      "box": [
+       0.55,
+       0.48,
+       0.13,
+       0.13
+      ]
+     },
+     {
+      "t": 29.17,
+      "say": "شكل الـ M7 بيتداخل مع الـ monocytic leukaemia، علشان كده لازم immunophenotyping، زي CD41 و CD61، علشان نحدد السلالة."
+     }
+    ]
    }
   },
   {
@@ -359,6 +638,54 @@
      {
       "t": 24.68,
       "say": "Budding blasts occur in both. Severe megaloblastic anaemia can also look like M 6, so check B 12 and folate, and use flow cytometry to settle the lineage."
+     }
+    ]
+   },
+   "ar": {
+    "audio": "audio/cmp/cmp06-ar.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "على الشمال acute erythroid leukaemia، يعني M6. دي blasts كبيرة، لونها أزرق غامق، شبه الـ proerythroblasts، وفيها تبرعم في السيتوبلازم.",
+      "on": "img/ab-s06.jpg",
+      "x": 0.58,
+      "y": 0.25,
+      "box": [
+       0.58,
+       0.25,
+       0.22,
+       0.17
+      ]
+     },
+     {
+      "t": 11.35,
+      "say": "وتحت على اليمين فيه erythroid precursors تانية لونها أزرق.",
+      "on": "img/ab-s06.jpg",
+      "x": 0.72,
+      "y": 0.87,
+      "box": [
+       0.72,
+       0.87,
+       0.14,
+       0.14
+      ]
+     },
+     {
+      "t": 15.94,
+      "say": "على اليمين AML M7. الـ megakaryoblast ده السيتوبلازم بتاعه أفتح وأزرق رمادي، وطالع من حرفه blebs صغيرة مدورة.",
+      "on": "img/ab-s01.jpg",
+      "x": 0.35,
+      "y": 0.67,
+      "box": [
+       0.35,
+       0.67,
+       0.16,
+       0.16
+      ]
+     },
+     {
+      "t": 27.32,
+      "say": "التبرعم بيحصل في الاتنين. والـ megaloblastic anaemia الشديدة ممكن تشبه الـ M6، فاعمل B12 و folate، واستخدم الـ flow cytometry علشان تحدد السلالة."
      }
     ]
    }
@@ -428,6 +755,67 @@
       "say": "The final test is B C R A B L 1: present in C M L, absent in a leukaemoid reaction."
      }
     ]
+   },
+   "ar": {
+    "audio": "audio/cmp/cmp07-ar.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "على الشمال CML. كل مراحل النضج موجودة من غير فجوة: myelocytes و metamyelocytes و band forms و segmented neutrophils.",
+      "on": "img/ab-s25.jpg",
+      "x": 0.5,
+      "y": 0.5,
+      "box": [
+       0.5,
+       0.5,
+       0.8,
+       0.8
+      ]
+     },
+     {
+      "t": 10.93,
+      "say": "الخلية الغامقة دي المليانة حبيبات خشنة بنفسجي غامق هي basophil.",
+      "on": "img/ab-s25.jpg",
+      "x": 0.21,
+      "y": 0.63,
+      "box": [
+       0.21,
+       0.63,
+       0.1,
+       0.1
+      ]
+     },
+     {
+      "t": 16.41,
+      "say": "وهنا basophil تاني. وزيادة الـ basophils بترجّح الـ CML.",
+      "on": "img/ab-s25.jpg",
+      "x": 0.84,
+      "y": 0.57,
+      "box": [
+       0.84,
+       0.57,
+       0.1,
+       0.1
+      ]
+     },
+     {
+      "t": 21.75,
+      "say": "على اليمين band neutrophil فيه toxic granulation، يعني حبيبات كبيرة وغامقة. الـ toxic granulation والـ Döhle bodies من غير basophils بتشاور على leukaemoid reaction بسبب عدوى.",
+      "on": "img/cc-m3-toxic.jpg",
+      "x": 0.35,
+      "y": 0.45,
+      "box": [
+       0.35,
+       0.45,
+       0.3,
+       0.4
+      ]
+     },
+     {
+      "t": 34.85,
+      "say": "التحليل الحاسم هو BCR::ABL1: موجود في الـ CML، ومش موجود في الـ leukaemoid reaction."
+     }
+    ]
    }
   },
   {
@@ -495,6 +883,67 @@
       "say": "Hereditary elliptocytosis usually shows more than twenty five percent elliptocytes with normal colour. Iron studies settle the difference."
      }
     ]
+   },
+   "ar": {
+    "audio": "audio/cmp/cmp08-ar.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "على الشمال hereditary elliptocytosis. أغلب كرات الدم الحمرا بيضاوية أو مستطيلة وناعمة.",
+      "on": "img/ab-s20.jpg",
+      "x": 0.5,
+      "y": 0.45,
+      "box": [
+       0.5,
+       0.45,
+       0.55,
+       0.45
+      ]
+     },
+     {
+      "t": 7.61,
+      "say": "حجمهم متقارب، ومحتفظين بالشحوب اللي في النص ولونهم طبيعي.",
+      "on": "img/ab-s20.jpg",
+      "x": 0.27,
+      "y": 0.36,
+      "box": [
+       0.27,
+       0.36,
+       0.09,
+       0.09
+      ]
+     },
+     {
+      "t": 12.53,
+      "say": "على اليمين نقص الحديد. ده pencil cell، بس الخلايا اللي حواليه صغيرة وباهتة، والشحوب اللي في النص واسع.",
+      "on": "img/cc-m2-microhypo.jpg",
+      "x": 0.66,
+      "y": 0.14,
+      "box": [
+       0.66,
+       0.14,
+       0.1,
+       0.16
+      ]
+     },
+     {
+      "t": 21.57,
+      "say": "الـ hypochromic microcytes دي، مع RDW عالي، بتشاور على نقص الحديد.",
+      "on": "img/cc-m2-microhypo.jpg",
+      "x": 0.81,
+      "y": 0.44,
+      "box": [
+       0.81,
+       0.44,
+       0.14,
+       0.16
+      ]
+     },
+     {
+      "t": 27.37,
+      "say": "الـ hereditary elliptocytosis عادة بيبقى فيها أكتر من خمسة وعشرين في المية elliptocytes بلون طبيعي. وتحاليل الحديد هي اللي بتفرق."
+     }
+    ]
    }
   },
   {
@@ -560,6 +1009,67 @@
      {
       "t": 31.39,
       "say": "Use the Mentzer index and iron studies, then haemoglobin H P L C. Remember that iron deficiency can lower H b A 2, so repeat it after iron."
+     }
+    ]
+   },
+   "ar": {
+    "audio": "audio/cmp/cmp09-ar.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "الفيلمين فيهم hypochromic microcytic red cells. على الشمال الثلاسيميا: اختلاف كبير في الأشكال، مع target cells و teardrop وأشكال بيضاوية وكسور.",
+      "on": "img/ab-s13.jpg",
+      "x": 0.5,
+      "y": 0.55,
+      "box": [
+       0.5,
+       0.55,
+       0.7,
+       0.6
+      ]
+     },
+     {
+      "t": 11.89,
+      "say": "النقط الغامقة المدورة دي شكلها أوضح من كرات الدم. اتأكد بالـ fine focus قبل ما تقول عليها Howell-Jolly bodies.",
+      "on": "img/ab-s13.jpg",
+      "x": 0.35,
+      "y": 0.41,
+      "box": [
+       0.35,
+       0.41,
+       0.07,
+       0.07
+      ]
+     },
+     {
+      "t": 19.93,
+      "say": "على اليمين نقص الحديد: الخلية دي فيها شحوب واسع في النص وحلقة رفيعة من الهيموجلوبين.",
+      "on": "img/cc-ida-film.jpg",
+      "x": 0.35,
+      "y": 0.39,
+      "box": [
+       0.35,
+       0.39,
+       0.14,
+       0.2
+      ]
+     },
+     {
+      "t": 26.97,
+      "say": "وده pencil cell، ودي علامة مميزة لنقص الحديد.",
+      "on": "img/cc-ida-film.jpg",
+      "x": 0.32,
+      "y": 0.2,
+      "box": [
+       0.32,
+       0.2,
+       0.16,
+       0.14
+      ]
+     },
+     {
+      "t": 31.31,
+      "say": "استخدم الـ Mentzer index وتحاليل الحديد، وبعدين الـ Hb HPLC. وافتكر إن نقص الحديد ممكن يقلل الـ HbA2، فأعد التحليل بعد العلاج بالحديد."
      }
     ]
    }
@@ -640,6 +1150,80 @@
      {
       "t": 30.3,
       "say": "Confirm sickle cell disease by H P L C or haemoglobin electrophoresis. Schistocytes call for a platelet count and a search for T T P, H U S or D I C."
+     }
+    ]
+   },
+   "ar": {
+    "audio": "audio/cmp/cmp10-ar.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "على الشمال sickle cell disease. الخلية المستطيلة اللي زي الهلال دي sickle cell: ناعمة وكثيفة ومدببة من الطرفين.",
+      "on": "img/ab-s10.jpg",
+      "x": 0.26,
+      "y": 0.35,
+      "box": [
+       0.26,
+       0.35,
+       0.08,
+       0.15
+      ]
+     },
+     {
+      "t": 9.71,
+      "say": "وده خلية شكلها زي القارب.",
+      "on": "img/ab-s10.jpg",
+      "x": 0.87,
+      "y": 0.21,
+      "box": [
+       0.87,
+       0.21,
+       0.13,
+       0.08
+      ]
+     },
+     {
+      "t": 11.95,
+      "say": "الخلية اللي حرفها مسنن دي نتيجة الجفاف. اتأكد من الـ monolayer قبل ما تعد الأشكال.",
+      "on": "img/ab-s10.jpg",
+      "x": 0.33,
+      "y": 0.23,
+      "box": [
+       0.33,
+       0.23,
+       0.08,
+       0.08
+      ]
+     },
+     {
+      "t": 17.95,
+      "say": "على اليمين schistocytes: أجزاء صغيرة مش منتظمة من كرات الدم الحمرا بزوايا حادة، ودي علامة الـ microangiopathic haemolysis.",
+      "on": "img/cc-schistocytes.jpg",
+      "x": 0.48,
+      "y": 0.45,
+      "box": [
+       0.48,
+       0.45,
+       0.12,
+       0.14
+      ]
+     },
+     {
+      "t": 27.55,
+      "say": "وهي أصغر من كرة الدم الكاملة، ومش هلال طويل.",
+      "on": "img/cc-schistocytes.jpg",
+      "x": 0.52,
+      "y": 0.65,
+      "box": [
+       0.52,
+       0.65,
+       0.12,
+       0.14
+      ]
+     },
+     {
+      "t": 31.07,
+      "say": "أكد الـ sickle cell disease بالـ HPLC أو الـ Hb electrophoresis. أما الـ schistocytes فمحتاجة عد صفائح ودوّر على TTP أو HUS أو DIC."
      }
     ]
    }
