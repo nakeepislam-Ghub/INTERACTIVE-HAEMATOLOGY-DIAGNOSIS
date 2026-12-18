@@ -12202,5 +12202,1287 @@
     }
    ]
   }
+ },
+ "img/ab-s10.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s10-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.26,
+     "y": 0.35,
+     "box": [
+      0.26,
+      0.35,
+      0.08,
+      0.15
+     ],
+     "say": "This elongated crescent cell is a sickle cell: smooth, dense and pointed at both ends."
+    },
+    {
+     "t": 6.24,
+     "x": 0.87,
+     "y": 0.21,
+     "box": [
+      0.87,
+      0.21,
+      0.13,
+      0.08
+     ],
+     "say": "Here is a boat-shaped cell."
+    },
+    {
+     "t": 8.4,
+     "x": 0.33,
+     "y": 0.23,
+     "box": [
+      0.33,
+      0.23,
+      0.08,
+      0.08
+     ],
+     "say": "Many cells are crenated, like this one. This is a drying change, so tell true sickle cells from drying shapes in the thin monolayer."
+    },
+    {
+     "t": 17.3,
+     "x": 0.94,
+     "y": 0.73,
+     "box": [
+      0.94,
+      0.73,
+      0.1,
+      0.1
+     ],
+     "say": "At the far right is a neutrophil."
+    }
+   ]
+  }
+ },
+ "img/ab-s13.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s13-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.55,
+     "box": [
+      0.5,
+      0.55,
+      0.7,
+      0.6
+     ],
+     "say": "The red cells are hypochromic and microcytic, with marked variation in size and shape: target cells, teardrop and elliptical forms and fragments."
+    },
+    {
+     "t": 10.51,
+     "x": 0.35,
+     "y": 0.41,
+     "box": [
+      0.35,
+      0.41,
+      0.07,
+      0.07
+     ],
+     "say": "These round dark dots look larger and sharper than Howell-Jolly bodies."
+    },
+    {
+     "t": 15.44,
+     "x": 0.59,
+     "y": 0.31,
+     "box": [
+      0.59,
+      0.31,
+      0.07,
+      0.12
+     ],
+     "say": "Use the fine focus to check whether they lie inside the red cells or on top of the film."
+    }
+   ]
+  }
+ },
+ "img/ab-s20.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s20-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.55,
+      0.45
+     ],
+     "say": "Most red cells here are smooth oval or elongated elliptocytes, with some rod-shaped cells."
+    },
+    {
+     "t": 6.58,
+     "x": 0.27,
+     "y": 0.36,
+     "box": [
+      0.27,
+      0.36,
+      0.09,
+      0.09
+     ],
+     "say": "They keep their central pallor and normal colour."
+    },
+    {
+     "t": 9.93,
+     "x": 0.41,
+     "y": 0.74,
+     "box": [
+      0.41,
+      0.74,
+      0.1,
+      0.09
+     ],
+     "say": "At the lower left is a segmented neutrophil."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-bite-blister.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-bite-blister-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.12,
+     "y": 0.5,
+     "box": [
+      0.12,
+      0.5,
+      0.07,
+      0.13
+     ],
+     "say": "The asterisks mark bite cells: red cells with a bite taken out of the edge."
+    },
+    {
+     "t": 5.13,
+     "x": 0.33,
+     "y": 0.57,
+     "box": [
+      0.33,
+      0.57,
+      0.07,
+      0.13
+     ],
+     "say": "The arrow marks a blister cell, where the haemoglobin is pushed to one side."
+    },
+    {
+     "t": 9.93,
+     "x": 0.69,
+     "y": 0.77,
+     "box": [
+      0.69,
+      0.77,
+      0.07,
+      0.13
+     ],
+     "say": "The x marks echinocytes. This picture of oxidative haemolysis is also seen in G 6 P D deficiency after an oxidant."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-heinz-bodies.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-heinz-bodies-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.12,
+     "box": [
+      0.5,
+      0.12,
+      0.08,
+      0.12
+     ],
+     "say": "The arrows point to Heinz bodies: dark inclusions of precipitated, denatured haemoglobin."
+    },
+    {
+     "t": 6.75,
+     "x": 0.55,
+     "y": 0.48,
+     "box": [
+      0.55,
+      0.48,
+      0.08,
+      0.12
+     ],
+     "say": "They are shown here with a supravital stain."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-cold-agglutinin-slides.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-cold-agglutinin-slides-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.34,
+     "y": 0.45,
+     "box": [
+      0.34,
+      0.45,
+      0.4,
+      0.75
+     ],
+     "say": "On the left, the film made at room temperature looks grainy because the red cells agglutinate."
+    },
+    {
+     "t": 6.13,
+     "x": 0.79,
+     "y": 0.45,
+     "box": [
+      0.79,
+      0.45,
+      0.4,
+      0.75
+     ],
+     "say": "On the right, after warming the sample to thirty seven degrees, the agglutination weakens and the film looks smooth."
+    }
+   ]
+  }
+ },
+ "img/ab-s25.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s25-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.8,
+      0.8
+     ],
+     "say": "The whole range of granulocyte maturation is present without a gap: promyelocytes, myelocytes, metamyelocytes, band forms and segmented neutrophils."
+    },
+    {
+     "t": 10.72,
+     "x": 0.21,
+     "y": 0.63,
+     "box": [
+      0.21,
+      0.63,
+      0.1,
+      0.1
+     ],
+     "say": "This dark cell packed with coarse purple-black granules is a basophil."
+    },
+    {
+     "t": 15.35,
+     "x": 0.84,
+     "y": 0.57,
+     "box": [
+      0.84,
+      0.57,
+      0.1,
+      0.1
+     ],
+     "say": "Here is a second basophil. This picture is typical of chronic myeloid leukaemia."
+    }
+   ]
+  }
+ },
+ "img/ab-s01.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s01-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.28,
+     "y": 0.43,
+     "box": [
+      0.28,
+      0.43,
+      0.14,
+      0.14
+     ],
+     "say": "These are large immature blasts with open chromatin and pale grey-blue cytoplasm."
+    },
+    {
+     "t": 6.26,
+     "x": 0.35,
+     "y": 0.67,
+     "box": [
+      0.35,
+      0.67,
+      0.16,
+      0.16
+     ],
+     "say": "Look at the rim of this lower-left blast: small rounded blebs project from it. They are the clue to the megakaryocytic lineage."
+    }
+   ]
+  }
+ },
+ "img/ab-s02.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s02-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.12,
+     "box": [
+      0.25,
+      0.12,
+      0.3,
+      0.15
+     ],
+     "say": "At the upper left is a cluster of pleomorphic megakaryoblasts."
+    },
+    {
+     "t": 4.66,
+     "x": 0.43,
+     "y": 0.3,
+     "box": [
+      0.43,
+      0.3,
+      0.14,
+      0.14
+     ],
+     "say": "This blast at mid-left is bilobed."
+    },
+    {
+     "t": 7.44,
+     "x": 0.85,
+     "y": 0.5,
+     "box": [
+      0.85,
+      0.5,
+      0.25,
+      0.15
+     ],
+     "say": "Here is a trio of blasts at the right, with irregular outlines and subtle cytoplasmic budding."
+    },
+    {
+     "t": 13.88,
+     "x": 0.67,
+     "y": 0.84,
+     "box": [
+      0.67,
+      0.84,
+      0.15,
+      0.1
+     ],
+     "say": "And this lower blast looks folded or binucleate."
+    }
+   ]
+  }
+ },
+ "img/ab-s03.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s03-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.8
+     ],
+     "say": "This is a dense sheet of pleomorphic blasts with fine open chromatin and a high nucleus to cytoplasm ratio."
+    },
+    {
+     "t": 8.07,
+     "x": 0.65,
+     "y": 0.65,
+     "box": [
+      0.65,
+      0.65,
+      0.15,
+      0.15
+     ],
+     "say": "Their nuclei are round, indented, cleaved or bilobed."
+    },
+    {
+     "t": 12.22,
+     "x": 0.375,
+     "y": 0.31,
+     "box": [
+      0.375,
+      0.31,
+      0.13,
+      0.12
+     ],
+     "say": "Several have irregular margins with small peripheral blebs. Immunophenotyping is needed to confirm the megakaryocytic lineage."
+    }
+   ]
+  }
+ },
+ "img/ab-s04.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s04-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.81,
+     "y": 0.25,
+     "box": [
+      0.81,
+      0.25,
+      0.12,
+      0.12
+     ],
+     "say": "At the upper right is an immature blast with open chromatin and scant cytoplasm."
+    },
+    {
+     "t": 5.77,
+     "x": 0.8,
+     "y": 0.83,
+     "box": [
+      0.8,
+      0.83,
+      0.15,
+      0.13
+     ],
+     "say": "At the lower right is a mononuclear cell with an eccentric oval nucleus: a maturing myeloid precursor or blast."
+    },
+    {
+     "t": 14.14,
+     "x": 0.55,
+     "y": 0.65,
+     "box": [
+      0.55,
+      0.65,
+      0.12,
+      0.12
+     ],
+     "say": "Here is a segmented neutrophil. One field cannot give a blast count, so count two hundred cells in blood or five hundred in marrow."
+    }
+   ]
+  }
+ },
+ "img/ab-s06.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s06-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.58,
+     "y": 0.25,
+     "box": [
+      0.58,
+      0.25,
+      0.22,
+      0.17
+     ],
+     "say": "At the top is a cluster of large, deeply basophilic proerythroblast-like blasts with cytoplasmic budding."
+    },
+    {
+     "t": 7.6,
+     "x": 0.12,
+     "y": 0.74,
+     "box": [
+      0.12,
+      0.74,
+      0.12,
+      0.1
+     ],
+     "say": "At the lower left is a vacuolated blast."
+    },
+    {
+     "t": 10.79,
+     "x": 0.72,
+     "y": 0.87,
+     "box": [
+      0.72,
+      0.87,
+      0.14,
+      0.14
+     ],
+     "say": "More basophilic erythroid precursors lie at the lower right. Check B 12 and folate, because severe megaloblastic anaemia can look the same."
+    }
+   ]
+  }
+ },
+ "img/ab-s11.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s11-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.28,
+     "y": 0.31,
+     "box": [
+      0.28,
+      0.31,
+      0.14,
+      0.12
+     ],
+     "say": "This abnormal promyelocyte has a bilobed, butterfly-shaped nucleus and pale cytoplasm without coarse granules, typical of microgranular A P L."
+    },
+    {
+     "t": 11.34,
+     "x": 0.51,
+     "y": 0.14,
+     "box": [
+      0.51,
+      0.14,
+      0.1,
+      0.12
+     ],
+     "say": "Here is a second, elongated folded blast."
+    },
+    {
+     "t": 14.82,
+     "x": 0.5,
+     "y": 0.6,
+     "box": [
+      0.5,
+      0.6,
+      0.8,
+      0.5
+     ],
+     "say": "The field is sparse, so look for the bilobed nuclei: they are the clue."
+    }
+   ]
+  }
+ },
+ "img/ab-s12.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s12-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.55,
+     "y": 0.48,
+     "box": [
+      0.55,
+      0.48,
+      0.13,
+      0.13
+     ],
+     "say": "These are monoblasts: large cells with abundant slate-blue cytoplasm, round nuclei and fine lacy chromatin."
+    },
+    {
+     "t": 8.5,
+     "x": 0.75,
+     "y": 0.52,
+     "box": [
+      0.75,
+      0.52,
+      0.12,
+      0.12
+     ],
+     "say": "This blast at mid-right shows small cytoplasmic vacuoles."
+    },
+    {
+     "t": 12.81,
+     "x": 0.4,
+     "y": 0.75,
+     "box": [
+      0.4,
+      0.75,
+      0.4,
+      0.25
+     ],
+     "say": "The red cells are stacked because this is a thick area. Check the thin monolayer before calling rouleaux."
+    }
+   ]
+  }
+ },
+ "img/ab-s15.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s15-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.47,
+     "y": 0.35,
+     "box": [
+      0.47,
+      0.35,
+      0.16,
+      0.14
+     ],
+     "say": "These large abnormal promyelocytes have fine open chromatin and round to slightly kidney-shaped nuclei."
+    },
+    {
+     "t": 8.1,
+     "x": 0.4,
+     "y": 0.74,
+     "box": [
+      0.4,
+      0.74,
+      0.2,
+      0.18
+     ],
+     "say": "Granules and Auer rods are hard to capture in a photograph, so their absence never excludes A P L."
+    },
+    {
+     "t": 14.88,
+     "x": 0.55,
+     "y": 0.5,
+     "box": [
+      0.55,
+      0.5,
+      0.3,
+      0.2
+     ],
+     "say": "The small shiny rings inside the red cells come from the fixative. They are not malaria."
+    }
+   ]
+  }
+ },
+ "img/ab-s22.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s22-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.62,
+     "y": 0.11,
+     "box": [
+      0.62,
+      0.11,
+      0.18,
+      0.15
+     ],
+     "say": "At the top is a large promonocyte with a folded nucleus and several cytoplasmic vacuoles."
+    },
+    {
+     "t": 6.67,
+     "x": 0.51,
+     "y": 0.36,
+     "box": [
+      0.51,
+      0.36,
+      0.1,
+      0.12
+     ],
+     "say": "Here is another folded monocytic cell."
+    },
+    {
+     "t": 9.74,
+     "x": 0.57,
+     "y": 0.52,
+     "box": [
+      0.57,
+      0.52,
+      0.12,
+      0.12
+     ],
+     "say": "In the centre is a star-shaped mitotic figure."
+    },
+    {
+     "t": 13.24,
+     "x": 0.29,
+     "y": 0.78,
+     "box": [
+      0.29,
+      0.78,
+      0.16,
+      0.14
+     ],
+     "say": "Two overlapping folded monocytic cells lie at the lower left. Promonocytes count as blast equivalents."
+    }
+   ]
+  }
+ },
+ "img/ab-s23.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s23-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.85
+     ],
+     "say": "This is a dense sheet of abnormal promyelocytes with open chromatin and scant cytoplasm without coarse granules."
+    },
+    {
+     "t": 8.01,
+     "x": 0.28,
+     "y": 0.78,
+     "box": [
+      0.28,
+      0.78,
+      0.2,
+      0.13
+     ],
+     "say": "Look at these bilobed, butterfly-shaped nuclei: the key clue to microgranular A P L."
+    },
+    {
+     "t": 14.39,
+     "x": 0.37,
+     "y": 0.51,
+     "box": [
+      0.37,
+      0.51,
+      0.14,
+      0.13
+     ],
+     "say": "This kidney-shaped, folded nucleus is another typical form."
+    }
+   ]
+  }
+ },
+ "img/ab-s24.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s24-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.46,
+     "y": 0.37,
+     "box": [
+      0.46,
+      0.37,
+      0.2,
+      0.12
+     ],
+     "say": "These abnormal promyelocytes have open chromatin and bilobed or kidney-shaped nuclei."
+    },
+    {
+     "t": 6.67,
+     "x": 0.34,
+     "y": 0.61,
+     "box": [
+      0.34,
+      0.61,
+      0.12,
+      0.12
+     ],
+     "say": "Here, left of centre, is a pale bilobed cell."
+    },
+    {
+     "t": 10.21,
+     "x": 0.79,
+     "y": 0.5,
+     "box": [
+      0.79,
+      0.5,
+      0.1,
+      0.1
+     ],
+     "say": "This grey angular object is debris under the coverslip, not a cell."
+    }
+   ]
+  }
+ },
+ "img/ab-s07.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s07-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.47,
+     "box": [
+      0.25,
+      0.47,
+      0.16,
+      0.12
+     ],
+     "say": "These small mature lymphocytes have dense, coarsely clumped chromatin, like a soccer ball, and very scant cytoplasm."
+    },
+    {
+     "t": 8.31,
+     "x": 0.43,
+     "y": 0.64,
+     "box": [
+      0.43,
+      0.64,
+      0.12,
+      0.1
+     ],
+     "say": "This is a smudge cell. Smudge cells are seen across the field."
+    },
+    {
+     "t": 12.47,
+     "x": 0.17,
+     "y": 0.22,
+     "box": [
+      0.17,
+      0.22,
+      0.1,
+      0.1
+     ],
+     "say": "Here is another one. Compare the clumped chromatin with the A L L slide, where fragile blasts also smudge."
+    }
+   ]
+  }
+ },
+ "img/ab-s08.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s08-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.8
+     ],
+     "say": "Dozens of uniform small, round, dark lymphocytes are spread across the field."
+    },
+    {
+     "t": 5.58,
+     "x": 0.67,
+     "y": 0.21,
+     "box": [
+      0.67,
+      0.21,
+      0.12,
+      0.1
+     ],
+     "say": "At the upper right is a smudge cell. This is the same case as slide seven."
+    }
+   ]
+  }
+ },
+ "img/ab-s21.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s21-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.53,
+     "y": 0.29,
+     "box": [
+      0.53,
+      0.29,
+      0.12,
+      0.12
+     ],
+     "say": "This lymphoid cell has an oval nucleus, spongy chromatin and pale grey-blue cytoplasm fringed by fine hair-like projections."
+    },
+    {
+     "t": 9.63,
+     "x": 0.33,
+     "y": 0.7,
+     "box": [
+      0.33,
+      0.7,
+      0.12,
+      0.12
+     ],
+     "say": "Here is a second hairy cell at the lower left. The red cells around them are crenated."
+    }
+   ]
+  }
+ },
+ "img/ab-s09.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s09-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.47,
+     "y": 0.41,
+     "box": [
+      0.47,
+      0.41,
+      0.15,
+      0.12
+     ],
+     "say": "These are atypical plasma cells with eccentric nuclei and abundant deeply basophilic cytoplasm."
+    },
+    {
+     "t": 7.2,
+     "x": 0.76,
+     "y": 0.54,
+     "box": [
+      0.76,
+      0.54,
+      0.12,
+      0.12
+     ],
+     "say": "Several show a pale perinuclear hof, the Golgi zone."
+    },
+    {
+     "t": 11.13,
+     "x": 0.5,
+     "y": 0.3,
+     "box": [
+      0.5,
+      0.3,
+      0.4,
+      0.3
+     ],
+     "say": "If this is peripheral blood it is plasma cell leukaemia; if it is a marrow aspirate it fits myeloma."
+    }
+   ]
+  }
+ },
+ "img/ab-s16.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s16-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.65,
+     "y": 0.7,
+     "box": [
+      0.65,
+      0.7,
+      0.6,
+      0.5
+     ],
+     "say": "At the lower right is a dense, tightly overlapping cluster of large pleomorphic cells with open chromatin and subtle nucleoli."
+    },
+    {
+     "t": 9.31,
+     "x": 0.3,
+     "y": 0.3,
+     "box": [
+      0.3,
+      0.3,
+      0.4,
+      0.35
+     ],
+     "say": "The surrounding area is thick. Cohesive clusters raise the question of infiltration, including metastatic tumour."
+    }
+   ]
+  }
+ },
+ "img/ab-s17.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s17-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.8,
+      0.3
+     ],
+     "say": "At low power, several dense, intensely purple cellular islands lie across a crowded red cell background."
+    },
+    {
+     "t": 7.8,
+     "x": 0.55,
+     "y": 0.74,
+     "box": [
+      0.55,
+      0.74,
+      0.15,
+      0.12
+     ],
+     "say": "The bright spot near the bottom is a reflection from the lamp."
+    }
+   ]
+  }
+ },
+ "img/ab-s19.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s19-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.45,
+     "box": [
+      0.5,
+      0.45,
+      0.9,
+      0.2
+     ],
+     "say": "A dark purple cellular trail crosses the centre of the field."
+    },
+    {
+     "t": 4.21,
+     "x": 0.45,
+     "y": 0.68,
+     "box": [
+      0.45,
+      0.68,
+      0.3,
+      0.15
+     ],
+     "say": "It is bordered by large round clear spaces: marrow fat cells, or air bubbles."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-cold-agglutinin.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-cold-agglutinin-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.77,
+     "y": 0.44,
+     "box": [
+      0.77,
+      0.44,
+      0.2,
+      0.2
+     ],
+     "say": "These irregular clumps are agglutinated red cells on a film made at room temperature."
+    },
+    {
+     "t": 5.94,
+     "x": 0.36,
+     "y": 0.46,
+     "box": [
+      0.36,
+      0.46,
+      0.15,
+      0.15
+     ],
+     "say": "Here is another clump. Warming the sample to thirty seven degrees weakens the agglutination."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-pf-rings.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-pf-rings-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.8,
+     "y": 0.1,
+     "box": [
+      0.8,
+      0.1,
+      0.1,
+      0.12
+     ],
+     "say": "The upper arrow points to a small, delicate ring form of Plasmodium falciparum inside a normal-sized red cell."
+    },
+    {
+     "t": 8.18,
+     "x": 0.72,
+     "y": 0.75,
+     "box": [
+      0.72,
+      0.75,
+      0.1,
+      0.12
+     ],
+     "say": "The lower arrow points to another ring."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-pf-gametocyte.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-pf-gametocyte-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.55,
+     "y": 0.22,
+     "box": [
+      0.55,
+      0.22,
+      0.14,
+      0.1
+     ],
+     "say": "The upper arrow points to a crescent, banana-shaped gametocyte, typical of Plasmodium falciparum."
+    },
+    {
+     "t": 7.07,
+     "x": 0.64,
+     "y": 0.81,
+     "box": [
+      0.64,
+      0.81,
+      0.1,
+      0.12
+     ],
+     "say": "The lower arrow points to a ring form."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-beta-thal.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-beta-thal-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.85
+     ],
+     "say": "In beta thalassaemia the red cells are hypochromic, with target cells and some irregular shapes."
+    },
+    {
+     "t": 6.77,
+     "x": 0.32,
+     "y": 0.42,
+     "box": [
+      0.32,
+      0.42,
+      0.1,
+      0.14
+     ],
+     "say": "A target cell has a central spot of haemoglobin inside the pale zone."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-hbh-film.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-hbh-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.85
+     ],
+     "say": "In H b H disease the red cells are hypochromic, with target cells, poikilocytes and crenated cells."
+    },
+    {
+     "t": 7.63,
+     "x": 0.56,
+     "y": 0.49,
+     "box": [
+      0.56,
+      0.49,
+      0.1,
+      0.12
+     ],
+     "say": "In the centre is a lymphocyte. The golf-ball inclusions of H b H need a supravital stain and are not seen here."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-elliptocytosis.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-elliptocytosis-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.85
+     ],
+     "say": "In hereditary elliptocytosis most red cells are oval or elongated elliptocytes."
+    }
+   ]
+  }
+ },
+ "img/ab-s26.jpg": {
+  "en": {
+   "audio": "audio/ex/ab-s26-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.44,
+     "y": 0.38,
+     "box": [
+      0.44,
+      0.38,
+      0.1,
+      0.1
+     ],
+     "say": "These lymphoblasts have a very high nucleus to cytoplasm ratio and fine, even chromatin, not the coarse clumps of C L L."
+    },
+    {
+     "t": 8.91,
+     "x": 0.57,
+     "y": 0.32,
+     "box": [
+      0.57,
+      0.32,
+      0.12,
+      0.1
+     ],
+     "say": "This is a smudged blast. Fragile lymphoblasts smudge just like C L L cells."
+    },
+    {
+     "t": 14.6,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.85
+     ],
+     "say": "Fine chromatin, the patient's age and flow cytometry settle the diagnosis."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-satellitism.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-satellitism-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.45,
+     "y": 0.56,
+     "box": [
+      0.45,
+      0.56,
+      0.14,
+      0.16
+     ],
+     "say": "Platelets ring this neutrophil. This is platelet satellitism."
+    },
+    {
+     "t": 4.23,
+     "x": 0.88,
+     "y": 0.2,
+     "box": [
+      0.88,
+      0.2,
+      0.12,
+      0.14
+     ],
+     "say": "It is an in vitro artefact of E D T A blood that can give a falsely low platelet count. Always check the film."
+    }
+   ]
+  }
+ },
+ "img/cc-b1-mcl-flower.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b1-mcl-flower-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.48,
+     "box": [
+      0.5,
+      0.48,
+      0.3,
+      0.25
+     ],
+     "say": "This mantle cell lymphoma cell in the blood has a lobulated, flower-like nucleus."
+    }
+   ]
+  }
  }
 }

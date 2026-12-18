@@ -8,9 +8,9 @@ let sty=localStorage.getItem('exsty')||'frame',sub=localStorage.getItem('exsub')
 if(!STY.includes(sty))sty='frame';if(!SUB.includes(sub))sub='under';
 fetch('explain.json').then(r=>r.json()).then(d=>{DATA=d;refresh()}).catch(()=>{});
 const bar=document.createElement('div');bar.className='exbar';bar.hidden=true;
-bar.innerHTML='<button type="button" class="btn exgo">▶ Explain</button><span class="exl" role="group" aria-label="Narration language"><button type="button" data-l="en">English</button><button type="button" data-l="ar" lang="ar">عربي</button></span><button type="button" class="exo exsty" aria-label="Pointer style"></button><button type="button" class="exo exsub" aria-label="Subtitles"></button><span class="exz" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="Reset zoom">⟲</button><button type="button" data-z="1" aria-label="Zoom in">+</button></span>';
+bar.innerHTML='<button type="button" class="btn exgo">▶ Explain this image</button><button type="button" class="btn exgo2" hidden>▶ How it differs from look-alikes</button><span class="exl" role="group" aria-label="Narration language"><button type="button" data-l="en">English</button><button type="button" data-l="ar" lang="ar">عربي</button></span><button type="button" class="exo exsty" aria-label="Pointer style"></button><button type="button" class="exo exsub" aria-label="Subtitles"></button><span class="exz" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="Reset zoom">⟲</button><button type="button" data-z="1" aria-label="Zoom in">+</button></span>';
 const say=document.createElement('div');say.className='exsay';say.hidden=true;say.setAttribute('aria-live','polite');
-stage.after(bar);bar.after(say);
+(stage.closest('.lbpanes')||stage).after(bar);bar.after(say);
 const ptr=document.createElement('div');ptr.className='exptr';ptr.hidden=true;
 ptr.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="5" cy="5" r="11" fill="rgba(255,40,40,.35)"/><path d="M5 5 L18 32 L24 23 L33 21 Z" fill="rgba(255,255,255,.85)" stroke="#111" stroke-width="3" stroke-linejoin="round"/><circle cx="5" cy="5" r="2.6" fill="#ff3030"/></svg>';
 const frm=document.createElement('div');frm.className='exfrm';frm.hidden=true;
@@ -18,30 +18,51 @@ const ovs=document.createElement('div');ovs.className='exsay exsay-on';ovs.hidde
 stage.append(frm,ptr,ovs);
 function applyUI(){fig.dataset.exsty=sty;bar.querySelector('.exsty').textContent='Pointer: '+STN[sty];bar.querySelector('.exsub').textContent=SBN[sub];if(on&&step>=0)show(step)}
 function clamp(){z=Math.min(5,Math.max(1,z));const mx=(z-1)*img.offsetWidth/2,my=(z-1)*img.offsetHeight/2;tx=Math.min(mx,Math.max(-mx,tx));ty=Math.min(my,Math.max(-my,ty));if(z===1){tx=0;ty=0}
-  img.style.transformOrigin='50% 50%';img.style.transform=z===1?'':'translate('+tx+'px,'+ty+'px) scale('+z+')';stage.classList.toggle('exzoomed',z>1);if(on&&step>=0&&cur)place(cur[lang].steps[step])}
+  img.style.transformOrigin='50% 50%';img.style.transform=z===1?'':'translate('+tx+'px,'+ty+'px) scale('+z+')';stage.classList.toggle('exzoomed',z>1);if(on&&step>=0){const L=NAR();if(L)place(L.steps[step])}}
 function resetZoom(){z=1;tx=0;ty=0;clamp()}
 const key=()=>{const s=img.getAttribute('src')||'';return s.replace(/^\.\//,'').split('?')[0]};
-function refresh(){stop();resetZoom();stage.classList.toggle('exok',!!(DATA&&DATA[key()]));cur=DATA&&DATA[key()]||null;bar.hidden=!cur;
-  if(cur&&!cur[lang])lang=cur.en?'en':'ar';
-  bar.querySelectorAll('[data-l]').forEach(b=>{b.hidden=!(cur&&cur[b.dataset.l]);b.setAttribute('aria-pressed',b.dataset.l===lang)})}
-function place(s){if(s.x==null){ptr.hidden=true;frm.hidden=true;return}const w=img.offsetWidth,h=img.offsetHeight,l=img.offsetLeft,t=img.offsetTop,cx=l+w/2,cy=t+h/2;
+let CMP=null,mode='ex',pr=null,ul='en';
+fetch('cmp.json').then(r=>r.json()).then(d=>{CMP=d;refresh()}).catch(()=>{});
+const LBV=()=>window.LBV||null;
+const msrc=()=>{const v=LBV();return v&&v.src()||key()};
+function pairs(){const s=msrc();if(!CMP||!s)return[];return CMP.pairs.filter(p=>(p.a===s||p.b===s)&&(p.en||p.ar))}
+const NAR=()=>{const o=mode==='cmp'?pr:cur;if(!o)return null;ul=o[lang]?lang:(o.en?'en':'ar');return o[ul]};
+let ptr2=null,frm2=null;
+function xvEls(){const v=LBV();if(!v)return null;if(!ptr2){ptr2=ptr.cloneNode(true);frm2=frm.cloneNode(true);ptr2.hidden=frm2.hidden=true;v.xv.append(frm2,ptr2);v.xv.dataset.exsty=sty}return v}
+function refresh(){stop();resetZoom();stage.classList.toggle('exok',!!(DATA&&DATA[key()]));cur=DATA&&DATA[key()]||null;const P=pairs();bar.hidden=!cur&&!P.length;
+  bar.querySelector('.exgo').hidden=!cur;bar.querySelector('.exgo2').hidden=!P.length;
+  const has=l=>!!(cur&&cur[l])||P.some(p=>p[l]);if(!has(lang))lang=has('en')?'en':'ar';
+  bar.querySelectorAll('[data-l]').forEach(b=>{b.hidden=!has(b.dataset.l);b.setAttribute('aria-pressed',b.dataset.l===lang)})}
+function box(el,f,s,X,Y,W,H){if(s.box&&sty!=='arrow'){f.hidden=false;const[bx,by,bw,bh]=s.box;f.style.left=X(bx-bw/2)+'px';f.style.top=Y(by-bh/2)+'px';f.style.width=W(bw)+'px';f.style.height=H(bh)+'px'}else f.hidden=true}
+function place(s){if(ptr2){ptr2.hidden=true;frm2.hidden=true}
+  if(s.x==null){ptr.hidden=true;frm.hidden=true;return}
+  const v=LBV();if(mode==='cmp'&&s.on&&s.on!==msrc()&&v&&xvEls()){ptr.hidden=true;frm.hidden=true;const xi=v.xi,w=xi.offsetWidth,h=xi.offsetHeight,l=xi.offsetLeft,t=xi.offsetTop;
+    ptr2.hidden=sty==='spot';ptr2.style.left=l+s.x*w+'px';ptr2.style.top=t+s.y*h+'px';box(xi,frm2,s,a=>l+a*w,a=>t+a*h,a=>a*w,a=>a*h);return}
+  const w=img.offsetWidth,h=img.offsetHeight,l=img.offsetLeft,t=img.offsetTop,cx=l+w/2,cy=t+h/2;
   const X=v=>cx+(l+v*w-cx)*z+tx,Y=v=>cy+(t+v*h-cy)*z+ty;
-  ptr.hidden=sty==='spot';ptr.style.left=X(s.x)+'px';ptr.style.top=Y(s.y)+'px';
-  if(s.box&&sty!=='arrow'&&sty!=='laser'||s.box&&sty==='laser'){frm.hidden=false;const[bx,by,bw,bh]=s.box;frm.style.left=X(bx-bw/2)+'px';frm.style.top=Y(by-bh/2)+'px';frm.style.width=bw*w*z+'px';frm.style.height=bh*h*z+'px'}else frm.hidden=true}
-function show(i){const L=cur[lang];step=i;const s=L.steps[i];const d=lang==='ar'?'rtl':'ltr';say.textContent=s.say;say.dir=d;ovs.textContent=s.say;ovs.dir=d;say.hidden=sub!=='under';ovs.hidden=sub!=='on';if(sub==='on'){ovs.style.left=img.offsetLeft+8+'px';ovs.style.right='auto';ovs.style.width=img.offsetWidth-16+'px';ovs.style.top=Math.max(0,img.offsetTop+img.offsetHeight-ovs.offsetHeight-8)+'px'}place(s)}
-function tick(){if(!au)return;const L=cur[lang].steps;let i=0;for(let k=0;k<L.length;k++)if(au.currentTime>=L[k].t)i=k;if(i!==step)show(i)}
-function start(){if(!cur)return;stop();on=true;au=new Audio(cur[lang].audio);au.ontimeupdate=tick;au.onended=()=>finish();au.onerror=()=>{say.hidden=false;say.dir='ltr';say.textContent='Audio not available offline yet.'};
-  bar.querySelector('.exgo').textContent='■ Stop';show(0);au.play().catch(()=>{})}
-function finish(){on=false;bar.querySelector('.exgo').textContent='▶ Explain';ptr.hidden=true;frm.hidden=true;ovs.hidden=true;step=-1;au=null}
-function stop(){if(au){au.pause();au=null}on=false;step=-1;ptr.hidden=true;frm.hidden=true;say.hidden=true;ovs.hidden=true;const g=bar.querySelector('.exgo');if(g)g.textContent='▶ Explain'}
+  ptr.hidden=sty==='spot';ptr.style.left=X(s.x)+'px';ptr.style.top=Y(s.y)+'px';box(img,frm,s,X,Y,a=>a*w*z,a=>a*h*z)}
+function show(i){const L=NAR();if(!L)return;step=i;const s=L.steps[i];const d=ul==='ar'?'rtl':'ltr';say.textContent=s.say;say.dir=d;ovs.textContent=s.say;ovs.dir=d;const sb=mode==='cmp'&&sub==='on'?'under':sub;say.hidden=sb!=='under';ovs.hidden=sb!=='on';if(sb==='on'){ovs.style.left=img.offsetLeft+8+'px';ovs.style.right='auto';ovs.style.width=img.offsetWidth-16+'px';ovs.style.top=Math.max(0,img.offsetTop+img.offsetHeight-ovs.offsetHeight-8)+'px'}place(s)}
+function tick(){if(!au)return;const L=NAR().steps;let i=0;for(let k=0;k<L.length;k++)if(au.currentTime>=L[k].t)i=k;if(i!==step)show(i)}
+const LBL={ex:'▶ Explain this image',cmp:'▶ How it differs from look-alikes'};
+function labels(){bar.querySelector('.exgo').textContent=on&&mode==='ex'?'■ Stop':LBL.ex;bar.querySelector('.exgo2').textContent=on&&mode==='cmp'?'■ Stop':LBL.cmp}
+function start(m){m=m||mode;if(m==='ex'&&!cur)return;stop();mode=m;
+  if(m==='cmp'){const P=pairs();if(!P.length)return;const v=LBV(),cs=v&&!v.xv.hidden?v.xi.getAttribute('src'):'',s=msrc();
+    pr=P.find(p=>(p.a===s?p.b:p.a)===cs)||P[0];const other=pr.a===s?pr.b:pr.a;if(v&&cs!==other)v.setCmp(other);resetZoom();xvEls()}
+  const L=NAR();if(!L)return;on=true;au=new Audio(L.audio);au.ontimeupdate=tick;au.onended=()=>finish();au.onerror=()=>{say.hidden=false;say.dir='ltr';say.textContent='Audio not available offline yet.'};
+  labels();show(0);au.play().catch(()=>{})}
+function finish(){on=false;ptr.hidden=true;frm.hidden=true;if(ptr2){ptr2.hidden=true;frm2.hidden=true}ovs.hidden=true;step=-1;au=null;labels()}
+function stop(){if(au){au.pause();au=null}on=false;step=-1;ptr.hidden=true;frm.hidden=true;if(ptr2){ptr2.hidden=true;frm2.hidden=true}say.hidden=true;ovs.hidden=true;if(bar.querySelector('.exgo2'))labels()}
 bar.addEventListener('click',e=>{const zb=e.target.closest('[data-z]');if(zb){const d=+zb.dataset.z;if(!d)resetZoom();else{z*=d>0?1.5:1/1.5;clamp()}return}
-  if(e.target.closest('.exsty')){sty=STY[(STY.indexOf(sty)+1)%STY.length];localStorage.setItem('exsty',sty);applyUI();return}
+  if(e.target.closest('.exsty')){sty=STY[(STY.indexOf(sty)+1)%STY.length];localStorage.setItem('exsty',sty);if(LBV())LBV().xv.dataset.exsty=sty;applyUI();return}
   if(e.target.closest('.exsub')){sub=SUB[(SUB.indexOf(sub)+1)%SUB.length];localStorage.setItem('exsub',sub);applyUI();return}
-  const g=e.target.closest('.exgo');if(g){on?stop():start();return}
+  if(e.target.closest('.exgo')){on&&mode==='ex'?stop():start('ex');return}
+  if(e.target.closest('.exgo2')){on&&mode==='cmp'?stop():start('cmp');return}
   const b=e.target.closest('[data-l]');if(b){lang=b.dataset.l;localStorage.setItem('exlang',lang);bar.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(on)start()}});
 new MutationObserver(refresh).observe(img,{attributes:true,attributeFilter:['src']});
 new MutationObserver(()=>{if(lb.hidden)stop();else refresh()}).observe(lb,{attributes:true,attributeFilter:['hidden']});
-addEventListener('resize',()=>{if(on&&step>=0)place(cur[lang].steps[step])});
+document.addEventListener('lbtitle',refresh);
+document.addEventListener('lbcmp',e=>{if(on&&mode==='cmp'&&pr){const s=msrc(),o=pr.a===s?pr.b:pr.a;if(e.detail!==o)stop()}});
+addEventListener('resize',()=>{if(on&&step>=0){const L=NAR();if(L)place(L.steps[step])}});
 
 applyUI();
 /* pinch / drag / wheel / double-tap zoom on the image (only for images that have an explanation) */
