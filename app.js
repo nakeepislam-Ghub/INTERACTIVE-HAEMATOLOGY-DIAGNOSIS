@@ -396,8 +396,7 @@ function dxLab(rows,head){return `<table class="dx-lab"><thead><tr><th>${head}</
 function dxThumbs(list){if(!ATLAS)return '';return `<div class="dx-th">${list.map(src=>{const a=ATLAS.find(x=>x.src===src);if(!a)return '';const ab=a.by==='abeer';
   return `<button data-src="${a.src}" class="${ab?'is-ab':''}"><img src="${a.src}" alt="${esc(a.name)}" loading="lazy" width="200" height="150"><span>${ab?`<b>Slide ${a.slide}</b> · Ass. Prof. Abeer`:esc(a.name)}</span></button>`}).join('')}</div>`}
 /* Integrated diagnosis <-> FlowEdu virtual cytometer: disease id -> cytometer case(s) [case id, label] */
-/* AML M2 and APL are not linked: their cytometer case and diagnosis page differ (WBC; CD117 wording), pending Dr Abeer's decision */
-const DXCY={all:[['ball','B-ALL case'],['tall','T-ALL case']],cll:[['cll','CLL case']],hcl:[['hcl','Hairy cell leukaemia case']],plasma:[['pcm','Plasma cell myeloma case']]};
+const DXCY={'aml-m2':[['aml','AML case']],apl:[['apl','APL case']],all:[['ball','B-ALL case'],['tall','T-ALL case']],cll:[['cll','CLL case']],hcl:[['hcl','Hairy cell leukaemia case']],plasma:[['pcm','Plasma cell myeloma case']]};
 const dxCy=id=>DXCY[id]?`<div class="dx-cy"><p><b>Try it yourself.</b> Run a matching patient sample in the virtual flow cytometer: prepare the tube, gate the cells and make the diagnosis from the markers.</p>${DXCY[id].map(([c,t])=>`<a class="btn primary" href="#flowedu/cytometer/${c}">🧪 Try the case in the cytometer${DXCY[id].length>1?` · ${t}`:''}</a>`).join('')}</div>`:'';
 const dxUl=l=>l&&l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
 async function dxPage(id){

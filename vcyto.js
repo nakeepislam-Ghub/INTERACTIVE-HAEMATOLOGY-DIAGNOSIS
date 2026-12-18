@@ -63,8 +63,8 @@ const SAMPLES=[
    mix:{blast:.46,hgon:.03,lymT:.08,lymB:.02,mono:.04,gran:.27,nrbc:.07,eos:.01,nk:.02},target:['blast'],targetName:'the blasts',
    need:[['CD19'],['CD10','CD34']],needTxt:'a B-lineage marker (CD19) and an immaturity marker (CD10 or CD34)',
    ideal:'CD45 · CD19 · CD10 · CD34',dx:'ball'},
-  {id:'aml',title:'Bone marrow · woman, 58 years',story:'Fever, gum bleeding and tiredness for two weeks. Pancytopenia; the marrow is full of blasts, a few with Auer rods.',
-   ar:['نخاع عظم · ست، 58 سنة','سخونية ونزيف من اللثة وتعب من أسبوعين. نقص في كل الخلايا، والنخاع مليان blasts، وفي شوية منهم Auer rods.'],
+  {id:'aml',title:'Bone marrow · woman, 58 years',story:'Fever, gum bleeding and tiredness for two weeks. Cytopenias from marrow failure: Hb 8.1 g/dL, platelets 45 × 10⁹/L; the white count is raised (28 × 10⁹/L) by circulating blasts (WHO 5th ed. 2022, p361). The marrow is full of blasts, a few with Auer rods.',
+   ar:['نخاع عظم · ست، 58 سنة','سخونية ونزيف من اللثة وتعب من أسبوعين. نقص في الخلايا بسبب فشل النخاع: Hb 8.1 g/dL، صفايح 45 × 10⁹/L؛ والكرات البيضا عالية (28 × 10⁹/L) بسبب الـ blasts في الدم (WHO 5th ed. 2022، ص 361). والنخاع مليان blasts، وفي شوية منهم Auer rods.'],
    mix:{myb:.55,gran:.12,mono:.03,lymT:.1,lymB:.02,nk:.02,nrbc:.15,eos:.01},target:['myb'],targetName:'the blasts',
    need:[['CD13','CD33','CD117'],['CD34','CD117','HLA-DR']],needTxt:'a myeloid marker (CD13, CD33 or CD117) and an immaturity marker (CD34, CD117 or HLA-DR)',
    ideal:'CD45 · CD34 · CD117 · CD33',dx:'aml',coach:'c32'},
@@ -100,7 +100,7 @@ const DX=[
   {id:'ball',t:'B-lymphoblastic leukaemia',why:'CD45 dim blasts with low SSC that carry CD19 with CD10 and CD34, and lack CD20: immature B cells (common B-ALL pattern).'},
   {id:'tall',t:'T-lymphoblastic leukaemia',why:'CD45 dim blasts that carry cytoplasmic CD3 and bright CD7 (often CD5, CD34 or CD1a) but lack surface CD3 and B markers. Often a mediastinal mass.'},
   {id:'aml',t:'Acute myeloid leukaemia',why:'CD45 dim, low-SSC blasts with CD34, CD117 and HLA-DR plus myeloid CD13/CD33, and no B or T lineage markers. Confirm myeloid lineage with MPO.'},
-  {id:'apl',t:'Acute promyelocytic leukaemia',why:'High-SSC cells with bright CD33 and CD117, but CD34 and HLA-DR negative: abnormal promyelocytes. An emergency (DIC): start ATRA at once and confirm PML::RARA, t(15;17).'},
+  {id:'apl',t:'Acute promyelocytic leukaemia',why:'High-SSC cells with bright homogeneous CD33; CD117 usually positive (variable intensity), but CD34 and HLA-DR negative (Bain, Leukaemia Diagnosis 5e, p151–152; Dacie and Lewis 12e, p338; WHO 5th ed. 2022, p269): abnormal promyelocytes. An emergency (DIC): start ATRA at once and confirm PML::RARA, t(15;17).'},
   {id:'cll',t:'Chronic lymphocytic leukaemia',why:'A monotonous small B-cell population, CD19+ with aberrant CD5 and dim CD20, CD10 negative. In practice add CD23, CD200 and light chains.'},
   {id:'mcl',t:'Mantle cell lymphoma',why:'Also CD5+ B cells, but CD20 is bright and CD23 is usually negative. Confirm with cyclin D1 or t(11;14).'},
   {id:'hcl',t:'Hairy cell leukaemia',why:'Large B cells (CD19, bright CD20) with bright CD11c, CD25 and CD103, and very few monocytes. Confirm with annexin A1 or BRAF V600E.'},
@@ -898,8 +898,7 @@ function autoGate(k){gateSets();const X=GS.X[k],Y=GS.Y[k],par=GS.s[k];
     if(sc>bs){bs=sc;best=G}}return best}
 
 /* ---------------------------------------------------------------- links with the book's Integrated diagnosis pages (#diagnosis/<id>) */
-/* aml and apl are not linked (case and diagnosis page differ; pending Dr Abeer's decision) */
-const DXLINK={ball:'all',tall:'all',cll:'cll',hcl:'hcl',pcm:'plasma'};
+const DXLINK={ball:'all',tall:'all',aml:'aml-m2',apl:'apl',cll:'cll',hcl:'hcl',pcm:'plasma'};
 function toDx(id){FS.exit();const h='#diagnosis/'+id;
   try{if(window.top!==window&&window.top.location.pathname){window.top.location.hash=h;return}}catch(e){}
   location.href='./'+h}
