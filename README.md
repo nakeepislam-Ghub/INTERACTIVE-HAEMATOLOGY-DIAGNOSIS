@@ -33,7 +33,7 @@ Lecture videos stream from YouTube and need an internet connection.
 
 - **Permission.** Ass. Prof. Abeer Mohammed's six original books and the lecture content drawn from them are used with her written permission. Lecture content © Ass. Prof. Abeer Mohammed.
 - **Licence.** The text, redrawn diagrams and software of this edition are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (see [LICENSE](LICENSE)): you may share and adapt them for non-commercial use, with credit, under the same licence.
-- **Third-party figures.** The licence does not cover third-party figures and photographs; they keep their own rights. Openly licensed photographs from Wikimedia Commons keep their own licences and are credited in their captions and on the Credits page inside the book. An audit of image sources is in progress.
+- **Third-party figures.** The licence does not cover third-party figures and photographs; they keep their own rights. Openly licensed photographs from Wikimedia Commons and open-access journals (CC0, public domain, CC BY, CC BY-SA) keep their own licences; CC BY-SA photographs and our crops of them stay CC BY-SA and are credited in their captions and on the Credits page inside the book. An audit of image sources is in progress.
 - **Pending review.** The Egyptian Arabic voice in FlowEdu and the newer FlowEdu guided lessons are trial content, pending Ass. Prof. Abeer's review. A whole-book scientific review is also with her, and approved corrections will follow in a later version.
 
 For education only. Not a substitute for clinical judgement.
