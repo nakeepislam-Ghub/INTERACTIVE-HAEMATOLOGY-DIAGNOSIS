@@ -898,7 +898,8 @@ function autoGate(k){gateSets();const X=GS.X[k],Y=GS.Y[k],par=GS.s[k];
     if(sc>bs){bs=sc;best=G}}return best}
 
 /* ---------------------------------------------------------------- links with the book's Integrated diagnosis pages (#diagnosis/<id>) */
-const DXLINK={ball:'all',tall:'all',aml:'aml-m2',apl:'apl',cll:'cll',hcl:'hcl',pcm:'plasma'};
+/* aml and apl are not linked (case and diagnosis page differ; pending Dr Abeer's decision) */
+const DXLINK={ball:'all',tall:'all',cll:'cll',hcl:'hcl',pcm:'plasma'};
 function toDx(id){FS.exit();const h='#diagnosis/'+id;
   try{if(window.top!==window&&window.top.location.pathname){window.top.location.hash=h;return}}catch(e){}
   location.href='./'+h}
