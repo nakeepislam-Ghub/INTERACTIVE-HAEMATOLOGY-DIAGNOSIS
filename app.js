@@ -53,6 +53,7 @@ const adj=(n,d)=>{const i=ORDER.indexOf(n);return i<0?null:ORDER[i+d]||null};
 let CUR=null;
 const NVI={dx:'<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/><circle cx="16.5" cy="15.5" r="2.2"/>',documentary:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
 NVI.who='<path d="M4 6h16M4 12h9M4 18h6"/><circle cx="17.5" cy="16" r="3.5"/><path d="M17.5 14.5v1.6l1 .8"/>';NVI.progress='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';NVI.feedback='<path d="M4 5h16v11H9l-5 4z"/>';NVI.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
+NVI.flowedu='<path d="M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8.5 3h7M7.5 15h9"/>';NVI.start='<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>';
 const nvi=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NVI[k]}</svg>`;
 const NAVP={atlas:['Haematology atlas','#atlas'],dx:['Integrated diagnosis','#diagnosis'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],documentary:['Documentary','#documentary'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits'],who:['WHO classification explained','#who-classification']};
 function lastPos(){try{const o=JSON.parse(lsGet('lastpos','null'));return o&&o.h&&o.t?o:null}catch(e){return null}}
@@ -63,7 +64,7 @@ function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
   if(isCh)lsSet('lastpos',JSON.stringify({h:'#ch'+cur,t:`${LABEL[cur]} · ${TITLES[cur]}`}));
   const lp=lastPos(),lpN=lp&&/^#ch(\d+)$/.exec(lp.h),openP=isCh?partOf(cur):lpN?partOf(+lpN[1]):-1;
   const nv=(k,h,t)=>`<a class="nv${cur===k?' cur':''}" href="${h}"${cur===k?' aria-current="page"':''}>${nvi(typeof k==='string'?k:'home')}<span>${t}</span></a>`;
-  let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('dx','#diagnosis','Integrated diagnosis')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
+  let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('start','#start','Start here')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('dx','#diagnosis','Integrated diagnosis')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
   if(lp&&!(isCh&&lp.h==='#ch'+cur))html+=`<a class="nv-last" href="${lp.h}"><small>Continue where you stopped</small><span>${esc(lp.t)}</span></a>`;
   html+='<div class="nv-h"><span>Chapters</span><span class="toc-all"><button class="lnk" data-tall="open">Open all</button> · <button class="lnk" data-tall="close">Close all</button></span></div>';
   BOOK.forEach(({p,items:its},pi)=>{if(pi===HONI)html+=`<details class="tpart${cur==='who'?' has-cur':''}"${cur==='who'?' open':''}><summary><span>${HONP}</span></summary><ol><li><a class="live${cur==='who'?' cur':''}" href="#who-classification"><span class="n">W</span>${HONT}</a></li></ol></details>`;const chs=its;let items='',ready=0,has=false;
@@ -202,6 +203,7 @@ function home(){
     <p class="by"><b>Ass. Prof. Abeer Mohammed, MD PhD</b><small>Assistant Professor of Clinical Pathology, Faculty of Medicine for Girls, Al-Azhar University</small><b>Ass. Prof. Islam Fathy Elnakeeb</b><small>Assistant Professor of Clinical Pathology, Faculty of Medicine, Aswan University</small></p>
     <p class="lede">For medical students, haematology residents, and Master's and MD candidates: Ass. Prof. Abeer Mohammed's lecture notes rebuilt with her videos, 3D animations, clickable diagrams, blood film galleries, calculators, cases and quizzes.</p>
     <p class="ded">Offered free by the authors for public benefit.</p>
+    ${startCta()}
     <figure class="promo"><div class="vloc"><video controls preload="none" playsinline poster="media/promo.jpg" src="media/promo-ar.mp4">Your browser does not play this video.</video></div><figcaption class="note">One-minute introduction to the book · <span dir="rtl" lang="ar">فيديو تعريفي في دقيقة</span></figcaption></figure>
     <p class="inst" id="instBox" hidden><button class="btn primary" id="instBtn">⬇ Install on this device</button><span class="note">Works offline and updates itself.</span></p>
     ${lp?`<a class="at-cta nv-cont" href="${lp.h}"><span class="eyebrow">Continue</span><b>${esc(lp.t)}</b><span>Go back to where you stopped reading.</span></a>`:''}
@@ -240,7 +242,7 @@ async function chapter(n){
   nav.innerHTML=(pv?`<a href="#ch${pv}">← ${LABEL[pv]}. ${TITLES[pv]}</a>`:'<span></span>')+(nx?`<a href="#ch${nx}">${LABEL[nx]}. ${TITLES[nx]} →</a>`:'');
   view.querySelector('footer').before(nav);
   PG.seen(n);const dn=document.createElement('div');dn.className='wide pg-done';view.querySelector('footer').before(dn);
-  const dr=()=>{const d=!!PG.done()[n];dn.innerHTML=`<button class="btn${d?'':' primary'}" aria-pressed="${d}">${d?'✓ Completed. Tap to undo':'Mark this chapter as completed'}</button><a href="#progress">My progress</a><a href="#feedback/${n}">Report an error or give an opinion on this chapter</a>`;dn.querySelector('button').onclick=()=>{PG.toggle(n);dr();buildToc(n)}};dr();
+  const dr=()=>{const d=!!PG.done()[n];dn.innerHTML=`<button class="btn${d?'':' primary'}" aria-pressed="${d}">${d?'✓ Completed. Tap to undo':'Mark this chapter as completed'}</button><a href="#progress">My progress</a>${trkBack(n)}<a href="#feedback/${n}">Report an error or give an opinion on this chapter</a>`;dn.querySelector('button').onclick=()=>{PG.toggle(n);dr();buildToc(n)}};dr();
   scrollTo(0,0)}
 function footer(){return `<footer class="wide"><b>Interactive Haematology Diagnosis</b>, a free teaching book for public benefit. Lecture content by Ass. Prof. Abeer Mohammed, MD PhD (Al-Azhar University), from her notes on the Egyptian Clinical Pathology Atlas (ecpatlas.com). Concept, design and interactive edition by Ass. Prof. Islam Fathy Elnakeeb (Aswan University). For education only, not a substitute for clinical judgement. Videos stream from YouTube and need an internet connection; everything else works offline once the book is installed.</footer>`}
 function goSpot(a){let t=null;const f=/^fig-(\d+)$/.exec(a),vd=/^vid-(\d+)$/.exec(a);if(f)t=view.querySelectorAll('figure.redraw')[+f[1]];else if(vd)t=view.querySelectorAll('.video')[+vd[1]];else t=document.getElementById(a);if(!t)return;reveal(t);setTimeout(()=>t.scrollIntoView({block:f||vd?'center':'start'}),60)}
@@ -254,6 +256,8 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(h==='credits')credits();
   else if(h==='who-classification'||h==='haematoncology')whoPage();
   else if(h==='progress')progressPage();
+  else if(h==='start')startPage();
+  else if(/^track\/\w+$/.test(h))trackPage(h.slice(6));
   else if(/^feedback(\/\d+)?$/.test(h))feedbackPage(+h.split('/')[1]||0);
   else if(/^search(\/|$)/.test(h))searchPage(decodeURIComponent(h.slice(7)));
   else if(/^practice(\/|$)/.test(h))practice();
@@ -262,7 +266,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(!h||h==='home'||m)home();
   else{const t=document.getElementById(h);if(t){reveal(t);t.scrollIntoView()}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||id==='documentary'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||id==='documentary'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 addEventListener('hashchange',()=>{tocOpen(false);chPanelOpen(false);route()});
 
 /* ---------- Credits ---------- */
@@ -1978,6 +1982,57 @@ function feedbackPage(ch){
   $('#fbMail').onclick=e=>{if(!need())e.preventDefault()};
   if(navigator.share){const b=$('#fbShare');b.hidden=false;b.onclick=()=>{if(need())navigator.share({text:txt()}).catch(()=>{})}}}
 /* ---------- start ---------- */
+/* Start here: a short guided tour of the app plus three study tracks (Student, Resident, MD candidate).
+   Navigation only: every step links to existing chapters and pages; no new scientific content. */
+const TOUR=[
+ ['home','#home','Contents and chapters','The book is arranged in parts, from normal blood and marrow to laboratory haematology. Open the menu at any time to jump to a chapter, and the book remembers where you stopped.'],
+ ['atlas','#atlas','Haematology atlas','Every blood film, marrow and laboratory image in one place, with filters, narrated explanations and an Identify quiz.'],
+ ['dx','#diagnosis','Integrated diagnosis','Disease pages that bring the blood count, film, marrow and other tests together, linked back to the chapters.'],
+ ['anim','#animations','Animations and 3D','Narrated 3D scenes and animated diagrams, each linked to its place in the book.'],
+ ['flowedu','#flowedu/cytometer','FlowEdu and the virtual cytometer','A flow cytometry simulator: run, compensate and gate a sample yourself.'],
+ ['practice','#practice','Practice and mock exam','Flashcards, questions and stepwise cases, then timed mock exams with a review of every mistake.'],
+ ['progress','#progress','My progress','Completed chapters and scores are saved only on this device. No account is needed.']];
+const TRK={
+ student:{t:'Student',s:'Medical students',d:'Start from normal blood and marrow, then the common red cell, white cell and bleeding topics, with plenty of practice.',
+  steps:[44,45,46,47,48,50,40,1,2,3,4,5,10,28,29,['#atlas','Atlas: browse the images and try the Identify quiz'],['#animations','Animations: watch the 3D scenes'],['#practice','Practice: flashcards and questions'],['#exam','Mock exam: test yourself']]},
+ resident:{t:'Resident',s:'Haematology residents',d:'Work through the full laboratory pathway: marrow examination, each disease group, flow cytometry and the diagnostic pages.',
+  steps:[49,6,7,8,9,11,['#who-classification','Part 3: WHO classification explained'],13,15,17,20,21,24,26,27,['#flowedu/cytometer','FlowEdu: run the virtual cytometer'],30,31,32,41,42,43,['#diagnosis','Integrated diagnosis: work through the disease pages'],['#practice','Practice: stepwise cases'],['#exam','Mock exam: test yourself']]},
+ md:{t:"Master's / MD candidate",s:'Master\'s and MD candidates',d:'Cover every part of the book in depth, including the less common entities, the original notes and the lecture videos, then revise with mock exams.',
+  steps:[['#who-classification','Part 3: WHO classification explained'],12,14,16,18,19,22,23,25,33,34,35,36,37,38,39,['#diagnosis','Integrated diagnosis: all disease pages'],['#book','Original notes: read Ass. Prof. Abeer Mohammed\'s books'],['#videos','Videos: the lecture playlists'],['#atlas','Atlas: the Identify quiz across all images'],['#exam','Mock exam: full-length practice']]}};
+const trkStep=(x,i)=>typeof x==='number'?{id:'ch'+x,h:'#ch'+x,t:`${LABEL[x]} · ${TITLES[x]}`,ch:x}:{id:'p'+i+x[0],h:x[0],t:x[1]};
+const trkDoneM=()=>PG.rd('trk-done');
+function trkIsDone(st){return st.ch?!!PG.done()[st.ch]:!!trkDoneM()[st.id]}
+function trkList(k){const T=TRK[k];return T?T.steps.map(trkStep).filter(s=>!s.ch||READY.includes(s.ch)):[]}
+function trkNext(k){const L=trkList(k);return L.find(s=>!trkIsDone(s))||null}
+function startPage(){let i=+lsGet('tour-i','0')||0;const my=lsGet('track','');
+  view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Start here</div><h1>Welcome to the book</h1>
+    <p>A short tour of what is inside, then pick a study track. A track only suggests an order through the existing chapters and pages; you can leave it at any time.</p></article>
+    <section class="wide st-tour" aria-label="Guided tour"><div class="st-card" id="stCard"></div>
+    <div class="st-nav"><button class="btn" id="stPrev">← Back</button><span class="st-dots" id="stDots"></span><button class="btn primary" id="stNext">Next →</button></div></section>
+    <section class="wide"><h2 id="tracks">Choose your study track</h2><div class="st-tracks">${Object.keys(TRK).map(k=>{const L=trkList(k),dn=L.filter(trkIsDone).length;
+      return `<a class="st-trk${my===k?' on':''}" href="#track/${k}"><span class="eyebrow">${TRK[k].s}${my===k?' · your track':''}</span><b>${TRK[k].t}</b><span>${TRK[k].d}</span><small>${L.length} steps${dn?` · ${dn} done`:''}</small><div class="pg-bar"><i style="width:${Math.round(dn/L.length*100)}%"></i></div></a>`}).join('')}</div></section>`+footer();
+  const draw=()=>{const [ic,h,t,d]=TOUR[i];$('#stCard').innerHTML=`<span class="st-ic">${nvi(ic)}</span><div><small class="eyebrow">Step ${i+1} of ${TOUR.length}</small><b>${t}</b><p>${d}</p><a class="btn" href="${h}">Open →</a></div>`;
+    $('#stDots').innerHTML=TOUR.map((_,k)=>`<button class="${k===i?'on':''}" data-k="${k}" aria-label="Step ${k+1}"></button>`).join('');
+    $('#stPrev').disabled=i===0;$('#stNext').textContent=i===TOUR.length-1?'Choose a track ↓':'Next →';lsSet('tour-i',String(i))};
+  $('#stPrev').onclick=()=>{if(i>0){i--;draw()}};
+  $('#stNext').onclick=()=>{if(i<TOUR.length-1){i++;draw()}else{i=0;lsSet('tour-i','0');$('#tracks').scrollIntoView({behavior:'smooth'});draw()}};
+  $('#stDots').onclick=e=>{const b=e.target.closest('button');if(b){i=+b.dataset.k;draw()}};draw();
+  document.title='Start here · Interactive Haematology Diagnosis';buildToc('start');crumbs([['Contents','#home'],['Start here']]);scrollTo(0,0)}
+function trackPage(k){const T=TRK[k];if(!T){startPage();return}
+  const draw=()=>{const L=trkList(k),dn=L.filter(trkIsDone).length,nx=trkNext(k),my=lsGet('track','')===k;
+    view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Study track · ${T.s}</div><h1>${T.t} track</h1><p>${T.d}</p>
+      <p class="note">Chapters tick themselves when you mark them complete at the end of the chapter. Other steps have a <b>Done</b> button. Saved only on this device.</p>
+      <div class="st-sum"><div class="pg-bar" role="img" aria-label="${dn} of ${L.length}"><i style="width:${Math.round(dn/L.length*100)}%"></i></div><span>${dn} of ${L.length} steps done</span></div>
+      <p class="st-act">${my?'<span class="note">This is your track.</span>':`<button class="btn primary" id="trkMine">Make this my track</button>`} ${nx?`<a class="btn${my?' primary':''}" href="${nx.h}">Next step: ${esc(nx.t)} →</a>`:'<b>Track complete. Well done.</b>'}</p></article>
+      <section class="col"><ol class="st-steps">${L.map(s=>{const d=trkIsDone(s);return `<li class="${d?'dn':''}${nx&&s.id===nx.id?' nx':''}"><span class="pg-st ${d?'on':''}" aria-hidden="true">${d?'✓':'○'}</span><a href="${s.h}">${esc(s.t)}</a>${s.ch?'':`<button class="btn st-dn" data-id="${s.id}" aria-pressed="${d}">${d?'Undo':'Done'}</button>`}</li>`}).join('')}</ol>
+      <p class="note"><a href="#start">← All tracks and the tour</a></p></section>`+footer();
+    const b=$('#trkMine');if(b)b.onclick=()=>{lsSet('track',k);draw()};
+    view.querySelectorAll('.st-dn').forEach(b=>b.onclick=()=>{const m=trkDoneM();if(m[b.dataset.id])delete m[b.dataset.id];else m[b.dataset.id]=Date.now();store.set('trk-done',JSON.stringify(m));draw()})};
+  draw();document.title=`${T.t} track · Interactive Haematology Diagnosis`;buildToc('start');crumbs([['Contents','#home'],['Start here','#start'],[T.t+' track']]);scrollTo(0,0)}
+function startCta(){const k=lsGet('track','');if(TRK[k]){const nx=trkNext(k),L=trkList(k),dn=L.filter(trkIsDone).length;
+    return `<a class="at-cta st-cta" href="#track/${k}"><span class="eyebrow">My study track · ${TRK[k].t} · ${dn}/${L.length}</span><b>${nx?'Next: '+esc(nx.t):'Track complete'}</b><span>Open your track. You can change it at any time from Start here.</span></a>`}
+  return `<a class="at-cta st-cta" href="#start"><span class="eyebrow">New here? · Start here</span><b>Take the tour and pick a study track</b><span>A two-minute tour of the book, then a suggested order for students, residents, or Master's and MD candidates.</span></a>`}
+function trkBack(n){const k=lsGet('track','');return TRK[k]&&trkList(k).some(s=>s.ch===n)?`<a href="#track/${k}">Back to my ${TRK[k].t} track</a>`:''}
 buildToc(0);route();
 if('serviceWorker' in navigator){try{
   const had=!!navigator.serviceWorker.controller;let rl=0;const t0=Date.now();

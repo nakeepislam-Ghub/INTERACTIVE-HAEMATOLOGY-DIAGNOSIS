@@ -1127,3 +1127,17 @@ a{text-underline-offset:.18em}
 .dx-card span{font-size:.85rem;color:var(--ink-2);text-align:right}
 .dx-card small{font-size:.82rem;color:var(--ink-2);line-height:1.35}
 @media (max-width:760px){.dx-grid{grid-template-columns:1fr}.dx-lab{font-size:.74rem}.dx-lab th,.dx-lab td{padding:.28rem .25rem}.dx-box{padding:var(--s3)}.dx-cards{grid-template-columns:1fr}.dx-card{grid-template-columns:72px 1fr}.dx-card img{width:72px;height:72px}}
+/* Start here tour and study tracks */
+.st-cta{border-left-color:var(--accent,var(--haem));background:var(--paper-2)}
+.st-tour{margin:var(--s4) auto}
+.st-card{display:flex;gap:1rem;align-items:flex-start;padding:var(--s4);border:1px solid var(--rule);border-radius:14px;background:var(--card);min-height:11rem}
+.st-card b{display:block;font:1.3rem var(--display);margin:.15rem 0 .3rem}.st-card p{margin:0 0 .8rem}
+.st-ic{flex:none;display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:50%;background:var(--paper-2);color:var(--haem)}.st-ic svg{width:26px;height:26px}
+.st-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.7rem}.st-nav .btn{min-height:44px}.st-nav .btn:disabled{opacity:.4;cursor:default}
+.st-dots{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}.st-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid var(--haem);background:transparent;cursor:pointer}.st-dots button.on{background:var(--haem)}
+.st-tracks{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.st-trk{display:grid;gap:.3rem;align-content:start;padding:var(--s4);border:1px solid var(--rule);border-top:4px solid var(--haem);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+.st-trk b{font:1.25rem var(--display)}.st-trk small{color:var(--ink-2)}.st-trk.on{border-color:var(--haem);box-shadow:0 0 0 2px var(--haem) inset}.st-trk:hover{border-color:var(--haem)}
+.st-sum{display:grid;gap:.3rem;margin:.6rem 0}.st-act{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.st-act .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.st-steps{list-style:none;padding:0;margin:var(--s4) 0}.st-steps li{display:flex;align-items:center;gap:.6rem;padding:.55rem .3rem;border-bottom:1px solid var(--rule)}
+.st-steps li a{flex:1}.st-steps li.dn a{color:var(--ink-2)}.st-steps li.nx{background:var(--paper-2);border-radius:8px}.st-steps .st-dn{min-height:40px;font-size:.85rem}
