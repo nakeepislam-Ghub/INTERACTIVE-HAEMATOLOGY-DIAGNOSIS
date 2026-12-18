@@ -1090,6 +1090,7 @@ a{text-underline-offset:.18em}
 .dx-jump a:hover{border-color:var(--haem)}
 .dx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);margin-top:var(--s4)}
 .dx-box{border:1px solid var(--rule);border-radius:var(--r-card,12px);background:var(--card);padding:var(--s4);min-width:0;scroll-margin-top:5rem}
+.dx-cy{margin-top:var(--s3);padding:var(--s3);border:1px dashed var(--haem);border-radius:10px;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.dx-cy p{margin:0 0 .2rem;flex:1 1 100%;font-size:.92rem}.dx-cy .btn{text-decoration:none}
 .dx-box h2{font-size:1.2rem;margin:0 0 .6rem;display:flex;align-items:center;gap:.5rem}
 .dx-box h3{font-size:.95rem;margin:.9rem 0 .35rem;color:var(--haem)}
 .dx-box ul{margin:.2rem 0 .6rem;padding-left:1.2rem}
