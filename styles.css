@@ -1141,3 +1141,18 @@ a{text-underline-offset:.18em}
 .st-sum{display:grid;gap:.3rem;margin:.6rem 0}.st-act{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.st-act .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .st-steps{list-style:none;padding:0;margin:var(--s4) 0}.st-steps li{display:flex;align-items:center;gap:.6rem;padding:.55rem .3rem;border-bottom:1px solid var(--rule)}
 .st-steps li a{flex:1}.st-steps li.dn a{color:var(--ink-2)}.st-steps li.nx{background:var(--paper-2);border-radius:8px}.st-steps .st-dn{min-height:40px;font-size:.85rem}
+/* CBC first: guess the diagnosis */
+.cq-cta{margin-top:var(--s3)}
+.cq-idx .pg-tiles{margin-bottom:var(--s4)}
+.cq-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.6rem;margin-bottom:var(--s4)}
+.cq-card{display:flex;flex-direction:column;gap:.2rem;padding:.75rem .9rem;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.cq-card:hover{border-color:var(--haem)}
+.cq-card span{font-size:.82rem;color:var(--ink-2)}
+.cq-card.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.cq-ask{border-color:var(--haem);border-width:2px}
+.cq-ask .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.cq-ask .opts{grid-template-columns:1fr}}
+.cq-pics{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.cq-pics img{width:calc(50% - .25rem);max-width:220px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--rule)}
+.cq-res .verdict{margin-bottom:var(--s3)}
+.cq-res .fc-nav{flex-wrap:wrap;gap:.5rem;margin-top:var(--s3)}.cq-res .fc-nav .btn{text-decoration:none}
