@@ -789,9 +789,9 @@ function report(){const ck=panelCheck(),pOk=ck.filter(x=>x.ok).length,gok=st.gok
   const rows=[['Tube and panel ('+pOk+' of 5 checks)',Math.round(20*pOk/5)],['Instrument settings ('+(iss?iss+' warning'+(iss>1?'s':''):'no warnings')+')',Math.max(0,20-7*iss)],['Compensation ('+cOk+' of 3 correct)',Math.round(20*cOk/3)],['Gating ('+gok.reduce((a,b)=>a+b,0)+' of 3 gates good)',Math.round(20*gok.reduce((a,b)=>a+b,0)/3)],['Diagnosis',dOk?20:0]];
   const tot=rows.reduce((s,r)=>s+r[1],0);const el=$('#vcrep');el.hidden=false;
   el.innerHTML='<h3>Your run report · '+tot+' / 100</h3><table class="vc-score">'+rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+r[1]+' / 20</td></tr>').join('')+'</table><p class="vc-sub" style="margin-top:8px">Ideal panel for this sample: <b>'+esc(st.sample.ideal)+'</b>. Try the same sample again with a different choice to see what changes, or pick a new sample.</p>'+
-  '<div class="vc-row"><button type="button" class="vcb pri" id="vcagain">Try another sample</button><button type="button" class="vcb" id="vcsame">Change settings and rerun</button></div>';
+  '<div class="vc-row"><button type="button" class="vcb pri" id="vcagain">Try another sample</button><button type="button" class="vcb" id="vcsame">Change settings and rerun</button>'+(DXLINK[st.sample.id]?'<button type="button" class="vcb" id="vcdxl" title="Blood count, film, marrow, flow cytometry and genetics of this disease in the book">📖 See integrated diagnosis</button>':'')+'</div>';
   try{const k='vc_best_'+st.sample.id,b=+localStorage.getItem(k)||0;if(tot>b)localStorage.setItem(k,tot)}catch(e){}
-  $('#vcagain').onclick=()=>{const i=(SAMPLES.indexOf(st.sample)+1)%SAMPLES.length;st.sample=SAMPLES[i];resetRun();st.comp=[0,0,0];go(0)};$('#vcsame').onclick=()=>go(1)}
+  $('#vcagain').onclick=()=>{const i=(SAMPLES.indexOf(st.sample)+1)%SAMPLES.length;st.sample=SAMPLES[i];resetRun();st.comp=[0,0,0];go(0)};$('#vcsame').onclick=()=>go(1);const dl=$('#vcdxl');if(dl)dl.onclick=()=>toDx(DXLINK[st.sample.id])}
 
 
 /* ---------------------------------------------------------------- worked examples (auto-play) */
@@ -897,6 +897,15 @@ function autoGate(k){gateSets();const X=GS.X[k],Y=GS.Y[k],par=GS.s[k];
     let sc=k===0?(pur>.95&&rec>=.9?2+rec:pur+rec*.5):(pur>=.85&&rec>=.8?2+rec+pur:pur+rec*.5);if(k===0){const deb=ins.filter(i=>kindOf(i)==='debris').length/Math.max(1,ins.length);if(deb>.05)sc-=1}
     if(sc>bs){bs=sc;best=G}}return best}
 
-window.VCyto={open,close,demo:id=>{open();Demo.start(id)},_:{Demo,autoGate,gateEval,panelCheck,DX,st,get M(){return M},go,POPS,SAMPLES,Coach,makePool,recorded,gateSets,get G3D(){return G3D}}};
-if(window.__vcpending){window.__vcpending=0;open()}
+/* ---------------------------------------------------------------- links with the book's Integrated diagnosis pages (#diagnosis/<id>) */
+const DXLINK={ball:'all',tall:'all',aml:'aml-m2',apl:'apl',cll:'cll',hcl:'hcl',pcm:'plasma'};
+function toDx(id){FS.exit();const h='#diagnosis/'+id;
+  try{if(window.top!==window&&window.top.location.pathname){window.top.location.hash=h;return}}catch(e){}
+  location.href='./'+h}
+/* open the cytometer with one case already chosen (from a book link: flowedu.html#cytometer/<case>) */
+function pick(id){const S=SAMPLES.find(x=>x.id===id);open();if(!S)return;Demo.stop(1);st.sample=S;resetRun();st.reached=0;go(0);
+  setTimeout(()=>{const b=$('.vc-samples button.on');if(b)b.scrollIntoView({block:'nearest'})},120);if(S.coach)Coach.say(S.coach,1)}
+
+window.VCyto={open,close,pick,demo:id=>{open();Demo.start(id)},_:{Demo,autoGate,gateEval,panelCheck,DX,st,get M(){return M},go,POPS,SAMPLES,Coach,makePool,recorded,gateSets,get G3D(){return G3D}}};
+if(window.__vcpending){window.__vcpending=0;if(window.__vccase){const c=window.__vccase;window.__vccase=0;pick(c)}else open()}
 })();

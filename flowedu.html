@@ -347,14 +347,14 @@ window.__fepoint={start:function(k,au){var c=CUES[k];if(!c)return;mk();var sty=d
 <!--VC-START--><style id="vcbcss">#vcbtn{flex:none;margin-right:8px;padding:7px 13px;border-radius:999px;border:1px solid transparent;background:linear-gradient(90deg,#0f6b8f,#5b2a86);color:#fff;font:700 13px system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 0 0 rgba(90,200,255,.5)}#vcbtn:hover{filter:brightness(1.15)}#vcbtn.new{animation:vcbp 2s ease-in-out 4}@keyframes vcbp{50%{box-shadow:0 0 0 7px rgba(90,200,255,0)}}#vcbtn:focus-visible{outline:2px solid #7ee8ff;outline-offset:2px}@media(max-width:640px){#vcbtn span{display:none}}@media(prefers-reduced-motion:reduce){#vcbtn.new{animation:none}}</style>
 <script id="vcbjs">(function(){
 /* Virtual cytometer launcher: the simulator (vcyto.js) and three.js load only when it is opened */
-var ld=0;function open(){if(window.VCyto){window.VCyto.open();return}window.__vcpending=1;if(ld)return;ld=1;var s=document.createElement('script');s.src='vcyto.js';s.onerror=function(){ld=0;window.__vcpending=0;alert('The virtual cytometer could not load. Check the connection and try again.')};document.head.appendChild(s)}
+var ld=0;function open(c){c=typeof c==='string'?c:'';if(window.VCyto){if(c&&window.VCyto.pick)window.VCyto.pick(c);else window.VCyto.open();return}window.__vccase=c;window.__vcpending=1;if(ld)return;ld=1;var s=document.createElement('script');s.src='vcyto.js';s.onerror=function(){ld=0;window.__vcpending=0;alert('The virtual cytometer could not load. Check the connection and try again.')};document.head.appendChild(s)}
 window.__vcopen=open;
 function mk(){if(document.getElementById('vcbtn'))return;var bd=[].slice.call(document.querySelectorAll('button')).filter(function(b){return b.textContent.trim()==='Badges'})[0];if(!bd||!bd.parentElement)return;
 var b=document.createElement('button');b.id='vcbtn';b.type='button';b.title='Virtual flow cytometer: prepare, run, compensate and gate a sample yourself';b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/></svg><span>Virtual cytometer</span>';
 try{if(!localStorage.getItem('vc_seen'))b.classList.add('new')}catch(e){}b.onclick=function(){b.classList.remove('new');open()};var sb=document.getElementById('shbtn');bd.parentElement.insertBefore(b,sb&&sb.parentElement===bd.parentElement?sb.nextSibling:bd)}
 var r=document.getElementById('root');if(r)new MutationObserver(function(){mk()}).observe(r,{childList:true,subtree:true});mk();
 var fb=document.getElementById('febar');if(fb&&!document.getElementById('febVc')){var a=document.createElement('a');a.id='febVc';a.href='#cytometer';a.textContent='🧪 Virtual cytometer';a.onclick=function(e){e.preventDefault();open()};fb.appendChild(a)}
-function hs(){if(/^#(cytometer|virtual-cytometer)$/.test(location.hash))open()}addEventListener('hashchange',hs);setTimeout(hs,600);
+function hs(){var m=/^#(?:cytometer|virtual-cytometer)(?:\/([a-z]+))?$/.exec(location.hash);if(m)open(m[1]||'')}addEventListener('hashchange',hs);setTimeout(hs,600);
 })();</script><!--VC-END-->
 </body>
 </html>

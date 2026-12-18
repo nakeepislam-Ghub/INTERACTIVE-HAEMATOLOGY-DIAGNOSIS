@@ -244,7 +244,7 @@ async function chapter(n){
   scrollTo(0,0)}
 function footer(){return `<footer class="wide"><b>Interactive Haematology Diagnosis</b>, a free teaching book for public benefit. Lecture content by Ass. Prof. Abeer Mohammed, MD PhD (Al-Azhar University), from her notes on the Egyptian Clinical Pathology Atlas (ecpatlas.com). Concept, design and interactive edition by Ass. Prof. Islam Fathy Elnakeeb (Aswan University). For education only, not a substitute for clinical judgement. Videos stream from YouTube and need an internet connection; everything else works offline once the book is installed.</footer>`}
 function goSpot(a){let t=null;const f=/^fig-(\d+)$/.exec(a),vd=/^vid-(\d+)$/.exec(a);if(f)t=view.querySelectorAll('figure.redraw')[+f[1]];else if(vd)t=view.querySelectorAll('.video')[+vd[1]];else t=document.getElementById(a);if(!t)return;reveal(t);setTimeout(()=>t.scrollIntoView({block:f||vd?'center':'start'}),60)}
-function route(){const h=location.hash.slice(1);document.body.classList.toggle('fe-full',/^flowedu(\/|$)/.test(h));const bk=/^book(?:\/(\w+)(?:\/([\w-]+))?(?:\/([\w-]+))?)?$/.exec(h);if(bk){book(bk[1],bk[2],bk[3]);return}const fe=/^flowedu(?:\/(\w+))?$/.exec(h);if(fe){flowedu(fe[1]);return}const m=/^ch(\d+)(?:\/([\w-]+))?$/.exec(h);
+function route(){const h=location.hash.slice(1);document.body.classList.toggle('fe-full',/^flowedu(\/|$)/.test(h));const bk=/^book(?:\/(\w+)(?:\/([\w-]+))?(?:\/([\w-]+))?)?$/.exec(h);if(bk){book(bk[1],bk[2],bk[3]);return}const fe=/^flowedu(?:\/(\w+(?:\/\w+)?))?$/.exec(h);if(fe){flowedu(fe[1]);return}const m=/^ch(\d+)(?:\/([\w-]+))?$/.exec(h);
   if(m&&READY.includes(+m[1])){const p=chapter(+m[1]);if(m[2])p.then(()=>goSpot(m[2]))}
   else if(h==='animations')animations();
   else if(h==='videos')videos();
@@ -395,6 +395,9 @@ const DXF={H:['▲','High'],L:['▼','Low']};
 function dxLab(rows,head){return `<table class="dx-lab"><thead><tr><th>${head}</th><th>Result</th><th>Unit</th><th>Reference</th></tr></thead><tbody>${rows.map(([t,v,u,r,f])=>`<tr class="${f?'fl-'+f:''}"><td>${t}</td><td><b>${v}</b>${f?` <span class="fl" title="${DXF[f][1]}">${DXF[f][0]} ${f}</span>`:''}</td><td>${u}</td><td>${r}</td></tr>`).join('')}</tbody></table>`}
 function dxThumbs(list){if(!ATLAS)return '';return `<div class="dx-th">${list.map(src=>{const a=ATLAS.find(x=>x.src===src);if(!a)return '';const ab=a.by==='abeer';
   return `<button data-src="${a.src}" class="${ab?'is-ab':''}"><img src="${a.src}" alt="${esc(a.name)}" loading="lazy" width="200" height="150"><span>${ab?`<b>Slide ${a.slide}</b> · Ass. Prof. Abeer`:esc(a.name)}</span></button>`}).join('')}</div>`}
+/* Integrated diagnosis <-> FlowEdu virtual cytometer: disease id -> cytometer case(s) [case id, label] */
+const DXCY={'aml-m2':[['aml','AML case']],apl:[['apl','APL case']],all:[['ball','B-ALL case'],['tall','T-ALL case']],cll:[['cll','CLL case']],hcl:[['hcl','Hairy cell leukaemia case']],plasma:[['pcm','Plasma cell myeloma case']]};
+const dxCy=id=>DXCY[id]?`<div class="dx-cy"><p><b>Try it yourself.</b> Run a matching patient sample in the virtual flow cytometer: prepare the tube, gate the cells and make the diagnosis from the markers.</p>${DXCY[id].map(([c,t])=>`<a class="btn primary" href="#flowedu/cytometer/${c}">🧪 Try the case in the cytometer${DXCY[id].length>1?` · ${t}`:''}</a>`).join('')}</div>`:'';
 const dxUl=l=>l&&l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
 async function dxPage(id){
   view.innerHTML='<p class="col note" style="padding-top:2rem">Loading…</p>';
@@ -416,12 +419,12 @@ async function dxPage(id){
     <div class="dx-box" id="dx-bm"><h2><span class="dx-n">3</span>Bone marrow</h2>${dxUl(d.bm)}${dxThumbs(d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='marrow'}))}</div>
     <div class="dx-box" id="dx-tests"><h2><span class="dx-n">4</span>Other investigations</h2>
       ${d.cyto.length?`<h3>Cytochemistry</h3>${dxUl(d.cyto)}`:''}
-      ${flow||d.fnote?`<h3>Flow cytometry (CD markers)</h3>${flow}${d.fnote?`<p class="note">${d.fnote}</p>`:''}`:''}
+      ${flow||d.fnote?`<h3>Flow cytometry (CD markers)</h3>${flow}${d.fnote?`<p class="note">${d.fnote}</p>`:''}`:''}${dxCy(d.id)}
       ${d.gen.length?`<h3>Cytogenetics and molecular</h3>${dxUl(d.gen)}`:''}
       ${d.oth.length?`<h3>Other tests</h3>${dxUl(d.oth)}`:''}
       ${dxThumbs(d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='lab'}))}</div>
     <div class="dx-box dx-wide" id="dx-pit"><h2>Look-alikes and teaching points</h2>${dxUl(d.pit)}</div>
-    <div class="dx-box dx-wide" id="dx-more"><h2>Learn more in the book</h2><ul class="dx-links">${d.chs.filter(c=>READY.includes(c)).map(c=>`<li><a href="#ch${c}">Chapter ${LABEL[c]} · ${TITLES[c]}</a></li>`).join('')}${d.more.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="#atlas">All atlas images</a> · <a href="#animations">All animations</a></li></ul></div>
+    <div class="dx-box dx-wide" id="dx-more"><h2>Learn more in the book</h2><ul class="dx-links">${d.chs.filter(c=>READY.includes(c)).map(c=>`<li><a href="#ch${c}">Chapter ${LABEL[c]} · ${TITLES[c]}</a></li>`).join('')}${d.more.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}${(DXCY[d.id]||[]).map(([c,t])=>`<li><a href="#flowedu/cytometer/${c}">Virtual cytometer · ${t}</a></li>`).join('')}<li><a href="#atlas">All atlas images</a> · <a href="#animations">All animations</a></li></ul></div>
     </section>
     <nav class="wide chnav">${pv?`<a href="#diagnosis/${pv.id}">← ${pv.name}</a>`:'<a href="#diagnosis">← All diseases</a>'}${nx?`<a href="#diagnosis/${nx.id}">${nx.name} →</a>`:'<a href="#diagnosis">All diseases →</a>'}</nav>`+footer();
   view.querySelector('.dx-grid').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)atOpen(b.dataset.src)});
