@@ -51,10 +51,10 @@ const TITLES={},LABEL={},ORDER=[];
 const BOOK=(()=>{let n=0;return PARTS.map(([p,chs,o])=>({p,items:chs.map((c,i)=>{const k=o?o.start+i:++n;TITLES[k]=c;LABEL[k]=o?o.pre+(i+1):String(k);if(READY.includes(k))ORDER.push(k);return {n:k,c}})}))})();
 const adj=(n,d)=>{const i=ORDER.indexOf(n);return i<0?null:ORDER[i+d]||null};
 let CUR=null;
-const NVI={documentary:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
+const NVI={dx:'<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/><circle cx="16.5" cy="15.5" r="2.2"/>',documentary:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
 NVI.who='<path d="M4 6h16M4 12h9M4 18h6"/><circle cx="17.5" cy="16" r="3.5"/><path d="M17.5 14.5v1.6l1 .8"/>';NVI.progress='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';NVI.feedback='<path d="M4 5h16v11H9l-5 4z"/>';NVI.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
 const nvi=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NVI[k]}</svg>`;
-const NAVP={atlas:['Haematology atlas','#atlas'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],documentary:['Documentary','#documentary'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits'],who:['WHO classification explained','#who-classification']};
+const NAVP={atlas:['Haematology atlas','#atlas'],dx:['Integrated diagnosis','#diagnosis'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],documentary:['Documentary','#documentary'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits'],who:['WHO classification explained','#who-classification']};
 function lastPos(){try{const o=JSON.parse(lsGet('lastpos','null'));return o&&o.h&&o.t?o:null}catch(e){return null}}
 function crumbs(list){const old=view.querySelector('.crumbs');if(old)old.remove();if(!list||!list.length)return;
   view.insertAdjacentHTML('afterbegin',`<nav class="crumbs col" aria-label="You are here"><ol>${list.map(([t,h],k)=>`<li>${h&&k<list.length-1?`<a href="${h}">${esc(t)}</a>`:`<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`)}
@@ -63,7 +63,7 @@ function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
   if(isCh)lsSet('lastpos',JSON.stringify({h:'#ch'+cur,t:`${LABEL[cur]} · ${TITLES[cur]}`}));
   const lp=lastPos(),lpN=lp&&/^#ch(\d+)$/.exec(lp.h),openP=isCh?partOf(cur):lpN?partOf(+lpN[1]):-1;
   const nv=(k,h,t)=>`<a class="nv${cur===k?' cur':''}" href="${h}"${cur===k?' aria-current="page"':''}>${nvi(typeof k==='string'?k:'home')}<span>${t}</span></a>`;
-  let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
+  let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('dx','#diagnosis','Integrated diagnosis')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
   if(lp&&!(isCh&&lp.h==='#ch'+cur))html+=`<a class="nv-last" href="${lp.h}"><small>Continue where you stopped</small><span>${esc(lp.t)}</span></a>`;
   html+='<div class="nv-h"><span>Chapters</span><span class="toc-all"><button class="lnk" data-tall="open">Open all</button> · <button class="lnk" data-tall="close">Close all</button></span></div>';
   BOOK.forEach(({p,items:its},pi)=>{if(pi===HONI)html+=`<details class="tpart${cur==='who'?' has-cur':''}"${cur==='who'?' open':''}><summary><span>${HONP}</span></summary><ol><li><a class="live${cur==='who'?' cur':''}" href="#who-classification"><span class="n">W</span>${HONT}</a></li></ol></details>`;const chs=its;let items='',ready=0,has=false;
@@ -97,6 +97,7 @@ function sxLoad(){if(SXP)return SXP;SXP=(async()=>{const X=[];
     (PRACT||[]).forEach((d,di)=>{(d.facts||[]).forEach(f=>X.push({g:'prac',t:f[0],sub:`Flashcard · ${d.title}`,h:`#practice/${di}/flash`,raw:f[1]||'',x:(f[1]||'').toLowerCase()}));
       (d.quiz||[]).forEach(q=>{const raw=(q.o||[]).join(' · ');X.push({g:'prac',t:q.q,sub:`Question · ${d.title}`,h:`#practice/${di}/quiz`,raw,x:raw.toLowerCase()})});
       (d.cases||[]).forEach((c,ci)=>X.push({g:'prac',t:c.title,sub:`Case · ${d.title}`,h:`#practice/${di}/cases/${ci}`,raw:c.tag||'',x:(c.tag||'').toLowerCase()}))})}catch(e){}
+  try{const D=await dxLoad();D.items.forEach(d=>X.push({g:'atlas',t:'Integrated diagnosis: '+d.name,sub:d.g,h:'#diagnosis/'+d.id,raw:d.sum,x:(d.name+' '+d.sum+' '+d.pb.join(' ')+' '+d.fpos.join(' ')+' '+d.gen.join(' ')).toLowerCase()}))}catch(e){}
   try{const r=await fetch('atlas.json');if(r.ok)(await r.json()).forEach(a=>{const c=(a.chs||[])[0];if(c)X.push({g:'atlas',t:a.name,sub:`${a.sys||'Atlas'} · chapter ${LABEL[c]}`,h:`#ch${c}`,raw:a.cap||'',x:(a.cap||'').toLowerCase()})})}catch(e){}
   SX=X;return X})();return SXP}
 function gsearch(v,pg){v=v.trim().toLowerCase();SXQ=v;const H=pg?$('#pgHits'):$('#tocHits'),L=pg?{}:$('#tocList'),K=pg?4:1;
@@ -204,7 +205,8 @@ function home(){
     <figure class="promo"><div class="vloc"><video controls preload="none" playsinline poster="media/promo.jpg" src="media/promo-ar.mp4">Your browser does not play this video.</video></div><figcaption class="note">One-minute introduction to the book · <span dir="rtl" lang="ar">فيديو تعريفي في دقيقة</span></figcaption></figure>
     <p class="inst" id="instBox" hidden><button class="btn primary" id="instBtn">⬇ Install on this device</button><span class="note">Works offline and updates itself.</span></p>
     ${lp?`<a class="at-cta nv-cont" href="${lp.h}"><span class="eyebrow">Continue</span><b>${esc(lp.t)}</b><span>Go back to where you stopped reading.</span></a>`:''}
-    <a class="at-cta" href="#atlas"><span class="eyebrow">Atlas</span><b>Haematology atlas</b><span>Every blood film, marrow and lab image in one place, with an Identify quiz.</span></a>
+    <a class="at-cta" href="#atlas"><span class="eyebrow">Atlas</span><b>Haematology atlas</b><span>Every blood film, marrow and lab image in one place, with an Identify quiz, now with Ass. Prof. Abeer Mohammed's own teaching slides.</span></a>
+    <a class="at-cta" href="#diagnosis"><span class="eyebrow">New · Integrated diagnosis</span><b>From the blood count to the diagnosis</b><span>For each disease: a virtual blood count, the blood film, the bone marrow and the other tests (cytochemistry, flow cytometry, genetics), linked to the slides, chapters and animations.</span></a>
     <a class="at-cta" href="#practice"><span class="eyebrow">Practice</span><b>Flashcards, questions and cases</b><span>176 revision cards, 76 questions, 19 stepwise cases, diagnostic algorithms and reporting checklists.</span></a>
     <a class="at-cta" href="#animations"><span class="eyebrow">Animations</span><b>Every animation in one place</b><span>11 narrated 3D scenes and 42 animated diagrams, each with a direct link to its place in the book.</span></a>
     <a class="at-cta" href="#documentary"><span class="eyebrow">New · Documentary</span><b>The journey of a blood cell</b><span>A narrated three-minute film, from the stem cell in the marrow to the bloodstream, built from the book's own 3D scene. Works offline.</span></a>
@@ -232,6 +234,7 @@ async function chapter(n){
   if(pre&&hd)hd.insertAdjacentHTML('beforebegin',`<p class="pre-link"><b>Foundations first:</b> ${pre.filter(k=>READY.includes(k)).map(k=>`<a href="#ch${k}">${LABEL[k]} · ${TITLES[k]}</a>`).join('')}</p>`);
   if(BKREF[n]&&hd)hd.insertAdjacentHTML('beforebegin',`<p class="pre-link bk-ref"><b>Original notes:</b> <a href="#book/${BKREF[n][0]}/pg${BKREF[n][1]}">📖 Read this chapter in Ass. Prof. Abeer's original book</a>${BKREF2[n]?` <a href="#book/${BKREF2[n][0]}/pg${BKREF2[n][1]}">📖 Concise version</a>`:''}</p>`);
   view.querySelectorAll('.video').forEach(video);animFigures(view);enhanceChapter();
+  if(hd)dxLoad().then(D=>{const L=D.items.filter(x=>x.chs.includes(n));if(L.length&&CUR===n&&!view.querySelector('.dx-ref'))hd.insertAdjacentHTML('beforebegin',`<p class="pre-link dx-ref"><b>Integrated diagnosis:</b> ${L.map(x=>`<a href="#diagnosis/${x.id}">${x.name}</a>`).join('')}</p>`)}).catch(()=>{});
   const nx=adj(n,1),pv=adj(n,-1);
   const nav=document.createElement('nav');nav.className='wide chnav';
   nav.innerHTML=(pv?`<a href="#ch${pv}">← ${LABEL[pv]}. ${TITLES[pv]}</a>`:'<span></span>')+(nx?`<a href="#ch${nx}">${LABEL[nx]}. ${TITLES[nx]} →</a>`:'');
@@ -247,6 +250,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(h==='videos')videos();
   else if(h==='documentary')documentary();
   else if(h==='atlas')atlas();
+  else if(/^diagnosis(\/[\w-]+)?$/.test(h))dxPage(h.split('/')[1]);
   else if(h==='credits')credits();
   else if(h==='who-classification'||h==='haematoncology')whoPage();
   else if(h==='progress')progressPage();
@@ -258,7 +262,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(!h||h==='home'||m)home();
   else{const t=document.getElementById(h);if(t){reveal(t);t.scrollIntoView()}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-  if(id==='home'||id==='atlas'||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||id==='documentary'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||id==='documentary'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 addEventListener('hashchange',()=>{tocOpen(false);chPanelOpen(false);route()});
 
 /* ---------- Credits ---------- */
@@ -309,6 +313,7 @@ function credits(){
     <li><b>Images from Dr Abeer's original book (to be updated).</b> The remaining 25 images, those without a "Photo:" credit in their caption, are taken from Dr Abeer's original book. Their source is Dr Abeer's original book, to be updated: they will be replaced when new images are supplied. They are: Basophils in AML with t(6;9); Collagen fibrosis (trichrome); Dysgranulopoiesis; Eccentrocytes (G6PD); Erythroleukaemia (M6); Flame cell; Giant metamyelocytes; HbC crystals; HbH inclusions; Heinz bodies; Hereditary elliptocytosis; Lymphoplasmacytoid myeloma cell; MDS/MPN with neutrophilia: blood film; MDS/MPN with neutrophilia: trephine; MDS/MPN-SF3B1-T trephine; Malignant plasmablast; Marrow iron stores (Perls); Marrow particle with megakaryocytes; Megaloblastic marrow; Polycythaemia vera, spent phase; Pseudo-Gaucher cells in myeloma; Red cell agglutination (cold agglutinins); Spindle mast cell infiltrate (SM); Thalassaemia after splenectomy; β thalassaemia blood film.</li>
     <li><b>Redrawn diagrams</b> (captions start "Redrawn") were drawn new for this edition from her notes, to replace textbook or internet figures and to make small text readable on phones. Their source files are kept with the book. The flow cytometry plots marked "Redrawn (simulated data)" were drawn new from computer-generated example data that reproduce the pattern described in the caption; they are not patient results.</li>
     <li>Figures carrying a publisher's copyright mark or a textbook figure caption were left out of the chapters, and their content was redrawn or turned into tables. The figures of the Original notes reader are not published in this public edition.</li>
+    <li><b>Ass. Prof. Abeer Mohammed's teaching slides</b>: 23 blood and bone marrow film photographs from her teaching collection, with diagnoses, findings and teaching notes reviewed and confirmed by her. Photographed through the microscope and cleaned (eyepiece ring removed, colour gently balanced, no other change) by Ass. Prof. Islam Fathy Elnakeeb. They are marked "Slide by Ass. Prof. Abeer Mohammed" in the atlas and in the <a href="#diagnosis">Integrated diagnosis</a> pages, and carry no patient details. © Ass. Prof. Abeer Mohammed.</li>
     <li><b>Openly licensed photographs</b> from Wikimedia Commons are used in the Foundations part, the chapter galleries and the atlas. Each one carries a "Photo:" credit in its caption and is listed below with its author, licence and source; the full record (title, licence link and changes made) is in <a href="image-credits.json" target="_blank" rel="noopener">image-credits.json</a>. All were resized and some were cropped. Public-domain images include works of US government agencies (CDC, Armed Forces Institute of Pathology).</li>
     <li>No image in this book was generated artificially. Micrographs are real preparations.</li>
   </ul></section>
@@ -324,9 +329,18 @@ function credits(){
   document.title="Credits · Interactive Haematology Diagnosis";buildToc('credits');scrollTo(0,0)}
 
 /* ---------- Atlas ---------- */
-const AT={sys:'all',type:'all',q:'',mode:'browse',quiz:null,score:[0,0]};
+const AT={sys:'all',type:'all',src:'all',q:'',mode:'browse',quiz:null,score:[0,0]};
 const AT_SYS=[['all','All systems'],['Normal blood and marrow','Normal cells'],['Red cells','Red cells'],['White cells','White cells'],['Platelets and haemostasis','Platelets and haemostasis']];
 const AT_TYPE=[['all','All'],['film','Blood film'],['marrow','Bone marrow'],['lab','Lab test']];
+const AT_SRC=[['all','All sources'],['abeer',"Ass. Prof. Abeer's slides"]];
+const AB_TAG={ref:['Reference slide','شريحة مرجعية'],teach:['Teaching slide','شريحة تعليمية'],note:['Teaching note: best viewed with the text','ملاحظة تعليمية: تُقرأ مع الشرح']};
+const abTag=a=>a.by==='abeer'&&AB_TAG[a.tag]?`<span class="ab-tag ab-${a.tag}" title="${AB_TAG[a.tag][1]}">${AB_TAG[a.tag][0]}</span>`:'';
+const atQL=a=>a.by==='abeer'?a.name.split(':')[0]:a.name;
+const atTxt=a=>(a.name+' '+a.cap+' '+(a.ar||'')+(a.more?' '+Object.values(a.more).join(' '):'')).toLowerCase();
+function atLbCap(a){const m=a.more;return `${abTag(a)}<b>${a.name}</b>${a.ar?` <span dir="rtl" lang="ar" class="ab-ar">${a.ar}</span>`:''} ${a.cap}`+
+  (m?`<dl class="ab-more"><dt>Findings</dt><dd>${m.f}</dd><dt>Differential diagnosis</dt><dd>${m.d}</dd><dt>Next tests</dt><dd>${m.t}</dd><dt>Teaching note</dt><dd>${m.n}</dd></dl>`:'')+
+  ` <span class="note">${a.dx?`<a href="#diagnosis/${a.dx}">Integrated diagnosis</a> · `:''}${atChs(a)}</span>`}
+function atOpen(src){const a=ATLAS.find(x=>x.src===src);if(!a)return;$('#lbImg').src=a.src;$('#lbImg').alt=a.name;$('#lbCap').innerHTML=atLbCap(a);$('#lb').hidden=false;$('#lbX').focus()}
 let ATLAS=null;
 async function atlas(){
   view.innerHTML='<p class="col note" style="padding-top:2rem">Loading atlas…</p>';
@@ -339,39 +353,80 @@ async function atlas(){
       <input type="search" id="atQ" placeholder="Search, e.g. spherocytes, marrow, CML" aria-label="Search the atlas">
       <div class="at-chips" data-g="sys">${AT_SYS.map(([k,l])=>`<button class="chip" data-v="${k}">${l}</button>`).join('')}</div>
       <div class="at-chips" data-g="type">${AT_TYPE.map(([k,l])=>`<button class="chip" data-v="${k}">${l}</button>`).join('')}</div>
+      <div class="at-chips" data-g="src">${AT_SRC.map(([k,l])=>`<button class="chip" data-v="${k}">${l}</button>`).join('')}</div>
     </div><div id="atBody" aria-live="polite"></div></section>`+footer();
   const q=$('#atQ');q.value=AT.q;q.oninput=()=>{AT.q=q.value;AT.quiz=null;atDraw()};
   view.querySelector('.at').addEventListener('click',atClick);
   view.querySelector('.at-mode').onclick=e=>{const b=e.target.closest('button');if(b){AT.mode=b.dataset.m;AT.quiz=null;atDraw()}};
   document.title="Atlas · Interactive Haematology Diagnosis";buildToc('atlas');atDraw();scrollTo(0,0)}
 function atList(){const t=AT.q.trim().toLowerCase();
-  return ATLAS.filter(a=>(AT.sys==='all'||a.sys===AT.sys)&&(AT.type==='all'||a.type===AT.type)&&(!t||(a.name+' '+a.cap).toLowerCase().includes(t)))}
+  return ATLAS.filter(a=>(AT.sys==='all'||a.sys===AT.sys)&&(AT.type==='all'||a.type===AT.type)&&(AT.src==='all'||a.by===AT.src)&&(!t||atTxt(a).includes(t)))}
 const atChs=a=>a.chs.map(c=>`<a href="#ch${c}">Chapter ${LABEL[c]||c}</a>`).join(' · ');
 function atDraw(){
   view.querySelectorAll('.at-chips button').forEach(b=>b.setAttribute('aria-pressed',AT[b.parentNode.dataset.g]===b.dataset.v));
   view.querySelectorAll('.at-mode button').forEach(b=>b.setAttribute('aria-selected',AT.mode===b.dataset.m));
   const L=atList(),body=$('#atBody');
   if(AT.mode==='browse'){
-    body.innerHTML=`<p class="note">${L.length} image${L.length===1?'':'s'}</p>`+(L.length?`<div class="gal at-grid">${L.map(a=>`<figure><button data-src="${a.src}"><img src="${a.src}" alt="${esc(a.name)}" loading="lazy" width="400" height="300"></button><figcaption><b>${a.name}</b><span>${a.cap}</span><small>${atChs(a)}</small></figcaption></figure>`).join('')}</div>`:'<p>No images match. Try another word or filter.</p>');
+    body.innerHTML=`<p class="note">${L.length} image${L.length===1?'':'s'}</p>`+(L.length?`<div class="gal at-grid">${L.map(a=>`<figure><button data-src="${a.src}"><img src="${a.src}" alt="${esc(a.name)}" loading="lazy" width="400" height="300"></button><figcaption>${abTag(a)}<b>${a.name}</b>${a.ar?`<span dir="rtl" lang="ar" class="ab-ar">${a.ar}</span>`:''}<span>${a.cap}</span><small>${a.dx?`<a href="#diagnosis/${a.dx}">Integrated diagnosis</a> · `:''}${atChs(a)}</small></figcaption></figure>`).join('')}</div>`:'<p>No images match. Try another word or filter.</p>');
     return}
   if(L.length<2){body.innerHTML='<p>Choose a wider filter: Identify needs at least two images.</p>';return}
   if(!AT.quiz){const a=L[Math.floor(Math.random()*L.length)];
-    const pool=ATLAS.filter(x=>x!==a&&x.name!==a.name);const same=pool.filter(x=>x.type===a.type).sort(()=>Math.random()-.5);
+    const pool=ATLAS.filter(x=>x!==a&&atQL(x)!==atQL(a));const same=pool.filter(x=>x.type===a.type).sort(()=>Math.random()-.5);
     const opts=[a,...same.slice(0,3)];for(const x of pool.sort(()=>Math.random()-.5)){if(opts.length>=4)break;if(!opts.includes(x))opts.push(x)}
     AT.quiz={a,opts:opts.sort(()=>Math.random()-.5),pick:null}}
   const Z=AT.quiz,done=Z.pick!==null;
   body.innerHTML=`<div class="at-quiz"><div class="at-img"><img src="${Z.a.src}" alt="Image to identify"></div><div>
     <div class="eyebrow">What does this image show?</div>
-    <div class="at-opts">${Z.opts.map((o,i)=>`<button class="btn${done?(o===Z.a?' ok':i===Z.pick?' bad':''):''}" data-o="${i}"${done?' disabled':''}>${o.name}</button>`).join('')}</div>
-    ${done?`<div class="verdict"><b>${Z.opts[Z.pick]===Z.a?'Correct.':'Not quite: it is '+Z.a.name+'.'}</b><div class="note">${Z.a.cap}</div><div class="note">${atChs(Z.a)}</div></div><button class="btn primary" data-c="next">Next image</button>`:''}
+    <div class="at-opts">${Z.opts.map((o,i)=>`<button class="btn${done?(o===Z.a?' ok':i===Z.pick?' bad':''):''}" data-o="${i}"${done?' disabled':''}>${atQL(o)}</button>`).join('')}</div>
+    ${done?`<div class="verdict"><b>${Z.opts[Z.pick]===Z.a?'Correct.':'Not quite: it is '+atQL(Z.a)+'.'}</b><div class="note"><b>${Z.a.name}</b> ${Z.a.cap}</div><div class="note">${Z.a.dx?`<a href="#diagnosis/${Z.a.dx}">Integrated diagnosis</a> · `:''}${atChs(Z.a)}</div></div><button class="btn primary" data-c="next">Next image</button>`:''}
     <p class="note">Score ${AT.score[0]} of ${AT.score[1]}</p></div></div>`}
 function atClick(e){const b=e.target.closest('button');if(!b)return;
   const g=b.parentNode.dataset&&b.parentNode.dataset.g;
   if(g){AT[g]=b.dataset.v;AT.quiz=null;atDraw()}
-  else if(b.dataset.src){const a=ATLAS.find(x=>x.src===b.dataset.src);$('#lbImg').src=a.src;$('#lbImg').alt=a.name;$('#lbCap').innerHTML=`<b>${a.name}</b> ${a.cap} <span class="note">${atChs(a)}</span>`;$('#lb').hidden=false;$('#lbX').focus()}
+  else if(b.dataset.src)atOpen(b.dataset.src);
   else if(b.dataset.o!==undefined&&AT.quiz.pick===null){AT.quiz.pick=+b.dataset.o;AT.score[1]++;if(AT.quiz.opts[AT.quiz.pick]===AT.quiz.a)AT.score[0]++;atDraw()}
   else if(b.dataset.c==='next'){AT.quiz=null;atDraw()}}
 $('#lbCap').addEventListener('click',e=>{if(e.target.closest('a'))$('#lb').hidden=true});
+
+/* ---------- Integrated diagnosis ---------- */
+let DXD=null;
+async function dxLoad(){if(!DXD){const r=await fetch('dx.json');if(!r.ok)throw 0;DXD=await r.json()}if(!ATLAS){const r=await fetch('atlas.json');if(r.ok)ATLAS=await r.json()}return DXD}
+const DXF={H:['▲','High'],L:['▼','Low']};
+function dxLab(rows,head){return `<table class="dx-lab"><thead><tr><th>${head}</th><th>Result</th><th>Unit</th><th>Reference</th></tr></thead><tbody>${rows.map(([t,v,u,r,f])=>`<tr class="${f?'fl-'+f:''}"><td>${t}</td><td><b>${v}</b>${f?` <span class="fl" title="${DXF[f][1]}">${DXF[f][0]} ${f}</span>`:''}</td><td>${u}</td><td>${r}</td></tr>`).join('')}</tbody></table>`}
+function dxThumbs(list){if(!ATLAS)return '';return `<div class="dx-th">${list.map(src=>{const a=ATLAS.find(x=>x.src===src);if(!a)return '';const ab=a.by==='abeer';
+  return `<button data-src="${a.src}" class="${ab?'is-ab':''}"><img src="${a.src}" alt="${esc(a.name)}" loading="lazy" width="200" height="150"><span>${ab?`<b>Slide ${a.slide}</b> · Ass. Prof. Abeer`:esc(a.name)}</span></button>`}).join('')}</div>`}
+const dxUl=l=>l&&l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+async function dxPage(id){
+  view.innerHTML='<p class="col note" style="padding-top:2rem">Loading…</p>';
+  try{await dxLoad()}catch(e){view.innerHTML=`<div class="col"><h1>Not available offline yet</h1><p>Open this page once while online so it is saved for offline use.</p><p><a href="#home">Back to contents</a></p></div>`;return}
+  const I=DXD.items,d=id&&I.find(x=>x.id===id);
+  if(!d){const gs=[...new Set(I.map(x=>x.g))];
+    view.innerHTML=`<article class="col chead"><div class="eyebrow">Integrated diagnosis</div><h1>From the blood count to the diagnosis</h1>
+      <p>Each disease brought together in one place: a virtual blood count, the peripheral blood film, the bone marrow and the other investigations (cytochemistry, flow cytometry, cytogenetics and molecular tests), with Ass. Prof. Abeer Mohammed's teaching slides and links to the chapters, atlas and animations.</p>
+      <p class="note">Pilot: ${I.length} diseases built from Ass. Prof. Abeer's slide table. Blood count values show a typical teaching pattern, not a real patient.</p></article>
+      <section class="wide dx-idx">${gs.map(g=>`<h2>${g}</h2><div class="dx-cards">${I.filter(x=>x.g===g).map(x=>`<a class="dx-card" href="#diagnosis/${x.id}"><img src="img/ab-s${x.slides[0]}.jpg" alt="" loading="lazy" width="120" height="120"><div><b>${x.name}</b><span dir="rtl" lang="ar">${x.ar}</span><small>${x.sum}</small></div></a>`).join('')}</div>`).join('')}</section>`+footer();
+    document.title='Integrated diagnosis · Interactive Haematology Diagnosis';buildToc('dx');scrollTo(0,0);return}
+  const k=I.indexOf(d),pv=I[k-1],nx=I[k+1];
+  const flow=(d.fpos.length||d.fneg.length)?`<div class="dx-mk">${d.fpos.map(m=>`<span class="mk pos">${m} <b>+</b></span>`).join('')}${d.fneg.map(m=>`<span class="mk neg">${m} <b>−</b></span>`).join('')}</div>`:'';
+  view.innerHTML=`<article class="col chead"><div class="eyebrow">Integrated diagnosis · ${d.g}</div><h1>${d.name}</h1><p class="dx-ar" dir="rtl" lang="ar">${d.ar}</p><p class="lede">${d.sum}</p>
+    <nav class="dx-jump" aria-label="On this page"><a href="#dx-cbc">1 Blood count</a><a href="#dx-pb">2 Blood film</a><a href="#dx-bm">3 Bone marrow</a><a href="#dx-tests">4 Other tests</a><a href="#dx-pit">Look-alikes</a><a href="#dx-more">Learn more</a></nav></article>
+    <section class="wide dx-grid">
+    <div class="dx-box" id="dx-cbc"><h2><span class="dx-n">1</span>Virtual blood count</h2><p class="dx-ill">Illustrative pattern for teaching · not a real patient</p>${dxLab(d.cbc,'Test')}${d.diff.length?dxLab(d.diff.map(([t,v,f])=>[t,v,'','',f]),'Differential and film count').replace(/<th>Unit<\/th><th>Reference<\/th>/,'<th></th><th></th>'):''}${d.coag?`<h3>Coagulation screen (urgent)</h3>`+dxLab(d.coag,'Test'):''}<p class="note">${d.cbcn}</p></div>
+    <div class="dx-box" id="dx-pb"><h2><span class="dx-n">2</span>Peripheral blood film</h2>${dxUl(d.pb)}${dxThumbs(d.slides.map(n=>'img/ab-s'+n+'.jpg').concat(d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type!=='marrow'&&a.type!=='lab'})))}</div>
+    <div class="dx-box" id="dx-bm"><h2><span class="dx-n">3</span>Bone marrow</h2>${dxUl(d.bm)}${dxThumbs(d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='marrow'}))}</div>
+    <div class="dx-box" id="dx-tests"><h2><span class="dx-n">4</span>Other investigations</h2>
+      ${d.cyto.length?`<h3>Cytochemistry</h3>${dxUl(d.cyto)}`:''}
+      ${flow||d.fnote?`<h3>Flow cytometry (CD markers)</h3>${flow}${d.fnote?`<p class="note">${d.fnote}</p>`:''}`:''}
+      ${d.gen.length?`<h3>Cytogenetics and molecular</h3>${dxUl(d.gen)}`:''}
+      ${d.oth.length?`<h3>Other tests</h3>${dxUl(d.oth)}`:''}
+      ${dxThumbs(d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='lab'}))}</div>
+    <div class="dx-box dx-wide" id="dx-pit"><h2>Look-alikes and teaching points</h2>${dxUl(d.pit)}</div>
+    <div class="dx-box dx-wide" id="dx-more"><h2>Learn more in the book</h2><ul class="dx-links">${d.chs.filter(c=>READY.includes(c)).map(c=>`<li><a href="#ch${c}">Chapter ${LABEL[c]} · ${TITLES[c]}</a></li>`).join('')}${d.more.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="#atlas">All atlas images</a> · <a href="#animations">All animations</a></li></ul></div>
+    </section>
+    <nav class="wide chnav">${pv?`<a href="#diagnosis/${pv.id}">← ${pv.name}</a>`:'<a href="#diagnosis">← All diseases</a>'}${nx?`<a href="#diagnosis/${nx.id}">${nx.name} →</a>`:'<a href="#diagnosis">All diseases →</a>'}</nav>`+footer();
+  view.querySelector('.dx-grid').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)atOpen(b.dataset.src)});
+  view.querySelector('.dx-jump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth'})});
+  document.title=`${d.name} · Integrated diagnosis`;buildToc('dx');crumbs([['Contents','#home'],['Integrated diagnosis','#diagnosis'],[d.name]]);scrollTo(0,0)}
 
 /* ---------- videos ---------- */
 function video(v){
