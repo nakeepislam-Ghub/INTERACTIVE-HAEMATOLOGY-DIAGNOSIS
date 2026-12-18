@@ -98,7 +98,7 @@ function sxLoad(){if(SXP)return SXP;SXP=(async()=>{const X=[];
     (PRACT||[]).forEach((d,di)=>{(d.facts||[]).forEach(f=>X.push({g:'prac',t:f[0],sub:`Flashcard · ${d.title}`,h:`#practice/${di}/flash`,raw:f[1]||'',x:(f[1]||'').toLowerCase()}));
       (d.quiz||[]).forEach(q=>{const raw=(q.o||[]).join(' · ');X.push({g:'prac',t:q.q,sub:`Question · ${d.title}`,h:`#practice/${di}/quiz`,raw,x:raw.toLowerCase()})});
       (d.cases||[]).forEach((c,ci)=>X.push({g:'prac',t:c.title,sub:`Case · ${d.title}`,h:`#practice/${di}/cases/${ci}`,raw:c.tag||'',x:(c.tag||'').toLowerCase()}))})}catch(e){}
-  try{const D=await dxLoad();D.items.forEach(d=>X.push({g:'atlas',t:'Integrated diagnosis: '+d.name,sub:d.g,h:'#diagnosis/'+d.id,raw:d.sum,x:(d.name+' '+d.sum+' '+d.pb.join(' ')+' '+d.fpos.join(' ')+' '+d.gen.join(' ')).toLowerCase()}))}catch(e){}
+  try{const D=await dxLoad();X.push({g:'atlas',t:'CBC first: guess the diagnosis',sub:'Integrated diagnosis · interactive',h:'#cbc-quiz',raw:'See the blood count first, guess, then reveal the film, marrow and tests.',x:'cbc first guess the diagnosis blood count quiz case interactive'});D.items.forEach(d=>X.push({g:'atlas',t:'Integrated diagnosis: '+d.name,sub:d.g,h:'#diagnosis/'+d.id,raw:d.sum,x:(d.name+' '+d.sum+' '+d.pb.join(' ')+' '+d.fpos.join(' ')+' '+d.gen.join(' ')).toLowerCase()}))}catch(e){}
   try{const r=await fetch('atlas.json');if(r.ok)(await r.json()).forEach(a=>{const c=(a.chs||[])[0];if(c)X.push({g:'atlas',t:a.name,sub:`${a.sys||'Atlas'} · chapter ${LABEL[c]}`,h:`#ch${c}`,raw:a.cap||'',x:(a.cap||'').toLowerCase()})})}catch(e){}
   SX=X;return X})();return SXP}
 function gsearch(v,pg){v=v.trim().toLowerCase();SXQ=v;const H=pg?$('#pgHits'):$('#tocHits'),L=pg?{}:$('#tocList'),K=pg?4:1;
@@ -253,6 +253,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(h==='documentary')documentary();
   else if(h==='atlas')atlas();
   else if(/^diagnosis(\/[\w-]+)?$/.test(h))dxPage(h.split('/')[1]);
+  else if(/^cbc-quiz(\/\d+)?$/.test(h))cbcQuiz(+h.split('/')[1]||0);
   else if(h==='credits')credits();
   else if(h==='who-classification'||h==='haematoncology')whoPage();
   else if(h==='progress')progressPage();
@@ -266,7 +267,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(!h||h==='home'||m)home();
   else{const t=document.getElementById(h);if(t){reveal(t);t.scrollIntoView()}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||id==='documentary'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||/^cbc-quiz(\/\d+)?$/.test(id)||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||id==='documentary'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 addEventListener('hashchange',()=>{tocOpen(false);chPanelOpen(false);route()});
 
 /* ---------- Credits ---------- */
@@ -410,7 +411,7 @@ async function dxPage(id){
   if(!d){const gs=[...new Set(I.map(x=>x.g))];
     view.innerHTML=`<article class="col chead"><div class="eyebrow">Integrated diagnosis</div><h1>From the blood count to the diagnosis</h1>
       <p>Each disease brought together in one place: a virtual blood count, the peripheral blood film, the bone marrow and the other investigations (cytochemistry, flow cytometry, cytogenetics and molecular tests), with Ass. Prof. Abeer Mohammed's teaching slides and links to the chapters, atlas and animations.</p>
-      <p class="note">Pilot: ${I.length} diseases built from Ass. Prof. Abeer's slide table. Blood count values show a typical teaching pattern, not a real patient.</p></article>
+      <p class="note">Pilot: ${I.length} diseases built from Ass. Prof. Abeer's slide table. Blood count values show a typical teaching pattern, not a real patient.</p><a class="at-cta cq-cta" href="#cbc-quiz"><span class="eyebrow">New · Interactive</span><b>CBC first: guess the diagnosis</b><span>See only the blood count, make your guess, then open the film, the marrow and the tests clue by clue.</span></a></article>
       <section class="wide dx-idx">${gs.map(g=>`<h2>${g}</h2><div class="dx-cards">${I.filter(x=>x.g===g).map(x=>`<a class="dx-card" href="#diagnosis/${x.id}"><img src="img/ab-s${x.slides[0]}.jpg" alt="" loading="lazy" width="120" height="120"><div><b>${x.name}</b><span dir="rtl" lang="ar">${x.ar}</span><small>${x.sum}</small></div></a>`).join('')}</div>`).join('')}</section>`+footer();
     document.title='Integrated diagnosis · Interactive Haematology Diagnosis';buildToc('dx');scrollTo(0,0);return}
   const k=I.indexOf(d),pv=I[k-1],nx=I[k+1];
@@ -428,12 +429,64 @@ async function dxPage(id){
       ${d.oth.length?`<h3>Other tests</h3>${dxUl(d.oth)}`:''}
       ${dxThumbs(d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='lab'}))}</div>
     <div class="dx-box dx-wide" id="dx-pit"><h2>Look-alikes and teaching points</h2>${dxUl(d.pit)}</div>
-    <div class="dx-box dx-wide" id="dx-more"><h2>Learn more in the book</h2><ul class="dx-links">${d.chs.filter(c=>READY.includes(c)).map(c=>`<li><a href="#ch${c}">Chapter ${LABEL[c]} · ${TITLES[c]}</a></li>`).join('')}${d.more.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}${(DXCY[d.id]||[]).map(([c,t])=>`<li><a href="#flowedu/cytometer/${c}">Virtual cytometer · ${t}</a></li>`).join('')}<li><a href="#atlas">All atlas images</a> · <a href="#animations">All animations</a></li></ul></div>
+    <div class="dx-box dx-wide" id="dx-more"><h2>Learn more in the book</h2><ul class="dx-links">${d.chs.filter(c=>READY.includes(c)).map(c=>`<li><a href="#ch${c}">Chapter ${LABEL[c]} · ${TITLES[c]}</a></li>`).join('')}${d.more.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}${(DXCY[d.id]||[]).map(([c,t])=>`<li><a href="#flowedu/cytometer/${c}">Virtual cytometer · ${t}</a></li>`).join('')}<li><a href="#cbc-quiz">Test yourself: CBC first, guess the diagnosis</a></li><li><a href="#atlas">All atlas images</a> · <a href="#animations">All animations</a></li></ul></div>
     </section>
     <nav class="wide chnav">${pv?`<a href="#diagnosis/${pv.id}">← ${pv.name}</a>`:'<a href="#diagnosis">← All diseases</a>'}${nx?`<a href="#diagnosis/${nx.id}">${nx.name} →</a>`:'<a href="#diagnosis">All diseases →</a>'}</nav>`+footer();
   view.querySelector('.dx-grid').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)atOpen(b.dataset.src)});
   view.querySelector('.dx-jump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth'})});
   document.title=`${d.name} · Integrated diagnosis`;buildToc('dx');crumbs([['Contents','#home'],['Integrated diagnosis','#diagnosis'],[d.name]]);scrollTo(0,0)}
+/* ---------- CBC first: guess the diagnosis (built only from dx.json; no new clinical content) ----------
+   Options: the right disease + look-alikes. Look-alike names below are taken word for word from each disease's
+   own "Look-alikes and teaching points" list (dx.json pit) or are other diseases of the same pilot. */
+const CQORD=['cml','sickle','aml-m2','cll','thal','apl','hcl','he','all','aml-m5','plasma','aml-m6','aml-m7'];
+const CQLA={'aml-m2':['MDS','AML M4'],apl:['all','aml-m5'],'aml-m5':['Burkitt leukaemia'],'aml-m6':['Severe megaloblastic anaemia','aml-m7'],'aml-m7':['aml-m5','apl'],
+  all:['cll'],cll:['all','Leukaemic mantle cell lymphoma'],plasma:['Reactive plasmacytosis'],hcl:['Splenic marginal zone lymphoma'],
+  cml:['Leukaemoid reaction','Atypical CML and CNL'],sickle:['thal','he'],thal:['Iron deficiency','sickle'],he:['Iron deficiency','Megaloblastic anaemia']};
+const CQK='quiz-cbcfirst';
+const cqRd=()=>{try{return JSON.parse(lsGet(CQK,'{}'))||{}}catch(e){return {}}};
+function cqOpts(d,I){const pool=[...(CQLA[d.id]||[])];I.filter(x=>x.g===d.g&&x.id!==d.id).forEach(x=>pool.push(x.id));I.filter(x=>x.g!==d.g&&x.id!==d.id).forEach(x=>pool.push(x.id));
+  const o=[d.id];pool.forEach(p=>{if(o.length<4&&!o.includes(p))o.push(p)});
+  for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
+async function cbcQuiz(n){
+  view.innerHTML='<p class="col note" style="padding-top:2rem">Loading…</p>';
+  try{await dxLoad()}catch(e){view.innerHTML=`<div class="col"><h1>Not available offline yet</h1><p>Open this page once while online so it is saved for offline use.</p><p><a href="#home">Back to contents</a></p></div>`;return}
+  const I=DXD.items,ids=CQORD.filter(x=>I.some(d=>d.id===x)).concat(I.map(d=>d.id).filter(x=>!CQORD.includes(x)));
+  const R=cqRd(),done=ids.filter(x=>R[x]&&R[x].b),pts=done.reduce((a,x)=>a+R[x].b,0);
+  if(!n||!ids[n-1]){
+    view.innerHTML=`<article class="col chead"><div class="eyebrow">Integrated diagnosis · Interactive</div><h1>CBC first: guess the diagnosis</h1>
+      <p>Each case starts with the blood count only. Make your guess. Every wrong guess reveals the next clue: first the differential count and the blood film, then the bone marrow and the other tests.</p>
+      <p class="note">Score per case: <b>3</b> from the blood count alone, <b>2</b> after the film, <b>1</b> after the marrow and tests. Values are the illustrative teaching patterns of the <a href="#diagnosis">Integrated diagnosis</a> pages, not real patients. Scores stay on this device.</p></article>
+      <section class="wide cq-idx"><div class="pg-tiles"><div><b>${done.length}<small>/${ids.length}</small></b><span>cases solved</span></div><div><b>${pts}<small>/${ids.length*3}</small></b><span>best points</span></div></div>
+      <div class="cq-cards">${ids.map((x,k)=>{const r=R[x];return `<a class="cq-card${r&&r.b?' on':''}" href="#cbc-quiz/${k+1}"><b>Case ${k+1}</b><span>${r?'★'.repeat(r.b)+'☆'.repeat(3-r.b)+` · ${esc(I.find(d=>d.id===x).name)}`:'Not tried yet'}</span></a>`}).join('')}</div>
+      <p><a class="btn primary" href="#cbc-quiz/${(ids.findIndex(x=>!(R[x]&&R[x].b))+1)||1}">${done.length<ids.length?'Start the next unsolved case':'Play again from case 1'}</a></p></section>`+footer();
+    document.title='CBC first · Interactive Haematology Diagnosis';buildToc('dx');crumbs([['Contents','#home'],['Integrated diagnosis','#diagnosis'],['CBC first']]);scrollTo(0,0);return}
+  const d=I.find(x=>x.id===ids[n-1]),opts=cqOpts(d,I),S={st:1,wrong:[],end:false,win:0};
+  const lbl=o=>{const x=I.find(y=>y.id===o);return x?x.name:o};
+  const atl=f=>d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&f(a)});
+  const pics=list=>list.length?`<div class="cq-pics">${list.map(s=>`<img src="${s}" alt="Film image for this case" loading="lazy" width="200" height="150">`).join('')}</div>`:'';
+  const stage1=`<div class="dx-box" id="cq1"><h2><span class="dx-n">1</span>Blood count</h2><p class="dx-ill">Illustrative pattern for teaching · not a real patient</p>${dxLab(d.cbc,'Test')}${d.coag?`<h3>Coagulation screen</h3>`+dxLab(d.coag,'Test'):''}</div>`;
+  const stage2=()=>`<div class="dx-box" id="cq2"><h2><span class="dx-n">2</span>Differential count and blood film</h2>${d.diff.length?dxLab(d.diff.map(([t,v,f])=>[t,v,'','',f]),'Differential and film count').replace(/<th>Unit<\/th><th>Reference<\/th>/,'<th></th><th></th>'):''}${dxUl(d.pb)}${S.end?'':pics(d.slides.map(s=>'img/ab-s'+s+'.jpg').concat(atl(a=>a.type!=='marrow'&&a.type!=='lab')))}</div>`;
+  const flow=()=>(d.fpos.length||d.fneg.length)?`<div class="dx-mk">${d.fpos.map(m=>`<span class="mk pos">${m} <b>+</b></span>`).join('')}${d.fneg.map(m=>`<span class="mk neg">${m} <b>−</b></span>`).join('')}</div>`:'';
+  const stage3=()=>`<div class="dx-box" id="cq3"><h2><span class="dx-n">3</span>Bone marrow and other tests</h2>${dxUl(d.bm)}${S.end?'':pics(atl(a=>a.type==='marrow'))}
+    ${d.cyto.length?`<h3>Cytochemistry</h3>${dxUl(d.cyto)}`:''}${flow()?`<h3>Flow cytometry</h3>${flow()}`:''}${d.gen.length?`<h3>Cytogenetics and molecular</h3>${dxUl(d.gen)}`:''}${d.oth.length?`<h3>Other tests</h3>${dxUl(d.oth)}`:''}</div>`;
+  const draw=()=>{const ask=S.end?'':`<div class="dx-box dx-wide cq-ask" id="cqAsk"><h2>${S.st===1?'Your diagnosis from the blood count?':S.st===2?'Your diagnosis now?':'Last chance: your diagnosis?'}</h2>
+      ${S.wrong.length?`<p class="note">Not ${S.wrong.map(w=>'<b>'+esc(lbl(w))+'</b>').join(', ')}. ${S.st===2?'Here is the film.':'Here are the marrow and the other tests.'}</p>`:''}
+      <div class="opts">${opts.map(o=>`<button class="opt${S.wrong.includes(o)?' wrong':''}" data-o="${esc(o)}"${S.wrong.includes(o)?' disabled':''}>${esc(lbl(o))}</button>`).join('')}</div></div>`;
+    const res=S.end?`<div class="dx-box dx-wide cq-res" id="cqRes"><div class="verdict"><b>${S.win?`${'★'.repeat(S.win)}${'☆'.repeat(3-S.win)} Correct${S.win===3?' from the blood count alone':S.win===2?' after the film':' after the marrow and tests'}.`:'Not this time.'}</b> The diagnosis is <b>${d.name}</b>.<div class="note">${d.sum}</div></div>
+      <h3>About this blood count</h3><p class="note">${d.cbcn}</p>
+      <h3>Look-alikes and teaching points</h3>${dxUl(d.pit)}
+      <h3>Images of this disease</h3>${dxThumbs(d.slides.map(s=>'img/ab-s'+s+'.jpg').concat(d.atlas))}
+      <div class="fc-nav" style="justify-content:flex-start"><a class="btn primary" href="#cbc-quiz/${n<ids.length?n+1:1}">Next case →</a><a class="btn" href="#diagnosis/${d.id}">Open the full ${esc(d.name)} page</a><a class="btn" href="#cbc-quiz">All cases</a></div></div>`:'';
+    view.innerHTML=`<article class="col chead"><div class="eyebrow">CBC first · Case ${n} of ${ids.length}</div><h1>${S.end?esc(d.name):'Guess the diagnosis'}</h1>${S.end?'':'<p class="lede">Start from the blood count. Each wrong guess opens the next clue.</p>'}</article>
+      <section class="wide dx-grid cq">${stage1}${S.st>=2||S.end?stage2():''}${S.st>=3||S.end?stage3():''}${ask}${res}</section>
+      <nav class="wide chnav">${n>1?`<a href="#cbc-quiz/${n-1}">← Case ${n-1}</a>`:'<a href="#cbc-quiz">← All cases</a>'}${n<ids.length?`<a href="#cbc-quiz/${n+1}">Case ${n+1} →</a>`:'<a href="#cbc-quiz">All cases →</a>'}</nav>`+footer();
+    crumbs([['Contents','#home'],['Integrated diagnosis','#diagnosis'],['CBC first','#cbc-quiz'],['Case '+n]]);view.querySelector('.cq').addEventListener('click',clk)};
+  const finish=w=>{S.end=true;S.win=w;const R=cqRd(),o=R[d.id]||{b:0,t:0};o.t++;o.b=Math.max(o.b,w);R[d.id]=o;lsSet(CQK,JSON.stringify(R));draw();const t=$('#cqRes');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})};
+  function clk(e){
+    const b=e.target.closest('button.opt[data-o]');if(b){const o=b.dataset.o;if(o===d.id){finish(4-S.st);return}
+      S.wrong.push(o);if(S.st>=3){finish(0);return}S.st++;draw();const t=$('#cq'+S.st);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
+    const t=e.target.closest('button[data-src]');if(t)atOpen(t.dataset.src)}
+  draw();document.title=`CBC first · Case ${n}`;buildToc('dx');scrollTo(0,0)}
 
 /* ---------- videos ---------- */
 function video(v){
@@ -1935,7 +1988,7 @@ function progressPage(){
     <div class="pg-tiles"><div><b>${k}<small>/${tot}</small></b><span>chapters completed</span>${bar(k,tot)}</div>
       <div><b>${qd?Math.round(qr/qd*100)+'%':'–'}</b><span>${qd?`quiz answers correct (${qr}/${qd})`:'chapter quiz answers correct'}</span></div>
       <div><b>${hist.length}</b><span>mock exams taken${best!==null?`, best ${best}%`:''}</span></div>
-      <div><b>${Object.keys(sn).length}</b><span>chapters opened</span></div></div>
+      <div><b>${Object.keys(sn).length}</b><span>chapters opened</span></div>${(()=>{const R=cqRd(),k=Object.keys(R).filter(x=>R[x].b);return k.length?`<div><b>${k.length}</b><span><a href="#cbc-quiz">CBC first</a> cases solved, ${k.reduce((a,x)=>a+R[x].b,0)} stars</span></div>`:''})()}</div>
     ${k===0&&!Object.keys(sn).length?'<p class="note">Nothing yet. Open a chapter and tap <b>Mark this chapter as completed</b> at its end. Chapter quiz scores are saved automatically.</p>':''}
     <h2 class="pr-h">Chapters</h2><p class="note">✓ completed · ● opened · ○ not started</p><div class="pg-parts">${parts}</div>
     ${pr.length?`<h2 class="pr-h">Practice deck quizzes</h2><div class="tbl"><table><tbody>${pr.map(([id,v])=>`<tr><td>Deck ${esc(id)}</td><td><b>${v.r} / ${v.d}</b></td></tr>`).join('')}</tbody></table></div>`:''}
