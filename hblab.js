@@ -159,7 +159,7 @@ background:radial-gradient(1200px 500px at 20% -10%,#1b2b52 0%,transparent 60%),
 @media(prefers-reduced-motion:reduce){.hl-pulse,.hl-cap.on{animation:none}}`;
 
 /* ---------- state ---------- */
-let root=null,st=null,anim=null,demo=null,voice=lsGet('hl_voice','0')==='1';
+let root=null,st=null,anim=null,demo=null,voice=lsGet('hl_voice','1')==='1';
 const STEPS=[['case','1 · Sample'],['alk','2 · Alkaline'],['acid','3 · Acid'],['hplc','4 · HPLC'],['cmp','5 · Compare'],['dx','6 · Diagnose']];
 function fresh(c){return {c,step:'case',load:null,loadTry:0,alk:{t:0,done:0,stain:0},acid:{t:0,done:0},hplc:{t:0,done:0,zoom:0,ov:0},cmpSeen:0,
   q:{alk:null,acid:null,win:null,a2:null},dxPick:null,score:null,hit:[]}}
@@ -177,9 +177,16 @@ function a2Win(c){return peaks(c).filter(p=>winOf(p.rt)==='A2').reduce((s,p)=>s+
 const A2CAT=[['low','Below 3.4% (normal or low)'],['border','3.4–3.7% (borderline: repeat)'],['raised','3.8–7.0% (raised, β trait range)'],['vhigh','Above 7% (exclude a variant in the A2 window)']];
 const a2Cat=v=>v<3.4?'low':v<=3.7?'border':v<=7?'raised':'vhigh';
 
-/* ---------- voice (optional, device speech; no recorded audio yet) ---------- */
+/* ---------- voice: recorded narration (Kokoro af_heart) for worked examples; device speech only as fallback ---------- */
 function say(t){if(!voice||!('speechSynthesis' in window))return Promise.resolve();return new Promise(ok=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,''));u.lang='en-GB';u.rate=1.02;
   const v=speechSynthesis.getVoices().find(v=>/^en(-|_)GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.onend=u.onerror=()=>ok();speechSynthesis.speak(u);setTimeout(ok,Math.max(4000,t.length*95))}catch(e){ok()}})}
+let aud=null;
+function stopAud(){if(aud){try{aud.onended=aud.onerror=null;aud.pause()}catch(e){}aud=null}if(window.speechSynthesis)speechSynthesis.cancel()}
+/* plays audio/hblab/hblab-<case>_s<N>_en.mp3; if the file is missing or cannot play, falls back to device speech */
+function sayStep(id,n,t){if(!voice)return Promise.resolve();stopAud();return new Promise(ok=>{let done=0;const fin=()=>{if(!done){done=1;ok()}};
+  try{const a=aud=new Audio('audio/hblab/hblab-'+id+'_s'+n+'_en.mp3');a.preload='auto';
+    const fb=()=>{if(aud===a)aud=null;if(!done)say(t).then(fin)};a.onended=()=>{if(aud===a)aud=null;fin()};a.onerror=fb;
+    const p=a.play();if(p&&p.catch)p.catch(fb)}catch(e){say(t).then(fin)}})}
 
 /* ---------- mount ---------- */
 function mount(host,opt){opt=opt||{};if(!$('#hlcss')){const s=document.createElement('style');s.id='hlcss';s.textContent=CSS;document.head.appendChild(s)}
@@ -189,7 +196,7 @@ function shell(){root.innerHTML=`<div class="hl-top"><h2>Virtual haemoglobin lab
   <button class="hl-ib" data-a="cases">☰ Cases</button><button class="hl-ib" data-a="ref">📚 Book values</button><button class="hl-ib" data-a="voice" aria-pressed="${voice}">🔊 Voice</button><button class="hl-ib" data-a="fs">⛶ Full screen</button></div>`;
   root.querySelector('.hl-top').addEventListener('click',topClick)}
 function topClick(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
-  if(a==='cases'){stopDemo();picker()}else if(a==='ref')refCard();else if(a==='voice'){voice=!voice;lsSet('hl_voice',voice?'1':'0');b.setAttribute('aria-pressed',voice);if(!voice&&window.speechSynthesis)speechSynthesis.cancel()}
+  if(a==='cases'){stopDemo();picker()}else if(a==='ref')refCard();else if(a==='voice'){voice=!voice;lsSet('hl_voice',voice?'1':'0');b.setAttribute('aria-pressed',voice);if(!voice)stopAud()}
   else if(a==='fs'){root.classList.toggle('fs');b.textContent=root.classList.contains('fs')?'✕ Exit full screen':'⛶ Full screen';if(root.classList.contains('fs'))history.pushState({hl:1},'');setTimeout(draw,50)}}
 addEventListener('popstate',()=>{if(root&&root.classList.contains('fs')){root.classList.remove('fs');const b=root.querySelector('[data-a=fs]');if(b)b.textContent='⛶ Full screen';setTimeout(draw,50)}});
 
@@ -420,7 +427,7 @@ function tip(h,px,py){let el=root&&$('.hl-tip',root);if(!h){if(el)el.remove();re
   else{const g=h.g,w=g.w,wn=WIN.find(o=>o.k===w);html=`<b>${w==='early'?'Very early peaks':w+' window'}</b>${wn?` (${wn.a}–${wn.b} min)`:''}<br>RT ${g.rt.toFixed(2)} min · area ${f1(g.v)}%${st.dxPick!=null?`<br>Truly: <b>${g.m.map(m=>HB[m.h].n).filter((v,i,a)=>a.indexOf(v)===i).join(' + ')}</b><br><span class="hl-src">${esc(HB[g.top.h].rs)}</span>`:''}<br><span class="hl-src">Windows: VH Table 2.2 p15</span>${w==='early'?'<br><span class="hl-flag">Elutes very early: may not be integrated (VH p75)</span>':''}<br><span class="hl-flag">Approximate, instrument-dependent</span>`}
   el.innerHTML=html;const W=stg.clientWidth;el.style.left=Math.max(6,Math.min(W-Math.min(300,W*.86)-6,px-80))+'px';el.style.top=Math.max(6,py-(py>stg.clientHeight/2?110:-18))+'px'}
 
-/* ---------- worked examples (auto-play with captions; optional device voice) ---------- */
+/* ---------- worked examples (auto-play with captions; recorded voice, device speech fallback) ---------- */
 const DEMOS={
  ss:{c:'ss',lines:[
   ['case','A child is referred for a haemoglobin study. We load the sample at the cathode end, because at alkaline pH haemoglobin is negatively charged.'],
@@ -451,8 +458,8 @@ function cap(t){const el=$('#hlCap',root);if(!el)return;if(!t){el.classList.remo
 function untilIdle(){return new Promise(r=>{const c=()=>anim?setTimeout(c,120):r();c()})}
 async function runDemo(id){const D=DEMOS[id];start(CASES.find(c=>c.id===D.c));const tok=demo={};const alive=()=>demo===tok&&root.isConnected;
   const sb=demoSB=document.createElement('button');sb.className='hl-ib';sb.textContent='■ Stop example';sb.style.marginLeft='auto';sb.onclick=()=>{stopDemo();start(st.c)};task('');ctrl('');
-  const speak=async t=>{cap(t);const ms=Math.max(3600,t.length*62);await Promise.all([say(t),wait(voice?800:ms)])};
-  for(const [act,t] of D.lines){if(!alive())return;
+  let n=0;const speak=async t=>{cap(t);const ms=Math.max(3600,t.length*62);await Promise.all([sayStep(id,n,t),wait(voice?800:ms)])};
+  for(const [act,t] of D.lines){if(!alive())return;if(t!=null)n++;
     if(act==='case'){st.pip=1;draw();const p=speak(t);await wait(1200);if(!alive())return;loadAt('cat');await untilIdle();await p}
     else if(act==='alk'){go('alk');$('#hlRun',root).click();await untilIdle();if(!alive())return;await speak(t)}
     else if(act==='alkq'){autoQ('alk',alkGroups(st.c));await wait(1500)}
@@ -463,7 +470,7 @@ async function runDemo(id){const D=DEMOS[id];start(CASES.find(c=>c.id===D.c));co
   if(demo===tok){demo=null;cap(null);task('Worked example finished. Read the report, then try a case yourself from ☰ Cases.')}
 }
 function autoQ(k,ans){const el=$('#hlQ_'+k,root);if(!el)return;$$('.hl-chip',el).forEach(b=>{if(ans.includes(b.dataset.o))b.setAttribute('aria-pressed','true')});const c=el.querySelector('[data-chk]');c&&c.click()}
-function stopDemo(){demo=null;if(window.speechSynthesis)speechSynthesis.cancel();cap(null)}
+function stopDemo(){demo=null;stopAud();cap(null)}
 
 window.HbLab={mount,cases:CASES.map(c=>c.id),demo:runDemo,_hit:()=>HIT};
 })();
