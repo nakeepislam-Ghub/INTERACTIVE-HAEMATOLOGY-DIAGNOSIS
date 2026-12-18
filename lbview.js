@@ -1,29 +1,57 @@
-/* Image page layout: 4 zones (image stage, audio/explain bar, My images, compare image). Restructures the shared lightbox #lb without touching its call sites. */
+/* Image page layout: title bar, image panes (main + compare at the same size), narration bar, compare picker, details, My images.
+   Restructures the shared lightbox #lb without touching its call sites. Exposes window.LBV for explain.js (comparison narration). */
 (function(){
-const lb=document.getElementById('lb'),img=document.getElementById('lbImg');if(!lb||!img)return;
+const lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),xBtn=document.getElementById('lbX');if(!lb||!img)return;
 const fig=img.closest('figure');fig.classList.add('lbfig');
-const stage=document.createElement('div');stage.className='lbstage lbbox';img.before(stage);stage.appendChild(img);
+/* zone 0: title bar (image name in its own colour, Arabic name, Dr Abeer's slide label, close button) */
+const head=document.createElement('header');head.className='lbhead';head.innerHTML='<div class="lbt"></div>';
+if(xBtn)head.appendChild(xBtn);fig.prepend(head);const ttl=head.querySelector('.lbt');
+/* zone 1: image panes */
+const panes=document.createElement('div');panes.className='lbpanes';img.before(panes);
+const stage=document.createElement('div');stage.className='lbstage lbbox';panes.appendChild(stage);stage.appendChild(img);
+const pl=document.createElement('div');pl.className='lbpl lbpl-a';pl.hidden=true;stage.appendChild(pl);
 const fs=document.createElement('button');fs.type='button';fs.className='lbfs';fs.setAttribute('aria-label','Full screen image');fs.textContent='⤢';stage.appendChild(fs);
 fs.onclick=()=>{const on=!stage.classList.contains('full');stage.classList.toggle('full',on);document.documentElement.classList.toggle('lbfull',on);fs.textContent=on?'✕':'⤢';fs.setAttribute('aria-label',on?'Exit full screen':'Full screen image');window.dispatchEvent(new Event('resize'))};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('full')){e.stopPropagation();fs.click()}},true);
-/* zone 4: compare image */
-const xv=document.createElement('div');xv.className='lbxv lbbox';xv.innerHTML='<div class="lbxe">Pick a second image to compare</div><img alt="" hidden>';
+const xv=document.createElement('div');xv.className='lbxv lbbox';xv.hidden=true;xv.innerHTML='<img alt=""><div class="lbpl lbpl-b"></div><button type="button" class="lbxx" aria-label="Close comparison">✕</button>';panes.appendChild(xv);
+const xi=xv.querySelector('img'),xl=xv.querySelector('.lbpl-b');
+/* zone 3: compare picker */
 const xc=document.createElement('div');xc.className='lbxc';
-xc.innerHTML='<label>Compare with <select aria-label="Second image"><option value="">— none —</option></select></label><button type="button" class="btn lbsw" hidden>⇄ Swap with main</button>';
-fig.append(xv,xc);
-const sel=xc.querySelector('select'),sw=xc.querySelector('.lbsw'),xi=xv.querySelector('img'),xe=xv.querySelector('.lbxe');
-let ATL=null,built=false;
+xc.innerHTML='<div class="lbxh"><b>Compare side by side</b><span class="lbxn"></span></div><div class="lbsug" role="group" aria-label="Look-alikes"></div><div class="lbxr"><label>Any image <select aria-label="Second image"><option value="">— choose —</option></select></label><button type="button" class="btn lbsw" hidden>⇄ Swap</button></div>';
+fig.append(xc);
+const sel=xc.querySelector('select'),sw=xc.querySelector('.lbsw'),sug=xc.querySelector('.lbsug'),xn=xc.querySelector('.lbxn');
+let ATL=null,CMP=null,src0='',built=false;
+const nm=s=>{const a=ATL&&ATL.find(x=>x.src===s);return a?a.name:''};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+fetch('atlas.json').then(r=>r.json()).then(d=>{ATL=d.filter(a=>a&&a.src&&a.name);build();sugDraw()}).catch(()=>{});
+fetch('cmp.json').then(r=>r.json()).then(d=>{CMP=d;sugDraw()}).catch(()=>{});
+/* narrated look-alike pairs touching an image, both directions */
+function pairsOf(s){if(!CMP||!s)return[];return CMP.pairs.filter(p=>p.a===s||p.b===s).map(p=>({p,other:p.a===s?p.b:p.a}))}
+function sugList(s){const out=[],seen=new Set([s]);pairsOf(s).forEach(({other})=>{if(!seen.has(other)){seen.add(other);out.push([other,1])}});
+  const a=ATL&&ATL.find(x=>x.src===s);if(a&&a.dx)ATL.forEach(x=>{if(x.dx===a.dx&&!seen.has(x.src)&&x.type===a.type){seen.add(x.src);out.push([x.src,0])}});return out.slice(0,8)}
+function sugDraw(){const L=sugList(src0);sug.hidden=!L.length;xn.textContent=L.length?'Look-alikes for this image (🔊 = narrated comparison)':'Pick any image to compare';
+  sug.innerHTML=L.map(([s,n])=>`<button type="button" class="chip lbchip" data-s="${esc(s)}" aria-pressed="${xi.getAttribute('src')===s&&!xv.hidden}">${n?'🔊 ':''}${esc(nm(s)||s)}</button>`).join('')}
+sug.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setCmp(b.dataset.s)});
 function build(){const own=[...fig.querySelectorAll('.mi-list img,.mi-pub img')].map((im,i)=>[im.currentSrc||im.src,'My image '+(i+1)]);
   const keep=sel.value;sel.length=1;
   if(own.length){const g=document.createElement('optgroup');g.label='My images (this item)';own.forEach(o=>g.append(new Option(o[1],o[0])));sel.append(g)}
   if(ATL){const g=document.createElement('optgroup');g.label='Atlas images';ATL.forEach(a=>g.append(new Option(a.name,a.src)));sel.append(g)}
   sel.value=[...sel.options].some(o=>o.value===keep)?keep:''}
-function loadAtlas(){if(ATL||built)return;built=true;fetch('atlas.json').then(r=>r.json()).then(d=>{ATL=d.filter(a=>a&&a.src&&a.name);build()}).catch(()=>{})}
-sel.addEventListener('focus',()=>{loadAtlas();build()});sel.addEventListener('mousedown',()=>{loadAtlas();build()});
-sel.addEventListener('change',()=>{const v=sel.value;if(!v){xi.hidden=true;xe.hidden=false;sw.hidden=true;fig.classList.remove('swap');return}
-  xi.src=v;xi.hidden=false;xe.hidden=true;sw.hidden=false});
+sel.addEventListener('focus',build);sel.addEventListener('mousedown',build);
+sel.addEventListener('change',()=>setCmp(sel.value));
+function setCmp(v){if(!v){clearCmp();return}
+  xi.src=v;const o=[...sel.options].find(x=>x.value===v);xi.alt=xl.textContent=nm(v)||(o?o.textContent:'Second image');
+  xv.hidden=false;sw.hidden=false;fig.classList.add('cmp');pl.hidden=false;sel.value=[...sel.options].some(x=>x.value===v)?v:'';sugDraw();
+  xv.scrollIntoView({block:'nearest',behavior:'smooth'});window.dispatchEvent(new Event('resize'));document.dispatchEvent(new CustomEvent('lbcmp',{detail:v}))}
+function clearCmp(){xv.hidden=true;sw.hidden=true;fig.classList.remove('cmp','swap');pl.hidden=true;sel.value='';xi.removeAttribute('src');sugDraw();window.dispatchEvent(new Event('resize'));document.dispatchEvent(new CustomEvent('lbcmp',{detail:''}))}
+xv.querySelector('.lbxx').onclick=clearCmp;
 sw.onclick=()=>{fig.classList.toggle('swap');window.dispatchEvent(new Event('resize'))};
-new MutationObserver(()=>{if(lb.hidden){sel.value='';xi.hidden=true;xe.hidden=false;sw.hidden=true;fig.classList.remove('swap');if(stage.classList.contains('full'))fs.click()}}).observe(lb,{attributes:true,attributeFilter:['hidden']});
-new MutationObserver(()=>{sel.value='';xi.hidden=true;xe.hidden=false;sw.hidden=true;fig.classList.remove('swap')}).observe(img,{attributes:true,attributeFilter:['src']});
+/* title: taken from the caption's title span (atlas) so every opener works unchanged */
+function title(){const t=cap.querySelector('.lbcap-t');fig.classList.toggle('hashead',!!t);
+  if(t){ttl.innerHTML=t.innerHTML;const s=t.dataset.src||'';if(s!==src0){src0=s;clearCmp()}pl.textContent=nm(src0)||ttl.querySelector('b')?.textContent||''}
+  else{ttl.innerHTML='';src0='';clearCmp()}sugDraw();document.dispatchEvent(new Event('lbtitle'))}
+new MutationObserver(title).observe(cap,{childList:true});
+new MutationObserver(()=>{if(lb.hidden){clearCmp();if(stage.classList.contains('full'))fs.click()}else lb.scrollTop=0}).observe(lb,{attributes:true,attributeFilter:['hidden']});
 if(window.ResizeObserver){new ResizeObserver(()=>window.dispatchEvent(new Event('resize'))).observe(stage)}
+window.LBV={stage,xv,xi,setCmp,clearCmp,pairsOf,src:()=>src0,name:nm};
 })();

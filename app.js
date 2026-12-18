@@ -337,7 +337,7 @@ const AB_TAG={ref:['Reference slide','شريحة مرجعية'],teach:['Teaching
 const abTag=a=>a.by==='abeer'&&AB_TAG[a.tag]?`<span class="ab-tag ab-${a.tag}" title="${AB_TAG[a.tag][1]}">${AB_TAG[a.tag][0]}</span>`:'';
 const atQL=a=>a.by==='abeer'?a.name.split(':')[0]:a.name;
 const atTxt=a=>(a.name+' '+a.cap+' '+(a.ar||'')+(a.more?' '+Object.values(a.more).join(' '):'')).toLowerCase();
-function atLbCap(a){const m=a.more;return `${abTag(a)}<b>${a.name}</b>${a.ar?` <span dir="rtl" lang="ar" class="ab-ar">${a.ar}</span>`:''} ${a.cap}`+
+function atLbCap(a){const m=a.more;return `<span class="lbcap-t" data-src="${a.src}">${abTag(a)}<b>${a.name}</b>${a.ar?` <span dir="rtl" lang="ar" class="ab-ar">${a.ar}</span>`:''}</span> ${a.cap}`+
   (m?`<dl class="ab-more"><dt>Findings</dt><dd>${m.f}</dd><dt>Differential diagnosis</dt><dd>${m.d}</dd><dt>Next tests</dt><dd>${m.t}</dd><dt>Teaching note</dt><dd>${m.n}</dd></dl>`:'')+
   ` <span class="note">${a.dx?`<a href="#diagnosis/${a.dx}">Integrated diagnosis</a> · `:''}${atChs(a)}</span>`}
 function atOpen(src){const a=ATLAS.find(x=>x.src===src);if(!a)return;$('#lbImg').src=a.src;$('#lbImg').alt=a.name;$('#lbCap').innerHTML=atLbCap(a);$('#lb').hidden=false;$('#lbX').focus()}

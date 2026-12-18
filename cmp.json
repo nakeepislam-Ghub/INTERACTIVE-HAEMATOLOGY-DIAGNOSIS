@@ -1,0 +1,648 @@
+{
+ "pairs": [
+  {
+   "id": "cmp01",
+   "a": "img/ab-s15.jpg",
+   "b": "img/ab-s23.jpg",
+   "title": "APL (M3) vs microgranular APL (M3v)",
+   "en": {
+    "audio": "audio/cmp/cmp01-en.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "On the left is classic A P L. These large abnormal promyelocytes have open chromatin and round to slightly kidney-shaped nuclei.",
+      "on": "img/ab-s15.jpg",
+      "x": 0.47,
+      "y": 0.35,
+      "box": [
+       0.47,
+       0.35,
+       0.16,
+       0.14
+      ]
+     },
+     {
+      "t": 9.8,
+      "say": "On the right is the microgranular variant, M 3 v. Look at these bilobed, butterfly-shaped nuclei. This folded nucleus is the main clue.",
+      "on": "img/ab-s23.jpg",
+      "x": 0.28,
+      "y": 0.78,
+      "box": [
+       0.28,
+       0.78,
+       0.2,
+       0.13
+      ]
+     },
+     {
+      "t": 20.22,
+      "say": "In M 3 v the granules are too small to see, so the cytoplasm looks almost clear, and the film can be mistaken for monocytic leukaemia or A L L.",
+      "on": "img/ab-s23.jpg",
+      "x": 0.37,
+      "y": 0.51,
+      "box": [
+       0.37,
+       0.51,
+       0.14,
+       0.13
+      ]
+     },
+     {
+      "t": 30.95,
+      "say": "The small shiny rings inside the red cells in both films come from the fixative. They are not malaria parasites.",
+      "on": "img/ab-s15.jpg",
+      "x": 0.55,
+      "y": 0.5,
+      "box": [
+       0.55,
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "t": 38.88,
+      "say": "Both are A P L, a medical emergency. Never exclude it on a photograph: check the coagulation screen, and confirm P M L R A R A by FISH or R T P C R."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cmp02",
+   "a": "img/ab-s12.jpg",
+   "b": "img/ab-s22.jpg",
+   "title": "AML M5a vs AML M5b",
+   "en": {
+    "audio": "audio/cmp/cmp02-en.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "On the left, M 5 a. These are monoblasts: large cells with abundant slate-blue cytoplasm, round nuclei and fine lacy chromatin.",
+      "on": "img/ab-s12.jpg",
+      "x": 0.55,
+      "y": 0.48,
+      "box": [
+       0.55,
+       0.48,
+       0.13,
+       0.13
+      ]
+     },
+     {
+      "t": 10.58,
+      "say": "This blast shows small cytoplasmic vacuoles.",
+      "on": "img/ab-s12.jpg",
+      "x": 0.75,
+      "y": 0.52,
+      "box": [
+       0.75,
+       0.52,
+       0.12,
+       0.12
+      ]
+     },
+     {
+      "t": 14.08,
+      "say": "On the right, M 5 b. This promonocyte has a folded nucleus and several vacuoles. In M 5 b, promonocytes and monocytes with folded nuclei are more common.",
+      "on": "img/ab-s22.jpg",
+      "x": 0.62,
+      "y": 0.11,
+      "box": [
+       0.62,
+       0.11,
+       0.18,
+       0.15
+      ]
+     },
+     {
+      "t": 26.43,
+      "say": "Here is a mitotic figure in the centre.",
+      "on": "img/ab-s22.jpg",
+      "x": 0.57,
+      "y": 0.52,
+      "box": [
+       0.57,
+       0.52,
+       0.12,
+       0.12
+      ]
+     },
+     {
+      "t": 29.41,
+      "say": "The rule: M 5 a has at least eighty percent monoblasts, while M 5 b has more promonocytes. Promonocytes count as blast equivalents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cmp03",
+   "a": "img/ab-s07.jpg",
+   "b": "img/ab-s26.jpg",
+   "title": "CLL vs ALL with smudge cells",
+   "en": {
+    "audio": "audio/cmp/cmp03-en.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "On the left, C L L. These small mature lymphocytes have dense, coarsely clumped chromatin, like a soccer ball, and very scant cytoplasm.",
+      "on": "img/ab-s07.jpg",
+      "x": 0.25,
+      "y": 0.47,
+      "box": [
+       0.25,
+       0.47,
+       0.16,
+       0.12
+      ]
+     },
+     {
+      "t": 10.01,
+      "say": "This is a smudge cell. C L L cells are fragile and break when the film is spread.",
+      "on": "img/ab-s07.jpg",
+      "x": 0.43,
+      "y": 0.64,
+      "box": [
+       0.43,
+       0.64,
+       0.12,
+       0.1
+      ]
+     },
+     {
+      "t": 15.79,
+      "say": "On the right, A L L. Smudge cells are here too, because fragile lymphoblasts also break. So smudge cells alone do not mean C L L.",
+      "on": "img/ab-s26.jpg",
+      "x": 0.57,
+      "y": 0.32,
+      "box": [
+       0.57,
+       0.32,
+       0.12,
+       0.1
+      ]
+     },
+     {
+      "t": 25.62,
+      "say": "Look at the chromatin instead. This lymphoblast has fine, even chromatin, not the coarse clumps of C L L.",
+      "on": "img/ab-s26.jpg",
+      "x": 0.44,
+      "y": 0.38,
+      "box": [
+       0.44,
+       0.38,
+       0.1,
+       0.1
+      ]
+     },
+     {
+      "t": 33.36,
+      "say": "Fine chromatin, the patient's age and flow cytometry settle the diagnosis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cmp04",
+   "a": "img/ab-s23.jpg",
+   "b": "img/ab-s22.jpg",
+   "title": "Microgranular APL (M3v) vs AML M5b",
+   "en": {
+    "audio": "audio/cmp/cmp04-en.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "Both films show folded nuclei, so they are easy to confuse. On the left, microgranular A P L: bilobed, butterfly-shaped nuclei with scant cytoplasm.",
+      "on": "img/ab-s23.jpg",
+      "x": 0.28,
+      "y": 0.78,
+      "box": [
+       0.28,
+       0.78,
+       0.2,
+       0.13
+      ]
+     },
+     {
+      "t": 11.78,
+      "say": "On the right, A M L M 5 b: this promonocyte has a folded nucleus but more abundant grey-blue cytoplasm with vacuoles.",
+      "on": "img/ab-s22.jpg",
+      "x": 0.62,
+      "y": 0.11,
+      "box": [
+       0.62,
+       0.11,
+       0.18,
+       0.15
+      ]
+     },
+     {
+      "t": 21.57,
+      "say": "These two monocytic cells also have folded nuclei.",
+      "on": "img/ab-s22.jpg",
+      "x": 0.29,
+      "y": 0.78,
+      "box": [
+       0.29,
+       0.78,
+       0.16,
+       0.14
+      ]
+     },
+     {
+      "t": 25.68,
+      "say": "The film alone cannot separate them safely. Flow cytometry, strong M P O and the P M L R A R A test decide, and A P L must be excluded urgently."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cmp05",
+   "a": "img/ab-s03.jpg",
+   "b": "img/ab-s12.jpg",
+   "title": "AML M7 vs AML M5a",
+   "en": {
+    "audio": "audio/cmp/cmp05-en.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "On the left, A M L M 7. The megakaryoblasts are pleomorphic, with open chromatin and round, indented or bilobed nuclei.",
+      "on": "img/ab-s03.jpg",
+      "x": 0.65,
+      "y": 0.65,
+      "box": [
+       0.65,
+       0.65,
+       0.15,
+       0.15
+      ]
+     },
+     {
+      "t": 10.35,
+      "say": "Look at the irregular margin of this blast, with small cytoplasmic blebs. The blebs point to the megakaryocytic lineage.",
+      "on": "img/ab-s03.jpg",
+      "x": 0.375,
+      "y": 0.31,
+      "box": [
+       0.375,
+       0.31,
+       0.13,
+       0.12
+      ]
+     },
+     {
+      "t": 18.73,
+      "say": "On the right, A M L M 5 a. The monoblasts have abundant slate-blue cytoplasm and fine lacy chromatin, without blebs.",
+      "on": "img/ab-s12.jpg",
+      "x": 0.55,
+      "y": 0.48,
+      "box": [
+       0.55,
+       0.48,
+       0.13,
+       0.13
+      ]
+     },
+     {
+      "t": 28.58,
+      "say": "Morphology of M 7 overlaps with monocytic leukaemia, so immunophenotyping, for example C D 41 and C D 61, is needed to assign the lineage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cmp06",
+   "a": "img/ab-s06.jpg",
+   "b": "img/ab-s01.jpg",
+   "title": "AML M6 vs AML M7 (both show blebs)",
+   "en": {
+    "audio": "audio/cmp/cmp06-en.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "On the left, acute erythroid leukaemia, M 6. These large, deeply basophilic, proerythroblast-like blasts show cytoplasmic budding.",
+      "on": "img/ab-s06.jpg",
+      "x": 0.58,
+      "y": 0.25,
+      "box": [
+       0.58,
+       0.25,
+       0.22,
+       0.17
+      ]
+     },
+     {
+      "t": 10.2,
+      "say": "More basophilic erythroid precursors are seen at the lower right.",
+      "on": "img/ab-s06.jpg",
+      "x": 0.72,
+      "y": 0.87,
+      "box": [
+       0.72,
+       0.87,
+       0.14,
+       0.14
+      ]
+     },
+     {
+      "t": 14.78,
+      "say": "On the right, A M L M 7. This megakaryoblast has paler grey-blue cytoplasm, and small rounded blebs project from its rim.",
+      "on": "img/ab-s01.jpg",
+      "x": 0.35,
+      "y": 0.67,
+      "box": [
+       0.35,
+       0.67,
+       0.16,
+       0.16
+      ]
+     },
+     {
+      "t": 24.68,
+      "say": "Budding blasts occur in both. Severe megaloblastic anaemia can also look like M 6, so check B 12 and folate, and use flow cytometry to settle the lineage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cmp07",
+   "a": "img/ab-s25.jpg",
+   "b": "img/cc-m3-toxic.jpg",
+   "title": "CML vs leukaemoid reaction (toxic granulation)",
+   "en": {
+    "audio": "audio/cmp/cmp07-en.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "On the left, chronic myeloid leukaemia. The whole range of maturation is present without a gap: myelocytes, metamyelocytes, band forms and segmented neutrophils.",
+      "on": "img/ab-s25.jpg",
+      "x": 0.5,
+      "y": 0.5,
+      "box": [
+       0.5,
+       0.5,
+       0.8,
+       0.8
+      ]
+     },
+     {
+      "t": 11.82,
+      "say": "This dark cell packed with coarse purple-black granules is a basophil.",
+      "on": "img/ab-s25.jpg",
+      "x": 0.21,
+      "y": 0.63,
+      "box": [
+       0.21,
+       0.63,
+       0.1,
+       0.1
+      ]
+     },
+     {
+      "t": 16.55,
+      "say": "Here is another basophil. Basophilia favours C M L.",
+      "on": "img/ab-s25.jpg",
+      "x": 0.84,
+      "y": 0.57,
+      "box": [
+       0.84,
+       0.57,
+       0.1,
+       0.1
+      ]
+     },
+     {
+      "t": 20.8,
+      "say": "On the right, a band neutrophil with toxic granulation: dark, large granules. Toxic granulation and Dohle bodies, without basophilia, suggest a leukaemoid reaction to infection.",
+      "on": "img/cc-m3-toxic.jpg",
+      "x": 0.35,
+      "y": 0.45,
+      "box": [
+       0.35,
+       0.45,
+       0.3,
+       0.4
+      ]
+     },
+     {
+      "t": 34.17,
+      "say": "The final test is B C R A B L 1: present in C M L, absent in a leukaemoid reaction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cmp08",
+   "a": "img/ab-s20.jpg",
+   "b": "img/cc-m2-microhypo.jpg",
+   "title": "Hereditary elliptocytosis vs iron deficiency (pencil cells)",
+   "en": {
+    "audio": "audio/cmp/cmp08-en.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "On the left, hereditary elliptocytosis. Most red cells are smooth oval or elongated elliptocytes.",
+      "on": "img/ab-s20.jpg",
+      "x": 0.5,
+      "y": 0.45,
+      "box": [
+       0.5,
+       0.45,
+       0.55,
+       0.45
+      ]
+     },
+     {
+      "t": 7.88,
+      "say": "They are of fairly even size and keep their central pallor and normal colour.",
+      "on": "img/ab-s20.jpg",
+      "x": 0.27,
+      "y": 0.36,
+      "box": [
+       0.27,
+       0.36,
+       0.09,
+       0.09
+      ]
+     },
+     {
+      "t": 13.03,
+      "say": "On the right, iron deficiency. Here is a pencil cell, but the cells around it are small and pale, with a wide central pallor.",
+      "on": "img/cc-m2-microhypo.jpg",
+      "x": 0.66,
+      "y": 0.14,
+      "box": [
+       0.66,
+       0.14,
+       0.1,
+       0.16
+      ]
+     },
+     {
+      "t": 21.99,
+      "say": "These hypochromic microcytes, with a high R D W, point to iron deficiency.",
+      "on": "img/cc-m2-microhypo.jpg",
+      "x": 0.81,
+      "y": 0.44,
+      "box": [
+       0.81,
+       0.44,
+       0.14,
+       0.16
+      ]
+     },
+     {
+      "t": 28.13,
+      "say": "Hereditary elliptocytosis usually shows more than twenty five percent elliptocytes with normal colour. Iron studies settle the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cmp09",
+   "a": "img/ab-s13.jpg",
+   "b": "img/cc-ida-film.jpg",
+   "title": "Beta thalassaemia vs iron deficiency",
+   "en": {
+    "audio": "audio/cmp/cmp09-en.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "Both films show hypochromic microcytic red cells. On the left, thalassaemia: marked variation in shape, with target cells, teardrop and elliptical forms and fragments.",
+      "on": "img/ab-s13.jpg",
+      "x": 0.5,
+      "y": 0.55,
+      "box": [
+       0.5,
+       0.55,
+       0.7,
+       0.6
+      ]
+     },
+     {
+      "t": 12.1,
+      "say": "These round dark dots look sharper than the red cells. Check with the fine focus before calling them Howell-Jolly bodies.",
+      "on": "img/ab-s13.jpg",
+      "x": 0.35,
+      "y": 0.41,
+      "box": [
+       0.35,
+       0.41,
+       0.07,
+       0.07
+      ]
+     },
+     {
+      "t": 20.18,
+      "say": "On the right, iron deficiency: this cell has a wide central pallor with a thin rim of haemoglobin.",
+      "on": "img/cc-ida-film.jpg",
+      "x": 0.35,
+      "y": 0.39,
+      "box": [
+       0.35,
+       0.39,
+       0.14,
+       0.2
+      ]
+     },
+     {
+      "t": 27.32,
+      "say": "And here is a pencil cell, typical of iron deficiency.",
+      "on": "img/cc-ida-film.jpg",
+      "x": 0.32,
+      "y": 0.2,
+      "box": [
+       0.32,
+       0.2,
+       0.16,
+       0.14
+      ]
+     },
+     {
+      "t": 31.39,
+      "say": "Use the Mentzer index and iron studies, then haemoglobin H P L C. Remember that iron deficiency can lower H b A 2, so repeat it after iron."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cmp10",
+   "a": "img/ab-s10.jpg",
+   "b": "img/cc-schistocytes.jpg",
+   "title": "Sickle cells vs schistocytes",
+   "en": {
+    "audio": "audio/cmp/cmp10-en.mp3",
+    "steps": [
+     {
+      "t": 0.05,
+      "say": "On the left, sickle cell disease. This elongated crescent cell is a sickle cell: smooth, dense and pointed at both ends.",
+      "on": "img/ab-s10.jpg",
+      "x": 0.26,
+      "y": 0.35,
+      "box": [
+       0.26,
+       0.35,
+       0.08,
+       0.15
+      ]
+     },
+     {
+      "t": 8.58,
+      "say": "Here is a boat-shaped cell.",
+      "on": "img/ab-s10.jpg",
+      "x": 0.87,
+      "y": 0.21,
+      "box": [
+       0.87,
+       0.21,
+       0.13,
+       0.08
+      ]
+     },
+     {
+      "t": 10.84,
+      "say": "This crenated cell is a drying change. Check the monolayer before you count shapes.",
+      "on": "img/ab-s10.jpg",
+      "x": 0.33,
+      "y": 0.23,
+      "box": [
+       0.33,
+       0.23,
+       0.08,
+       0.08
+      ]
+     },
+     {
+      "t": 16.68,
+      "say": "On the right, schistocytes: small, irregular red cell fragments with sharp corners, the hallmark of microangiopathic haemolysis.",
+      "on": "img/cc-schistocytes.jpg",
+      "x": 0.48,
+      "y": 0.45,
+      "box": [
+       0.48,
+       0.45,
+       0.12,
+       0.14
+      ]
+     },
+     {
+      "t": 26.23,
+      "say": "They are smaller than whole red cells, and not long crescents.",
+      "on": "img/cc-schistocytes.jpg",
+      "x": 0.52,
+      "y": 0.65,
+      "box": [
+       0.52,
+       0.65,
+       0.12,
+       0.14
+      ]
+     },
+     {
+      "t": 30.3,
+      "say": "Confirm sickle cell disease by H P L C or haemoglobin electrophoresis. Schistocytes call for a platelet count and a search for T T P, H U S or D I C."
+     }
+    ]
+   }
+  }
+ ]
+}

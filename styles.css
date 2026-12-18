@@ -1021,28 +1021,53 @@ a{text-underline-offset:.18em}
 
 .who-q{border-left:3px solid var(--accent,#8a8a8a);margin:.7rem 0;padding:.35rem .9rem;font-size:.9rem;background:rgba(127,127,127,.07);border-radius:0 6px 6px 0}.who-q ul{margin:.3rem 0 0;padding-left:1.1rem}.who-q .who-p{opacity:.7;font-size:.85em}
 
-/* ---- image page: 4 zones ---- */
-.lb figure.lbfig{max-width:1280px;width:100%;margin:0 auto;display:grid;gap:.7rem 1.2rem;grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"stage" "bar" "say" "xv" "xc" "cap" "mi";align-items:start}
-.lbfig .lbstage{grid-area:stage}.lbfig .exbar{grid-area:bar;margin:0}.lbfig .exsay{grid-area:say;margin:0}
-.lbfig .lbxv{grid-area:xv}.lbfig .lbxc{grid-area:xc}.lbfig figcaption{grid-area:cap}.lbfig .mi{grid-area:mi;margin:0}
-.lbbox{position:relative;overflow:hidden;display:grid;place-items:center;background:#0c0a0e;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
-.lbfig .lbstage,.lbfig.swap .lbxv{height:min(62vh,640px)}
-.lbfig .lbxv,.lbfig.swap .lbstage{height:min(26vh,220px)}
-.lbfig.swap .lbstage{grid-area:xv}.lbfig.swap .lbxv{grid-area:stage}
+/* ---- image page: title, equal-size panes, narration, compare, details ---- */
+.lb{z-index:40;background:#0d0b10;padding-top:0;overflow-x:hidden}
+.lb figure.lbfig{max-width:1400px;width:100%;margin:0 auto;display:grid;justify-items:stretch;gap:.75rem 1.4rem;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"head" "panes" "bar" "say" "xc" "cap" "mi";align-items:start}
+.lbhead{grid-area:head;position:sticky;top:0;z-index:20;display:flex;align-items:flex-start;gap:.8rem;justify-content:space-between;
+  margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:calc(env(safe-area-inset-top,0px) + .65rem) max(16px,env(safe-area-inset-right,0px)) .65rem max(16px,env(safe-area-inset-left,0px));
+  background:rgba(13,11,16,.96);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+.lbhead .lbt{min-width:0;color:#eee}
+.lbhead .lbt b{display:inline;color:#ffcf5c;font:700 clamp(1.1rem,2.4vw,1.5rem)/1.25 var(--display,var(--body));letter-spacing:.005em}
+.lbhead .lbt .ab-ar{display:block;color:#f3d9a0;font-size:1rem;margin-top:.15rem;text-align:left}
+.lbhead .lbt .ab-tag{vertical-align:.25em}
+.lb .lbhead .x{position:static;flex:none}
+.lbfig.hashead figcaption .lbcap-t{display:none}
+.lbfig:not(.hashead) .lbhead{justify-content:flex-end}
+.lbfig figcaption{grid-area:cap;line-height:1.6;text-align:left}
+.lbpanes{grid-area:panes;display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+.lbfig .exbar{grid-area:bar;margin:0}.lbfig .exsay{grid-area:say;margin:0}
+.lbfig .lbxc{grid-area:xc}.lbfig .mi{grid-area:mi;margin:0}
+.lbbox{position:relative;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#000;border-radius:12px;border:1px solid rgba(255,255,255,.14)}
+.lbfig .lbstage{height:min(62vh,640px)}
 .lbfig .lbbox>img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .lbfig .lbstage>img#lbImg{max-height:100%}
-.lbxe{color:#bbb;font-size:.9rem;padding:1rem;text-align:center}
-.lbxc{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;color:#eee;font-size:.9rem}
+.lbpl{position:absolute;left:3.2rem;top:.55rem;z-index:8;max-width:calc(100% - 6.4rem);padding:.25rem .6rem;border-radius:8px;font:700 .82rem/1.3 var(--body);background:rgba(0,0,0,.72);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbpl-a{color:#ffcf5c;border:1px solid #ffcf5c}.lbpl-b{color:#7fdcff;border:1px solid #7fdcff}
+.lbfig.cmp .lbstage{outline:2px solid rgba(255,207,92,.55);outline-offset:-2px}.lbfig.cmp .lbxv{outline:2px solid rgba(127,220,255,.55);outline-offset:-2px}
+.lbxx{position:absolute;top:.5rem;right:.5rem;z-index:9;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;width:2.2rem;height:2.2rem;cursor:pointer}
+.lbfig.cmp .lbstage,.lbfig.cmp .lbxv{height:min(31vh,420px)}
+.lbfig.swap .lbstage{order:2}
+.lbxc{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;min-width:0;color:#eee;font-size:.9rem;padding:.7rem .8rem;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04)}
+.lbxh{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline}.lbxh span{opacity:.75;font-size:.82rem}
+.lbsug{display:flex;flex-wrap:wrap;gap:.4rem}
+.lbchip{background:rgba(127,220,255,.08);color:#dff6ff;border:1px solid rgba(127,220,255,.45);border-radius:999px;padding:.3rem .7rem;font:600 .82rem var(--body);cursor:pointer;text-align:left;white-space:normal;max-width:100%}
+.lbchip[aria-pressed=true]{background:#7fdcff;color:#06222c}
+.lbxr{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;min-width:0}.lbxr label{display:flex;gap:.5rem;align-items:center;flex:1 1 220px;min-width:0}.lbxr select{flex:1;min-width:0;width:100%}
 .lbxc select{max-width:100%;background:#222;color:#fff;border:1px solid #666;border-radius:8px;padding:.35rem}
 .lbfs{position:absolute;top:.5rem;left:.5rem;z-index:9;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;width:2.2rem;height:2.2rem;cursor:pointer;font-size:1.1rem}
 .lbstage.full{position:fixed!important;inset:0;z-index:60;height:auto!important;border-radius:0;background:#000}
 .lbfull{overflow:hidden}
+.exbar .exgo2{background:#0e5a73;border-color:#7fdcff;color:#fff}
 @media (min-width:900px){
- .lb figure.lbfig{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);grid-template-rows:2.6rem auto auto auto auto auto 1fr;
-  grid-template-areas:"stage ." "stage bar" "stage say" "stage xv" "stage xc" "stage cap" "stage mi"}
- .lbfig .lbstage,.lbfig.swap .lbxv{height:calc(100vh - 2.4rem);position:sticky;top:0}
- .lbfig .lbxv,.lbfig.swap .lbstage{height:200px;position:relative}
+ .lb figure.lbfig{grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);
+  grid-template-areas:"head head" "panes bar" "panes say" "panes xc" "panes cap" "panes mi";grid-template-rows:auto auto auto auto auto 1fr}
+ .lbfig .lbpanes{position:sticky;top:5.2rem}
+ .lbfig .lbstage{height:calc(100vh - 6.5rem)}
+ .lb figure.lbfig.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head head" "panes panes" "bar bar" "say say" "xc xc" "cap mi";grid-template-rows:auto}
+ .lbfig.cmp .lbpanes{position:static;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .lbfig.cmp .lbstage,.lbfig.cmp .lbxv{height:min(64vh,700px)}
 }
 
 /* ---------- Dr Abeer's slides and integrated diagnosis ---------- */
