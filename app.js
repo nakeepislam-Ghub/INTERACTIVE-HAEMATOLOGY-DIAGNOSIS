@@ -194,34 +194,58 @@ toc.addEventListener('click',e=>{if(e.target.closest('a'))tocOpen(false)});
 
 /* ---------- router ---------- */
 const view=$('#view');
+const HI={book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>',notes:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',cube:'<path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="M4 7l8 4.2L20 7M12 11.2v10"/>',film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',who:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',dx:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',cbc:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/>',hb:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h8"/>',flow:'<path d="M3 20V4M3 20h18"/><circle cx="8" cy="14" r="1.4"/><circle cx="11" cy="9" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="18" cy="6" r="1.4"/>',cards:'<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V4h14v14h-2"/>',exam:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',prog:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',start:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',play:'<path d="m8 5 11 7-11 7z"/>',down:'<path d="M12 4v12M6 10l6 6 6-6M5 20h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'};
+const hIco=(k,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HI[k]}</svg>`;
+const hTile=([h,ic,t,d,nw,tone])=>`<a class="hm-tile t-${tone||'haem'}" href="${h}"><span class="hm-ic">${hIco(ic)}</span><span class="hm-tx"><b>${t}${nw?'<i class="hm-new">New</i>':''}</b><span>${d}</span></span><span class="hm-go" aria-hidden="true">›</span></a>`;
 function home(){
-  let parts='';
-  BOOK.forEach(({p,items:its},pi)=>{if(pi===HONI)parts+=`<section class="hpart" id="part-hon"><h3>${HONP}</h3><ol><li><a href="#who-classification"><span class="n">W</span>${HONT}</a></li></ol></section>`;const items=its.map(({n,c})=>READY.includes(n)?`<li><a href="#ch${n}"><span class="n">${LABEL[n]}</span>${c}</a></li>`:`<li class="off"><span class="n">${LABEL[n]}</span>${c}</li>`).join('');parts+=`<section class="hpart" id="part-${BOOK.findIndex(b=>b.p===p)}"><h3>${p}</h3><ol>${items}</ol></section>`});const lp=lastPos();
-  view.innerHTML=`<div class="cover wide">
-    <div class="eyebrow">Interactive</div>
-    <h1>Haematology Diagnosis</h1>
-    <p class="by"><b>Ass. Prof. Abeer Mohammed, MD PhD</b><small>Assistant Professor of Clinical Pathology, Faculty of Medicine for Girls, Al-Azhar University</small><b>Ass. Prof. Islam Fathy Elnakeeb</b><small>Assistant Professor of Clinical Pathology, Faculty of Medicine, Aswan University</small></p>
-    <p class="lede">For medical students, haematology residents, and Master's and MD candidates: Ass. Prof. Abeer Mohammed's lecture notes rebuilt with her videos, 3D animations, clickable diagrams, blood film galleries, calculators, cases and quizzes.</p>
-    <p class="ded">Offered free by the authors for public benefit.</p>
-    ${startCta()}
-    <figure class="promo"><div class="vloc"><video controls preload="none" playsinline poster="media/promo.jpg" src="media/promo-ar.mp4">Your browser does not play this video.</video></div><figcaption class="note">One-minute introduction to the book · <span dir="rtl" lang="ar">فيديو تعريفي في دقيقة</span></figcaption></figure>
-    <p class="inst" id="instBox" hidden><button class="btn primary" id="instBtn">⬇ Install on this device</button><span class="note">Works offline and updates itself.</span></p>
-    ${lp?`<a class="at-cta nv-cont" href="${lp.h}"><span class="eyebrow">Continue</span><b>${esc(lp.t)}</b><span>Go back to where you stopped reading.</span></a>`:''}
-    <a class="at-cta" href="#atlas"><span class="eyebrow">Atlas</span><b>Haematology atlas</b><span>Every blood film, marrow and lab image in one place, with an Identify quiz, now with Ass. Prof. Abeer Mohammed's own teaching slides.</span></a>
-    <a class="at-cta" href="#diagnosis"><span class="eyebrow">New · Integrated diagnosis</span><b>From the blood count to the diagnosis</b><span>For each disease: a virtual blood count, the blood film, the bone marrow and the other tests (cytochemistry, flow cytometry, genetics), linked to the slides, chapters and animations.</span></a>
-    <a class="at-cta" href="#practice"><span class="eyebrow">Practice</span><b>Flashcards, questions and cases</b><span>176 revision cards, 76 questions, 19 stepwise cases, diagnostic algorithms and reporting checklists.</span></a>
-    <a class="at-cta" href="#animations"><span class="eyebrow">Animations</span><b>Every animation in one place</b><span>11 narrated 3D scenes and 42 animated diagrams, each with a direct link to its place in the book.</span></a>
-    <a class="at-cta" href="#hb-lab"><span class="eyebrow">New · Virtual lab</span><b>Haemoglobin electrophoresis and HPLC</b><span>Load a sample with the pipette, run alkaline and acid electrophoresis, watch the HPLC chromatogram draw itself, then make the diagnosis: 16 cases with a 100-point report and narrated worked examples.</span></a>
-    <a class="at-cta" href="#documentary"><span class="eyebrow">New · Documentary</span><b>The journey of a blood cell</b><span>A narrated three-minute film, from the stem cell in the marrow to the bloodstream, built from the book's own 3D scene. Works offline.</span></a>
-    <a class="at-cta" href="#videos"><span class="eyebrow">Videos</span><b>Every lecture video in one place</b><span>Ass. Prof. Abeer Mohammed's lectures and playlists, listed by chapter with direct links.</span></a>
-    <a class="at-cta" href="#book"><span class="eyebrow">Original notes</span><b>Read the original book</b><span>Ass. Prof. Abeer Mohammed's lecture notes in a clean reader for tablets, with links into the interactive chapters. All six of Ass. Prof. Abeer's books are available: red cells (full and concise), myeloid, lymphoid, haemostasis and flow cytometry.</span></a>
-    <a class="at-cta" href="#exam"><span class="eyebrow">Mock exam</span><b>Test yourself on the whole book</b><span>Random timed exams from 479 questions, with your score by part and a review of every mistake.</span></a>
-    <a class="at-cta" href="#progress"><span class="eyebrow">My progress</span><b>${PG.line()}</b><span>Completed chapters and quiz scores, saved only on this device. No account needed.</span></a>
-    <div class="hparts">${parts}</div>
-    <p class="note" style="margin-top:2rem"><a href="#credits">Credits and sources</a> · <a href="#feedback">Send feedback</a> · <a href="#search">Search the book</a></p>
+  let parts='',pn=0;
+  BOOK.forEach(({p,items:its},pi)=>{if(pi===HONI)parts+=`<section class="hpart hm-part" id="part-hon"><header><span class="hm-pn">P3</span><h3>${HONP.replace(/^Part 3 · /,'')}</h3><small>1 page</small></header><ol><li><a href="#who-classification"><span class="n">W</span>${HONT}</a></li></ol></section>`;
+    const items=its.map(({n,c})=>READY.includes(n)?`<li><a href="#ch${n}"><span class="n">${LABEL[n]}</span>${c}</a></li>`:`<li class="off"><span class="n">${LABEL[n]}</span>${c}</li>`).join('');
+    const m=/^(Foundations|Part \d+)\s*·\s*(.*)$/.exec(p),badge=m?(m[1]==='Foundations'?'F':'P'+m[1].split(' ')[1]):'·',ttl=m?m[2]:p;
+    parts+=`<section class="hpart hm-part" id="part-${BOOK.findIndex(b=>b.p===p)}"><header><span class="hm-pn">${badge}</span><h3>${ttl}</h3><small>${its.length} chapter${its.length===1?'':'s'}</small></header><ol>${items}</ol></section>`});
+  const lp=lastPos();
+  const G=[
+   ['Learn','Read, watch and listen',[
+    ['#chapters','book','Chapters',`${READY.length} interactive chapters in 10 parts, with diagrams, galleries and quizzes.`,0,'haem'],
+    ['#book','notes',"Original notes","Ass. Prof. Abeer Mohammed's six books in a clean reader.",0,'stain'],
+    ['#videos','video','Lecture videos',"Ass. Prof. Abeer Mohammed's lectures and playlists, by chapter.",0,'haem'],
+    ['#animations','cube','Animations','11 narrated 3D scenes and 42 animated diagrams.',0,'stain'],
+    ['#documentary','film','Documentary','The journey of a blood cell: a narrated three-minute film.',1,'plasma'],
+    ['#who-classification','who','WHO classification','The 5th edition (2022) explained, before the myeloid and lymphoid parts.',0,'intr']]],
+   ['See and diagnose','Images, cases and virtual labs',[
+    ['#atlas','atlas','Haematology atlas','Every blood film, marrow and lab image, narrated, with an Identify quiz.',0,'haem'],
+    ['#diagnosis','dx','Integrated diagnosis','From the blood count to the film, the marrow and the other tests.',1,'stain'],
+    ['#cbc-quiz','cbc','CBC first','See the blood count first, guess the diagnosis, then reveal the film.',1,'plasma'],
+    ['#hb-lab','hb','Virtual Hb lab','Electrophoresis and HPLC: 16 unknown samples to run and diagnose.',1,'intr'],
+    ['#flowedu','flow','FlowEdu','Flow cytometry course with a virtual cytometer.',0,'ok']]],
+   ['Practise and track','Test yourself and follow your progress',[
+    ['#practice','cards','Practice','176 revision cards, 76 questions, 19 stepwise cases and algorithms.',0,'haem'],
+    ['#exam','exam','Mock exam','Random timed exams from 479 questions, scored by part.',0,'stain'],
+    ['#start','start','Start here','A two-minute tour and study tracks for every level.',0,'plasma'],
+    ['#progress','prog','My progress',PG.line(),0,'ok']]]];
+  view.innerHTML=`<div class="hm wide">
+   <section class="hm-hero">
+    <div class="hm-hero-tx">
+     <div class="eyebrow">Interactive · free · works offline</div>
+     <h1>Haematology <span>Diagnosis</span></h1>
+     <div class="hm-by"><div><b>Ass. Prof. Abeer Mohammed, MD PhD</b><small>Assistant Professor of Clinical Pathology, Faculty of Medicine for Girls, Al-Azhar University</small></div><div><b>Ass. Prof. Islam Fathy Elnakeeb</b><small>Assistant Professor of Clinical Pathology, Faculty of Medicine, Aswan University</small></div></div>
+     <p class="lede">For medical students, haematology residents, and Master's and MD candidates: Ass. Prof. Abeer Mohammed's lecture notes rebuilt with her videos, 3D animations, clickable diagrams, blood film galleries, calculators, cases and quizzes.</p>
+     <p class="ded">Offered free by the authors for public benefit.</p>
+     <div class="hm-acts">${lp?`<a class="btn primary" href="${lp.h}">${hIco('play',16)} Continue: ${esc(lp.t)}</a>`:''}<a class="btn${lp?'':' primary'}" href="#start">${hIco('start',16)} Start here</a><a class="btn" href="#chapters">${hIco('book',16)} Contents</a><span id="instBox" hidden><button class="btn" id="instBtn">${hIco('down',16)} Install</button></span></div>
+    </div>
+    <figure class="promo hm-promo"><div class="vloc"><video controls preload="none" playsinline poster="media/promo.jpg" src="media/promo-ar.mp4">Your browser does not play this video.</video></div><figcaption class="note">One-minute introduction · <span dir="rtl" lang="ar">فيديو تعريفي في دقيقة</span></figcaption></figure>
+   </section>
+   <div class="hm-stats"><div><b>${READY.length}</b><span>chapters</span></div><div><b id="hmAt">248</b><span>atlas images</span></div><div><b>53</b><span>3D scenes and animations</span></div><div><b>479</b><span>exam questions</span></div><div><b>16</b><span>virtual lab cases</span></div></div>
+   <div class="hm-track">${startCta()}</div>
+   ${G.map(([t,s,L])=>`<section class="hm-grp"><div class="hm-gh"><h2>${t}</h2><span>${s}</span></div><div class="hm-grid">${L.map(hTile).join('')}</div></section>`).join('')}
+   <section class="hm-grp" id="chapters"><div class="hm-gh"><h2>Contents</h2><span>All parts and chapters</span></div><div class="hparts hm-parts">${parts}</div></section>
+   <p class="hm-foot"><a href="#credits">Credits and sources</a><a href="#feedback">Send feedback</a><a href="#search">Search the book</a></p>
   </div>`;
   instSync();
+  if(ATLAS)$('#hmAt').textContent=ATLAS.length;
+  view.querySelectorAll('a[href="#chapters"]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#chapters').scrollIntoView({behavior:'smooth'})});
   document.title="Interactive Haematology Diagnosis";buildToc(0);scrollTo(0,0)}
+
 let INST=null;
 function instSync(){const b=$('#instBox');if(!b)return;b.hidden=!INST;const t=$('#instBtn');if(t)t.onclick=async()=>{if(!INST)return;INST.prompt();try{await INST.userChoice}catch(e){}INST=null;instSync()}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;instSync()});
@@ -338,7 +362,7 @@ function credits(){
 
 /* ---------- Atlas ---------- */
 const AT={sys:'all',type:'all',src:'all',q:'',mode:'browse',quiz:null,score:[0,0]};
-const AT_SYS=[['all','All systems'],['Normal blood and marrow','Normal cells'],['Red cells','Red cells'],['White cells','White cells'],['Platelets and haemostasis','Platelets and haemostasis']];
+const AT_SYS=[['all','All systems'],['Normal blood and marrow','Normal cells'],['Red cells','Red cells'],['White cells','White cells'],['Bone marrow','Bone marrow'],['Platelets and haemostasis','Platelets and haemostasis']];
 const AT_TYPE=[['all','All'],['film','Blood film'],['marrow','Bone marrow'],['lab','Lab test']];
 const AT_SRC=[['all','All sources'],['abeer',"Ass. Prof. Abeer's slides"]];
 const AB_TAG={ref:['Reference slide','شريحة مرجعية'],teach:['Teaching slide','شريحة تعليمية'],note:['Teaching note: best viewed with the text','ملاحظة تعليمية: تُقرأ مع الشرح']};
@@ -354,14 +378,16 @@ async function atlas(){
   view.innerHTML='<p class="col note" style="padding-top:2rem">Loading atlas…</p>';
   try{if(!ATLAS){const r=await fetch('atlas.json');if(!r.ok)throw 0;ATLAS=await r.json()}}
   catch(e){view.innerHTML=`<div class="col"><h1>Atlas not available</h1><p>Open the atlas once while online so it is saved for offline use.</p><p><a href="#home">Back to contents</a></p></div>`;return}
-  view.innerHTML=`<article class="col chead"><div class="eyebrow">Atlas</div><h1>Haematology atlas</h1>
-    <p>Every blood film, marrow and laboratory image in the book in one place. Search or filter, tap an image to enlarge it, or test yourself with Identify.</p>
-    <div class="at-mode" role="tablist"><button role="tab" class="btn" data-m="browse">Browse</button><button role="tab" class="btn" data-m="quiz">Identify</button></div></article>
-    <section class="wide at"><div class="at-f">
-      <input type="search" id="atQ" placeholder="Search, e.g. spherocytes, marrow, CML" aria-label="Search the atlas">
-      <div class="at-chips" data-g="sys">${AT_SYS.map(([k,l])=>`<button class="chip" data-v="${k}">${l}</button>`).join('')}</div>
-      <div class="at-chips" data-g="type">${AT_TYPE.map(([k,l])=>`<button class="chip" data-v="${k}">${l}</button>`).join('')}</div>
-      <div class="at-chips" data-g="src">${AT_SRC.map(([k,l])=>`<button class="chip" data-v="${k}">${l}</button>`).join('')}</div>
+  const cnt=(f)=>ATLAS.filter(f).length;
+  view.innerHTML=`<div class="wide pg-hero at-hero"><div class="pg-hero-tx"><div class="eyebrow">Atlas</div><h1>Haematology atlas</h1>
+    <p>Every blood film, marrow and laboratory image in the book in one place. Search or filter, tap an image to enlarge it, or test yourself with Identify.</p></div>
+    <div class="pg-stats"><div><b>${ATLAS.length}</b><span>images</span></div><div><b>${cnt(a=>a.type==='film')}</b><span>blood film</span></div><div><b>${cnt(a=>a.type==='marrow')}</b><span>bone marrow</span></div><div><b>${cnt(a=>a.type==='lab')}</b><span>lab tests</span></div><div><b>${cnt(a=>a.by==='abeer')}</b><span>Ass. Prof. Abeer's slides</span></div></div>
+    <div class="at-mode seg" role="tablist"><button role="tab" class="btn" data-m="browse">${hIco('atlas',18)} Browse</button><button role="tab" class="btn" data-m="quiz">${hIco('exam',18)} Identify quiz</button><a class="btn" href="#cbc-quiz">${hIco('cbc',18)} CBC first</a><a class="btn" href="#diagnosis">${hIco('dx',18)} Integrated diagnosis</a></div></div>
+    <section class="wide at"><div class="at-f at-panel">
+      <div class="at-search">${hIco('search',18)}<input type="search" id="atQ" placeholder="Search, e.g. spherocytes, marrow, CML" aria-label="Search the atlas"><button class="btn" data-c="reset" type="button">Reset</button></div>
+      <div class="at-row"><span class="at-lbl">System</span><div class="at-chips" data-g="sys">${AT_SYS.map(([k,l])=>`<button class="chip" data-v="${k}">${l}<i>${k==='all'?ATLAS.length:cnt(a=>a.sys===k)}</i></button>`).join('')}</div></div>
+      <div class="at-row"><span class="at-lbl">Specimen</span><div class="at-chips" data-g="type">${AT_TYPE.map(([k,l])=>`<button class="chip" data-v="${k}">${l}<i>${k==='all'?ATLAS.length:cnt(a=>a.type===k)}</i></button>`).join('')}</div></div>
+      <div class="at-row"><span class="at-lbl">Source</span><div class="at-chips" data-g="src">${AT_SRC.map(([k,l])=>`<button class="chip" data-v="${k}">${l}<i>${k==='all'?ATLAS.length:cnt(a=>a.by===k)}</i></button>`).join('')}</div></div>
     </div><div id="atBody" aria-live="polite"></div></section>`+footer();
   const q=$('#atQ');q.value=AT.q;q.oninput=()=>{AT.q=q.value;AT.quiz=null;atDraw()};
   view.querySelector('.at').addEventListener('click',atClick);
@@ -375,7 +401,15 @@ function atDraw(){
   view.querySelectorAll('.at-mode button').forEach(b=>b.setAttribute('aria-selected',AT.mode===b.dataset.m));
   const L=atList(),body=$('#atBody');
   if(AT.mode==='browse'){
-    body.innerHTML=`<p class="note">${L.length} image${L.length===1?'':'s'}</p>`+(L.length?`<div class="gal at-grid">${L.map(a=>`<figure><button data-src="${a.src}"><img src="${a.src}" alt="${esc(a.name)}" loading="lazy" width="400" height="300"></button><figcaption>${abTag(a)}<b>${a.name}</b>${a.ar?`<span dir="rtl" lang="ar" class="ab-ar">${a.ar}</span>`:''}<span>${a.cap}</span><small>${a.dx?`<a href="#diagnosis/${a.dx}">Integrated diagnosis</a> · `:''}${atChs(a)}</small></figcaption></figure>`).join('')}</div>`:'<p>No images match. Try another word or filter.</p>');
+    const TYL={film:'Blood film',marrow:'Bone marrow',lab:'Lab test'};
+    const fig=a=>`<figure><button data-src="${a.src}"><img src="${a.src}" alt="${esc(a.name)}" loading="lazy" width="400" height="300"><em class="at-ty ty-${a.type}">${TYL[a.type]||''}</em></button><figcaption>${abTag(a)}<b>${a.name}</b>${a.ar?`<span dir="rtl" lang="ar" class="ab-ar">${a.ar}</span>`:''}<span>${a.cap}</span><small>${a.dx?`<a href="#diagnosis/${a.dx}">Integrated diagnosis</a> · `:''}${atChs(a)}</small></figcaption></figure>`;
+    const grp=AT.sys==='all'&&!AT.q.trim();
+    let out='';
+    if(!L.length)out='<p class="at-none">No images match. Try another word or press Reset.</p>';
+    else if(grp){const ord=AT_SYS.slice(1).map(x=>x[0]);L.map(a=>a.sys).forEach(k=>{if(!ord.includes(k))ord.push(k)});
+      out=ord.map(k=>{const G=L.filter(a=>a.sys===k);if(!G.length)return'';const lb=(AT_SYS.find(x=>x[0]===k)||[k,k])[1];return `<section class="at-sec"><h2><span>${lb}</span><small>${G.length} image${G.length===1?'':'s'}</small><button class="btn" data-sys="${k}" type="button">Show only these</button></h2><div class="gal at-grid">${G.map(fig).join('')}</div></section>`}).join('')}
+    else out=`<div class="gal at-grid">${L.map(fig).join('')}</div>`;
+    body.innerHTML=`<p class="at-count"><b>${L.length}</b> image${L.length===1?'':'s'}${AT.sys!=='all'||AT.type!=='all'||AT.src!=='all'||AT.q.trim()?' match your filters':''}</p>`+out;
     return}
   if(L.length<2){body.innerHTML='<p>Choose a wider filter: Identify needs at least two images.</p>';return}
   if(!AT.quiz){const a=L[Math.floor(Math.random()*L.length)];
@@ -393,7 +427,9 @@ function atClick(e){const b=e.target.closest('button');if(!b)return;
   if(g){AT[g]=b.dataset.v;AT.quiz=null;atDraw()}
   else if(b.dataset.src)atOpen(b.dataset.src);
   else if(b.dataset.o!==undefined&&AT.quiz.pick===null){AT.quiz.pick=+b.dataset.o;AT.score[1]++;if(AT.quiz.opts[AT.quiz.pick]===AT.quiz.a)AT.score[0]++;atDraw()}
-  else if(b.dataset.c==='next'){AT.quiz=null;atDraw()}}
+  else if(b.dataset.c==='next'){AT.quiz=null;atDraw()}
+  else if(b.dataset.c==='reset'){Object.assign(AT,{sys:'all',type:'all',src:'all',q:'',quiz:null});$('#atQ').value='';atDraw()}
+  else if(b.dataset.sys){AT.sys=b.dataset.sys;AT.quiz=null;atDraw();view.querySelector('.at-panel').scrollIntoView({behavior:'smooth',block:'start'})}}
 $('#lbCap').addEventListener('click',e=>{if(e.target.closest('a'))$('#lb').hidden=true});
 
 /* ---------- Integrated diagnosis ---------- */
@@ -1936,10 +1972,13 @@ async function book(slug,a,b){
   document.title=`${s.t} · ${B.title} (original notes)`;lsSet('lastpos',JSON.stringify({h:`#book/${slug}/${i}`,t:`${B.title}: ${s.t} (original notes)`}));buildToc('book');crumbs([['Contents','#home'],['Original notes','#book'],[B.title,`#book/${slug}/0`],[s.t]]);
   const t=spot&&document.getElementById(spot);if(t)setTimeout(()=>t.scrollIntoView({block:'start'}),60);else scrollTo(0,0)}
 function hbLab(cs){
-  view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Virtual lab · Haemoglobinopathies</div><h1>Haemoglobin electrophoresis and HPLC</h1>
-    <p>Run an unknown sample the way a haemoglobin laboratory does: alkaline electrophoresis, acid electrophoresis and cation-exchange HPLC, then put the three together. 12 core cases and 4 advanced traps, with worked examples.</p>
-    <div class="meta"><span>Numbers from Dacie and Lewis 12th ed. (ch. 14), checked against Variant Haemoglobins (2010) and Williams (2022)</span><span>All graphics simulated; no textbook figures</span><span>Works offline</span><span>Values awaiting review by Ass. Prof. Abeer Mohammed are flagged</span></div></article>
-    <section class="wide" id="hlHost" style="margin-bottom:2rem"></section>`+footer();
+  const ST=[['1','Load the sample','Pipette, cathode or anode'],['2','Alkaline strip','Cellulose acetate, pH 8.4'],['3','Acid gel','Citrate agar, pH 6.0'],['4','HPLC','Cation-exchange chromatogram'],['5','Compare','Patient against controls'],['6','Diagnose','100-point report']];
+  view.innerHTML=`<div class="wide pg-hero hb-hero"><div class="pg-hero-tx"><div class="eyebrow">Virtual lab · Haemoglobinopathies</div><h1>Haemoglobin electrophoresis and HPLC</h1>
+    <p>Run an unknown sample the way a haemoglobin laboratory does: alkaline electrophoresis, acid electrophoresis and cation-exchange HPLC, then put the three together. 12 core cases and 4 advanced traps, with worked examples.</p></div>
+    <div class="pg-stats"><div><b>16</b><span>unknown samples</span></div><div><b>3</b><span>narrated worked examples</span></div><div><b>100</b><span>points per report</span></div><div><b>EN · ع</b><span>voice</span></div></div>
+    <ol class="hb-flow">${ST.map(([n,t,d])=>`<li><b>${n}</b><span>${t}<small>${d}</small></span></li>`).join('')}</ol>
+    <div class="meta pg-meta"><span>Numbers from Dacie and Lewis 12th ed. (ch. 14), checked against Variant Haemoglobins (2010) and Williams (2022)</span><span>All graphics simulated; no textbook figures</span><span>Works offline</span><span>Values awaiting review by Ass. Prof. Abeer Mohammed are flagged</span></div></div>
+    <section class="wide hb-host" id="hlHost" style="margin-bottom:2rem"></section>`+footer();
   loadJS('hblab.js').then(()=>window.HbLab.mount($('#hlHost'),{caseId:cs})).catch(()=>{$('#hlHost').innerHTML='<p class="note col">The lab could not load. Open this page once while online so it is saved for offline use.</p>'});
   document.title='Virtual Hb lab · Interactive Haematology Diagnosis';buildToc('hblab');scrollTo(0,0)}
 function documentary(){
