@@ -159,7 +159,7 @@ background:radial-gradient(1200px 500px at 20% -10%,#1b2b52 0%,transparent 60%),
 @media(prefers-reduced-motion:reduce){.hl-pulse,.hl-cap.on{animation:none}}`;
 
 /* ---------- state ---------- */
-let root=null,st=null,anim=null,demo=null,voice=lsGet('hl_voice','1')==='1';
+let root=null,st=null,anim=null,demo=null,voice=lsGet('hl_voice','1')==='1',vlang=lsGet('hl_vlang','en')==='ar'?'ar':'en';
 const STEPS=[['case','1 · Sample'],['alk','2 · Alkaline'],['acid','3 · Acid'],['hplc','4 · HPLC'],['cmp','5 · Compare'],['dx','6 · Diagnose']];
 function fresh(c){return {c,step:'case',load:null,loadTry:0,alk:{t:0,done:0,stain:0},acid:{t:0,done:0},hplc:{t:0,done:0,zoom:0,ov:0},cmpSeen:0,
   q:{alk:null,acid:null,win:null,a2:null},dxPick:null,score:null,hit:[]}}
@@ -183,20 +183,21 @@ function say(t){if(!voice||!('speechSynthesis' in window))return Promise.resolve
 let aud=null;
 function stopAud(){if(aud){try{aud.onended=aud.onerror=null;aud.pause()}catch(e){}aud=null}if(window.speechSynthesis)speechSynthesis.cancel()}
 /* plays audio/hblab/hblab-<case>_s<N>_en.mp3; if the file is missing or cannot play, falls back to device speech */
-function sayStep(id,n,t){if(!voice)return Promise.resolve();stopAud();return new Promise(ok=>{let done=0;const fin=()=>{if(!done){done=1;ok()}};
-  try{const a=aud=new Audio('audio/hblab/hblab-'+id+'_s'+n+'_en.mp3');a.preload='auto';
-    const fb=()=>{if(aud===a)aud=null;if(!done)say(t).then(fin)};a.onended=()=>{if(aud===a)aud=null;fin()};a.onerror=fb;
-    const p=a.play();if(p&&p.catch)p.catch(fb)}catch(e){say(t).then(fin)}})}
+function sayStep(id,n,t,L){if(!voice)return Promise.resolve();stopAud();L=L||'en';const srcs=(L==='ar'?['ar','en']:['en']).map(l=>'audio/hblab/hblab-'+id+'_s'+n+'_'+l+'.mp3');
+  return new Promise(ok=>{let done=0;const fin=()=>{if(!done){done=1;ok()}};
+  const tryNext=()=>{if(done)return;const u=srcs.shift();if(!u){if(L==='en')say(t).then(fin);else fin();return}
+    try{const a=aud=new Audio(u);a.preload='auto';let bad=0;const fb=()=>{if(bad)return;bad=1;if(aud===a)aud=null;tryNext()};a.onended=()=>{if(aud===a)aud=null;fin()};a.onerror=fb;
+      const p=a.play();if(p&&p.catch)p.catch(fb)}catch(e){tryNext()}};tryNext()})}
 
 /* ---------- mount ---------- */
 function mount(host,opt){opt=opt||{};if(!$('#hlcss')){const s=document.createElement('style');s.id='hlcss';s.textContent=CSS;document.head.appendChild(s)}
   root=document.createElement('div');root.className='hl';host.innerHTML='';host.appendChild(root);
   if(opt.caseId&&CASES.find(c=>c.id===opt.caseId))start(CASES.find(c=>c.id===opt.caseId));else picker()}
 function shell(){root.innerHTML=`<div class="hl-top"><h2>Virtual haemoglobin lab<small>Electrophoresis and HPLC · ${st?esc(st.c.title):'choose a case'}</small></h2>
-  <button class="hl-ib" data-a="cases">☰ Cases</button><button class="hl-ib" data-a="ref">📚 Book values</button><button class="hl-ib" data-a="voice" aria-pressed="${voice}">🔊 Voice</button><button class="hl-ib" data-a="fs">⛶ Full screen</button></div>`;
+  <button class="hl-ib" data-a="cases">☰ Cases</button><button class="hl-ib" data-a="ref">📚 Book values</button><button class="hl-ib" data-a="voice" aria-pressed="${voice}">🔊 Voice</button><button class="hl-ib" data-a="vlang" title="Voice language / لغة الصوت">${vlang==='ar'?'عربي':'EN'}</button><button class="hl-ib" data-a="fs">⛶ Full screen</button></div>`;
   root.querySelector('.hl-top').addEventListener('click',topClick)}
 function topClick(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
-  if(a==='cases'){stopDemo();picker()}else if(a==='ref')refCard();else if(a==='voice'){voice=!voice;lsSet('hl_voice',voice?'1':'0');b.setAttribute('aria-pressed',voice);if(!voice)stopAud()}
+  if(a==='cases'){stopDemo();picker()}else if(a==='ref')refCard();else if(a==='vlang'){vlang=vlang==='ar'?'en':'ar';lsSet('hl_vlang',vlang);b.textContent=vlang==='ar'?'عربي':'EN';stopAud()}else if(a==='voice'){voice=!voice;lsSet('hl_voice',voice?'1':'0');b.setAttribute('aria-pressed',voice);if(!voice)stopAud()}
   else if(a==='fs'){root.classList.toggle('fs');b.textContent=root.classList.contains('fs')?'✕ Exit full screen':'⛶ Full screen';if(root.classList.contains('fs'))history.pushState({hl:1},'');setTimeout(draw,50)}}
 addEventListener('popstate',()=>{if(root&&root.classList.contains('fs')){root.classList.remove('fs');const b=root.querySelector('[data-a=fs]');if(b)b.textContent='⛶ Full screen';setTimeout(draw,50)}});
 
@@ -482,12 +483,14 @@ const DEMOS={
   ['hplc','HPLC measures the A2 window: 5 percent, above the normal range of about 2 to 3.3 percent.'],
   ['ov','In the overlay the A2 peak of our patient stands higher than the normal one. Hb F is normal here; it is raised in about a third of traits.'],
   ['dx','A2 between 3.8 and 7 percent, no variant, iron replete: β thalassaemia trait. If the patient were iron deficient, treat that first and repeat the A2.']]}};
+/* Egyptian Arabic captions (same steps; recorded by Dr Islam, narration-scripts/hb-lab-ar.txt) */
+const DEMO_AR={"ss": ["طفل محوّل لنا علشان نعمل له دراسة للهيموجلوبين. هنحط العينة عند طرف الـ cathode، لأن في الـ pH القلوي الهيموجلوبين بيبقى شحنته سالبة.", "على الـ alkaline strip مفيش band عند مكان الـ A. الـ band الأساسي واقف عند مكان الـ S، ومعاه band أصغر عند الـ F.", "الـ acid gel بيسيب الـ band الأساسي عند الـ S. يبقى ده مش D ولا G، لأنهم هنا كانوا هيتحركوا لمكان الـ A.", "الـ HPLC: peak كبيرة في الـ S window، والـ F حوالي 8 في المية. خد بالك من الـ peak الصغيرة اللي مكتوب عليها A0: في الـ sickle cell anaemia دي glycated S، مش Hb A.", "لو قارنّاها بالـ normal adult، الـ A0 peak تقريبا اختفت، والـ S window هي اللي مسيطرة.", "مفيش A، أغلبه S، والـ F من 5 لـ 10 في المية، والـ A2 أقل من 3.5 في المية: يبقى sickle cell anaemia. لو الـ A2 كانت أعلى من 3.5 ومعاها MCV واطي، فكّر في sickle beta zero thalassaemia."], "ae": ["واحد بالغ بيعمل antenatal screening. هنحط العينة قريب من الـ cathode.", "على الـ alkaline strip، جنب الـ A، فيه band قوي عند مكان الـ C. الـ A2 لوحدها عمرها ما تبقى قوية كده، يبقى فيه حاجة ماشية معاها: C أو E أو O-Arab.", "على الـ acid gel الـ band القوي بيتحرك مع الـ A، مش لمكان الـ C. ده بيستبعد الـ Hb C.", "الـ HPLC بيوري الـ \"A2\" window حوالي 30 في المية. الـ Hb E بتطلع مع الـ A2 في نفس الوقت، فالـ software بيسميها A2.", "الـ beta thalassaemia trait عمرها ما توصل الـ A2 فيها لـ 30 في المية. أي قيمة فوق 7 في المية معناها: دوّر على variant مستخبي في الـ A2 window.", "band قوي عند الـ C على الـ alkaline، ومع الـ A على الـ acid، وحوالي 30 في المية في الـ A2 window: يبقى Hb E trait."], "btt": ["واحد بالغ عنده كرات حمرا صغيرة، والـ iron studies طبيعية. هنحط العينة عند طرف الـ cathode.", "الـ alkaline strip شكله طبيعي: band أساسي للـ A، والـ A2 band الباهت عند مكان الـ C. الـ electrophoresis لوحده مايقدرش يقيس الـ A2 كويس.", "الـ acid gel طبيعي برضه. مفيش أي variant haemoglobin.", "الـ HPLC بيقيس الـ A2 window: 5 في المية، يعني أعلى من الطبيعي اللي هو حوالي من 2 لـ 3.3 في المية.", "في الـ overlay، الـ A2 peak بتاعة المريض بتاعنا أعلى من الطبيعية. الـ Hb F هنا طبيعية، وهي بتبقى عالية في حوالي تلت حالات الـ trait.", "الـ A2 بين 3.8 و 7 في المية، مفيش variant، والحديد كويس: يبقى beta thalassaemia trait. لو المريض عنده نقص حديد، عالج ده الأول وبعدين أعد الـ A2."]};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function cap(t){const el=$('#hlCap',root);if(!el)return;if(!t){el.classList.remove('on');return}el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+function cap(t,ar){const el=$('#hlCap',root);if(!el)return;if(!t){el.classList.remove('on');return}el.textContent=t;el.dir=ar?'rtl':'ltr';el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
 function untilIdle(){return new Promise(r=>{const c=()=>anim?setTimeout(c,120):r();c()})}
 async function runDemo(id){const D=DEMOS[id];start(CASES.find(c=>c.id===D.c));const tok=demo={};const alive=()=>demo===tok&&root.isConnected;
   const sb=demoSB=document.createElement('button');sb.className='hl-ib';sb.textContent='■ Stop example';sb.style.marginLeft='auto';sb.onclick=()=>{stopDemo();start(st.c)};task('');ctrl('');
-  let n=0;const speak=async t=>{cap(t);const ms=Math.max(3600,t.length*62);await Promise.all([sayStep(id,n,t),wait(voice?800:ms)])};
+  let n=0;const VL=vlang,AR=DEMO_AR[id];const speak=async t=>{const ar=VL==='ar'&&AR&&AR[n-1];cap(ar||t,!!ar);const ms=Math.max(3600,t.length*62);await Promise.all([sayStep(id,n,t,ar?'ar':'en'),wait(voice?800:ms)])};
   for(const [act,t] of D.lines){if(!alive())return;if(t!=null)n++;
     if(act==='case'){st.pip=1;draw();const p=speak(t);await wait(1200);if(!alive())return;loadAt('cat');await untilIdle();await p}
     else if(act==='alk'){go('alk');$('#hlRun',root).click();await untilIdle();if(!alive())return;await speak(t)}
@@ -495,7 +498,7 @@ async function runDemo(id){const D=DEMOS[id];start(CASES.find(c=>c.id===D.c));co
     else if(act==='acid'){$('#hlNext',root)?$('#hlNext',root).click():go('acid');$('#hlRun',root).click();await untilIdle();if(!alive())return;autoQ('acid',acidGroups(st.c));await speak(t)}
     else if(act==='hplc'){go('hplc');$('#hlRun',root).click();await untilIdle();if(!alive())return;autoQ('win',winGroups(st.c));await wait(300);autoQ('a2',[a2Cat(a2Win(st.c))]);await speak(t)}
     else if(act==='ov'){st.hplc.ov=1;vHplc();draw();await speak(t)}
-    else if(act==='dx'){go('cmp');await wait(1800);if(!alive())return;go('dx');const b=$('[data-x="'+st.c.dx+'"]',root);demo=null;b&&b.click();demo=tok;cap(t);await speak(t)}}
+    else if(act==='dx'){go('cmp');await wait(1800);if(!alive())return;go('dx');const b=$('[data-x="'+st.c.dx+'"]',root);demo=null;b&&b.click();demo=tok;await speak(t)}}
   if(demo===tok){demo=null;cap(null);task('Worked example finished. Read the report, then try a case yourself from ☰ Cases.')}
 }
 function autoQ(k,ans){const el=$('#hlQ_'+k,root);if(!el)return;$$('.hl-chip',el).forEach(b=>{if(ans.includes(b.dataset.o))b.setAttribute('aria-pressed','true')});const c=el.querySelector('[data-chk]');c&&c.click()}
