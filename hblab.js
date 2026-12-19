@@ -146,6 +146,7 @@ background:radial-gradient(1200px 500px at 20% -10%,#1b2b52 0%,transparent 60%),
 .hl-tip{position:absolute;z-index:3;max-width:min(300px,86%);background:rgba(10,18,34,.96);border:1px solid var(--a);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 8px 30px rgba(0,0,0,.5);pointer-events:none}
 .hl-tip b{color:#fff}
 .hl-cap{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;background:rgba(5,10,20,.88);border:1px solid #2b4a7c;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4;display:none}
+.hl-hypo{margin:6px 12px 0;padding:5px 10px;border:1px dashed #b98a1f;border-radius:8px;background:rgba(255,194,75,.08);color:#ffd27a;font-size:12.5px}.hl-hypo b{color:#ffc24b}
 .hl-cap.on{display:block;animation:hlIn .3s ease}
 @keyframes hlIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hl-score{font:800 34px/1 var(--body,system-ui);color:var(--g)}.hl-big{font-size:15px}
@@ -183,7 +184,7 @@ function say(t){if(!voice||!('speechSynthesis' in window))return Promise.resolve
 let aud=null;
 function stopAud(){if(aud){try{aud.onended=aud.onerror=null;aud.pause()}catch(e){}aud=null}if(window.speechSynthesis)speechSynthesis.cancel()}
 /* plays audio/hblab/hblab-<case>_s<N>_en.mp3; if the file is missing or cannot play, falls back to device speech */
-function sayStep(id,n,t,L){if(!voice)return Promise.resolve();stopAud();L=L||'en';const srcs=(L==='ar'?['ar','en']:['en']).map(l=>'audio/hblab/hblab-'+id+'_s'+n+'_'+l+'.mp3');
+function sayStep(id,n,t,L){if(!voice)return Promise.resolve();stopAud();L=L||'en';const srcs=(L==='ar'?['ar','en']:['en']).map(l=>'audio/hblab/hblab-'+id+(id==='hypo'?'_':'_s'+n+'_')+l+'.mp3');
   return new Promise(ok=>{let done=0;const fin=()=>{if(!done){done=1;ok()}};
   const tryNext=()=>{if(done)return;const u=srcs.shift();if(!u){if(L==='en')say(t).then(fin);else fin();return}
     try{const a=aud=new Audio(u);a.preload='auto';let bad=0;const fb=()=>{if(bad)return;bad=1;if(aud===a)aud=null;tryNext()};a.onended=()=>{if(aud===a)aud=null;fin()};a.onerror=fb;
@@ -194,7 +195,7 @@ function mount(host,opt){opt=opt||{};if(!$('#hlcss')){const s=document.createEle
   root=document.createElement('div');root.className='hl';host.innerHTML='';host.appendChild(root);
   if(opt.caseId&&CASES.find(c=>c.id===opt.caseId))start(CASES.find(c=>c.id===opt.caseId));else picker()}
 function shell(){root.innerHTML=`<div class="hl-top"><h2>Virtual haemoglobin lab<small>Electrophoresis and HPLC · ${st?esc(st.c.title):'choose a case'}</small></h2>
-  <button class="hl-ib" data-a="cases">☰ Cases</button><button class="hl-ib" data-a="ref">📚 Book values</button><button class="hl-ib" data-a="voice" aria-pressed="${voice}">🔊 Voice</button><button class="hl-ib" data-a="vlang" title="Voice language / لغة الصوت">${vlang==='ar'?'عربي':'EN'}</button><button class="hl-ib" data-a="fs">⛶ Full screen</button></div>`;
+  <button class="hl-ib" data-a="cases">☰ Cases</button><button class="hl-ib" data-a="ref">📚 Book values</button><button class="hl-ib" data-a="voice" aria-pressed="${voice}">🔊 Voice</button><button class="hl-ib" data-a="vlang" title="Voice language / لغة الصوت">${vlang==='ar'?'عربي':'EN'}</button><button class="hl-ib" data-a="fs">⛶ Full screen</button></div><div class="hl-hypo" role="note"><b>Hypothetical values</b> for teaching, not real patient data.</div>`;
   root.querySelector('.hl-top').addEventListener('click',topClick)}
 function topClick(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
   if(a==='cases'){stopDemo();picker()}else if(a==='ref')refCard();else if(a==='vlang'){vlang=vlang==='ar'?'en':'ar';lsSet('hl_vlang',vlang);b.textContent=vlang==='ar'?'عربي':'EN';stopAud()}else if(a==='voice'){voice=!voice;lsSet('hl_voice',voice?'1':'0');b.setAttribute('aria-pressed',voice);if(!voice)stopAud()}
@@ -490,7 +491,9 @@ function cap(t,ar){const el=$('#hlCap',root);if(!el)return;if(!t){el.classList.r
 function untilIdle(){return new Promise(r=>{const c=()=>anim?setTimeout(c,120):r();c()})}
 async function runDemo(id){const D=DEMOS[id];start(CASES.find(c=>c.id===D.c));const tok=demo={};const alive=()=>demo===tok&&root.isConnected;
   const sb=demoSB=document.createElement('button');sb.className='hl-ib';sb.textContent='■ Stop example';sb.style.marginLeft='auto';sb.onclick=()=>{stopDemo();start(st.c)};task('');ctrl('');
-  let n=0;const VL=vlang,AR=DEMO_AR[id];const speak=async t=>{const ar=VL==='ar'&&AR&&AR[n-1];cap(ar||t,!!ar);const ms=Math.max(3600,t.length*62);await Promise.all([sayStep(id,n,t,ar?'ar':'en'),wait(voice?800:ms)])};
+  let n=0;const VL=vlang,AR=DEMO_AR[id];
+  {const hy=VL==='ar'?'قيم افتراضية للتعليم فقط، وليست بيانات مريض حقيقي.':'These values are hypothetical, for teaching only. They are not real patient data.';cap(hy,VL==='ar');await Promise.all([sayStep('hypo',0,'These values are hypothetical, for teaching only. They are not real patient data.',VL),wait(voice?800:3600)]);if(demo!==tok||!root.isConnected)return}
+const speak=async t=>{const ar=VL==='ar'&&AR&&AR[n-1];cap(ar||t,!!ar);const ms=Math.max(3600,t.length*62);await Promise.all([sayStep(id,n,t,ar?'ar':'en'),wait(voice?800:ms)])};
   for(const [act,t] of D.lines){if(!alive())return;if(t!=null)n++;
     if(act==='case'){st.pip=1;draw();const p=speak(t);await wait(1200);if(!alive())return;loadAt('cat');await untilIdle();await p}
     else if(act==='alk'){go('alk');$('#hlRun',root).click();await untilIdle();if(!alive())return;await speak(t)}
