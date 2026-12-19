@@ -333,9 +333,38 @@ function draw(){const cv=root&&$('#hlCv',root);if(!cv||!st)return;const x=cv.get
 function bench(x,W,H){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c1628');g.addColorStop(1,'#060b14');x.fillStyle=g;x.fillRect(0,0,W,H);
   x.strokeStyle='rgba(111,179,255,.05)';x.lineWidth=1;for(let i=0;i<W;i+=24){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}}
 function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
-function band(x,cx,cy,bw,bh,v,col,blur,alpha,glow){const a=Math.min(1,.22+Math.sqrt(v)/5.5)*alpha;if(a<.02)return;const w=bw*(.6+Math.min(.8,Math.sqrt(v)/8))*(1+blur*1.6);
-  const g=x.createLinearGradient(cx-w/2,0,cx+w/2,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.25,col);g.addColorStop(.75,col);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=a;x.fillStyle=g;
-  if(glow&&!SLOW){x.shadowColor=col;x.shadowBlur=10}rr(x,cx-w/2,cy-bh/2,w,bh,Math.min(w/2,bh/3));x.fill();x.shadowBlur=0;x.globalAlpha=1}
+/* realistic stained-gel look: procedural textures and band sprites drawn by this code (no photo used) */
+const GT={},GS={};
+function hv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return ((h>>>0)%10000)/10000}
+function rng(seed){let s=(seed>>>0)||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return (s>>>0)/4294967296}}
+const GTX={caw:[232,238,244,2,5],cas:[244,237,224,3,6],ag:[221,229,229,1,4]};
+function gelTex(kind,w,h){const W=Math.max(2,Math.round(w*DPR)),Hh=Math.max(2,Math.round(h*DPR)),k=kind+W+'x'+Hh;if(GT[k])return GT[k];
+  if(Object.keys(GT).length>9)Object.keys(GT).forEach(q=>delete GT[q]);
+  const c=document.createElement('canvas');c.width=W;c.height=Hh;const g=c.getContext('2d'),im=g.createImageData(W,Hh),d=im.data,r=rng(kind.length*7919+W),[R0,G0,B0,streak,grain]=GTX[kind];
+  const cw=Math.max(8,Math.round(26*DPR)),nx=Math.ceil(W/cw)+2,ny=Math.ceil(Hh/cw)+2,cl=[];for(let i=0;i<nx*ny;i++)cl.push(r()-.5);
+  const rows=[];for(let y=0;y<Hh;y++)rows.push(y&&r()>.08?rows[y-1]*.85+(r()-.5)*.6:(r()-.5));
+  for(let y=0;y<Hh;y++){const gy=y/cw,iy=gy|0,fy=gy-iy;for(let x=0;x<W;x++){const gx=x/cw,ix=gx|0,fx=gx-ix,a=cl[iy*nx+ix],b=cl[iy*nx+ix+1],c2=cl[(iy+1)*nx+ix],e=cl[(iy+1)*nx+ix+1];
+    const cloud=(a+(b-a)*fx)*(1-fy)+(c2+(e-c2)*fx)*fy;let n=cloud*(kind==='ag'?8:6)+rows[y]*streak+(r()-.5)*grain*2;
+    if(kind!=='ag'&&r()<.004)n-=14;if(kind==='ag'&&r()<.0006)n+=18;
+    const edge=Math.min(x,W-1-x,y,Hh-1-y)/DPR,sh=edge<3?(3-edge)*(kind==='ag'?5:3):0,o=(y*W+x)*4;
+    d[o]=R0+n-sh;d[o+1]=G0+n-sh;d[o+2]=B0+n*(kind==='ag'?.8:.6)-sh;d[o+3]=255}}
+  g.putImageData(im,0,0);return GT[k]=c}
+function gelSprite(key,rgb,asym){if(GS[key])return GS[key];const W=128,H=64,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H),d=im.data,r=rng(key.length*104729+7);
+  const eL=[],eR=[],dens=[];for(let y=0;y<H;y++){eL.push(.8+(r()-.5)*.1);eR.push(.8+(r()-.5)*.1);dens.push(.95+r()*.05)}
+  for(let y=1;y<H;y++){eL[y]=eL[y]*.5+eL[y-1]*.5;dens[y]=dens[y]*.4+dens[y-1]*.6}
+  for(let y=0;y<H;y++){const v=(y+.5)/H*2-1,ey=v<0?eL[y]:eR[y],tr=key.endsWith('t'),fy=1/(1+Math.exp((Math.abs(v)-(tr?.55:ey))/(tr?.2:.055)));
+    for(let x=0;x<W;x++){const u=(x+.5)/W*2-1,s=key.endsWith('t')?5:u<0?(asym?.5:.4):(asym?.3:.4),fx=Math.exp(-Math.pow(Math.abs(u)/s,2.4)),o=(y*W+x)*4;
+      d[o]=rgb[0];d[o+1]=rgb[1];d[o+2]=rgb[2];d[o+3]=Math.round(255*fx*fy*dens[y]*(1-.06*r()))}}
+  g.putImageData(im,0,0);return GS[key]=c}
+const STAIN={pon:[178,22,62],amb:[44,36,112],nat:[150,62,44]};
+/* one band: intensity and width follow the amount (v, %) */
+function gelBand(x,cx,cy,bw,bh,v,st_,blur,alpha,lane){const od=1-Math.exp(-v/28),lv=.93+.1*hv(lane+st_+Math.round(cx/8)),a=Math.min(1,(.2+.9*od)*lv)*alpha*(st_==='nat'?.62:1);if(a<.02)return;
+  const w=bw*(.5+1.1*Math.sqrt(od))*(1+blur*1.6),h=bh*(.96+.08*hv(lane+'h'));x.globalAlpha=a;x.drawImage(gelSprite(st_,STAIN[st_],st_!=='amb'),cx-w,cy-h/2,w*2,h);x.globalAlpha=1}
+/* faint trailing smear from the origin to a heavy band, and the application streak */
+function gelTrail(x,o,cx,cy,bh,v,st_){if(v<8||cx-o<6)return;x.globalAlpha=Math.min(.05,.01+v/2500);x.drawImage(gelSprite(st_+'t',STAIN[st_],0),16,0,96,64,o,cy-bh*.42,cx-o,bh*.84);x.globalAlpha=1}
+function gelOrigin(x,o,cy,bh,st_,a){x.globalAlpha=a;x.drawImage(gelSprite(st_+'o',STAIN[st_],0),o-3,cy-bh/2,6,bh);x.globalAlpha=1}
+/* sum haemoglobins that share one position into one band (like a real strip) */
+function atPos(m,posOf){const g={};Object.keys(m).forEach(h=>{const v=m[h];if(v<.3)return;const p=posOf(h);(g[p]=g[p]||{p,v:0,hs:[]});g[p].v+=v;g[p].hs.push([h,v])});return Object.values(g)}
 /* alkaline strip in a tank */
 function drawAlk(x,R,loading,mini){const a=st.alk,P=8,tx=R.x+P,ty=R.y+(mini?18:40),tw=R.w-2*P,th=R.h-(mini?24:58);
   /* tank and buffer */
@@ -347,19 +376,19 @@ function drawAlk(x,R,loading,mini){const a=st.alk,P=8,tx=R.x+P,ty=R.y+(mini?18:4
   if(running){const now=performance.now()/1000;x.fillStyle='rgba(200,230,255,.55)';for(let i=0;i<14;i++){const s=(i*0.37+now*0.6)%1,bx=(i%2?tx+4+ew*.3+(i*7)%(ew*.5):tx+tw-ew-4+ew*.25+(i*5)%(ew*.5)),by=ty+th-8-s*(th-16);x.beginPath();x.arc(bx,by,1.2+(i%3)*.6,0,6.3);x.fill()}
     x.fillStyle='#3ddc84';x.font='700 11px ui-monospace,monospace';x.textAlign='right';x.fillText('● RUNNING',tx+tw-ew-10,ty-8)}
   /* strip */
-  const sx=tx+ew+12,sw=tw-2*ew-24,sy=ty+8,sh=th-16;x.fillStyle=a.stain&&!loading?'#f4efe9':'#e9eef5';x.globalAlpha=.94;rr(x,sx,sy,sw,sh,4);x.fill();x.globalAlpha=1;
+  const sx=tx+ew+12,sw=tw-2*ew-24,sy=ty+8,sh=th-16,stained=(a.stain||mini)&&!loading;x.fillStyle='rgba(0,0,0,.35)';x.fillRect(sx+2,sy+3,sw,sh);x.globalAlpha=stained?1:.93;x.drawImage(gelTex(stained?'cas':'caw',sw,sh),sx,sy,sw,sh);x.globalAlpha=1;
   if(!mini){x.fillStyle='#8a94a8';x.font='11px system-ui';x.textAlign='left';x.fillText(R.w<520?'Cellulose acetate, pH 8.4–8.6':loading?'Cellulose acetate strip, alkaline buffer pH 8.4–8.6':'Alkaline (cellulose acetate) · origin near the cathode',R.x+P,R.y+12)}
   else{x.fillStyle='#8a94a8';x.font='11px system-ui';x.textAlign='left';x.fillText('Alkaline strip',R.x+P,R.y+9)}
   const lanes=[['Control A F S C',CTRL],['Normal adult',elecComp(NORMAL)],['Patient',elecComp(st.c)]];const lh=sh/3;
   const o=sx+sw*.06,L=sw*.9;
   if(running){const k=(performance.now()/900)%1;x.strokeStyle='rgba(111,179,255,.22)';x.lineWidth=2;for(let i=0;i<9;i++){const cx=sx+((i+k)/9)*sw;for(let j=0;j<3;j++){const cy=sy+lh*(j+.5);x.beginPath();x.moveTo(cx-5,cy-lh*.42);x.lineTo(cx,cy-lh*.36);x.lineTo(cx-5,cy-lh*.3);x.stroke()}}x.lineWidth=1;
     x.fillStyle='rgba(111,179,255,.8)';x.font='700 11px system-ui';x.textAlign='center';x.fillText('electric field → anode',sx+sw/2,ty-8)}/* origin and travel length */
-  lanes.forEach((ln,i)=>{const cy=sy+lh*(i+.5);x.fillStyle='#5d6880';x.font=(mini?10:11)+'px system-ui';x.textAlign='left';x.fillText(ln[0],sx+4,sy+lh*i+(mini?8:11));
+  lanes.forEach((ln,i)=>{const cy=sy+lh*(i+.5);x.fillStyle=stained?'#6b5f52':'#56657e';x.font=(mini?10:11)+'px system-ui';x.textAlign='left';x.fillText(ln[0],sx+4,sy+lh*i+(mini?8:11));
     if(i<2||st.load){x.strokeStyle='rgba(60,70,90,.35)';x.setLineDash([3,3]);x.beginPath();x.moveTo(o,cy-lh*.3);x.lineTo(o,cy+lh*.3);x.stroke();x.setLineDash([])}
     const t=loading?0:(mini?1:a.t);if(i===2&&!st.load)return;
-    Object.keys(ln[1]).forEach(h=>{const v=ln[1][h];if(v<.3)return;const pos=HB[h].alk*Math.min(1,t*1.02),cx=o+L*pos,blur=(1-t)*.6;
-      const col=a.stain||mini?(h==='A2'?'#7a2a7a':'#9b1d3a'):'#b8452f';band(x,cx,cy,Math.max(8,sw*.02),lh*.62,v,col,blur,1,t>0&&t<1);
-      if(t>=1&&!loading)HIT.push({x:cx-10,y:cy-lh*.3,w:20,h:lh*.6,kind:'alk',lane:i,hb:h,v})});
+    const sk=stained?'pon':'nat',bw=Math.max(9,sw*.028);if(t>0){gelOrigin(x,o,cy,lh*.6,sk,stained?.3:.22);atPos(ln[1],h=>HB[h].alk).forEach(b=>gelTrail(x,o,o+L*b.p*Math.min(1,t*1.02),cy,lh*.62,b.v,sk))}
+    atPos(ln[1],h=>HB[h].alk).forEach(b=>{const cx=o+L*b.p*Math.min(1,t*1.02);gelBand(x,cx,cy,bw,lh*.62,b.v,sk,(1-t)*.6,1,'a'+i);
+      if(t>=1&&!loading)b.hs.forEach(([h,v])=>HIT.push({x:cx-10,y:cy-lh*.3,w:20,h:lh*.6,kind:'alk',lane:i,hb:h,v}))});
     if(t===0&&!loading&&i===2&&st.load){x.fillStyle='#b8452f';x.globalAlpha=.8;rr(x,o-3,cy-lh*.25,6,lh*.5,2);x.fill();x.globalAlpha=1}});
   /* position labels after the run */
   if(!loading&&(a.done||mini)){x.textAlign='center';x.font=(mini?9.5:10.5)+'px system-ui';AGORD.forEach(k=>{const cx=o+L*AG[k].x;x.fillStyle='rgba(159,176,208,.9)';x.fillText(AGS[k],cx,sy+sh+(mini?7:12));x.strokeStyle='rgba(111,179,255,.18)';x.beginPath();x.moveTo(cx,sy);x.lineTo(cx,sy+sh);x.stroke()})}
@@ -376,12 +405,12 @@ function pipette(x,X,Y){x.save();x.translate(X,Y);x.fillStyle='#dfe7f5';rr(x,-5,
 function drawAcid(x,R,mini){const a=st.acid,P=8,tx=R.x+P,ty=R.y+(mini?18:40),tw=R.w-2*P,th=R.h-(mini?24:58);
   const g=x.createLinearGradient(0,ty,0,ty+th);g.addColorStop(0,'#1d3a40');g.addColorStop(1,'#0f2328');x.fillStyle=g;rr(x,tx,ty,tw,th,10);x.fill();x.strokeStyle='#2f6068';x.stroke();
   x.fillStyle='#8a94a8';x.font='11px system-ui';x.textAlign='left';x.fillText(mini?'Acid gel':R.w<520?'Citrate agar, pH 6.0–6.2':'Acid gel (citrate agar, pH 6.0–6.2): four reference positions',R.x+P,R.y+(mini?9:12));
-  const sx=tx+10,sw=tw-20,sy=ty+8,sh=th-16;x.fillStyle='rgba(190,230,225,.18)';rr(x,sx,sy,sw,sh,6);x.fill();
+  const sx=tx+10,sw=tw-20,sy=ty+8,sh=th-16;x.fillStyle='rgba(0,0,0,.35)';x.fillRect(sx+2,sy+3,sw,sh);x.drawImage(gelTex('ag',sw,sh),sx,sy,sw,sh);
   const t=mini?1:a.t;const lanes=[['Control F A S C',CTRL],['Normal adult',elecComp(NORMAL)],['Patient',elecComp(st.c)]];const lh=sh/3;
   if(a.t>0&&a.t<1&&!mini){x.fillStyle='#3ddc84';x.font='700 11px ui-monospace,monospace';x.textAlign='right';x.fillText('● RUNNING',tx+tw-6,ty-8)}
-  lanes.forEach((ln,i)=>{const cy=sy+lh*(i+.5);x.fillStyle='#8fa7a8';x.font=(mini?10:11)+'px system-ui';x.textAlign='left';x.fillText(ln[0],sx+4,sy+lh*i+(mini?8:11));
-    if(t<=0)return;Object.keys(ln[1]).forEach(h=>{const v=ln[1][h];if(v<.3)return;const pos=AC[HB[h].ac].x,cx=sx+sw*pos;band(x,cx,cy,Math.max(8,sw*.02),lh*.62,v,'#a01d3c',(1-t)*1.4,Math.min(1,t*1.4),t<1);
-      if(t>=1)HIT.push({x:cx-10,y:cy-lh*.3,w:20,h:lh*.6,kind:'acid',lane:i,hb:h,v})})});
+  lanes.forEach((ln,i)=>{const cy=sy+lh*(i+.5);x.fillStyle='#4d6265';x.font=(mini?10:11)+'px system-ui';x.textAlign='left';x.fillText(ln[0],sx+4,sy+lh*i+(mini?8:11));
+    if(t<=0)return;atPos(ln[1],h=>AC[HB[h].ac].x).forEach(b=>{const cx=sx+sw*b.p;gelBand(x,cx,cy,Math.max(9,sw*.028),lh*.62,b.v,t<1?'nat':'amb',(1-t)*1.4,Math.min(1,t*1.4),'c'+i);
+      if(t>=1)b.hs.forEach(([h,v])=>HIT.push({x:cx-10,y:cy-lh*.3,w:20,h:lh*.6,kind:'acid',lane:i,hb:h,v}))})});
   if(t>=1){x.textAlign='center';x.font=(mini?9.5:10.5)+'px system-ui';ACORD.forEach(k=>{const cx=sx+sw*AC[k].x;x.fillStyle='rgba(180,210,210,.9)';x.fillText(k+' position',cx,sy+sh+(mini?7:12));x.strokeStyle='rgba(120,200,200,.18)';x.beginPath();x.moveTo(cx,sy);x.lineTo(cx,sy+sh);x.stroke()})}}
 /* HPLC chromatogram */
 function gauss(t,rt,s){const d=(t-rt)/s;return Math.exp(-.5*d*d)}
