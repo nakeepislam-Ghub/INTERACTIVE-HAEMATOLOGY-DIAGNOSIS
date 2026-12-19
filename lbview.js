@@ -53,5 +53,20 @@ function title(){const t=cap.querySelector('.lbcap-t');fig.classList.toggle('has
 new MutationObserver(title).observe(cap,{childList:true});
 new MutationObserver(()=>{if(lb.hidden){clearCmp();if(stage.classList.contains('full'))fs.click()}else lb.scrollTop=0}).observe(lb,{attributes:true,attributeFilter:['hidden']});
 if(window.ResizeObserver){new ResizeObserver(()=>window.dispatchEvent(new Event('resize'))).observe(stage)}
-window.LBV={stage,xv,xi,setCmp,clearCmp,pairsOf,src:()=>src0,name:nm};
+/* Prev / Next through the images of the page that opened the viewer (ported from the Marrow Course viewer).
+   It clicks the neighbouring thumbnail, so every opener (Atlas, diagnosis grid, gallery, chapter figures) keeps its own logic. */
+let trig=null;
+const KIND=[['button[data-src]',el=>el.closest('#view')],['button[data-i]',el=>el.parentElement],['.lec figure img',el=>el.closest('#view')]];
+document.addEventListener('click',e=>{if(!lb.hidden||e.target.closest('#lb'))return;for(const[q,root]of KIND){const t=e.target.closest(q);if(t){trig={q,root:root(t)||document,el:t,t:Date.now()};break}}},true);
+const sibs=()=>trig&&trig.root?[...trig.root.querySelectorAll(trig.q)].filter(x=>x.getClientRects().length&&!x.closest('#lb')):[];
+const nv=document.createElement('div');nv.className='lbnav';nv.innerHTML='<button type="button" class="lbnv lbprev" data-d="-1" aria-label="Previous image">‹</button><button type="button" class="lbnv lbnext" data-d="1" aria-label="Next image">›</button>';stage.appendChild(nv);
+const pos=document.createElement('span');pos.className='lbpos';head.insertBefore(pos,xBtn||null);
+function navDraw(){const L=sibs(),i=trig?L.indexOf(trig.el):-1,ok=L.length>1&&i>=0;nv.hidden=!ok;pos.hidden=!ok;if(ok)pos.textContent=(i+1)+' / '+L.length}
+function go(d){const L=sibs(),i=trig?L.indexOf(trig.el):-1;if(L.length<2||i<0)return;const t=L[(i+d+L.length)%L.length];trig.el=t;t.click();navDraw();if(!lb.hidden)xBtn&&document.activeElement===document.body&&xBtn.focus()}
+nv.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)go(+b.dataset.d)});
+addEventListener('keydown',e=>{if(lb.hidden||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA)$/.test((e.target.tagName||'')))return;
+  if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+new MutationObserver(()=>{if(!lb.hidden){if(trig&&Date.now()-trig.t>1500)trig=null;navDraw()}}).observe(lb,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(navDraw).observe(img,{attributes:true,attributeFilter:['src']});
+window.LBV={stage,xv,xi,setCmp,clearCmp,pairsOf,src:()=>src0,name:nm,go,canGo:()=>!nv.hidden};
 })();
