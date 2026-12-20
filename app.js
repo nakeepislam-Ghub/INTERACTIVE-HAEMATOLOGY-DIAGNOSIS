@@ -64,15 +64,15 @@ function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
   if(isCh)lsSet('lastpos',JSON.stringify({h:'#ch'+cur,t:`${LABEL[cur]} · ${TITLES[cur]}`}));
   const lp=lastPos(),lpN=lp&&/^#ch(\d+)$/.exec(lp.h),openP=isCh?partOf(cur):lpN?partOf(+lpN[1]):-1;
   const nv=(k,h,t)=>`<a class="nv${cur===k?' cur':''}" href="${h}"${cur===k?' aria-current="page"':''}>${nvi(typeof k==='string'?k:'home')}<span>${t}</span></a>`;
-  let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('start','#start','Start here')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('dx','#diagnosis','Integrated diagnosis')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
+  let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('start','#start','Start here')+nv('documentary','#documentary','Documentary')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('dx','#diagnosis','Integrated diagnosis')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
   if(lp&&!(isCh&&lp.h==='#ch'+cur))html+=`<a class="nv-last" href="${lp.h}"><small>Continue where you stopped</small><span>${esc(lp.t)}</span></a>`;
   html+='<div class="nv-h"><span>Chapters</span><span class="toc-all"><button class="lnk" data-tall="open">Open all</button> · <button class="lnk" data-tall="close">Close all</button></span></div>';
   BOOK.forEach(({p,items:its},pi)=>{if(pi===HONI)html+=`<details class="tpart${cur==='who'?' has-cur':''}"${cur==='who'?' open':''}><summary><span>${HONP}</span></summary><ol><li><a class="live${cur==='who'?' cur':''}" href="#who-classification"><span class="n">W</span>${HONT}</a></li></ol></details>`;const chs=its;let items='',ready=0,has=false;
     its.forEach(({n,c})=>{if(READY.includes(n))ready++;if(n===cur)has=true;
       items+= READY.includes(n)?`<li><a class="live${n===cur?' cur':''}" href="#ch${n}" title="${esc(LABEL[n]+' · '+c)}"${n===cur?' aria-current="page"':''}><span class="n">${LABEL[n]}</span>${c}${PG.done()[n]?'<i class="pg-tick" title="Completed">✓</i>':''}</a></li>`:`<li><span><span class="n">${LABEL[n]}</span>${c}<span class="soon">soon</span></span></li>`});
     html+=`<details class="tpart${has?' has-cur':''}"${pi===openP?' open':''}><summary><span>${p}</span><span class="tp-c" title="${ready} of ${chs.length} chapters ready">${ready}/${chs.length}</span></summary><ol>${items}</ol></details>`});
-  const mo=['who','anim','videos','documentary','hblab','credits','feedback'].includes(cur);
-  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('who','#who-classification','WHO classification')+nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('documentary','#documentary','Documentary')+nv('hblab','#hb-lab','Virtual Hb lab')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}${nv('feedback','#feedback','Send feedback')}</div></details>`;
+  const mo=['who','anim','videos','hblab','credits','feedback'].includes(cur);
+  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('who','#who-classification','WHO classification')+nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('hblab','#hb-lab','Virtual Hb lab')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}${nv('feedback','#feedback','Send feedback')}</div></details>`;
   $('#tocList').innerHTML=html;
   const q=$('#tocQ');if(q&&q.value)gsearch(q.value);
   const tab=cur===0?'home':isCh?'ch':cur==='exam'?'practice':cur;
@@ -206,11 +206,11 @@ function home(){
   const lp=lastPos();
   const G=[
    ['Learn','Read, watch and listen',[
+    ['#documentary','film','Documentary','The journey of a blood cell: a narrated three-minute film.',1,'plasma'],
     ['#chapters','book','Chapters',`${READY.length} interactive chapters in 10 parts, with diagrams, galleries and quizzes.`,0,'haem'],
     ['#book','notes',"Original notes","Ass. Prof. Abeer Mohammed's six books in a clean reader.",0,'stain'],
     ['#videos','video','Lecture videos',"Ass. Prof. Abeer Mohammed's lectures and playlists, by chapter.",0,'haem'],
     ['#animations','cube','Animations','18 3D scenes and 42 animated diagrams.',0,'stain'],
-    ['#documentary','film','Documentary','The journey of a blood cell: a narrated three-minute film.',1,'plasma'],
     ['#who-classification','who','WHO classification','The 5th edition (2022) explained, before the myeloid and lymphoid parts.',0,'intr']]],
    ['See and diagnose','Images, cases and virtual labs',[
     ['#atlas','atlas','Haematology atlas','Every blood film, marrow and lab image, narrated, with an Identify quiz.',0,'haem'],
