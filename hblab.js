@@ -182,13 +182,32 @@ const a2Cat=v=>v<3.4?'low':v<=3.7?'border':v<=7?'raised':'vhigh';
 function say(t){if(!voice||!('speechSynthesis' in window))return Promise.resolve();return new Promise(ok=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,''));u.lang='en-GB';u.rate=1.02;
   const v=speechSynthesis.getVoices().find(v=>/^en(-|_)GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.onend=u.onerror=()=>ok();speechSynthesis.speak(u);setTimeout(ok,Math.max(4000,t.length*95))}catch(e){ok()}})}
 let aud=null;
-function stopAud(){if(aud){try{aud.onended=aud.onerror=null;aud.pause()}catch(e){}aud=null}if(window.speechSynthesis)speechSynthesis.cancel()}
+function stopAud(){arQ=[];arBusy=0;if(aud){try{aud.onended=aud.onerror=null;aud.pause()}catch(e){}aud=null}if(window.speechSynthesis)speechSynthesis.cancel()}
 /* plays audio/hblab/hblab-<case>_s<N>_en.mp3; if the file is missing or cannot play, falls back to device speech */
 function sayStep(id,n,t,L){if(!voice)return Promise.resolve();stopAud();L=L||'en';const srcs=(L==='ar'?['ar','en']:['en']).map(l=>'audio/hblab/hblab-'+id+(id==='hypo'?'_':'_s'+n+'_')+l+'.mp3');
   return new Promise(ok=>{let done=0;const fin=()=>{if(!done){done=1;ok()}};
   const tryNext=()=>{if(done)return;const u=srcs.shift();if(!u){if(L==='en')say(t).then(fin);else fin();return}
     try{const a=aud=new Audio(u);a.preload='auto';let bad=0;const fb=()=>{if(bad)return;bad=1;if(aud===a)aud=null;tryNext()};a.onended=()=>{if(aud===a)aud=null;fin()};a.onerror=fb;
       const p=a.play();if(p&&p.catch)p.catch(fb)}catch(e){tryNext()}};tryNext()})}
+
+/* Egyptian Arabic clips recorded by Dr Islam (narration-scripts/hb-lab-ar-part2.txt): audio/hblab/hblab-<key>_ar.mp3.
+   Coach lines and diagnosis feedback interrupt; case story and "Now" guidance queue behind them. English mode is unchanged. */
+let arQ=[],arBusy=0,lastTk='';
+function arPlay(k,intr,kind){if(!voice)return;if(intr){stopAud()}if(kind==='t')arQ=arQ.filter(x=>x.kind!=='t');arQ.push({k,kind});if(!arBusy)arNext()}
+function arNext(){const it=arQ.shift();if(!it){arBusy=0;return}arBusy=1;
+  try{const a=aud=new Audio('audio/hblab/hblab-'+it.k+'_ar.mp3');a.preload='auto';let d=0;const nx=()=>{if(d)return;d=1;if(aud===a)aud=null;arNext()};a.onended=nx;a.onerror=nx;const p=a.play();if(p&&p.catch)p.catch(nx)}catch(e){arBusy=0;arNext()}}
+function sayK(k,t){if(vlang==='ar'){if(!demo)arPlay(k,1);return Promise.resolve()}return say(t)}
+/* "Now" bar guidance: English text -> Arabic clip key (spoken in Arabic mode only, once per change) */
+const TK={'Tap the pipette button, then tap the spot on the strip where the sample should go. Hint: at pH 8.4–8.6 haemoglobins carry a negative charge.':'t-load',
+ 'Now tap one of the two glowing spots on the strip: near the cathode (−) or near the anode (+).':'t-pip','Sample loaded. Go to step 2 and run the alkaline strip.':'t-loaded',
+ 'Switch on the power supply and watch the bands travel towards the anode.':'t-alk-run','Tap any band to see which haemoglobins can sit there. Then tick every position where the patient (lane 3) has a band.':'t-alk-tick',
+ 'Done. Go to step 3: the acid gel separates haemoglobins that share a position here.':'t-alk-done','Run the acid gel (citrate agar, pH 6.0–6.2).':'t-acid-run',
+ 'Tap the bands, then tick every reference position where the patient has a band.':'t-acid-tick','Done. Go to step 4: HPLC measures each fraction.':'t-acid-done',
+ 'Inject the sample and watch the chromatogram being drawn.':'t-hplc-run','Tap a peak for details. Then tick every window with a peak of 1% or more.':'t-hplc-tick',
+ 'Now read the A2 window value and choose its category.':'t-hplc-a2','Done. Step 5 compares your patient with controls.':'t-hplc-done',
+ 'Compare your patient with the controls on all three methods, then go to step 6 and make the diagnosis.':'t-cmp','Choose the diagnosis that fits all three methods.':'c-pick',
+ 'Read your report. Try another case from ☰ Cases.':'t-report','Worked example finished. Read the report, then try a case yourself from ☰ Cases.':'t-demo-end'};
+function tkSay(t){const k=TK[t];if(!k||k===lastTk)return;lastTk=k;const fromDemo=k==='t-demo-end';setTimeout(()=>{if(vlang==='ar'&&root&&root.isConnected&&(fromDemo||!demo))arPlay(k,0,'t')},0)}
 
 /* ---------- mount ---------- */
 function mount(host,opt){opt=opt||{};if(!$('#hlcss')){const s=document.createElement('style');s.id='hlcss';s.textContent=CSS;document.head.appendChild(s)}
@@ -203,7 +222,7 @@ function topClick(e){const b=e.target.closest('button');if(!b)return;const a=b.d
 addEventListener('popstate',()=>{if(root&&root.classList.contains('fs')){root.classList.remove('fs');const b=root.querySelector('[data-a=fs]');if(b)b.textContent='⛶ Full screen';setTimeout(draw,50)}});
 
 /* ---------- case picker ---------- */
-function picker(){st=null;stopAnim();shell();const best=JSON.parse(lsGet('hl_best','{}'));
+function picker(){st=null;stopAnim();stopAud();lastTk='';shell();const best=JSON.parse(lsGet('hl_best','{}'));
   const card=(c,i)=>`<button class="hl-case${c.trap?' tr':''}" data-c="${c.id}"><b>Case ${i+1} · ${esc(c.title)}</b><span>${esc(c.story)}</span>${c.trap?'<i>advanced</i>':''}${best[c.id]!=null?`<em>best ${best[c.id]}/100</em>`:''}</button>`;
   const el=document.createElement('div');el.innerHTML=`<div class="hl-task"><b>Your lab</b><span>Each case is an unknown blood sample. Run it on an alkaline strip, an acid gel and HPLC, read each result, compare with controls and make the diagnosis. Diagnoses stay hidden until you answer.</span></div>
    <div class="hl-row" style="padding:10px 12px 0"><button class="hl-btn" data-r="1">🎲 Mystery case</button><span class="hl-sub">or watch a worked example:</span>
@@ -220,13 +239,13 @@ function start(c){stopAnim();st=fresh(c);shell();
    <div class="hl-body"><div><div class="hl-stage" id="hlStage"><canvas id="hlCv"></canvas><div class="hl-cap" id="hlCap"></div></div><div class="hl-ctrl" id="hlCtrl"></div></div><div class="hl-side" id="hlSide"></div></div>${footHTML()}`;
   root.appendChild(w);
   const cv=$('#hlCv',root);cv.addEventListener('click',tap);cv.addEventListener('mousemove',hover);cv.addEventListener('mouseleave',()=>tip(null));
-  go('case')}
+  lastTk='';setTimeout(()=>{if(vlang==='ar'&&!demo&&st&&st.c===c&&root.isConnected)arPlay('case-'+c.id,0,'s')},0);go('case')}
 function stepsBar(){const done={case:!!st.load,alk:st.q.alk!=null,acid:st.q.acid!=null,hplc:st.q.a2!=null,cmp:st.cmpSeen,dx:st.dxPick!=null};
   const open={case:1,alk:!!st.load,acid:st.alk.done,hplc:st.acid.done,cmp:st.hplc.done,dx:st.hplc.done};
   $('.hl-steps',root).innerHTML=STEPS.map(([k,t])=>`<button class="hl-st${st.step===k?' on':''}${done[k]&&st.step!==k?' ok':''}" data-s="${k}" ${open[k]?'':'disabled'}>${done[k]?'✓ ':''}${t}</button>`).join('');
   $('.hl-steps',root).onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled&&!demo)go(b.dataset.s)}}
 let demoSB=null;
-function task(t){const el=$('#hlTask',root);el.innerHTML='<b>Now</b><span>'+(demo?'Worked example playing.':t)+'</span>';if(demo&&demoSB)el.appendChild(demoSB)}
+function task(t){if(!demo||String(t).startsWith('Worked example finished'))tkSay(t);const el=$('#hlTask',root);el.innerHTML='<b>Now</b><span>'+(demo?'Worked example playing.':t)+'</span>';if(demo&&demoSB)el.appendChild(demoSB)}
 function side(h){$('#hlSide',root).innerHTML=h}
 function ctrl(h){$('#hlCtrl',root).innerHTML=h}
 function go(s){st.step=s;tip(null);stepsBar();stopAnim();
@@ -244,21 +263,21 @@ function vCase(){const c=st.c;
   $('#hlPip',root).onclick=()=>{st.pip=1;task('Now tap one of the two glowing spots on the strip: near the cathode (−) or near the anode (+).');draw()};
   const n=$('#hlNext',root);if(n)n.onclick=()=>go('alk')}
 function loadAt(side_){st.loadTry++;st.pip=0;
-  if(side_==='cat'){st.load='cat';animate(1200,t=>{st.pipT=t;draw()},()=>{st.pipT=0;vCase();$('#hlLoadMsg',root).innerHTML='<p style="color:#3ddc84">✓ Correct. At alkaline pH haemoglobin is negatively charged, so it moves from the cathode end towards the anode.</p>';say('Correct. At alkaline pH, haemoglobin is negatively charged, so it travels from the cathode end towards the anode.');stepsBar();draw()})}
-  else{stopAnim();$('#hlLoadMsg',root).innerHTML='<p style="color:#ff5d73">✗ Not there. Negatively charged haemoglobin would run straight off the anode end of the strip. Pick up the sample again and try the other end.</p>';say('Not there. The haemoglobin would run straight off the strip. Try the other end.');draw()}}
+  if(side_==='cat'){st.load='cat';animate(1200,t=>{st.pipT=t;draw()},()=>{st.pipT=0;vCase();$('#hlLoadMsg',root).innerHTML='<p style="color:#3ddc84">✓ Correct. At alkaline pH haemoglobin is negatively charged, so it moves from the cathode end towards the anode.</p>';sayK('c-load-ok','Correct. At alkaline pH, haemoglobin is negatively charged, so it travels from the cathode end towards the anode.');stepsBar();draw()})}
+  else{stopAnim();$('#hlLoadMsg',root).innerHTML='<p style="color:#ff5d73">✗ Not there. Negatively charged haemoglobin would run straight off the anode end of the strip. Pick up the sample again and try the other end.</p>';sayK('c-load-no','Not there. The haemoglobin would run straight off the strip. Try the other end.');draw()}}
 function vAlk(){const a=st.alk;
   task(!a.done?'Switch on the power supply and watch the bands travel towards the anode.':st.q.alk==null?'Tap any band to see which haemoglobins can sit there. Then tick every position where the patient (lane 3) has a band.':'Done. Go to step 3: the acid gel separates haemoglobins that share a position here.');
   side(qCard('alk','Patient lane: which positions have a band?',AGORD.map(k=>[k,AG[k].t]))+`<div class="hl-card"><h3>Order from the anode</h3><p class="hl-sub">H and Bart's (fastest) · A · F · S, D, G, Lepore · C, E, A2, O-Arab (slowest). Positions are drawn schematically.</p><p class="hl-src">VH Table 2.3 p19; D&L p292–293, Table 14-6 p301</p><p class="hl-sub">Lepore and D-Punjab run slightly faster than S, and C slightly slower than E, but the gap is too small to rely on: a second method is always needed (D&L p293).</p></div>`);
   ctrl(`<button class="hl-btn${a.done?' ghost':''}" id="hlRun" ${anim&&!a.done?'disabled':''}>${a.done?'↺ Run again':'⚡ Power on: run'}</button>${a.done?`<button class="hl-btn ghost" id="hlStain" aria-pressed="${!!a.stain}">${a.stain?'Unstained view':'🧪 Stain the strip'}</button>`:''}${st.q.alk!=null?'<button class="hl-btn g" id="hlNext">Next: acid gel →</button>':''}`);
-  $('#hlRun',root).onclick=e=>{a.t=0;a.done=0;a.stain=0;say('Power on. The haemoglobins move towards the anode at different speeds.');
-    animate(RM?10:6500,t=>{a.t=t;draw()},()=>{a.t=1;a.done=1;a.stain=1;vAlk();stepsBar();draw();say('Run finished, and the strip is stained. Tap a band to see what could sit there.')});vAlk()};
+  $('#hlRun',root).onclick=e=>{a.t=0;a.done=0;a.stain=0;sayK('c-alk-run','Power on. The haemoglobins move towards the anode at different speeds.');
+    animate(RM?10:6500,t=>{a.t=t;draw()},()=>{a.t=1;a.done=1;a.stain=1;vAlk();stepsBar();draw();sayK('c-alk-done','Run finished, and the strip is stained. Tap a band to see what could sit there.')});vAlk()};
   const s=$('#hlStain',root);if(s)s.onclick=()=>{a.stain=!a.stain;vAlk();draw()};
   const n=$('#hlNext',root);if(n)n.onclick=()=>go('acid');bindQ('alk',alkGroups(st.c),15)}
 function vAcid(){const a=st.acid;
   task(!a.done?'Run the acid gel (citrate agar, pH 6.0–6.2).':st.q.acid==null?'Tap the bands, then tick every reference position where the patient has a band.':'Done. Go to step 4: HPLC measures each fraction.');
   side(qCard('acid','Patient lane: which reference positions have a band?',ACORD.map(k=>[k,k+' position']))+`<div class="hl-card"><h3>Four reference positions</h3><p class="hl-sub"><b>F</b>: F, Bart's · <b>A</b>: A, A2, E, D, G, Lepore, H · <b>S</b>: S · <b>C</b>: C. This separates S from D, G and Lepore, and C from E and O-Arab.</p><p class="hl-src">VH Table 2.4 p20; D&L p294</p><p class="hl-flag">Drawn as four positions in the order F, A, S, C, with bands resolving in place. Where each band lies relative to the application point is not shown (not taken from our sources: for Dr Abeer to decide).</p></div>`);
   ctrl(`<button class="hl-btn${a.done?' ghost':''}" id="hlRun" ${anim&&!a.done?'disabled':''}>${a.done?'↺ Run again':'⚡ Run the acid gel'}</button>${st.q.acid!=null?'<button class="hl-btn g" id="hlNext">Next: HPLC →</button>':''}`);
-  $('#hlRun',root).onclick=e=>{a.t=0;a.done=0;say('The acid gel is running. Watch the bands separate into the four reference positions.');animate(RM?10:4800,t=>{a.t=t;draw()},()=>{a.t=1;a.done=1;vAcid();stepsBar();draw()});vAcid()};
+  $('#hlRun',root).onclick=e=>{a.t=0;a.done=0;sayK('c-acid-run','The acid gel is running. Watch the bands separate into the four reference positions.');animate(RM?10:4800,t=>{a.t=t;draw()},()=>{a.t=1;a.done=1;vAcid();stepsBar();draw()});vAcid()};
   const n=$('#hlNext',root);if(n)n.onclick=()=>go('hplc');bindQ('acid',acidGroups(st.c),15)}
 function vHplc(){const h=st.hplc;
   task(!h.done?'Inject the sample and watch the chromatogram being drawn.':st.q.win==null?'Tap a peak for details. Then tick every window with a peak of 1% or more.':st.q.a2==null?'Now read the A2 window value and choose its category.':'Done. Step 5 compares your patient with controls.');
@@ -269,7 +288,7 @@ function vHplc(){const h=st.hplc;
   side(tbl+qCard('win','Which windows contain a peak of 1% or more?',WQ.map(k=>[k,WQT[k]]))+(st.q.win!=null?qCard('a2','The A2 window reads '+f1(a2Win(st.c))+'%. Which category?',A2CAT,1):'')+`<div class="hl-card"><details><summary>Why two methods? (caveats)</summary><ul class="hl-sub" style="padding-left:18px;margin:6px 0">
    <li>Hb E and Hb Lepore co-elute with A2 (D&L p295).</li><li>With Hb S present, A2 by HPLC reads falsely high (D&L p295; VH p33).</li><li>In SS, glycated S sits in the A0 window and is labelled A0 (VH p33).</li><li>Bart's, H and acetylated F elute very early and may not be integrated (VH p75).</li><li>HPLC can never identify a haemoglobin for certain on its own: confirm with a second method (D&L p295).</li></ul></details></div>`);
   ctrl(`<button class="hl-btn${h.done?' ghost':''}" id="hlRun" ${anim&&!h.done?'disabled':''}>${h.done?'↺ Inject again':'💉 Inject and run'}</button>${h.done?`<button class="hl-btn ghost" id="hlZoom" aria-pressed="${!!h.zoom}">${h.zoom?'Full scale':'🔍 Zoom ×8 (small peaks)'}</button><button class="hl-btn ghost" id="hlOv" aria-pressed="${!!h.ov}">${h.ov?'Hide normal overlay':'Overlay a normal adult'}</button>`:''}${st.q.a2!=null?'<button class="hl-btn g" id="hlNext">Next: compare →</button>':''}`);
-  $('#hlRun',root).onclick=e=>{h.t=0;h.done=0;say('Sample injected. Each haemoglobin leaves the column at its own time, and the detector draws a peak.');animate(RM?10:7500,t=>{h.t=t;draw()},()=>{h.t=1;h.done=1;vHplc();stepsBar();draw()});vHplc()};
+  $('#hlRun',root).onclick=e=>{h.t=0;h.done=0;sayK('c-hplc-run','Sample injected. Each haemoglobin leaves the column at its own time, and the detector draws a peak.');animate(RM?10:7500,t=>{h.t=t;draw()},()=>{h.t=1;h.done=1;vHplc();stepsBar();draw()});vHplc()};
   const z=$('#hlZoom',root);if(z)z.onclick=()=>{h.zoom=!h.zoom;vHplc();draw()};const o=$('#hlOv',root);if(o)o.onclick=()=>{h.ov=!h.ov;vHplc();draw()};
   const n=$('#hlNext',root);if(n)n.onclick=()=>go('cmp');bindQ('win',winGroups(st.c),10,()=>{vHplc();draw()});bindQ('a2',[a2Cat(a2Win(st.c))],10,()=>{vHplc();stepsBar()},1)}
 function vCmp(){st.cmpSeen=1;stepsBar();task('Compare your patient with the controls on all three methods, then go to step 6 and make the diagnosis.');
@@ -281,7 +300,7 @@ function vDx(){const c=st.c;task(st.dxPick==null?'Choose the diagnosis that fits
   side(`<div class="hl-card"><h3>Diagnosis</h3><div class="hl-dx">${opts.map(k=>`<button data-x="${k}" class="${st.dxPick==null?'':k===c.dx?'ok':k===st.dxPick?(NEAR[c.dx]||[]).includes(k)?'near':'bad':''}">${esc(DX[k])}</button>`).join('')}</div></div><div id="hlRep"></div>`);
   ctrl('<button class="hl-btn ghost" id="hlAgain">↺ Same case again</button><button class="hl-btn" id="hlOther">☰ Another case</button>');
   $('#hlAgain',root).onclick=()=>start(c);$('#hlOther',root).onclick=()=>picker();
-  if(st.dxPick==null)$('.hl-dx',root).onclick=e=>{const b=e.target.closest('button');if(!b)return;st.dxPick=b.dataset.x;const ok=st.dxPick===c.dx;say(ok?'Correct. '+WHY[c.dx]:'Not quite. The answer is '+DX[c.dx]+'. '+WHY[c.dx]);vDx();stepsBar()};
+  if(st.dxPick==null)$('.hl-dx',root).onclick=e=>{const b=e.target.closest('button');if(!b)return;st.dxPick=b.dataset.x;const ok=st.dxPick===c.dx;if(vlang==='ar'){if(!(demoSB&&demoSB.isConnected)){arPlay(ok?'ok':'no-'+c.dx,1);arPlay('why-'+c.dx)}}else say(ok?'Correct. '+WHY[c.dx]:'Not quite. The answer is '+DX[c.dx]+'. '+WHY[c.dx]);vDx();stepsBar()};
   if(st.dxPick!=null)report()}
 function report(){const c=st.c,s=st.q,dOk=st.dxPick===c.dx,dNear=(NEAR[c.dx]||[]).includes(st.dxPick);
   const rows=[['Sample loaded at the right end',st.loadTry===1?10:st.loadTry===2?5:0,10],['Alkaline strip read',s.alk||0,15],['Acid gel read',s.acid||0,15],['HPLC windows read',s.win||0,10],['A2 window category',s.a2||0,10],['Compared with controls',st.cmpSeen?10:0,10],['Diagnosis',dOk?30:dNear?12:0,30]];
@@ -301,7 +320,7 @@ function bindQ(k,ans,pts,after,single){const el=$('#hlQ_'+k,root);if(!el)return;
     else if(b.dataset.chk){const picked=$$('.hl-chip[aria-pressed=true]',el).map(x=>x.dataset.o);if(!picked.length)return;
       const right=picked.filter(o=>ans.includes(o)).length,wrong=picked.length-right;const sc=Math.max(0,(right-wrong)/ans.length)*pts;st.q[k]=Math.round(sc*10)/10;st.hit[k]=picked;
       $$('.hl-chip',el).forEach(x=>x.disabled=true);b.remove();mark(picked);el.querySelector('.hl-fb').innerHTML=fbText(k,st.q[k],pts);
-      say(sc>=pts-.01?'Well read.':'Look at the marked positions: green is right, dashed was missed, red was not there.');
+      sayK(sc>=pts-.01?'c-good':'c-marks',sc>=pts-.01?'Well read.':'Look at the marked positions: green is right, dashed was missed, red was not there.');
       if(after)after();else{({alk:vAlk,acid:vAcid})[k]();draw()}stepsBar()}})}
 function fbText(k,sc,pts){return `<p class="hl-sub" style="margin-top:6px">${sc>=pts-.01?'✓ All correct.':'Green = right, dashed = missed, red = not present.'} <b>${f1(sc)} / ${pts}</b></p>`}
 
