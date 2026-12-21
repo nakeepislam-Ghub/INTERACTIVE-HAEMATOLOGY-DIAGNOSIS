@@ -12326,30 +12326,6 @@
       0.6
      ],
      "say": "The red cells are hypochromic and microcytic, with marked variation in size and shape: target cells, teardrop and elliptical forms and fragments."
-    },
-    {
-     "t": 10.51,
-     "x": 0.35,
-     "y": 0.41,
-     "box": [
-      0.35,
-      0.41,
-      0.07,
-      0.07
-     ],
-     "say": "These round dark dots look larger and sharper than Howell-Jolly bodies."
-    },
-    {
-     "t": 15.44,
-     "x": 0.59,
-     "y": 0.31,
-     "box": [
-      0.59,
-      0.31,
-      0.07,
-      0.12
-     ],
-     "say": "Use the fine focus to check whether they lie inside the red cells or on top of the film."
     }
    ]
   },
@@ -12367,30 +12343,6 @@
       0.6
      ],
      "say": "كرات الدم الحمرا hypochromic و microcytic، وفيه اختلاف كبير في الحجم والشكل: target cells و teardrop وأشكال بيضاوية وكسور."
-    },
-    {
-     "t": 10.35,
-     "x": 0.35,
-     "y": 0.41,
-     "box": [
-      0.35,
-      0.41,
-      0.07,
-      0.07
-     ],
-     "say": "النقط الغامقة المدورة دي شكلها أكبر وأوضح من الـ Howell-Jolly bodies."
-    },
-    {
-     "t": 15.75,
-     "x": 0.59,
-     "y": 0.31,
-     "box": [
-      0.59,
-      0.31,
-      0.07,
-      0.12
-     ],
-     "say": "استخدم الـ fine focus علشان تتأكد هي جوه كرات الدم ولا فوق الفيلم."
     }
    ]
   }
@@ -13355,108 +13307,12 @@
    ]
   }
  },
- "img/ab-s15.jpg": {
-  "en": {
-   "audio": "audio/ex/ab-s15-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "x": 0.47,
-     "y": 0.35,
-     "box": [
-      0.47,
-      0.35,
-      0.16,
-      0.14
-     ],
-     "say": "These large abnormal promyelocytes have fine open chromatin and round to slightly kidney-shaped nuclei."
-    },
-    {
-     "t": 8.1,
-     "x": 0.4,
-     "y": 0.74,
-     "box": [
-      0.4,
-      0.74,
-      0.2,
-      0.18
-     ],
-     "say": "Granules and Auer rods are hard to capture in a photograph, so their absence never excludes A P L."
-    },
-    {
-     "t": 14.88,
-     "x": 0.55,
-     "y": 0.5,
-     "box": [
-      0.55,
-      0.5,
-      0.3,
-      0.2
-     ],
-     "say": "The small shiny rings inside the red cells come from the fixative. They are not malaria."
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/ab-s15-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "x": 0.47,
-     "y": 0.35,
-     "box": [
-      0.47,
-      0.35,
-      0.16,
-      0.14
-     ],
-     "say": "دي promyelocytes كبيرة وغير طبيعية، الكروماتين ناعم ومفتوح، والنواة مدورة أو شبه الكلية."
-    },
-    {
-     "t": 7.61,
-     "x": 0.4,
-     "y": 0.74,
-     "box": [
-      0.4,
-      0.74,
-      0.2,
-      0.18
-     ],
-     "say": "الحبيبات والـ Auer rods صعب تظهر في الصورة، فغيابها عمره ما يستبعد الـ APL."
-    },
-    {
-     "t": 13.75,
-     "x": 0.55,
-     "y": 0.5,
-     "box": [
-      0.55,
-      0.5,
-      0.3,
-      0.2
-     ],
-     "say": "الحلقات الصغيرة اللامعة جوه كرات الدم جاية من المثبّت، ومش ملاريا."
-    }
-   ]
-  }
- },
  "img/ab-s22.jpg": {
   "en": {
    "audio": "audio/ex/ab-s22-en.mp3",
    "steps": [
     {
-     "t": 0.05,
-     "x": 0.62,
-     "y": 0.11,
-     "box": [
-      0.62,
-      0.11,
-      0.18,
-      0.15
-     ],
-     "say": "At the top is a large promonocyte with a folded nucleus and several cytoplasmic vacuoles."
-    },
-    {
-     "t": 6.67,
+     "t": 0.0,
      "x": 0.51,
      "y": 0.36,
      "box": [
@@ -13468,19 +13324,7 @@
      "say": "Here is another folded monocytic cell."
     },
     {
-     "t": 9.74,
-     "x": 0.57,
-     "y": 0.52,
-     "box": [
-      0.57,
-      0.52,
-      0.12,
-      0.12
-     ],
-     "say": "In the centre is a star-shaped mitotic figure."
-    },
-    {
-     "t": 13.24,
+     "t": 3.07,
      "x": 0.29,
      "y": 0.78,
      "box": [
@@ -13497,19 +13341,7 @@
    "audio": "audio/ex/ab-s22-ar.mp3",
    "steps": [
     {
-     "t": 0.05,
-     "x": 0.62,
-     "y": 0.11,
-     "box": [
-      0.62,
-      0.11,
-      0.18,
-      0.15
-     ],
-     "say": "فوق promonocyte كبير، نواته مطوية وفيه كذا vacuole."
-    },
-    {
-     "t": 4.65,
+     "t": 0.0,
      "x": 0.51,
      "y": 0.36,
      "box": [
@@ -13521,19 +13353,7 @@
      "say": "ودي خلية monocytic تانية نواتها مطوية."
     },
     {
-     "t": 8.35,
-     "x": 0.57,
-     "y": 0.52,
-     "box": [
-      0.57,
-      0.52,
-      0.12,
-      0.12
-     ],
-     "say": "وفي النص خلية في حالة انقسام شكلها زي النجمة."
-    },
-    {
-     "t": 13.05,
+     "t": 3.7,
      "x": 0.29,
      "y": 0.78,
      "box": [
@@ -13946,18 +13766,6 @@
       0.12
      ],
      "say": "Several show a pale perinuclear hof, the Golgi zone."
-    },
-    {
-     "t": 11.13,
-     "x": 0.5,
-     "y": 0.3,
-     "box": [
-      0.5,
-      0.3,
-      0.4,
-      0.3
-     ],
-     "say": "If this is peripheral blood it is plasma cell leukaemia; if it is a marrow aspirate it fits myeloma."
     }
    ]
   },
@@ -13987,18 +13795,6 @@
       0.12
      ],
      "say": "وكذا واحدة فيها منطقة فاتحة جنب النواة، دي الـ Golgi zone."
-    },
-    {
-     "t": 10.73,
-     "x": 0.5,
-     "y": 0.3,
-     "box": [
-      0.5,
-      0.3,
-      0.4,
-      0.3
-     ],
-     "say": "لو دي عينة دم يبقى plasma cell leukaemia، ولو عينة نخاع تبقى مع الـ myeloma."
     }
    ]
   }

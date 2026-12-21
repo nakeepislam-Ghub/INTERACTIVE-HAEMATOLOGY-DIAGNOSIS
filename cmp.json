@@ -1,138 +1,10 @@
 {
  "pairs": [
   {
-   "id": "cmp01",
-   "a": "img/ab-s15.jpg",
-   "b": "img/ab-s23.jpg",
-   "title": "APL (M3) vs microgranular APL (M3v)",
-   "en": {
-    "audio": "audio/cmp/cmp01-en.mp3",
-    "steps": [
-     {
-      "t": 0.05,
-      "say": "On the left is classic A P L. These large abnormal promyelocytes have open chromatin and round to slightly kidney-shaped nuclei.",
-      "on": "img/ab-s15.jpg",
-      "x": 0.47,
-      "y": 0.35,
-      "box": [
-       0.47,
-       0.35,
-       0.16,
-       0.14
-      ]
-     },
-     {
-      "t": 9.8,
-      "say": "On the right is the microgranular variant, M 3 v. Look at these bilobed, butterfly-shaped nuclei. This folded nucleus is the main clue.",
-      "on": "img/ab-s23.jpg",
-      "x": 0.28,
-      "y": 0.78,
-      "box": [
-       0.28,
-       0.78,
-       0.2,
-       0.13
-      ]
-     },
-     {
-      "t": 20.22,
-      "say": "In M 3 v the granules are too small to see, so the cytoplasm looks almost clear, and the film can be mistaken for monocytic leukaemia or A L L.",
-      "on": "img/ab-s23.jpg",
-      "x": 0.37,
-      "y": 0.51,
-      "box": [
-       0.37,
-       0.51,
-       0.14,
-       0.13
-      ]
-     },
-     {
-      "t": 30.95,
-      "say": "The small shiny rings inside the red cells in both films come from the fixative. They are not malaria parasites.",
-      "on": "img/ab-s15.jpg",
-      "x": 0.55,
-      "y": 0.5,
-      "box": [
-       0.55,
-       0.5,
-       0.3,
-       0.2
-      ]
-     },
-     {
-      "t": 38.88,
-      "say": "Both are A P L, a medical emergency. Never exclude it on a photograph: check the coagulation screen, and confirm P M L R A R A by FISH or R T P C R."
-     }
-    ]
-   },
-   "ar": {
-    "audio": "audio/cmp/cmp01-ar.mp3",
-    "steps": [
-     {
-      "t": 0.05,
-      "say": "على الشمال APL الكلاسيكي. دي promyelocytes كبيرة وغير طبيعية، الكروماتين بتاعها مفتوح، والنواة مدورة أو شكلها زي الكلية شوية.",
-      "on": "img/ab-s15.jpg",
-      "x": 0.47,
-      "y": 0.35,
-      "box": [
-       0.47,
-       0.35,
-       0.16,
-       0.14
-      ]
-     },
-     {
-      "t": 11.47,
-      "say": "على اليمين النوع الـ microgranular، يعني M3v. بص على النوى اللي فيها فصّين وشكلها زي الفراشة. النواة المطوية دي هي أهم علامة.",
-      "on": "img/ab-s23.jpg",
-      "x": 0.28,
-      "y": 0.78,
-      "box": [
-       0.28,
-       0.78,
-       0.2,
-       0.13
-      ]
-     },
-     {
-      "t": 23.15,
-      "say": "في الـ M3v الحبيبات صغيرة جدا ومش باينة، فالسيتوبلازم شكله فاضي تقريبا، وممكن الفيلم يتلخبط مع الـ monocytic leukaemia أو الـ ALL.",
-      "on": "img/ab-s23.jpg",
-      "x": 0.37,
-      "y": 0.51,
-      "box": [
-       0.37,
-       0.51,
-       0.14,
-       0.13
-      ]
-     },
-     {
-      "t": 33.55,
-      "say": "الحلقات الصغيرة اللامعة جوه كرات الدم الحمرا في الفيلمين جاية من المثبّت، ومش طفيل ملاريا.",
-      "on": "img/ab-s15.jpg",
-      "x": 0.55,
-      "y": 0.5,
-      "box": [
-       0.55,
-       0.5,
-       0.3,
-       0.2
-      ]
-     },
-     {
-      "t": 40.19,
-      "say": "الاتنين APL، ودي حالة طوارئ. عمرك ما تستبعدها من صورة. اعمل coagulation screen، وأكد الـ PML::RARA بالـ FISH أو الـ RT-PCR."
-     }
-    ]
-   }
-  },
-  {
    "id": "cmp02",
    "a": "img/ab-s12.jpg",
    "b": "img/ab-s22.jpg",
-   "title": "AML M5a vs AML M5b",
+   "title": "AML M5a vs monoblasts and mature monocytes (M5b)",
    "en": {
     "audio": "audio/cmp/cmp02-en.mp3",
     "steps": [
@@ -164,32 +36,6 @@
      },
      {
       "t": 14.08,
-      "say": "On the right, M 5 b. This promonocyte has a folded nucleus and several vacuoles. In M 5 b, promonocytes and monocytes with folded nuclei are more common.",
-      "on": "img/ab-s22.jpg",
-      "x": 0.62,
-      "y": 0.11,
-      "box": [
-       0.62,
-       0.11,
-       0.18,
-       0.15
-      ]
-     },
-     {
-      "t": 26.43,
-      "say": "Here is a mitotic figure in the centre.",
-      "on": "img/ab-s22.jpg",
-      "x": 0.57,
-      "y": 0.52,
-      "box": [
-       0.57,
-       0.52,
-       0.12,
-       0.12
-      ]
-     },
-     {
-      "t": 29.41,
       "say": "The rule: M 5 a has at least eighty percent monoblasts, while M 5 b has more promonocytes. Promonocytes count as blast equivalents."
      }
     ]
@@ -225,32 +71,6 @@
      },
      {
       "t": 15.21,
-      "say": "على اليمين M5b. الـ promonocyte ده نواته مطوية وفيه كذا vacuole. في الـ M5b بنشوف promonocytes و monocytes بنوى مطوية أكتر.",
-      "on": "img/ab-s22.jpg",
-      "x": 0.62,
-      "y": 0.11,
-      "box": [
-       0.62,
-       0.11,
-       0.18,
-       0.15
-      ]
-     },
-     {
-      "t": 26.27,
-      "say": "وهنا خلية في حالة انقسام في النص.",
-      "on": "img/ab-s22.jpg",
-      "x": 0.57,
-      "y": 0.52,
-      "box": [
-       0.57,
-       0.52,
-       0.12,
-       0.12
-      ]
-     },
-     {
-      "t": 29.45,
       "say": "القاعدة: الـ M5a فيها monoblasts ثمانين في المية أو أكتر، والـ M5b فيها promonocytes أكتر. والـ promonocytes بتتحسب مع البلاستس."
      }
     ]
@@ -407,19 +227,6 @@
      },
      {
       "t": 11.78,
-      "say": "On the right, A M L M 5 b: this promonocyte has a folded nucleus but more abundant grey-blue cytoplasm with vacuoles.",
-      "on": "img/ab-s22.jpg",
-      "x": 0.62,
-      "y": 0.11,
-      "box": [
-       0.62,
-       0.11,
-       0.18,
-       0.15
-      ]
-     },
-     {
-      "t": 21.57,
       "say": "These two monocytic cells also have folded nuclei.",
       "on": "img/ab-s22.jpg",
       "x": 0.29,
@@ -432,7 +239,7 @@
       ]
      },
      {
-      "t": 25.68,
+      "t": 15.89,
       "say": "The film alone cannot separate them safely. Flow cytometry, strong M P O and the P M L R A R A test decide, and A P L must be excluded urgently."
      }
     ]
@@ -455,19 +262,6 @@
      },
      {
       "t": 10.89,
-      "say": "على اليمين AML M5b: الـ promonocyte ده نواته مطوية، بس السيتوبلازم أكتر ولونه أزرق رمادي وفيه vacuoles.",
-      "on": "img/ab-s22.jpg",
-      "x": 0.62,
-      "y": 0.11,
-      "box": [
-       0.62,
-       0.11,
-       0.18,
-       0.15
-      ]
-     },
-     {
-      "t": 21.04,
       "say": "والخليتين دول كمان نواهم مطوية.",
       "on": "img/ab-s22.jpg",
       "x": 0.29,
@@ -480,7 +274,7 @@
       ]
      },
      {
-      "t": 24.28,
+      "t": 14.13,
       "say": "الفيلم لوحده مش كفاية يفرق بينهم بأمان. الـ flow cytometry والـ MPO القوي وتحليل الـ PML::RARA هم اللي بيحسموا، ولازم نستبعد الـ APL بسرعة."
      }
     ]
@@ -592,25 +386,12 @@
    "id": "cmp06",
    "a": "img/ab-s06.jpg",
    "b": "img/ab-s01.jpg",
-   "title": "AML M6 vs AML M7 (both show blebs)",
+   "title": "Dysplastic erythroblasts vs megakaryoblasts (both show blebs)",
    "en": {
     "audio": "audio/cmp/cmp06-en.mp3",
     "steps": [
      {
-      "t": 0.05,
-      "say": "On the left, acute erythroid leukaemia, M 6. These large, deeply basophilic, proerythroblast-like blasts show cytoplasmic budding.",
-      "on": "img/ab-s06.jpg",
-      "x": 0.58,
-      "y": 0.25,
-      "box": [
-       0.58,
-       0.25,
-       0.22,
-       0.17
-      ]
-     },
-     {
-      "t": 10.2,
+      "t": 0.0,
       "say": "More basophilic erythroid precursors are seen at the lower right.",
       "on": "img/ab-s06.jpg",
       "x": 0.72,
@@ -623,7 +404,7 @@
       ]
      },
      {
-      "t": 14.78,
+      "t": 4.58,
       "say": "On the right, A M L M 7. This megakaryoblast has paler grey-blue cytoplasm, and small rounded blebs project from its rim.",
       "on": "img/ab-s01.jpg",
       "x": 0.35,
@@ -636,7 +417,7 @@
       ]
      },
      {
-      "t": 24.68,
+      "t": 14.48,
       "say": "Budding blasts occur in both. Severe megaloblastic anaemia can also look like M 6, so check B 12 and folate, and use flow cytometry to settle the lineage."
      }
     ]
@@ -645,20 +426,7 @@
     "audio": "audio/cmp/cmp06-ar.mp3",
     "steps": [
      {
-      "t": 0.05,
-      "say": "على الشمال acute erythroid leukaemia، يعني M6. دي blasts كبيرة، لونها أزرق غامق، شبه الـ proerythroblasts، وفيها تبرعم في السيتوبلازم.",
-      "on": "img/ab-s06.jpg",
-      "x": 0.58,
-      "y": 0.25,
-      "box": [
-       0.58,
-       0.25,
-       0.22,
-       0.17
-      ]
-     },
-     {
-      "t": 11.35,
+      "t": 0.0,
       "say": "وتحت على اليمين فيه erythroid precursors تانية لونها أزرق.",
       "on": "img/ab-s06.jpg",
       "x": 0.72,
@@ -671,7 +439,7 @@
       ]
      },
      {
-      "t": 15.94,
+      "t": 4.59,
       "say": "على اليمين AML M7. الـ megakaryoblast ده السيتوبلازم بتاعه أفتح وأزرق رمادي، وطالع من حرفه blebs صغيرة مدورة.",
       "on": "img/ab-s01.jpg",
       "x": 0.35,
@@ -684,7 +452,7 @@
       ]
      },
      {
-      "t": 27.32,
+      "t": 15.97,
       "say": "التبرعم بيحصل في الاتنين. والـ megaloblastic anaemia الشديدة ممكن تشبه الـ M6، فاعمل B12 و folate، واستخدم الـ flow cytometry علشان تحدد السلالة."
      }
     ]
@@ -969,19 +737,6 @@
      },
      {
       "t": 12.1,
-      "say": "These round dark dots look sharper than the red cells. Check with the fine focus before calling them Howell-Jolly bodies.",
-      "on": "img/ab-s13.jpg",
-      "x": 0.35,
-      "y": 0.41,
-      "box": [
-       0.35,
-       0.41,
-       0.07,
-       0.07
-      ]
-     },
-     {
-      "t": 20.18,
       "say": "On the right, iron deficiency: this cell has a wide central pallor with a thin rim of haemoglobin.",
       "on": "img/cc-ida-film.jpg",
       "x": 0.35,
@@ -994,7 +749,7 @@
       ]
      },
      {
-      "t": 27.32,
+      "t": 19.24,
       "say": "And here is a pencil cell, typical of iron deficiency.",
       "on": "img/cc-ida-film.jpg",
       "x": 0.32,
@@ -1007,7 +762,7 @@
       ]
      },
      {
-      "t": 31.39,
+      "t": 23.31,
       "say": "Use the Mentzer index and iron studies, then haemoglobin H P L C. Remember that iron deficiency can lower H b A 2, so repeat it after iron."
      }
     ]
@@ -1030,19 +785,6 @@
      },
      {
       "t": 11.89,
-      "say": "النقط الغامقة المدورة دي شكلها أوضح من كرات الدم. اتأكد بالـ fine focus قبل ما تقول عليها Howell-Jolly bodies.",
-      "on": "img/ab-s13.jpg",
-      "x": 0.35,
-      "y": 0.41,
-      "box": [
-       0.35,
-       0.41,
-       0.07,
-       0.07
-      ]
-     },
-     {
-      "t": 19.93,
       "say": "على اليمين نقص الحديد: الخلية دي فيها شحوب واسع في النص وحلقة رفيعة من الهيموجلوبين.",
       "on": "img/cc-ida-film.jpg",
       "x": 0.35,
@@ -1055,7 +797,7 @@
       ]
      },
      {
-      "t": 26.97,
+      "t": 18.93,
       "say": "وده pencil cell، ودي علامة مميزة لنقص الحديد.",
       "on": "img/cc-ida-film.jpg",
       "x": 0.32,
@@ -1068,7 +810,7 @@
       ]
      },
      {
-      "t": 31.31,
+      "t": 23.27,
       "say": "استخدم الـ Mentzer index وتحاليل الحديد، وبعدين الـ Hb HPLC. وافتكر إن نقص الحديد ممكن يقلل الـ HbA2، فأعد التحليل بعد العلاج بالحديد."
      }
     ]
