@@ -12326,6 +12326,30 @@
       0.6
      ],
      "say": "The red cells are hypochromic and microcytic, with marked variation in size and shape: target cells, teardrop and elliptical forms and fragments."
+    },
+    {
+     "t": 10.17,
+     "x": 0.35,
+     "y": 0.41,
+     "box": [
+      0.35,
+      0.41,
+      0.07,
+      0.07
+     ],
+     "say": "This round dark cell is a nucleated red cell, a normoblast."
+    },
+    {
+     "t": 14.34,
+     "x": 0.59,
+     "y": 0.31,
+     "box": [
+      0.59,
+      0.31,
+      0.07,
+      0.12
+     ],
+     "say": "Here are two more. In all, there are five normoblasts in this field."
     }
    ]
   },
@@ -13312,7 +13336,19 @@
    "audio": "audio/ex/ab-s22-en.mp3",
    "steps": [
     {
-     "t": 0.0,
+     "t": 0.05,
+     "x": 0.62,
+     "y": 0.11,
+     "box": [
+      0.62,
+      0.11,
+      0.18,
+      0.15
+     ],
+     "say": "At the top is a large monoblast with a folded nucleus and several prominent cytoplasmic vacuoles."
+    },
+    {
+     "t": 7.1,
      "x": 0.51,
      "y": 0.36,
      "box": [
@@ -13324,7 +13360,19 @@
      "say": "Here is another folded monocytic cell."
     },
     {
-     "t": 3.07,
+     "t": 9.99,
+     "x": 0.57,
+     "y": 0.52,
+     "box": [
+      0.57,
+      0.52,
+      0.12,
+      0.12
+     ],
+     "say": "In the centre is an atypical folded monocytic cell."
+    },
+    {
+     "t": 13.77,
      "x": 0.29,
      "y": 0.78,
      "box": [
@@ -13756,7 +13804,7 @@
      "say": "These are atypical plasma cells with eccentric nuclei and abundant deeply basophilic cytoplasm."
     },
     {
-     "t": 7.2,
+     "t": 6.86,
      "x": 0.76,
      "y": 0.54,
      "box": [
@@ -13766,6 +13814,18 @@
       0.12
      ],
      "say": "Several show a pale perinuclear hof, the Golgi zone."
+    },
+    {
+     "t": 10.59,
+     "x": 0.5,
+     "y": 0.3,
+     "box": [
+      0.5,
+      0.3,
+      0.4,
+      0.3
+     ],
+     "say": "This is a bone marrow aspirate. Two of the cells are plasmablasts: large cells with a single prominent nucleolus."
     }
    ]
   },
