@@ -90,11 +90,9 @@ const NARR={on:false,keys:null,au:null,owner:null,
   load(){if(this.keys)return this.keys;this.keys=fetch('audio/narr.json').then(r=>r.ok?r.json():{}).then(o=>{this.map=o;return new Set(Object.keys(o))}).catch(()=>new Set());return this.keys},
   pack(n){this.pk=this.pk||{};return this.pk[n]||(this.pk[n]=fetch('audio/pk'+n+'.json').then(r=>r.json()).catch(e=>{delete this.pk[n];throw e}))},
   blob(k){return this.pack(this.map[k]).then(P=>{const b=atob(P[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:'audio/mpeg'})})},
-  say(api,text){const k=this.hash(text);this.ar=false;this.load().then(set=>{if(!this.on||!set.has(k))return;if(!this.au)this.au=new Audio();const a=this.au;a.pause();this.owner=api;this.want=k;this.pend=true;const done=()=>{if(this.want===k)this.pend=false};this.blob(k).then(b=>{if(this.want!==k||!this.on)return;if(this.url)URL.revokeObjectURL(this.url);this.url=URL.createObjectURL(b);a.src=this.url;a.play().then(done,done)}).catch(done)})},
-  // pre-recorded Egyptian Arabic clip (one per stage) for scenes that have one
-  clip(api,url){if(!this.au)this.au=new Audio();const a=this.au;a.pause();this.owner=api;this.want=url;this.ar=true;this.pend=true;const done=()=>{if(this.want===url)this.pend=false};a.src=url;a.play().then(done,done)},
-  stop(){this.pend=false;this.want=null;this.ar=false;if(this.au)this.au.pause()},
-  busy(api){const a=this.au;return!!((this.on||this.ar)&&a&&this.owner===api&&(this.pend||(!a.paused&&!a.ended&&a.src)))}};
+  say(api,text){const k=this.hash(text);this.load().then(set=>{if(!this.on||!set.has(k))return;if(!this.au)this.au=new Audio();const a=this.au;a.pause();this.owner=api;this.want=k;this.pend=true;const done=()=>{if(this.want===k)this.pend=false};this.blob(k).then(b=>{if(this.want!==k||!this.on)return;if(this.url)URL.revokeObjectURL(this.url);this.url=URL.createObjectURL(b);a.src=this.url;a.play().then(done,done)}).catch(done)})},
+  stop(){this.pend=false;this.want=null;if(this.au)this.au.pause()},
+  busy(api){const a=this.au;return!!(this.on&&a&&this.owner===api&&(this.pend||(!a.paused&&!a.ended&&a.src)))}};
 window.__narr=NARR;try{NARR.on=localStorage.getItem('l3snd')==='1'}catch(_){}
 const narrText=el=>el.textContent.replace(/\s+/g,' ').trim();
 // keep a timeline inside the current stage while its narration is still speaking
@@ -125,19 +123,12 @@ function mount(host,name){
     b.onclick=e=>{e.stopPropagation();lbs.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=L.pos();if(p)orbit.flyTo({tx:p,r:L.r||5.5,ph:Math.min(orbit.st.ph,1.15)});api.showInfo(L.title,'<p>'+L.text+'</p>',L.kicker)};return{L,b}});
   if(!LB.length)stage.querySelector('[data-a="lbl"]').hidden=true;
   {const sb=stage.querySelector('[data-a="snd"]');sb.setAttribute('aria-pressed',NARR.on);sb.textContent=NARR.on?'🔊':'🔈';
-   if(def.flowedu){sb.hidden=true;stage.querySelector('[data-a="max"]').hidden=true}else new MutationObserver(()=>speak()).observe(api.cap,{childList:true,characterData:true,subtree:true})}
-  // optional Egyptian Arabic voice (def.ar = {mode:[clip per stage]}); falls back to the English voice where no clip exists
-  const arClip=()=>{const A=def.ar,st=api.story;if(!A||!st||!api.arOn)return null;const L=A[st.mode];if(!L)return null;const i=st.stage();return L[i]||null};
-  function speak(){const u=arClip();if(u)NARR.clip(api,u);else if(NARR.on)NARR.say(api,narrText(api.cap));else if(NARR.owner===api&&NARR.ar)NARR.stop()}
-  if(def.ar&&api.story){try{api.arOn=localStorage.getItem('l3ar')==='1'}catch(_){}
-    const row=api.ctrl.querySelector('.l3-row'),ab=document.createElement('button');ab.type='button';ab.className='l3-arv';ab.title=def.arTitle||'Egyptian Arabic voice';
-    const paint=()=>{ab.setAttribute('aria-pressed',!!api.arOn);ab.innerHTML=(api.arOn?'🔊':'🔈')+' <span lang="ar" dir="rtl">صوت عربي</span>'};paint();row.appendChild(ab);
-    ab.onclick=()=>{api.arOn=!api.arOn;try{localStorage.setItem('l3ar',api.arOn?'1':'0')}catch(_){}paint();if(api.arOn){if(def.ar[api.story.mode])api.story.restart();else speak()}else if(NARR.owner===api&&NARR.ar){NARR.stop();speak()}}}
+   if(def.flowedu){sb.hidden=true;stage.querySelector('[data-a="max"]').hidden=true}else new MutationObserver(()=>{if(NARR.on)NARR.say(api,narrText(api.cap))}).observe(api.cap,{childList:true,characterData:true,subtree:true})}
   {const fb=stage.querySelector('[data-a="fx"]');if(!post)fb.hidden=true;else fb.setAttribute('aria-pressed',post.on)}
   stage.querySelector('.l3-tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
     if(a==='in')orbit.zoom(.8);else if(a==='out')orbit.zoom(1.25);else if(a==='reset'){orbit.reset();api.info.hidden=true;lbs.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}
     else if(a==='lbl'){api.showLabels=!api.showLabels;b.setAttribute('aria-pressed',api.showLabels);lbs.hidden=!api.showLabels;svg.style.display=api.showLabels?'':'none'}
-    else if(a==='snd'){NARR.on=!NARR.on;try{localStorage.setItem('l3snd',NARR.on?'1':'0')}catch(_){}document.querySelectorAll('.l3-tools [data-a="snd"]').forEach(x=>{x.setAttribute('aria-pressed',NARR.on);x.textContent=NARR.on?'🔊':'🔈'});if(NARR.on||api.arOn)speak();else NARR.stop()}
+    else if(a==='snd'){NARR.on=!NARR.on;try{localStorage.setItem('l3snd',NARR.on?'1':'0')}catch(_){}document.querySelectorAll('.l3-tools [data-a="snd"]').forEach(x=>{x.setAttribute('aria-pressed',NARR.on);x.textContent=NARR.on?'🔊':'🔈'});if(NARR.on)NARR.say(api,narrText(api.cap));else NARR.stop()}
     else if(a==='fx'&&post){post.on=!post.on;b.setAttribute('aria-pressed',post.on);try{localStorage.setItem('l3fx',post.on?'1':'0')}catch(_){}resize()}
     else if(a==='max'){const on=!box.classList.contains('max');box.classList.toggle('max',on);document.documentElement.classList.toggle('l3-lock',on);b.textContent=on?'✕':'⤢';b.setAttribute('aria-label',on?'Exit full screen':'Full screen');resize()}});
   const keyEsc=e=>{if(e.key==='Escape'&&box.classList.contains('max'))stage.querySelector('[data-a="max"]').click()};document.addEventListener('keydown',keyEsc);
@@ -483,7 +474,7 @@ function buildRBC(api){
 
 /* ---------------- shared timeline UI for story scenes ---------------- */
 function storyUI(api,o){
-  const st={t:0,playing:false,playTo:1,mode:Object.keys(o.modes)[0]};const K=Object.keys(o.modes);api.story=st;
+  const st={t:0,playing:false,playTo:1,mode:Object.keys(o.modes)[0]};const K=Object.keys(o.modes);
   api.ctrl.innerHTML='<div class="l3-row"><button class="l3-play" type="button">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="Timeline"><span class="l3-pct">0%</span></div>'+
     '<div class="l3-chips" data-k="stage" role="group" aria-label="Stage">'+o.stages.map((s,i)=>'<button type="button" data-i="'+i+'"><b>'+(i+1)+'</b> '+s[0]+'</button>').join('')+'</div>'+
     (K.length>1?'<div class="l3-chips l3-dis" data-k="dis" role="group" aria-label="'+(o.modeLabel||'Compare')+'"><span>'+(o.modeLabel||'Compare')+':</span>'+K.map(k=>'<button type="button" data-d="'+k+'" aria-pressed="'+(k===st.mode)+'">'+o.modes[k].name+'</button>').join('')+'</div>':'');
@@ -502,7 +493,6 @@ function storyUI(api,o){
     let i=o.stages.findIndex(s=>st.t<s[2]);if(i<0)i=o.stages.length-1;
     if(i!==ls||st.mode!==lm){ls=i;lm=st.mode;const caps=o.modes[st.mode].caps||o.modes[K[0]].caps;api.cap.innerHTML='<b>'+(i+1)+' · '+o.stages[i][0]+'.</b> '+caps[Math.min(i,caps.length-1)];stB.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}};
   st.stage=()=>ls;
-  st.restart=()=>{const i=Math.max(0,ls),s=o.stages[i];st.t=s[1];st.playTo=1;ls=-1;setPlay(true)};
   setTimeout(()=>setPlay(true),300);
   return st}
 
@@ -2625,7 +2615,7 @@ const SCENES={
   endovwf:{aria:'3D model of von Willebrand factor release and ADAMTS13',build:a=>buildEndo(a,'vwf'),labels:true,cam:{target:new V3(-4,.2,-1.6),r:8.5,th:.3,ph:1.0,phMin:.15,phMax:1.5,rMin:2.5,rMax:30}},
   pnh:{aria:'3D model of complement attack in PNH',build:buildPnh,labels:true,cam:{target:new V3(0,.6,0),r:12,th:.4,ph:1.05,phMin:.1,phMax:1.45,rMin:2.5,rMax:26}},
   fib:{aria:'3D model of fibrinolysis',build:buildFib,labels:true,cam:{target:new V3(0,0,0),r:14,th:.5,ph:1.2,phMin:.15,phMax:1.6,rMin:3,rMax:28}},
-  iron:{aria:'3D model of iron absorption and hepcidin',build:buildIron,labels:true,arTitle:'Egyptian Arabic voice (Normal iron absorption only; the other cases use the English voice)',ar:{normal:[1,2,3,4].map(i=>'audio/3d/iron-normal_s'+i+'_ar.mp3')},cam:{target:new V3(0,-.8,0),r:15,th:.45,ph:1.35,phMin:.1,phMax:2.6,rMin:3,rMax:28}},
+  iron:{aria:'3D model of iron absorption and hepcidin',build:buildIron,labels:true,cam:{target:new V3(0,-.8,0),r:15,th:.45,ph:1.35,phMin:.1,phMax:2.6,rMin:3,rMax:28}},
   coag:{aria:'3D model of the cell-based model of coagulation',build:buildCoag,labels:true,cam:{target:new V3(0,1.4,0),r:19,th:0,ph:1.18,phMin:.2,phMax:1.5,rMin:4,rMax:28}},
   hb:{aria:'3D model of the haemoglobin molecule',build:buildHb,labels:true,cam:{target:new V3(0,0,0),r:9,th:.4,ph:1.2,phMin:.1,phMax:3,rMin:3.5,rMax:24}},
   membrane:{aria:'3D model of the red cell membrane skeleton',build:buildMembrane,labels:true,cam:{target:new V3(0,-.2,0),r:10.5,th:.45,ph:1.95,phMin:.2,phMax:2.95,rMin:3,rMax:20}},
