@@ -206,7 +206,7 @@ function home(){
   const lp=lastPos();
   const G=[
    ['Learn','Read, watch and listen',[
-    ['#documentary','film','Documentary','The journey of a blood cell: a narrated three-minute film.',1,'plasma'],
+    ['#documentary','film','Documentary','Two narrated three-minute films: the journey of a blood cell, and 120 days in the life of a red cell.',1,'plasma'],
     ['#chapters','book','Chapters',`${READY.length} interactive chapters in 10 parts, with diagrams, galleries and quizzes.`,0,'haem'],
     ['#book','notes',"Original notes","Ass. Prof. Abeer Mohammed's six books in a clean reader.",0,'stain'],
     ['#videos','video','Lecture videos',"Ass. Prof. Abeer Mohammed's lectures and playlists, by chapter.",0,'haem'],
@@ -275,7 +275,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   if(m&&READY.includes(+m[1])){const p=chapter(+m[1]);if(m[2])p.then(()=>goSpot(m[2]))}
   else if(h==='animations')animations();
   else if(h==='videos')videos();
-  else if(h==='documentary')documentary();
+  else if(/^documentary(\/ep\d+)?$/.test(h))documentary(h.split('/')[1]);
   else if(/^hb-lab(\/[\w-]+)?$/.test(h))hbLab(h.split('/')[1]);
   else if(h==='atlas')atlas();
   else if(/^diagnosis(\/[\w-]+)?$/.test(h))dxPage(h.split('/')[1]);
@@ -293,7 +293,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(!h||h==='home'||m)home();
   else{const t=document.getElementById(h);if(t){reveal(t);t.scrollIntoView()}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||/^cbc-quiz(\/\d+)?$/.test(id)||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||id==='documentary'||/^hb-lab(\/[\w-]+)?$/.test(id)||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||/^cbc-quiz(\/\d+)?$/.test(id)||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||/^documentary(\/ep\d+)?$/.test(id)||/^hb-lab(\/[\w-]+)?$/.test(id)||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 addEventListener('hashchange',()=>{tocOpen(false);chPanelOpen(false);route()});
 
 /* ---------- Credits ---------- */
@@ -1981,14 +1981,18 @@ function hbLab(cs){
     <section class="wide hb-host" id="hlHost" style="margin-bottom:2rem"></section>`+footer();
   loadJS('hblab.js').then(()=>window.HbLab.mount($('#hlHost'),{caseId:cs})).catch(()=>{$('#hlHost').innerHTML='<p class="note col">The lab could not load. Open this page once while online so it is saved for offline use.</p>'});
   document.title='Virtual Hb lab · Interactive Haematology Diagnosis';buildToc('hblab');scrollTo(0,0)}
-function documentary(){
-  view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Documentary · Episode 1</div><h1>The journey of a blood cell</h1>
-    <p>From marrow to blood in about three minutes. A narrated film that follows one stem cell through the bone marrow niche, the choice between the myeloid and lymphoid families, and the growth factors that steer each branch, until mature cells enter the bloodstream.</p>
-    <div class="meta"><span>English narration with captions</span><span>Opening scenes: AI video made with Google Veo</span><span>Works offline</span><span>Pilot episode: tell us what you think on the <a href="#feedback">feedback page</a></span></div></article>
+const DOCS=[['ep1','The journey of a blood cell','From marrow to blood in about three minutes. A narrated film that follows one stem cell through the bone marrow niche, the choice between the myeloid and lymphoid families, and the growth factors that steer each branch, until mature cells enter the bloodstream.','Opening scenes: AI video made with Google Veo'],
+  ['ep2','120 days in the life of a red cell','One red cell, from start to finish in about three minutes: its flexible shape, the haemoglobin it carries from the lungs to the tissues, the test it faces in the spleen, its end inside a macrophage, and how its iron returns to the marrow.','Scenes from the app\'s own 3D models']];
+function documentary(epId){
+  const k=Math.max(0,DOCS.findIndex(d=>d[0]===epId)),D=DOCS[k];
+  view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Documentary · Episode ${k+1}</div><h1>${D[1]}</h1>
+    <nav class="dc-eps" aria-label="Episodes">${DOCS.map((d,i)=>`<a href="#documentary${i?'/'+d[0]:''}"${i===k?' aria-current="page"':''}><b>Episode ${i+1}</b>${d[1]}</a>`).join('')}</nav>
+    <p>${D[2]}</p>
+    <div class="meta"><span>English narration with captions</span><span>${D[3]}</span><span>Works offline</span><span>Tell us what you think on the <a href="#feedback">feedback page</a></span></div></article>
     <section class="col dc-wrap" id="dcHost"></section>`+footer();
   const load3d=()=>loadJS('vendor/three.min.js').then(()=>loadJS('lab3d.js'));
-  loadJS('doc.js').then(()=>window.DocPlayer.mount($('#dcHost'),'ep1',load3d)).catch(()=>{$('#dcHost').innerHTML='<p class="note">The player could not load. Open this page once while online so it is saved for offline use.</p>'});
-  document.title='Documentary · Interactive Haematology Diagnosis';buildToc('documentary');scrollTo(0,0)}
+  loadJS('doc.js').then(()=>window.DocPlayer.mount($('#dcHost'),D[0],load3d)).catch(()=>{$('#dcHost').innerHTML='<p class="note">The player could not load. Open this page once while online so it is saved for offline use.</p>'});
+  document.title=D[1]+' · Documentary · Interactive Haematology Diagnosis';buildToc('documentary');scrollTo(0,0)}
 async function videos(){
   view.innerHTML='<p class="col note" style="padding-top:2rem">Loading…</p>';
   try{if(!VIDS){const r=await fetch('videos.json');if(!r.ok)throw 0;VIDS=await r.json()}}
