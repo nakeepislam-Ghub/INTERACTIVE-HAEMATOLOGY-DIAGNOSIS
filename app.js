@@ -459,8 +459,8 @@ async function dxPage(id){
     <nav class="dx-jump" aria-label="On this page"><a href="#dx-cbc">1 Blood count</a><a href="#dx-pb">2 Blood film</a><a href="#dx-bm">3 Bone marrow</a><a href="#dx-tests">4 Other tests</a><a href="#dx-pit">Look-alikes</a><a href="#dx-more">Learn more</a></nav></article>
     <section class="wide dx-grid">
     <div class="dx-box" id="dx-cbc"><h2><span class="dx-n">1</span>Virtual blood count</h2><p class="dx-ill">Hypothetical values for teaching · not real patient data</p>${dxLab(d.cbc,'Test')}${d.diff.length?dxLab(d.diff.map(([t,v,f])=>[t,v,'','',f]),'Differential and film count').replace(/<th>Unit<\/th><th>Reference<\/th>/,'<th></th><th></th>'):''}${d.coag?`<h3>Coagulation screen (urgent)</h3>`+dxLab(d.coag,'Test'):''}<p class="note">${d.cbcn}</p></div>
-    <div class="dx-box" id="dx-pb"><h2><span class="dx-n">2</span>Peripheral blood film</h2>${dxUl(d.pb)}${dxThumbs(d.slides.map(n=>'img/ab-s'+n+'.jpg').concat(d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type!=='marrow'&&a.type!=='lab'})))}</div>
-    <div class="dx-box" id="dx-bm"><h2><span class="dx-n">3</span>Bone marrow</h2>${dxUl(d.bm)}${dxThumbs(d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='marrow'}))}</div>
+    <div class="dx-box" id="dx-pb"><h2><span class="dx-n">2</span>Peripheral blood film</h2>${dxUl(d.pb)}${dxThumbs(d.slides.map(n=>'img/ab-s'+n+'.jpg').concat(d.atlas).filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type!=='marrow'&&a.type!=='lab'}))}</div>
+    <div class="dx-box" id="dx-bm"><h2><span class="dx-n">3</span>Bone marrow</h2>${dxUl(d.bm)}${dxThumbs(d.slides.map(n=>'img/ab-s'+n+'.jpg').concat(d.atlas).filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='marrow'}))}</div>
     <div class="dx-box" id="dx-tests"><h2><span class="dx-n">4</span>Other investigations</h2>
       ${d.cyto.length?`<h3>Cytochemistry</h3>${dxUl(d.cyto)}`:''}
       ${flow||d.fnote?`<h3>Flow cytometry (CD markers)</h3>${flow}${d.fnote?`<p class="note">${d.fnote}</p>`:''}`:''}${dxCy(d.id)}
@@ -501,10 +501,10 @@ async function cbcQuiz(n){
     document.title='CBC first · Interactive Haematology Diagnosis';buildToc('dx');crumbs([['Contents','#home'],['Integrated diagnosis','#diagnosis'],['CBC first']]);scrollTo(0,0);return}
   const d=I.find(x=>x.id===ids[n-1]),opts=cqOpts(d,I),S={st:1,wrong:[],end:false,win:0};
   const lbl=o=>{const x=I.find(y=>y.id===o);return x?x.name:o};
-  const atl=f=>d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&f(a)});
+  const atl=f=>d.slides.map(s=>'img/ab-s'+s+'.jpg').concat(d.atlas).filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&f(a)});
   const pics=list=>list.length?`<div class="cq-pics">${list.map(s=>`<img src="${s}" alt="Film image for this case" loading="lazy" width="200" height="150">`).join('')}</div>`:'';
   const stage1=`<div class="dx-box" id="cq1"><h2><span class="dx-n">1</span>Blood count</h2><p class="dx-ill">Hypothetical values for teaching · not real patient data</p>${dxLab(d.cbc,'Test')}${d.coag?`<h3>Coagulation screen</h3>`+dxLab(d.coag,'Test'):''}</div>`;
-  const stage2=()=>`<div class="dx-box" id="cq2"><h2><span class="dx-n">2</span>Differential count and blood film</h2>${d.diff.length?dxLab(d.diff.map(([t,v,f])=>[t,v,'','',f]),'Differential and film count').replace(/<th>Unit<\/th><th>Reference<\/th>/,'<th></th><th></th>'):''}${dxUl(d.pb)}${S.end?'':pics(d.slides.map(s=>'img/ab-s'+s+'.jpg').concat(atl(a=>a.type!=='marrow'&&a.type!=='lab')))}</div>`;
+  const stage2=()=>`<div class="dx-box" id="cq2"><h2><span class="dx-n">2</span>Differential count and blood film</h2>${d.diff.length?dxLab(d.diff.map(([t,v,f])=>[t,v,'','',f]),'Differential and film count').replace(/<th>Unit<\/th><th>Reference<\/th>/,'<th></th><th></th>'):''}${dxUl(d.pb)}${S.end?'':pics(atl(a=>a.type!=='marrow'&&a.type!=='lab'))}</div>`;
   const flow=()=>(d.fpos.length||d.fneg.length)?`<div class="dx-mk">${d.fpos.map(m=>`<span class="mk pos">${m} <b>+</b></span>`).join('')}${d.fneg.map(m=>`<span class="mk neg">${m} <b>−</b></span>`).join('')}</div>`:'';
   const stage3=()=>`<div class="dx-box" id="cq3"><h2><span class="dx-n">3</span>Bone marrow and other tests</h2>${dxUl(d.bm)}${S.end?'':pics(atl(a=>a.type==='marrow'))}
     ${d.cyto.length?`<h3>Cytochemistry</h3>${dxUl(d.cyto)}`:''}${flow()?`<h3>Flow cytometry</h3>${flow()}`:''}${d.gen.length?`<h3>Cytogenetics and molecular</h3>${dxUl(d.gen)}`:''}${d.oth.length?`<h3>Other tests</h3>${dxUl(d.oth)}`:''}</div>`;
