@@ -1350,3 +1350,9 @@ a{text-underline-offset:.18em}
 .wv-cap .btn{min-height:40px;min-width:40px;padding:0 .6rem}
 @media (min-width:900px){.wv-cap{bottom:24px}}
 @media (prefers-reduced-motion:reduce){.wv-ptr{animation:none}}
+
+/* Arabic voice-overs play WITHOUT written Arabic subtitles (user's choice 2026-12-22): the voice, pointer,
+   red frame and Stop button stay. Welcome screen: no dark subtitle bar text and no page dimming. */
+.wv-cap{width:auto;padding:6px 10px;gap:.5rem}.wv-cap p{display:none}.wv-cap span{flex-direction:row}
+.wv-hl{box-shadow:none}
+.exsay[dir=rtl],.exsay-on[dir=rtl]{display:none!important}
