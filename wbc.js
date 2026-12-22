@@ -95,7 +95,7 @@ function rbcH(r2){return Math.sqrt(Math.max(0,1-r2))*(.81+7.83*r2-4.39*r2*r2)/3.
 function rbcSprite(k){const S=RB.S,S2=S*2,th=k/(RB.n-1)*Math.PI*.47,ct=Math.cos(th),st=Math.sin(th),sc=S2*.47,c0=S2/2;
   const zb=new Float32Array(S2*S2).fill(-9),px=new Uint8ClampedArray(S2*S2*4);
   const L=[-.42,-.58,.7],ll=Math.hypot(...L);L[0]/=ll;L[1]/=ll;L[2]/=ll;const Hh=[L[0],L[1],L[2]+1],hl=Math.hypot(...Hh);
-  const NR=150,NA=620;
+  const NR=90,NA=380; /* enough samples for 2x2 splats to cover the 192 px canvas; 60% less work than before */
   for(let i=0;i<=NR;i++){const u=i/NR*Math.PI/2,rho=Math.sin(u),r2=rho*rho,h=rbcH(r2),e=.002,
       dh=(rbcH(Math.min(1,(rho+e)**2))-rbcH(Math.max(0,(rho-e)**2)))/(2*e),thin=1-Math.min(1,h/.33);
     for(let j=0;j<NA;j++){const a=j/NA*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),x=rho*ca,y=rho*sa;
@@ -112,14 +112,27 @@ function rbcSprite(k){const S=RB.S,S2=S*2,th=k/(RB.n-1)*Math.PI*.47,ct=Math.cos(
           if(Z>zb[q]){zb[q]=Z;const p=q*4;px[p]=R;px[p+1]=G;px[p+2]=B;px[p+3]=255}}}}}
   const big=document.createElement('canvas');big.width=big.height=S2;big.getContext('2d').putImageData(new ImageData(px,S2,S2),0,0);
   const cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(big,0,0,S,S);
+  rbcSet(k,cv)}
+function rbcSet(k,cv){const S=RB.S;
   /* soft copy for far cells: down then up */
   const t=document.createElement('canvas');t.width=t.height=S/4;t.getContext('2d').drawImage(cv,0,0,S/4,S/4);
   const sf=document.createElement('canvas');sf.width=sf.height=S;const h2=sf.getContext('2d');h2.imageSmoothingQuality='high';h2.drawImage(t,0,0,S,S);
   RB.spr[k]=cv;RB.soft[k]=sf}
+/* the 16 lit tilts are worked out once and kept on the device (one small PNG strip), so later
+   visits only decode a picture instead of recomputing every disc, which used to stall phones for 2-3 s */
+const RBK='wbcRbc1';
+function rbcSave(){try{const S=RB.S,a=document.createElement('canvas');a.width=S*RB.n;a.height=S;const g=a.getContext('2d');
+  RB.spr.forEach((c,k)=>g.drawImage(c,k*S,0));localStorage.setItem(RBK,a.toDataURL('image/png'))}catch(e){}}
 function rbcPrep(){if(RB.busy||RB.done>=RB.n)return;RB.busy=true;
-  /* one tilt per slice so the page never stalls; face-on and edge-on first, then the rest */
+  let url=null;try{url=localStorage.getItem(RBK)}catch(e){}
+  if(url){const im=new Image();im.onload=()=>{const S=RB.S;for(let k=0;k<RB.n;k++){const c=document.createElement('canvas');c.width=c.height=S;c.getContext('2d').drawImage(im,k*S,0,S,S,0,0,S,S);rbcSet(k,c)}RB.done=RB.n;RB.busy=false};
+    im.onerror=()=>{try{localStorage.removeItem(RBK)}catch(e){}compute()};im.src=url;return}
+  compute();
+  function compute(){
+  /* one tilt per idle slice so the page never stalls; face-on and edge-on first, then the rest */
   const order=[0,15,8,4,12,2,6,10,14,1,3,5,7,9,11,13];
-  const next=()=>{if(RB.done>=RB.n){RB.busy=false;return}rbcSprite(order[RB.done]);RB.done++;setTimeout(next,16)};next()}
+  const idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:120}):f=>setTimeout(f,16);
+  const next=()=>{if(RB.done>=RB.n){RB.busy=false;rbcSave();return}rbcSprite(order[RB.done]);RB.done++;idle(next)};next()}}
 function rbcPick(arr,k){if(arr[k])return arr[k];for(let d=1;d<RB.n;d++){if(arr[k-d])return arr[k-d];if(arr[k+d])return arr[k+d]}return null}
 /* tilt follows |sin| of the tumble phase: face-on -> edge-on -> face-on (other face) */
 function drawRbc(c,b,soft){const tl=Math.abs(Math.sin(b.tum)),k=Math.min(RB.n-1,Math.round(tl*(RB.n-1))),im=rbcPick(soft?RB.soft:RB.spr,k);if(!im)return;
