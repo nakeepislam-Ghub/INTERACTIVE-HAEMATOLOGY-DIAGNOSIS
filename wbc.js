@@ -3,6 +3,8 @@
       engulf small bacteria (cocci and rods) they meet (phagocytosis).
    2) Page change: a neutrophil sweeps across and engulfs the old page title,
       then the new title appears. Body text is never touched.
+   3) Red cells: 3D biconcave discs tumble gently in the background flow and stream across the
+      screen on page change; white cells push through them.
    Setting: localStorage 'wbcFx' = auto | on | off. "auto" switches itself off when the
    device asks for reduced motion, data saver, or the battery is low. Paused when hidden. */
 (function(){'use strict';
@@ -64,15 +66,69 @@ const KINDS=['coccus','diplo','chain','rod','rod','diplo'];
 function mkMicrobe(W,H,edge){const m={kind:KINDS[Math.random()*KINDS.length|0],a:rnd(0,TAU),spin:rnd(-.4,.4),vx:rnd(-5,5),vy:rnd(-5,5),pair:Math.random()<.3,taken:false};
   if(edge){const s=Math.random()*4|0;m.x=s===0?-12:s===1?W+12:rnd(0,W);m.y=s===2?-12:s===3?H+12:rnd(0,H)}else{m.x=rnd(0,W);m.y=rnd(0,H)}return m}
 
+
+/* ---------- 3D red cells ----------
+   Each red cell is a real biconcave disc (Evans-Fung shape: thin centre, thick rim, no nucleus),
+   lit in 3D and pre-rendered once at 16 tilt angles. A cell tumbles by moving through the tilts
+   while it turns in the plane, so it reads as a solid disc rotating in depth. Far cells are smaller,
+   paler and softer (blurred copy of the same sprite); near cells are larger and sharp. */
+const RB={n:16,S:96,spr:[],soft:[],done:0,busy:false};
+function rbcH(r2){return Math.sqrt(Math.max(0,1-r2))*(.81+7.83*r2-4.39*r2*r2)/3.91*.5*1.12} /* half thickness, R = 1 */
+function rbcSprite(k){const S=RB.S,S2=S*2,th=k/(RB.n-1)*Math.PI*.47,ct=Math.cos(th),st=Math.sin(th),sc=S2*.47,c0=S2/2;
+  const zb=new Float32Array(S2*S2).fill(-9),px=new Uint8ClampedArray(S2*S2*4);
+  const L=[-.42,-.58,.7],ll=Math.hypot(...L);L[0]/=ll;L[1]/=ll;L[2]/=ll;const Hh=[L[0],L[1],L[2]+1],hl=Math.hypot(...Hh);
+  const NR=150,NA=620;
+  for(let i=0;i<=NR;i++){const u=i/NR*Math.PI/2,rho=Math.sin(u),r2=rho*rho,h=rbcH(r2),e=.002,
+      dh=(rbcH(Math.min(1,(rho+e)**2))-rbcH(Math.max(0,(rho-e)**2)))/(2*e),thin=1-Math.min(1,h/.33);
+    for(let j=0;j<NA;j++){const a=j/NA*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),x=rho*ca,y=rho*sa;
+      for(let s=-1;s<=1;s+=2){const z=s*h;let nx=-s*dh*ca,ny=-s*dh*sa,nz=s;
+        if(rho>.995){nx=ca;ny=sa;nz=0}const nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
+        /* tilt about the horizontal axis, then project (viewer looks along -z) */
+        const Y=y*ct-z*st,Z=y*st+z*ct,NY=ny*ct-nz*st,NZ=ny*st+nz*ct;
+        const X0=Math.round(c0+x*sc),Y0=Math.round(c0+Y*sc);
+        const dif=Math.max(0,(nx*L[0]+NY*L[1]+NZ*L[2]+.3)/1.3),sp=Math.pow(Math.max(0,(nx*Hh[0]+NY*Hh[1]+NZ*Hh[2])/hl),30),fr=Math.pow(1-Math.abs(NZ),2.2);
+        /* haemoglobin red; thin centre lets more light through (central pallor) */
+        let R=150+80*dif+40*thin*dif,G=22+38*dif+44*thin*dif,B=34+30*dif+34*thin*dif;
+        R=R*(1-.3*fr)+255*sp*.55;G=G*(1-.3*fr)+235*sp*.55;B=B*(1-.3*fr)+235*sp*.55;
+        for(let oy=0;oy<2;oy++)for(let ox=0;ox<2;ox++){const X=X0+ox,YY=Y0+oy;if(X<0||YY<0||X>=S2||YY>=S2)continue;const q=YY*S2+X;
+          if(Z>zb[q]){zb[q]=Z;const p=q*4;px[p]=R;px[p+1]=G;px[p+2]=B;px[p+3]=255}}}}}
+  const big=document.createElement('canvas');big.width=big.height=S2;big.getContext('2d').putImageData(new ImageData(px,S2,S2),0,0);
+  const cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(big,0,0,S,S);
+  /* soft copy for far cells: down then up */
+  const t=document.createElement('canvas');t.width=t.height=S/4;t.getContext('2d').drawImage(cv,0,0,S/4,S/4);
+  const sf=document.createElement('canvas');sf.width=sf.height=S;const h2=sf.getContext('2d');h2.imageSmoothingQuality='high';h2.drawImage(t,0,0,S,S);
+  RB.spr[k]=cv;RB.soft[k]=sf}
+function rbcPrep(){if(RB.busy||RB.done>=RB.n)return;RB.busy=true;
+  /* one tilt per slice so the page never stalls; face-on and edge-on first, then the rest */
+  const order=[0,15,8,4,12,2,6,10,14,1,3,5,7,9,11,13];
+  const next=()=>{if(RB.done>=RB.n){RB.busy=false;return}rbcSprite(order[RB.done]);RB.done++;setTimeout(next,16)};next()}
+function rbcPick(arr,k){if(arr[k])return arr[k];for(let d=1;d<RB.n;d++){if(arr[k-d])return arr[k-d];if(arr[k+d])return arr[k+d]}return null}
+/* tilt follows |sin| of the tumble phase: face-on -> edge-on -> face-on (other face) */
+function drawRbc(c,b,soft){const tl=Math.abs(Math.sin(b.tum)),k=Math.min(RB.n-1,Math.round(tl*(RB.n-1))),im=rbcPick(soft?RB.soft:RB.spr,k);if(!im)return;
+  const s=b.r*2/.94;c.save();c.translate(b.x,b.y);c.rotate(b.rot);c.drawImage(im,-s/2,-s/2,s,s);c.restore()}
+function mkRbc(W,H,sc,x){const z=Math.random();return{x:x==null?rnd(-40,W+40):x,y:rnd(-30,H+30),z,r:(10+9*z)*sc,v:(10+16*z)*sc,
+  tum:rnd(0,TAU),tumSp:rnd(.25,.55)*(Math.random()<.5?-1:1),rot:rnd(0,TAU),rotSp:rnd(-.25,.25),wy:rnd(0,TAU),dx:0,dy:0}}
+
 /* ---------- 1) background layer ---------- */
 const cv=document.createElement('canvas');cv.id='wbcBg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
-const ctx=cv.getContext('2d');let W=0,H=0,cells=[],mics=[],raf=0,last=0,phone=false;
+const ctx=cv.getContext('2d');let W=0,H=0,cells=[],mics=[],rbcs=[],raf=0,last=0,phone=false;
 function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*d|0;cv.height=H*d|0;ctx.setTransform(d,0,0,d,0,0);phone=W<760;
   const sc=phone?.85:1,nc=phone?3:Math.max(4,Math.min(6,Math.round(W*H/300000))),nm=phone?7:Math.round(nc*2.6);
   while(cells.length<nc)cells.push(mkCell(cells.length%3===2?'mono':'neut',W,H,sc));cells.length=nc;
   while(mics.length<nm)mics.push(mkMicrobe(W,H,false));mics.length=nm;
+  const nr=phone?12:Math.max(14,Math.min(28,Math.round(W*H/55000)));
+  while(rbcs.length<nr)rbcs.push(mkRbc(W,H,sc));rbcs.length=nr;rbcs.sort((a,b)=>a.z-b.z);
   for(const o of cells){o.x=Math.min(o.x,W);o.y=Math.min(o.y,H)}}
-function step(dt){const pad=40;
+const FA=.14,FC=Math.cos(FA),FS=Math.sin(FA);
+function stepRbc(dt,t){for(const b of rbcs){b.tum+=b.tumSp*dt;b.rot+=b.rotSp*dt;
+    b.x+=b.v*FC*dt;b.y+=(b.v*FS+Math.sin(t*.0006+b.wy)*5)*dt;
+    /* white cells push through the stream: red cells slide aside and drift back */
+    for(const o of cells){const dx=b.x-o.x,dy=b.y-o.y,d=Math.hypot(dx,dy)||1,m=o.r*(1+o.grow)+b.r*.8+4;
+      if(d<m){const k=(m-d)/m*90*dt;b.dx+=dx/d*k;b.dy+=dy/d*k;b.tumSp+=(Math.sign(b.tumSp)*.9-b.tumSp)*dt}}
+    b.x+=b.dx;b.y+=b.dy;b.dx*=.82;b.dy*=.82;b.tumSp+=(Math.sign(b.tumSp)*.4-b.tumSp)*dt*.3;
+    if(b.x>W+50){b.x=-50;b.y=rnd(-30,H)}if(b.y>H+50){b.y=-50;b.x=rnd(-50,W)}if(b.y<-60)b.y=H+50}}
+function drawRbcs(c,near){for(const b of rbcs){if((b.z>.82)!==near)continue;c.globalAlpha=.5+.5*b.z;drawRbc(c,b,b.z<.35)}c.globalAlpha=1}
+function step(dt){const pad=40;stepRbc(dt,performance.now());
   for(const m of mics){m.x+=m.vx*dt+rnd(-1,1)*6*dt;m.y+=m.vy*dt+rnd(-1,1)*6*dt;m.a+=m.spin*dt;
     if(m.x<-pad)m.x=W+pad;if(m.x>W+pad)m.x=-pad;if(m.y<-pad)m.y=H+pad;if(m.y>H+pad)m.y=-pad}
   for(const o of cells){
@@ -90,12 +146,12 @@ function step(dt){const pad=40;
     o.grow=Math.max(0,o.grow-.004*dt);
     for(const e of o.eaten){e.t+=dt;e.ox*=1-dt*.05;e.oy*=1-dt*.05}o.eaten=o.eaten.filter(e=>e.t<e.life);
     const p=o.r+30;if(o.x<-p)o.x=W+p;if(o.x>W+p)o.x=-p;if(o.y<-p)o.y=H+p;if(o.y>H+p)o.y=-p}}
-function draw(now){ctx.clearRect(0,0,W,H);for(const m of mics)microbe(ctx,m,m.x,m.y,1.3,m.a);for(const o of cells)drawCell(ctx,o,now)}
+function draw(now){ctx.clearRect(0,0,W,H);drawRbcs(ctx,false);for(const m of mics)microbe(ctx,m,m.x,m.y,1.3,m.a);for(const o of cells)drawCell(ctx,o,now);drawRbcs(ctx,true)}
 function loop(t){raf=requestAnimationFrame(loop);if(t-last<33)return;const dt=Math.min(.1,(t-last)/1000);last=t;
   if(document.body.classList.contains('fe-full'))return;step(dt);draw(t)}
 function start(){if(raf)return;last=performance.now();raf=requestAnimationFrame(loop)}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
-function apply(){const on=enabled();cv.hidden=!on;document.documentElement.classList.toggle('wbc-on',on);if(on&&!document.hidden)start();else stop();sync()}
+function apply(){const on=enabled();if(on)rbcPrep();cv.hidden=!on;document.documentElement.classList.toggle('wbc-on',on);if(on&&!document.hidden)start();else stop();sync()}
 addEventListener('resize',()=>{size();if(!raf&&enabled())draw(performance.now())});
 document.addEventListener('visibilitychange',apply);
 if(mqR.addEventListener)mqR.addEventListener('change',apply);
@@ -135,10 +191,22 @@ function run(snap,nh1){const nr=nh1.getBoundingClientRect(),r={left:nr.left,top:
   /* text may end before the box edge: sweep only over the letters */
   const minX=Math.min(...lr.map(l=>l.x)),maxX=Math.max(...lr.map(l=>l.x));
   const lh=parseFloat(snap.st.lineHeight)||parseFloat(snap.st.fontSize)*1.2||48,R=Math.max(30,Math.min(70,lh*.85)),cy=gr.top+gr.height/2,x0=minX-R*2.2,x1=maxX+R*2.4;
-  const T=Math.min(1700,1000+(x1-x0)*.5);
+  const T=Math.min(2600,1500+(x1-x0)*.72);
   const d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d|0;fx.height=innerHeight*d|0;fc.setTransform(d,0,0,d,0,0);fx.hidden=false;
   const cell={type:'neut',r:R,x:x0,y:cy,ang:-.25,ph0:1,sp:1.4,grow:0,reach:.9,bAng:.25,lobes:4,ls:[1,.92,1.05,.95],
     gr:Array.from({length:30},()=>{const t=rnd(0,TAU),q=Math.sqrt(Math.random())*.8;return[Math.cos(t)*q,Math.sin(t)*q]}),vac:[],eaten:[]};
+  /* a stream of 3D red cells flows across the screen; the neutrophil swims in the middle of it */
+  const VW=innerWidth,band=Math.max(R*2.3,80),ns=VW<760?22:Math.min(44,Math.round(VW/34)),vs=Math.max(260,VW*.32),st=[];
+  const mkS=x=>{const z=Math.random(),u=(Math.random()+Math.random()+Math.random())/1.5-1;return{x,y:cy+u*band,y0:cy+u*band,z,r:R*(.36+.24*z),v:vs*(.75+.5*z),
+    tum:rnd(0,TAU),tumSp:rnd(1,1.8)*(Math.random()<.5?-1:1),rot:rnd(0,TAU),rotSp:rnd(-.6,.6),dy:0}};
+  for(let i=0;i<ns;i++)st.push(mkS(rnd(-VW*.35,VW*.95)));st.sort((a,b)=>a.z-b.z);
+  let lastF=performance.now();
+  const stream=(now,p,front)=>{for(const b of st){if((b.z>=.5)!==front)continue;fc.globalAlpha=Math.min(1,p/.1,(1-p)/.2)*(.45+.43*b.z);drawRbc(fc,b,b.z<.3)}fc.globalAlpha=1};
+  const moveS=(dt,p)=>{for(const b of st){b.x+=b.v*dt;b.tum+=b.tumSp*dt;b.rot+=b.rotSp*dt;
+      const dx=b.x-cell.x,dy=b.y-cell.y,d=Math.hypot(dx,dy)||1,m=R*(1+cell.grow)*1.05+b.r;
+      /* part around the neutrophil, then close behind it */
+      const want=d<m*1.25&&dx>-m*1.6?(dy>=0?1:-1)*Math.max(0,m*1.25-Math.abs(dy)):0;b.dy+=(want-b.dy)*Math.min(1,dt*7);b.y=b.y0+b.dy;
+      if(b.x>VW+b.r*2&&p<.62){b.x=-b.r*2-rnd(0,60);b.y0=cy+((Math.random()+Math.random()+Math.random())/1.5-1)*band;b.dy=0}}};
   const start=performance.now();let shown=false;
   const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
   const end=()=>{g.remove();fc.clearRect(0,0,innerWidth,innerHeight);fx.hidden=true;reveal();busy=null};
@@ -146,11 +214,12 @@ function run(snap,nh1){const nr=nh1.getBoundingClientRect(),r={left:nr.left,top:
   busy=requestAnimationFrame(function f(now){const p=Math.min(1,(now-start)/T),e=ease(p);
     cell.x=x0+(x1-x0)*e;cell.y=cy+Math.sin(p*TAU*1.5)*R*.08;
     for(const l of lr){if(!l.t&&cell.x+R*1.05>=l.x)l.t=now;
-      if(l.t){const q=Math.min(1,(now-l.t)/380),k=q*q;
+      if(l.t){const q=Math.min(1,(now-l.t)/520),k=q*q;
         l.s.style.transform=`translate(${(cell.x-l.x)*k}px,${(cell.y-l.y)*k}px) scale(${1-.85*q})`;l.s.style.opacity=String(1-q);
         if(q>=1&&!l.done){l.done=1;if(cell.eaten.length<10){const a=rnd(0,TAU),dd=rnd(.15,.5);cell.eaten.push({m:{kind:'coccus'},ox:Math.cos(a)*dd,oy:Math.sin(a)*dd,a:0,t:0,life:2.2})}cell.grow=Math.min(.12,cell.grow+.006)}}}
     for(const q of cell.eaten)q.t+=.016;
-    fc.clearRect(0,0,innerWidth,innerHeight);fc.globalAlpha=Math.min(.93,p/.1,(1-p)/.14);drawCell(fc,cell,now);fc.globalAlpha=1;
+    const dt=Math.min(.05,(now-lastF)/1000);lastF=now;moveS(dt,p);
+    fc.clearRect(0,0,innerWidth,innerHeight);stream(now,p,false);fc.globalAlpha=Math.min(.93,p/.1,(1-p)/.14);drawCell(fc,cell,now);fc.globalAlpha=1;stream(now,p,true);
     if(p>.72)reveal();
     if(p<1)busy=requestAnimationFrame(f);else end()})}
 
@@ -163,5 +232,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-wbc],#msWb
   setPref(b.id==='msWbc'?(enabled()?'off':'on'):b.dataset.wbc)});
 
 size();apply();
-window.__wbc={cells,mics,step,draw,enabled,pref}; /* for tests */
+window.__wbc={cells,mics,rbcs,RB,step,draw,enabled,pref}; /* for tests */
 })();
