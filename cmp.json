@@ -22,7 +22,7 @@
       ]
      },
      {
-      "t": 10.58,
+      "t": 10.11,
       "say": "This blast shows small cytoplasmic vacuoles.",
       "on": "img/ab-s12.jpg",
       "x": 0.75,
@@ -35,7 +35,33 @@
       ]
      },
      {
-      "t": 14.08,
+      "t": 13.3,
+      "on": "img/ab-s22.jpg",
+      "x": 0.62,
+      "y": 0.11,
+      "box": [
+       0.62,
+       0.11,
+       0.18,
+       0.15
+      ],
+      "say": "On the right, monoblasts and mature monocytes, M 5 b. This large monoblast has a folded nucleus and several vacuoles. In M 5 b, promonocytes and monocytes predominate alongside monoblasts."
+     },
+     {
+      "t": 28.28,
+      "on": "img/ab-s22.jpg",
+      "x": 0.57,
+      "y": 0.52,
+      "box": [
+       0.57,
+       0.52,
+       0.12,
+       0.12
+      ],
+      "say": "In the centre is an atypical folded monocytic cell."
+     },
+     {
+      "t": 32.07,
       "say": "The rule: M 5 a has at least eighty percent monoblasts, while M 5 b has more promonocytes. Promonocytes count as blast equivalents."
      }
     ]
@@ -57,7 +83,7 @@
       ]
      },
      {
-      "t": 11.65,
+      "t": 11.62,
       "say": "البلاست ده فيه vacuoles صغيرة في السيتوبلازم.",
       "on": "img/ab-s12.jpg",
       "x": 0.75,
@@ -70,7 +96,33 @@
       ]
      },
      {
-      "t": 15.21,
+      "t": 15.13,
+      "on": "img/ab-s22.jpg",
+      "x": 0.62,
+      "y": 0.11,
+      "box": [
+       0.62,
+       0.11,
+       0.18,
+       0.15
+      ],
+      "say": "على اليمين monoblasts و monocytes ناضجة، يعني M5b. الـ monoblast الكبير ده نواته مطوية وفيه كذا vacuole. في الـ M5b الـ promonocytes والـ monocytes بيبقوا أكتر جنب الـ monoblasts."
+     },
+     {
+      "t": 30.65,
+      "on": "img/ab-s22.jpg",
+      "x": 0.57,
+      "y": 0.52,
+      "box": [
+       0.57,
+       0.52,
+       0.12,
+       0.12
+      ],
+      "say": "وفي النص خلية monocytic غير نمطية، نواتها مطوية."
+     },
+     {
+      "t": 35.1,
       "say": "القاعدة: الـ M5a فيها monoblasts ثمانين في المية أو أكتر، والـ M5b فيها promonocytes أكتر. والـ promonocytes بتتحسب مع البلاستس."
      }
     ]
@@ -226,7 +278,20 @@
       ]
      },
      {
-      "t": 11.78,
+      "t": 11.26,
+      "on": "img/ab-s22.jpg",
+      "x": 0.62,
+      "y": 0.11,
+      "box": [
+       0.62,
+       0.11,
+       0.18,
+       0.15
+      ],
+      "say": "On the right, A M L M 5 b: this large monoblast has a folded nucleus and several prominent cytoplasmic vacuoles."
+     },
+     {
+      "t": 20.4,
       "say": "These two monocytic cells also have folded nuclei.",
       "on": "img/ab-s22.jpg",
       "x": 0.29,
@@ -239,7 +304,7 @@
       ]
      },
      {
-      "t": 15.89,
+      "t": 24.12,
       "say": "The film alone cannot separate them safely. Flow cytometry, strong M P O and the P M L R A R A test decide, and A P L must be excluded urgently."
      }
     ]
@@ -261,7 +326,20 @@
       ]
      },
      {
-      "t": 10.89,
+      "t": 10.84,
+      "on": "img/ab-s22.jpg",
+      "x": 0.62,
+      "y": 0.11,
+      "box": [
+       0.62,
+       0.11,
+       0.18,
+       0.15
+      ],
+      "say": "على اليمين AML M5b: الـ monoblast الكبير ده نواته مطوية، وفيه كذا vacuole واضحة في السيتوبلازم."
+     },
+     {
+      "t": 19.21,
       "say": "والخليتين دول كمان نواهم مطوية.",
       "on": "img/ab-s22.jpg",
       "x": 0.29,
@@ -274,7 +352,7 @@
       ]
      },
      {
-      "t": 14.13,
+      "t": 22.35,
       "say": "الفيلم لوحده مش كفاية يفرق بينهم بأمان. الـ flow cytometry والـ MPO القوي وتحليل الـ PML::RARA هم اللي بيحسموا، ولازم نستبعد الـ APL بسرعة."
      }
     ]
@@ -391,7 +469,20 @@
     "audio": "audio/cmp/cmp06-en.mp3",
     "steps": [
      {
-      "t": 0.0,
+      "t": 0.05,
+      "on": "img/ab-s06.jpg",
+      "x": 0.58,
+      "y": 0.25,
+      "box": [
+       0.58,
+       0.25,
+       0.22,
+       0.17
+      ],
+      "say": "On the left, dysplastic erythroblasts in bone marrow. This upper cluster of large, deeply basophilic erythroblasts shows prominent cytoplasmic blebbing."
+     },
+     {
+      "t": 10.77,
       "say": "More basophilic erythroid precursors are seen at the lower right.",
       "on": "img/ab-s06.jpg",
       "x": 0.72,
@@ -404,7 +495,7 @@
       ]
      },
      {
-      "t": 4.58,
+      "t": 15.04,
       "say": "On the right, A M L M 7. This megakaryoblast has paler grey-blue cytoplasm, and small rounded blebs project from its rim.",
       "on": "img/ab-s01.jpg",
       "x": 0.35,
@@ -417,7 +508,7 @@
       ]
      },
      {
-      "t": 14.48,
+      "t": 24.48,
       "say": "Budding blasts occur in both. Severe megaloblastic anaemia can also look like M 6, so check B 12 and folate, and use flow cytometry to settle the lineage."
      }
     ]
@@ -426,7 +517,20 @@
     "audio": "audio/cmp/cmp06-ar.mp3",
     "steps": [
      {
-      "t": 0.0,
+      "t": 0.05,
+      "on": "img/ab-s06.jpg",
+      "x": 0.58,
+      "y": 0.25,
+      "box": [
+       0.58,
+       0.25,
+       0.22,
+       0.17
+      ],
+      "say": "على الشمال dysplastic erythroblasts في النخاع. المجموعة اللي فوق دي erythroblasts كبيرة، لونها أزرق غامق، وطالع من السيتوبلازم بتاعها blebs واضحة."
+     },
+     {
+      "t": 11.42,
       "say": "وتحت على اليمين فيه erythroid precursors تانية لونها أزرق.",
       "on": "img/ab-s06.jpg",
       "x": 0.72,
@@ -439,7 +543,7 @@
       ]
      },
      {
-      "t": 4.59,
+      "t": 15.98,
       "say": "على اليمين AML M7. الـ megakaryoblast ده السيتوبلازم بتاعه أفتح وأزرق رمادي، وطالع من حرفه blebs صغيرة مدورة.",
       "on": "img/ab-s01.jpg",
       "x": 0.35,
@@ -452,7 +556,7 @@
       ]
      },
      {
-      "t": 15.97,
+      "t": 27.32,
       "say": "التبرعم بيحصل في الاتنين. والـ megaloblastic anaemia الشديدة ممكن تشبه الـ M6، فاعمل B12 و folate، واستخدم الـ flow cytometry علشان تحدد السلالة."
      }
     ]
@@ -736,7 +840,20 @@
       ]
      },
      {
-      "t": 12.1,
+      "t": 11.54,
+      "on": "img/ab-s13.jpg",
+      "x": 0.35,
+      "y": 0.41,
+      "box": [
+       0.35,
+       0.41,
+       0.07,
+       0.07
+      ],
+      "say": "These round dark cells are nucleated red cells, normoblasts. There are five of them in this film."
+     },
+     {
+      "t": 17.58,
       "say": "On the right, iron deficiency: this cell has a wide central pallor with a thin rim of haemoglobin.",
       "on": "img/cc-ida-film.jpg",
       "x": 0.35,
@@ -749,7 +866,7 @@
       ]
      },
      {
-      "t": 19.24,
+      "t": 24.31,
       "say": "And here is a pencil cell, typical of iron deficiency.",
       "on": "img/cc-ida-film.jpg",
       "x": 0.32,
@@ -762,7 +879,7 @@
       ]
      },
      {
-      "t": 23.31,
+      "t": 27.99,
       "say": "Use the Mentzer index and iron studies, then haemoglobin H P L C. Remember that iron deficiency can lower H b A 2, so repeat it after iron."
      }
     ]
@@ -784,7 +901,20 @@
       ]
      },
      {
-      "t": 11.89,
+      "t": 11.83,
+      "on": "img/ab-s13.jpg",
+      "x": 0.35,
+      "y": 0.41,
+      "box": [
+       0.35,
+       0.41,
+       0.07,
+       0.07
+      ],
+      "say": "الخلايا المدورة الغامقة دي nucleated red cells، يعني normoblasts. وفي الفيلم ده خمسة منهم."
+     },
+     {
+      "t": 18.62,
       "say": "على اليمين نقص الحديد: الخلية دي فيها شحوب واسع في النص وحلقة رفيعة من الهيموجلوبين.",
       "on": "img/cc-ida-film.jpg",
       "x": 0.35,
@@ -797,7 +927,7 @@
       ]
      },
      {
-      "t": 18.93,
+      "t": 25.57,
       "say": "وده pencil cell، ودي علامة مميزة لنقص الحديد.",
       "on": "img/cc-ida-film.jpg",
       "x": 0.32,
@@ -810,7 +940,7 @@
       ]
      },
      {
-      "t": 23.27,
+      "t": 29.9,
       "say": "استخدم الـ Mentzer index وتحاليل الحديد، وبعدين الـ Hb HPLC. وافتكر إن نقص الحديد ممكن يقلل الـ HbA2، فأعد التحليل بعد العلاج بالحديد."
      }
     ]
