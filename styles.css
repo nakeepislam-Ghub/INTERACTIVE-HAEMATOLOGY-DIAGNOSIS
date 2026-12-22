@@ -1309,3 +1309,56 @@ a{text-underline-offset:.18em}
 #hlHost .hl-cap,#hlHost .hl-tip{color:#e8eefc}
 #hlHost .hl-stage{border-color:#1e2c47}
 #hlHost .hl [style*="#3ddc84"]{color:var(--ok)!important}#hlHost .hl [style*="#ff5d73"]{color:var(--bad)!important}
+
+/* Moving white cells (wbc.js): background layer sits under all content */
+#wbcBg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.34;transition:opacity .6s}
+:root[data-theme="dark"] #wbcBg{opacity:.24}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #wbcBg{opacity:.24}}
+@media (max-width:759px){#wbcBg{opacity:.28}}
+#wbcBg.wbc-fade{opacity:0!important;transition:opacity .4s}
+@media print{#wbcBg,#wbcFx,.wbc-ghost{display:none!important}}
+#wbcFx{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.wbc-ghost{position:fixed;z-index:3;margin:0;pointer-events:none}
+.wbc-ghost .w{display:inline-block;white-space:nowrap}
+.wbc-ghost .w span{display:inline-block;transform-origin:50% 50%;will-change:transform,opacity}
+#view h1.wbc-hold{opacity:0}
+#view h1.wbc-in{animation:wbcIn .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes wbcIn{from{opacity:0;transform:translateY(8px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.dnote{margin:.35rem 0 0;font-size:.8rem;color:var(--ink-2);line-height:1.35}
+.ms-grid .ms-tog{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:4.4rem;padding:.5rem .3rem;border-radius:14px;border:0;background:var(--paper-2);color:var(--ink);font:600 .8rem var(--body);text-align:center;cursor:pointer}
+.ms-grid .ms-tog b{color:var(--haem);display:flex;font-size:1.4rem;line-height:1}
+.ms-grid .ms-tog[aria-pressed="false"] b{color:var(--ink-2);opacity:.6}
+/* wbc.js: tap a background cell = fact card */
+:root.wbc-hov body{cursor:pointer}
+.wbc-card{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 20px));background:var(--card);color:var(--ink);border:1px solid var(--rule);border-left:4px solid var(--stain);border-radius:10px;padding:.6rem .8rem .55rem;box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:.9rem;line-height:1.4;animation:wbcCard .25s ease-out}
+.wbc-card b{font-family:var(--display);font-weight:400;font-size:1.02rem;color:var(--stain);margin-right:.4rem}
+.wbc-card .ar{font-size:.85rem;color:var(--ink-2)}
+.wbc-card p{margin:.3rem 0 .35rem}
+.wbc-card small{display:block;font-size:.74rem;color:var(--ink-2);line-height:1.3}
+.wbc-card .x{position:absolute;top:.2rem;right:.35rem;border:0;background:none;color:var(--ink-2);font-size:1.2rem;line-height:1;cursor:pointer;padding:.2rem .35rem}
+@keyframes wbcCard{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media print{.wbc-card{display:none!important}}
+
+/* Welcome screen voice (#start) */
+.wv-hl{position:relative;outline:3px solid #CE1126;outline-offset:4px;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.18);z-index:2}
+.wv-ptr{position:absolute;left:-8px;top:-10px;width:44px;height:44px;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px #0007);animation:wvbob 1.2s ease-in-out infinite}
+.wv-ptr svg{width:100%;height:100%}
+@keyframes wvbob{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,6px)}}
+.wv-slot{min-height:44px}
+.wv-btn{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--haem);border-radius:999px;overflow:hidden;background:var(--paper)}
+.wv-btn button{font:inherit;font-weight:600;border:0;background:transparent;color:inherit;padding:.55rem 1rem;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.wv-btn .wv-l+.wv-l{border-inline-start:1.5px solid var(--haem)}
+.wv-btn .wv-l.on{background:var(--haem);color:var(--paper)}
+.wv-btn .wv-l:not(.on):hover{background:rgba(179,38,30,.08)}
+.wv-btn button:focus-visible{outline:3px solid #1a73e8;outline-offset:-3px}
+@media (max-width:520px){.wv-btn{display:flex;border-radius:14px}.wv-btn .wv-l{flex:1 1 100%;justify-content:center}.wv-btn .wv-l+.wv-l{border-inline-start:0;border-top:1.5px solid var(--haem)}}
+#stVoice.wv-on{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9999;background:#CE1126;border-color:#CE1126;color:#fff;box-shadow:0 6px 20px #0006;white-space:nowrap;border-radius:999px;display:inline-flex;width:auto}
+#stVoice.wv-on button{color:#fff}
+#stVoice.wv-on small{opacity:.8;font-size:.75rem;margin-inline-start:.2rem}
+@media (min-width:900px){#stVoice.wv-on{bottom:24px}}
+@media (prefers-reduced-motion:reduce){.wv-ptr{animation:none}}
+
+/* Arabic voice-overs play WITHOUT written Arabic subtitles (user's choice 2026-12-22): the voice, pointer,
+   red frame and the one play/stop button stay. Welcome screen: no dark subtitle bar text and no page dimming. */
+.wv-hl{box-shadow:none}
+.exsay[dir=rtl],.exsay-on[dir=rtl]{display:none!important}

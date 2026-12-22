@@ -148,6 +148,7 @@ background:radial-gradient(1200px 500px at 20% -10%,#1b2b52 0%,transparent 60%),
 .hl-cap{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;background:rgba(5,10,20,.88);border:1px solid #2b4a7c;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4;display:none}
 .hl-hypo{margin:6px 12px 0;padding:5px 10px;border:1px dashed #b98a1f;border-radius:8px;background:rgba(255,194,75,.08);color:#ffd27a;font-size:12.5px}.hl-hypo b{color:#ffc24b}
 .hl-cap.on{display:block;animation:hlIn .3s ease}
+.hl-cap[dir=rtl]{display:none!important} /* Arabic voice plays without written Arabic subtitles */
 @keyframes hlIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hl-score{font:800 34px/1 var(--body,system-ui);color:var(--g)}.hl-big{font-size:15px}
 .hl-dx{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
