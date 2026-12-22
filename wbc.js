@@ -245,6 +245,7 @@ function run(snap,nh1){const nr=nh1.getBoundingClientRect(),r={left:nr.left,top:
   if(r.top<0||r.top>innerHeight-30){nh1.classList.remove('wbc-hold');return}
   const g=document.createElement('div');g.className='wbc-ghost';g.setAttribute('aria-hidden','true');Object.assign(g.style,snap.st,{left:r.left+'px',top:r.top+'px',width:r.width+'px'});
   const arabic=/[\u0600-\u06ff]/.test(snap.txt),parts=[];
+  if(arabic||getComputedStyle(snap.el).direction==='rtl')g.dir='rtl';
   const clear=/rgba\(.*,\s*0\)$|transparent/.test(snap.st.color);if(clear)g.style.color='var(--haem)';
   for(const w of snap.txt.split(' ')){const ws=document.createElement('span');ws.className='w';
     for(const ch of arabic?[w]:Array.from(w)){const s=document.createElement('span');s.textContent=ch;ws.appendChild(s);parts.push(s)}
@@ -252,39 +253,47 @@ function run(snap,nh1){const nr=nh1.getBoundingClientRect(),r={left:nr.left,top:
   document.body.appendChild(g);
   if(clear){const n=parts.length;parts.forEach((s,i)=>{s.style.color=`color-mix(in srgb, var(--haem) ${Math.round(100-100*i/Math.max(1,n-1))}%, var(--stain))`})}
   const gr=g.getBoundingClientRect(),lr=parts.map(s=>{const b=s.getBoundingClientRect();return{s,x:b.left+b.width/2,y:b.top+b.height/2,t:0}});
-  /* text may end before the box edge: sweep only over the letters */
+  /* text may end before the box edge: the neutrophil and the red-cell stream travel only along the
+     title itself, entering just before its first letter and stopping at its last (right to left for Arabic) */
+  const dir=arabic||getComputedStyle(snap.el).direction==='rtl'?-1:1;
   const minX=Math.min(...lr.map(l=>l.x)),maxX=Math.max(...lr.map(l=>l.x));
-  const lh=parseFloat(snap.st.lineHeight)||parseFloat(snap.st.fontSize)*1.2||48,R=Math.max(30,Math.min(70,lh*.85)),cy=gr.top+gr.height/2,x0=minX-R*2.2,x1=maxX+R*2.4;
-  const T=Math.min(2600,1500+(x1-x0)*.72);
+  const lh=parseFloat(snap.st.lineHeight)||parseFloat(snap.st.fontSize)*1.2||48,R=Math.max(30,Math.min(70,lh*.85)),cy=gr.top+gr.height/2;
+  const lo=minX-R*1.5,hi=maxX+R*1.3,x0=dir>0?lo:hi,x1=dir>0?hi:lo,span=hi-lo;
+  /* slow, calm entrance: about twice the old duration */
+  const T=Math.min(5200,3000+span*1.4);
   const d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d|0;fx.height=innerHeight*d|0;fc.setTransform(d,0,0,d,0,0);fx.hidden=false;
-  const cell={type:'neut',r:R,x:x0,y:cy,ang:-.25,ph0:1,sp:1.4,grow:0,reach:.9,bAng:.25,lobes:4,ls:[1,.92,1.05,.95],
+  const cell={type:'neut',r:R,x:x0,y:cy,ang:dir>0?-.25:Math.PI+.25,ph0:1,sp:1.1,grow:0,reach:.9,bAng:.25,lobes:4,ls:[1,.92,1.05,.95],
     gr:Array.from({length:30},()=>{const t=rnd(0,TAU),q=Math.sqrt(Math.random())*.8;return[Math.cos(t)*q,Math.sin(t)*q]}),vac:[],eaten:[]};
-  /* a stream of 3D red cells flows across the screen; the neutrophil swims in the middle of it */
-  const VW=innerWidth,band=Math.max(R*2.3,80),ns=VW<760?22:Math.min(44,Math.round(VW/34)),vs=Math.max(260,VW*.32),st=[];
-  const mkS=x=>{const z=Math.random(),u=(Math.random()+Math.random()+Math.random())/1.5-1;return{x,y:cy+u*band,y0:cy+u*band,z,r:R*(.36+.24*z),v:vs*(.75+.5*z),
-    tum:rnd(0,TAU),tumSp:rnd(1,1.8)*(Math.random()<.5?-1:1),rot:rnd(0,TAU),rotSp:rnd(-.6,.6),dy:0}};
-  for(let i=0;i<ns;i++)st.push(mkS(rnd(-VW*.35,VW*.95)));st.sort((a,b)=>a.z-b.z);
+  /* a short stream of 3D red cells flows along the title only; the neutrophil swims in the middle of it */
+  const band=Math.max(R*1.9,70),sLo=lo-R*.6,sHi=hi+R*.4,sSpan=sHi-sLo,ns=Math.max(8,Math.min(innerWidth<760?16:30,Math.round(sSpan/32))),vs=Math.max(70,span/T*1000*1.7),st=[];
+  const mkS=f=>{const z=Math.random(),u=(Math.random()+Math.random()+Math.random())/1.5-1;return{f,x:0,y:cy+u*band,y0:cy+u*band,z,r:R*(.36+.24*z),v:vs*(.75+.5*z),
+    tum:rnd(0,TAU),tumSp:rnd(.7,1.3)*(Math.random()<.5?-1:1),rot:rnd(0,TAU),rotSp:rnd(-.5,.5),dy:0}};
+  /* f = 0..1 position along the title in reading direction; cells start bunched near the entry and spread out */
+  for(let i=0;i<ns;i++)st.push(mkS(-Math.random()*.9));st.sort((a,b)=>a.z-b.z);
+  const posX=f=>dir>0?sLo+f*sSpan:sHi-f*sSpan;
   let lastF=performance.now();
-  const stream=(now,p,front)=>{for(const b of st){if((b.z>=.5)!==front)continue;fc.globalAlpha=Math.min(1,p/.1,(1-p)/.2)*(.45+.43*b.z);drawRbc(fc,b,b.z<.3)}fc.globalAlpha=1};
-  const moveS=(dt,p)=>{for(const b of st){b.x+=b.v*dt;b.tum+=b.tumSp*dt;b.rot+=b.rotSp*dt;
-      const dx=b.x-cell.x,dy=b.y-cell.y,d=Math.hypot(dx,dy)||1,m=R*(1+cell.grow)*1.05+b.r;
+  /* each red cell fades in as it enters before the title and fades out at the title's end */
+  const edge=b=>b.f<0?0:Math.max(0,Math.min(1,b.f/.12,(1-b.f)/.16));
+  const stream=(now,p,front)=>{for(const b of st){if((b.z>=.5)!==front)continue;const a=edge(b);if(a<=0)continue;fc.globalAlpha=a*Math.min(1,p/.08,(1-p)/.2)*(.45+.43*b.z);drawRbc(fc,b,b.z<.3)}fc.globalAlpha=1};
+  const moveS=(dt,p)=>{for(const b of st){b.f+=b.v*dt/sSpan;b.x=posX(b.f);b.tum+=b.tumSp*dt;b.rot+=b.rotSp*dt;
+      const dx=(b.x-cell.x)*dir,dy=b.y-cell.y,d=Math.hypot(dx,dy)||1,m=R*(1+cell.grow)*1.05+b.r;
       /* part around the neutrophil, then close behind it */
       const want=d<m*1.25&&dx>-m*1.6?(dy>=0?1:-1)*Math.max(0,m*1.25-Math.abs(dy)):0;b.dy+=(want-b.dy)*Math.min(1,dt*7);b.y=b.y0+b.dy;
-      if(b.x>VW+b.r*2&&p<.62){b.x=-b.r*2-rnd(0,60);b.y0=cy+((Math.random()+Math.random()+Math.random())/1.5-1)*band;b.dy=0}}};
+      if(b.f>1&&p<.6){b.f=-rnd(0,.15);b.y0=cy+((Math.random()+Math.random()+Math.random())/1.5-1)*band;b.dy=0}}};
   const start=performance.now();let shown=false;
   const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
   const end=()=>{g.remove();fc.clearRect(0,0,innerWidth,innerHeight);fx.hidden=true;reveal();busy=null};
   const reveal=()=>{if(shown)return;shown=true;nh1.classList.remove('wbc-hold');nh1.classList.add('wbc-in');setTimeout(()=>nh1.classList.remove('wbc-in'),700)};
   busy=requestAnimationFrame(function f(now){const p=Math.min(1,(now-start)/T),e=ease(p);
-    cell.x=x0+(x1-x0)*e;cell.y=cy+Math.sin(p*TAU*1.5)*R*.08;
-    for(const l of lr){if(!l.t&&cell.x+R*1.05>=l.x)l.t=now;
-      if(l.t){const q=Math.min(1,(now-l.t)/520),k=q*q;
+    cell.x=x0+(x1-x0)*e;cell.y=cy+Math.sin(p*TAU*1.2)*R*.08;
+    for(const l of lr){if(!l.t&&(cell.x-l.x)*dir+R*1.05>=0)l.t=now;
+      if(l.t){const q=Math.min(1,(now-l.t)/700),k=q*q;
         l.s.style.transform=`translate(${(cell.x-l.x)*k}px,${(cell.y-l.y)*k}px) scale(${1-.85*q})`;l.s.style.opacity=String(1-q);
         if(q>=1&&!l.done){l.done=1;if(cell.eaten.length<10){const a=rnd(0,TAU),dd=rnd(.15,.5);cell.eaten.push({m:{kind:'coccus'},ox:Math.cos(a)*dd,oy:Math.sin(a)*dd,a:0,t:0,life:2.2})}cell.grow=Math.min(.12,cell.grow+.006)}}}
     for(const q of cell.eaten)q.t+=.016;
     const dt=Math.min(.05,(now-lastF)/1000);lastF=now;moveS(dt,p);
-    fc.clearRect(0,0,innerWidth,innerHeight);stream(now,p,false);fc.globalAlpha=Math.min(.93,p/.1,(1-p)/.14);drawCell(fc,cell,now);fc.globalAlpha=1;stream(now,p,true);
-    if(p>.72)reveal();
+    fc.clearRect(0,0,innerWidth,innerHeight);stream(now,p,false);fc.globalAlpha=Math.min(.93,p/.08,(1-p)/.14);drawCell(fc,cell,now);fc.globalAlpha=1;stream(now,p,true);
+    if(p>.8)reveal();
     if(p<1)busy=requestAnimationFrame(f);else end()})}
 
 /* ---------- settings: Display menu + More sheet ---------- */
