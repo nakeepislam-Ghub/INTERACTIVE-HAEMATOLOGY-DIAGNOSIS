@@ -5,6 +5,8 @@
       then the new title appears. Body text is never touched.
    3) Red cells: 3D biconcave discs tumble gently in the background flow and stream across the
       screen on page change; white cells push through them.
+   4) Red-cell chapters: part of the red cells take the shape typical of that chapter (sickle, target,
+      spherocyte...). 5) Tap a cell in empty page space for a one-line fact with its textbook page.
    Setting: localStorage 'wbcFx' = auto | on | off. "auto" switches itself off when the
    device asks for reduced motion, data saver, or the battery is low. Paused when hidden. */
 (function(){'use strict';
@@ -109,6 +111,65 @@ function drawRbc(c,b,soft){const tl=Math.abs(Math.sin(b.tum)),k=Math.min(RB.n-1,
 function mkRbc(W,H,sc,x){const z=Math.random();return{x:x==null?rnd(-40,W+40):x,y:rnd(-30,H+30),z,r:(10+9*z)*sc,v:(10+16*z)*sc,
   tum:rnd(0,TAU),tumSp:rnd(.25,.55)*(Math.random()<.5?-1:1),rot:rnd(0,TAU),rotSp:rnd(-.25,.25),wy:rnd(0,TAU),dx:0,dy:0}}
 
+/* ---------- 4) disease-shaped red cells per chapter ----------
+   When a red-cell chapter opens, part of the background red cells slowly change to the
+   shape typical of that chapter's diseases; elsewhere they return to normal discs.
+   Every mapping is from Dacie & Lewis 12e ch.5 (Bain) and Williams Red Cell 2022 Table 1-7 (see FACTS). */
+const CHMAP={2:['hypo','hypo','ellipto'],3:['macro','macro','tear'],4:['poly','sphero'],5:['sickle','target'],
+  6:['sphero','sphero','ellipto'],7:['blister','bite'],8:['sphero','schisto'],10:['hj','target','acantho'],
+  13:['tear'],30:['schisto'],41:['sickle','target']};
+const SH={},SHS={};
+function shapeSprite(k){const S=RB.S,cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d'),c=S/2,R=S*.4;
+  const red=(r,pale,x,y)=>{const gr=g.createRadialGradient(c-r*.3+(x||0),c-r*.35+(y||0),r*.1,c,c,r*1.05);
+    gr.addColorStop(0,pale?'#ec8f97':'#ef5a66');gr.addColorStop(.6,pale?'#d4505e':'#c8283c');gr.addColorStop(1,'#841424');return gr};
+  const pallor=(rx,ry,a,x,y)=>{const gr=g.createRadialGradient(c+(x||0),c+(y||0),0,c+(x||0),c+(y||0),Math.max(rx,ry));
+    gr.addColorStop(0,`rgba(250,226,226,${a})`);gr.addColorStop(.75,`rgba(246,205,208,${a*.55})`);gr.addColorStop(1,'rgba(246,205,208,0)');
+    g.save();g.translate(c+(x||0),c+(y||0));g.scale(1,ry/rx);g.translate(-c-(x||0),-c-(y||0));g.fillStyle=gr;g.beginPath();g.arc(c+(x||0),c+(y||0),rx,0,TAU);g.fill();g.restore()};
+  const edge=()=>{g.strokeStyle='rgba(120,24,40,.55)';g.lineWidth=1.6;g.stroke()};
+  g.save();
+  switch(k){
+  case 'sphero':{const r=R*.74;g.beginPath();g.arc(c,c,r,0,TAU);g.fillStyle=red(r);g.fill();edge();break}
+  case 'ellipto':{g.beginPath();g.ellipse(c,c,R,R*.52,0,0,TAU);g.fillStyle=red(R);g.fill();edge();pallor(R*.55,R*.2,.55);break}
+  case 'sickle':{g.beginPath();g.moveTo(c-R*1.05,c+R*.3);g.quadraticCurveTo(c,c-R*1.15,c+R*1.05,c+R*.3);g.quadraticCurveTo(c,c-R*.05,c-R*1.05,c+R*.3);g.closePath();
+    g.fillStyle=red(R*.9,0,0,-R*.3);g.fill();edge();break}
+  case 'target':{g.beginPath();g.arc(c,c,R*.96,0,TAU);g.fillStyle=red(R);g.fill();edge();
+    g.beginPath();g.arc(c,c,R*.66,0,TAU);g.fillStyle='rgba(248,222,222,.88)';g.fill();
+    g.beginPath();g.arc(c,c,R*.3,0,TAU);g.fillStyle=red(R*.4);g.fill();break}
+  case 'tear':{g.beginPath();g.arc(c-R*.25,c,R*.7,Math.PI*.3,Math.PI*1.7);g.quadraticCurveTo(c+R*.5,c-R*.28,c+R*1.15,c);g.quadraticCurveTo(c+R*.5,c+R*.28,c-R*.25+R*.7*Math.cos(Math.PI*.3),c+R*.7*Math.sin(Math.PI*.3));
+    g.closePath();g.fillStyle=red(R*.8);g.fill();edge();pallor(R*.32,R*.28,.5,-R*.25,0);break}
+  case 'schisto':{g.beginPath();g.moveTo(c-R*.75,c+R*.18);g.lineTo(c-R*.5,c-R*.5);g.quadraticCurveTo(c,c-R*.85,c+R*.55,c-R*.45);g.lineTo(c+R*.78,c+R*.16);g.quadraticCurveTo(c,c-R*.12,c-R*.75,c+R*.18);
+    g.closePath();g.fillStyle=red(R*.6,0,0,-R*.2);g.fill();edge();break}
+  case 'bite':{g.beginPath();g.arc(c,c,R*.95,Math.PI*.18,Math.PI*1.82);g.arc(c+R*.98,c,R*.42,Math.PI*1.38,Math.PI*.62,true);g.closePath();
+    g.fillStyle=red(R);g.fill();edge();pallor(R*.38,R*.36,.5,-R*.12,0);break}
+  case 'blister':{g.beginPath();g.arc(c,c,R*.95,0,TAU);g.fillStyle='rgba(246,214,216,.75)';g.fill();edge();
+    g.beginPath();g.arc(c-R*.18,c+R*.05,R*.7,0,TAU);g.fillStyle=red(R*.7,0,-R*.2,0);g.fill();break}
+  case 'hypo':{const r=R*.78;g.beginPath();g.arc(c,c,r,0,TAU);g.fillStyle=red(r,1);g.fill();edge();
+    g.beginPath();g.arc(c,c,r*.78,0,TAU);g.fillStyle='rgba(250,232,232,.92)';g.fill();break}
+  case 'macro':{g.beginPath();g.ellipse(c,c,R*1.18,R*.95,0,0,TAU);g.fillStyle=red(R*1.1);g.fill();edge();break}
+  case 'poly':{const r=R*1.08;g.beginPath();g.arc(c,c,r,0,TAU);const gr=g.createRadialGradient(c-r*.3,c-r*.35,r*.1,c,c,r*1.05);
+    gr.addColorStop(0,'#c6b2cf');gr.addColorStop(.6,'#a2849f');gr.addColorStop(1,'#6f5070');g.fillStyle=gr;g.fill();g.strokeStyle='rgba(80,50,90,.5)';g.lineWidth=1.6;g.stroke();pallor(r*.36,r*.34,.35);break}
+  case 'hj':{g.beginPath();g.arc(c,c,R*.95,0,TAU);g.fillStyle=red(R);g.fill();edge();pallor(R*.45,R*.43,.6);
+    g.beginPath();g.arc(c+R*.5,c-R*.32,R*.15,0,TAU);g.fillStyle='#3b2470';g.fill();break}
+  case 'acantho':{const r=R*.72,n=7;g.beginPath();for(let i=0;i<n;i++){const a=i/n*TAU+(i%3)*.12,L=r*(1.25+.22*((i*7)%3)),a1=a-.17,a2=a+.17;
+      g.lineTo(c+Math.cos(a1)*r,c+Math.sin(a1)*r);g.lineTo(c+Math.cos(a)*L,c+Math.sin(a)*L);g.lineTo(c+Math.cos(a2)*r,c+Math.sin(a2)*r);
+      g.arc(c,c,r,a2,a+TAU/n-.17)}g.closePath();g.fillStyle=red(r);g.fill();edge();break}
+  }
+  g.restore();SH[k]=cv;
+  const t=document.createElement('canvas');t.width=t.height=S/4;t.getContext('2d').drawImage(cv,0,0,S/4,S/4);
+  const sf=document.createElement('canvas');sf.width=sf.height=S;sf.getContext('2d').drawImage(t,0,0,S,S);SHS[k]=sf}
+function drawShape(c,b,k,soft){if(!SH[k])shapeSprite(k);const im=soft?SHS[k]:SH[k],s=b.r*2/.8;
+  /* tumble: the flat shape foreshortens as it turns */
+  const f=.32+.68*Math.abs(Math.cos(b.tum));c.save();c.translate(b.x,b.y);c.rotate(b.rot);c.scale(1,f);c.drawImage(im,-s/2,-s/2,s,s);c.restore()}
+function drawOne(c,b,k,soft){if(k)drawShape(c,b,k,soft);else drawRbc(c,b,soft)}
+let disList=null;
+const chOf=h=>{const m=/^#ch(\d+)/.exec(h||'');return m?+m[1]:0};
+function setDisease(n){const L=CHMAP[n]||null;if(L===disList)return;disList=L;
+  for(const b of rbcs)pickShape(b,true)}
+function pickShape(b,slow){const to=disList&&Math.random()<.62?disList[Math.random()*disList.length|0]:null;
+  if(to===(b.sh||null)&&b.to===undefined)return;b.to=to;b.m=0;b.dl=slow?rnd(0,2.5):0;if(!slow){b.sh=to;b.to=undefined}}
+function stepShapes(dt){for(const b of rbcs){if(b.to===undefined)continue;if(b.dl>0){b.dl-=dt;continue}
+    b.m+=dt*.8;if(b.m>=1){b.sh=b.to;b.to=undefined;b.m=0}}}
+
 /* ---------- 1) background layer ---------- */
 const cv=document.createElement('canvas');cv.id='wbcBg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
 const ctx=cv.getContext('2d');let W=0,H=0,cells=[],mics=[],rbcs=[],raf=0,last=0,phone=false;
@@ -120,18 +181,20 @@ function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHe
   while(rbcs.length<nr)rbcs.push(mkRbc(W,H,sc));rbcs.length=nr;rbcs.sort((a,b)=>a.z-b.z);
   for(const o of cells){o.x=Math.min(o.x,W);o.y=Math.min(o.y,H)}}
 const FA=.14,FC=Math.cos(FA),FS=Math.sin(FA);
-function stepRbc(dt,t){for(const b of rbcs){b.tum+=b.tumSp*dt;b.rot+=b.rotSp*dt;
+function stepRbc(dt,t){for(const b of rbcs){if(b.hold)continue;b.tum+=b.tumSp*dt;b.rot+=b.rotSp*dt;
     b.x+=b.v*FC*dt;b.y+=(b.v*FS+Math.sin(t*.0006+b.wy)*5)*dt;
     /* white cells push through the stream: red cells slide aside and drift back */
     for(const o of cells){const dx=b.x-o.x,dy=b.y-o.y,d=Math.hypot(dx,dy)||1,m=o.r*(1+o.grow)+b.r*.8+4;
       if(d<m){const k=(m-d)/m*90*dt;b.dx+=dx/d*k;b.dy+=dy/d*k;b.tumSp+=(Math.sign(b.tumSp)*.9-b.tumSp)*dt}}
     b.x+=b.dx;b.y+=b.dy;b.dx*=.82;b.dy*=.82;b.tumSp+=(Math.sign(b.tumSp)*.4-b.tumSp)*dt*.3;
-    if(b.x>W+50){b.x=-50;b.y=rnd(-30,H)}if(b.y>H+50){b.y=-50;b.x=rnd(-50,W)}if(b.y<-60)b.y=H+50}}
-function drawRbcs(c,near){for(const b of rbcs){if((b.z>.82)!==near)continue;c.globalAlpha=.5+.5*b.z;drawRbc(c,b,b.z<.35)}c.globalAlpha=1}
-function step(dt){const pad=40;stepRbc(dt,performance.now());
+    if(b.x>W+50){b.x=-50;b.y=rnd(-30,H);pickShape(b,false)}if(b.y>H+50){b.y=-50;b.x=rnd(-50,W)}if(b.y<-60)b.y=H+50}}
+function drawRbcs(c,near){for(const b of rbcs){if((b.z>.82)!==near)continue;const a=.5+.5*b.z,soft=b.z<.35;
+    if(b.to!==undefined&&b.dl<=0){c.globalAlpha=a*(1-b.m);drawOne(c,b,b.sh,soft);c.globalAlpha=a*b.m;drawOne(c,b,b.to,soft)}
+    else{c.globalAlpha=a;drawOne(c,b,b.sh,soft)}}c.globalAlpha=1}
+function step(dt){const pad=40;stepRbc(dt,performance.now());stepShapes(dt);
   for(const m of mics){m.x+=m.vx*dt+rnd(-1,1)*6*dt;m.y+=m.vy*dt+rnd(-1,1)*6*dt;m.a+=m.spin*dt;
     if(m.x<-pad)m.x=W+pad;if(m.x>W+pad)m.x=-pad;if(m.y<-pad)m.y=H+pad;if(m.y>H+pad)m.y=-pad}
-  for(const o of cells){
+  for(const o of cells){if(o.hold)continue;
     /* chemotaxis: sense the nearest free microbe */
     if(!o.prey||o.prey.taken&&o.prey.by!==o){o.prey=null;let best=210*210;for(const m of mics){if(m.taken)continue;const dx=m.x-o.x,dy=m.y-o.y,d=dx*dx+dy*dy;if(d<best){best=d;o.prey=m}}}
     let tx=Math.cos(o.head),ty=Math.sin(o.head),spd=o.v;
@@ -146,7 +209,7 @@ function step(dt){const pad=40;stepRbc(dt,performance.now());
     o.grow=Math.max(0,o.grow-.004*dt);
     for(const e of o.eaten){e.t+=dt;e.ox*=1-dt*.05;e.oy*=1-dt*.05}o.eaten=o.eaten.filter(e=>e.t<e.life);
     const p=o.r+30;if(o.x<-p)o.x=W+p;if(o.x>W+p)o.x=-p;if(o.y<-p)o.y=H+p;if(o.y>H+p)o.y=-p}}
-function draw(now){ctx.clearRect(0,0,W,H);drawRbcs(ctx,false);for(const m of mics)microbe(ctx,m,m.x,m.y,1.3,m.a);for(const o of cells)drawCell(ctx,o,now);drawRbcs(ctx,true)}
+function draw(now){ctx.clearRect(0,0,W,H);drawRbcs(ctx,false);for(const m of mics)microbe(ctx,m,m.x,m.y,1.3,m.a);for(const o of cells)drawCell(ctx,o,now);drawRbcs(ctx,true);drawHeld(ctx)}
 function loop(t){raf=requestAnimationFrame(loop);if(t-last<33)return;const dt=Math.min(.1,(t-last)/1000);last=t;
   if(document.body.classList.contains('fe-full'))return;step(dt);draw(t)}
 function start(){if(raf)return;last=performance.now();raf=requestAnimationFrame(loop)}
@@ -176,6 +239,7 @@ function onHash(){const k=key(location.hash);if(k===curKey)return;curKey=k;
     if(performance.now()-t0<1500)setTimeout(find,40)};
   find()}
 addEventListener('hashchange',onHash);
+addEventListener('hashchange',()=>{closeCard();setDisease(chOf(location.hash))});
 
 function run(snap,nh1){const nr=nh1.getBoundingClientRect(),r={left:nr.left,top:nr.top,width:Math.max(nr.width,snap.el.offsetWidth||0,40)};
   if(r.top<0||r.top>innerHeight-30){nh1.classList.remove('wbc-hold');return}
@@ -231,6 +295,70 @@ function sync(){const on=enabled();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wbc],#msWbc');if(!b)return;
   setPref(b.id==='msWbc'?(enabled()?'off':'on'):b.dataset.wbc)});
 
-size();apply();
-window.__wbc={cells,mics,rbcs,RB,step,draw,enabled,pref}; /* for tests */
+/* ---------- 5) tap a background cell = one-sentence fact with its reference ----------
+   The canvas never takes clicks. A document click is checked only when it lands on empty
+   page space: not on a link, button, form field, image, video, 3D scene or text, and no text
+   is selected. Then the nearest cell under the finger opens a small card. */
+const DA='Dacie & Lewis Practical Haematology 12e (2017), ch. 5',WI='Williams Hematology: The Red Cell 2022, ch. 1';
+const FACTS={
+  neut:{n:'Neutrophil',ar:'خلية متعادلة',t:'The main defence against pyogenic bacteria; about 13 µm across on a film, with a nucleus of usually three lobes.',r:DA+', p. 82'},
+  mono:{n:'Monocyte',ar:'خلية وحيدة',t:'The largest circulating leucocyte, 15–18 µm, with bluish-grey cytoplasm and a large curved nucleus.',r:DA+', p. 87'},
+  rbc:{n:'Red cell',ar:'كرية حمراء',t:'At rest a red cell is a biconcave disc, so its centre looks paler than its rim on a stained film.',r:WI+', pp. 10–11'},
+  sphero:{n:'Spherocyte',ar:'كرية كروية',t:'Smaller and thicker than a normal red cell with no central pallor; seen in hereditary spherocytosis and immune haemolysis.',r:DA+', p. 68; '+WI+', Table 1-7, p. 15'},
+  ellipto:{n:'Elliptocyte',ar:'كرية بيضاوية',t:'An oval to elongated red cell; often present in large numbers in hereditary elliptocytosis, and also seen in iron deficiency.',r:DA+', pp. 65, 71; '+WI+', Table 1-7, p. 15'},
+  sickle:{n:'Sickle cell',ar:'خلية منجلية',t:'A red cell distorted by polymerised haemoglobin S; almost always present in fresh blood films of adults with sickle cell anaemia.',r:DA+', p. 76; '+WI+', Table 1-7, p. 15'},
+  target:{n:'Target cell',ar:'خلية هدفية',t:'A central stained spot inside a pale ring, because the surface is too large for the volume; seen in thalassaemia, Hb C, liver disease and after splenectomy.',r:DA+', p. 75; '+WI+', Table 1-7, p. 15'},
+  tear:{n:'Teardrop cell',ar:'خلية دمعية',t:'A red cell with a single pointed tail; typical of primary myelofibrosis and also seen in megaloblastic anaemia.',r:DA+', pp. 64, 79; '+WI+', Table 1-7, p. 15'},
+  schisto:{n:'Schistocyte (fragment)',ar:'شظية كرية حمراء',t:'A small red cell fragment, often with sharp angles; a feature of microangiopathic haemolysis such as TTP.',r:DA+', pp. 72–73; '+WI+', Table 1-7, p. 15'},
+  bite:{n:'Bite cell (keratocyte)',ar:'خلية معضوضة',t:'A cell with a "bite" taken out, which can follow splenic removal of a Heinz body; seen in G6PD deficiency haemolysis.',r:DA+', p. 73'},
+  blister:{n:'Blister cell (hemi-ghost)',ar:'خلية فقاعية',t:'Haemoglobin pulled away from part of the membrane; typical of an acute haemolytic episode in G6PD deficiency, such as favism.',r:DA+', p. 70'},
+  hypo:{n:'Hypochromic microcyte',ar:'كرية صغيرة ناقصة الصبغة',t:'A small red cell with a wide pale centre; iron deficiency is the most common cause, but not the only one.',r:DA+', p. 67'},
+  macro:{n:'Oval macrocyte',ar:'كرية كبيرة بيضاوية',t:'A large oval red cell; a typical film finding in megaloblastic (B12 or folate deficiency) anaemia.',r:DA+', pp. 64–65'},
+  poly:{n:'Polychromatic cell',ar:'كرية متعددة الصبغات',t:'A larger, bluish-grey red cell; these are reticulocytes and show the marrow is making red cells faster.',r:DA+', pp. 78–79'},
+  hj:{n:'Howell–Jolly body',ar:'جسيم هاول جولي',t:'A small round purple nuclear remnant inside a red cell; regularly present after splenectomy or splenic atrophy.',r:DA+', p. 77'},
+  acantho:{n:'Acanthocyte',ar:'خلية شوكية',t:'A red cell with a few irregular spikes of varying length; seen after splenectomy and in liver disease.',r:DA+', p. 80; '+WI+', Table 1-7, p. 14'}};
+const BLOCK='a,button,input,select,textarea,label,summary,details,img,video,audio,canvas:not(#wbcBg),svg,iframe,object,[role=button],[role=link],[role=dialog],[role=tab],[role=menuitem],[role=slider],[role=switch],[role=checkbox],[role=group],[tabindex]:not([tabindex="-1"]),[contenteditable],[onclick],.lb,.fe-frame,.wbc-card,header,nav,dialog';
+function overText(x,y){let n=null,o=0;
+  if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){n=p.offsetNode;o=p.offset}}
+  else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){n=r.startContainer;o=r.startOffset}}
+  if(!n||n.nodeType!==3||!n.data.trim())return false;
+  const r=document.createRange();for(const i of [o-1,o]){if(i<0||i>=n.data.length)continue;r.setStart(n,i);r.setEnd(n,i+1);
+    for(const b of r.getClientRects())if(x>=b.left-3&&x<=b.right+3&&y>=b.top-3&&y<=b.bottom+3)return true}
+  /* also treat the whole line box of a text block as text, so tapping between words never opens a card */
+  const el=n.parentElement;if(el){for(const b of el.getClientRects())if(x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom&&getComputedStyle(el).display.startsWith('inline'))return true}
+  return false}
+function hitCell(x,y){let best=null,bd=1e9;const tol=phone?14:8;
+  for(const o of cells){const d=Math.hypot(x-o.x,y-o.y);if(d<o.r*1.1+tol&&d<bd){bd=d;best={o,k:o.type}}}
+  if(best)return best;
+  for(let i=rbcs.length-1;i>=0;i--){const b=rbcs[i];if(b.z<.25)continue;const d=Math.hypot(x-b.x,y-b.y);if(d<b.r*1.15+tol&&d<bd){bd=d;best={o:b,k:b.to!==undefined&&b.m>.5?b.to||'rbc':b.sh||'rbc'}}}
+  return best}
+let card=null,held=null,cardT=0;
+function closeCard(){if(card){card.remove();card=null}if(held){held.hold=false;held=null}clearTimeout(cardT)}
+function openCard(h,x,y){closeCard();const f=FACTS[h.k];if(!f)return;held=h.o;held.hold=true;
+  card=document.createElement('div');card.className='wbc-card';card.setAttribute('role','status');card.setAttribute('aria-live','polite');
+  const b=document.createElement('b');b.textContent=f.n;const a=document.createElement('span');a.className='ar';a.dir='rtl';a.lang='ar';a.textContent=f.ar;
+  const p=document.createElement('p');p.textContent=f.t;const s=document.createElement('small');s.textContent='Source: '+f.r;
+  const x2=document.createElement('button');x2.type='button';x2.className='x';x2.setAttribute('aria-label','Close');x2.textContent='×';x2.addEventListener('click',ev=>{ev.stopPropagation();closeCard()});
+  card.append(x2,b,a,p,s);document.body.appendChild(card);
+  const w=card.offsetWidth,hh=card.offsetHeight,m=10;let L=x+18,T=y-hh/2;if(L+w>innerWidth-m)L=x-18-w;L=Math.max(m,Math.min(L,innerWidth-w-m));T=Math.max(m,Math.min(T,innerHeight-hh-m));
+  card.style.left=L+'px';card.style.top=T+'px';cardT=setTimeout(closeCard,12000);if(!raf)draw(performance.now())}
+/* the cell must really be visible there: nothing opaque (card, table, panel) between the finger and the background */
+function covered(t){for(let el=t;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){const cs=getComputedStyle(el);
+    if(cs.backgroundImage!=='none')return true;const m=/rgba?\(([^)]+)\)/.exec(cs.backgroundColor);if(m){const v=m[1].split(/[\s,\/]+/).filter(Boolean);if(v.length<4||+v[3]>.05)return true}}return false}
+function emptySpot(e){const t=e.target;if(!(t instanceof Element))return false;if(t.closest(BLOCK)||covered(t))return false;
+  const sel=getSelection&&getSelection();if(sel&&!sel.isCollapsed&&String(sel).trim())return false;return !overText(e.clientX,e.clientY)}
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0)return;
+  if(card&&!e.target.closest('.wbc-card')){closeCard();return}
+  if(!enabled()||cv.hidden||!emptySpot(e))return;const h=hitCell(e.clientX,e.clientY);if(h)openCard(h,e.clientX,e.clientY)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
+addEventListener('scroll',()=>{if(card)closeCard()},{passive:true});
+/* desktop hint: pointer cursor only over a cell in empty space */
+let hovT=0;document.addEventListener('mousemove',e=>{const n=performance.now();if(n-hovT<120)return;hovT=n;
+  const on=enabled()&&!cv.hidden&&emptySpot(e)&&!!hitCell(e.clientX,e.clientY);document.documentElement.classList.toggle('wbc-hov',on)},{passive:true});
+function drawHeld(c){if(!held)return;const o=held,r=(o.r*(1+(o.grow||0)))+7;c.save();c.strokeStyle='rgba(91,63,140,.9)';c.lineWidth=2.5;c.setLineDash([5,4]);
+  c.beginPath();c.arc(o.x,o.y,r,0,TAU);c.stroke();c.restore()}
+
+size();setDisease(chOf(location.hash));for(const b of rbcs)if(b.to!==undefined){b.sh=b.to;b.to=undefined}
+apply();
+window.__wbc={cells,mics,rbcs,RB,step,draw,enabled,pref,setDisease,CHMAP,FACTS,hitCell,openCard,closeCard}; /* for tests */
 })();

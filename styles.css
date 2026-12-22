@@ -1327,3 +1327,13 @@ a{text-underline-offset:.18em}
 .ms-grid .ms-tog{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:4.4rem;padding:.5rem .3rem;border-radius:14px;border:0;background:var(--paper-2);color:var(--ink);font:600 .8rem var(--body);text-align:center;cursor:pointer}
 .ms-grid .ms-tog b{color:var(--haem);display:flex;font-size:1.4rem;line-height:1}
 .ms-grid .ms-tog[aria-pressed="false"] b{color:var(--ink-2);opacity:.6}
+/* wbc.js: tap a background cell = fact card */
+:root.wbc-hov body{cursor:pointer}
+.wbc-card{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 20px));background:var(--card);color:var(--ink);border:1px solid var(--rule);border-left:4px solid var(--stain);border-radius:10px;padding:.6rem .8rem .55rem;box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:.9rem;line-height:1.4;animation:wbcCard .25s ease-out}
+.wbc-card b{font-family:var(--display);font-weight:400;font-size:1.02rem;color:var(--stain);margin-right:.4rem}
+.wbc-card .ar{font-size:.85rem;color:var(--ink-2)}
+.wbc-card p{margin:.3rem 0 .35rem}
+.wbc-card small{display:block;font-size:.74rem;color:var(--ink-2);line-height:1.3}
+.wbc-card .x{position:absolute;top:.2rem;right:.35rem;border:0;background:none;color:var(--ink-2);font-size:1.2rem;line-height:1;cursor:pointer;padding:.2rem .35rem}
+@keyframes wbcCard{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media print{.wbc-card{display:none!important}}
