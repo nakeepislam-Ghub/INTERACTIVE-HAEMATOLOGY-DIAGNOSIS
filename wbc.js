@@ -1,5 +1,5 @@
 /* Moving white cells (code only, no images, works offline)
-   1) Background layer: a few neutrophils and monocytes drift behind the text and
+   1) Background layer: neutrophils, monocytes, eosinophils and lymphocytes drift behind the text and
       engulf small bacteria (cocci and rods) they meet (phagocytosis).
    2) Page change: a neutrophil sweeps across and engulfs the old page title,
       then the new title appears. Body text is never touched.
@@ -25,6 +25,10 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 /* ---------- colours (Wright-Giemsa look) ---------- */
 const COL={neut:{cyt:'#efd3e0',edge:'#c99ab4',gran:'#a77aa8',nuc:'#4e2a78',nucHi:'#6c48a0'},
   mono:{cyt:'#c9d0e6',edge:'#9aa5c9',vac:'#f6f7fb',nuc:'#5d4791',nucHi:'#7d67b0'},
+  /* eosinophil: two nuclear lobes, cytoplasm packed with orange granules over pale blue (Dacie 12e p. 86) */
+  eos:{cyt:'#dfe6f3',edge:'#c39a8c',gran:'#e0743f',granHi:'#f3a070',nuc:'#4e2a78',nucHi:'#6c48a0'},
+  /* small lymphocyte: round dense nucleus, thin rim of blue cytoplasm (Dacie 12e p. 87) */
+  lymph:{cyt:'#bccdea',edge:'#8ea3cd',nuc:'#3d2470',nucHi:'#5a3d92'},
   coccus:'#33266e',rod:'#c0405f'};
 
 /* ---------- shapes ---------- */
@@ -48,13 +52,19 @@ function drawCell(c,o,now){const r=o.r*(1+o.grow),ph=now*.0011*o.sp+o.ph0,col=CO
   c.fillStyle=g;c.fill();c.lineWidth=1.2;c.strokeStyle=col.edge;c.stroke();
   c.save();c.translate(o.x,o.y);c.rotate(o.ang);
   if(o.type==='neut'){c.fillStyle=col.gran;for(const q of o.gr){c.globalAlpha=.55;c.beginPath();c.arc(q[0]*r,q[1]*r,1.1,0,TAU);c.fill()}c.globalAlpha=1}
-  else{for(const q of o.vac){c.beginPath();c.arc(q[0]*r,q[1]*r,q[2]*r,0,TAU);c.fillStyle=col.vac;c.fill();c.lineWidth=.6;c.strokeStyle=col.edge;c.stroke()}}
+  else if(o.type==='eos'){for(const q of o.eg){c.globalAlpha=.85;c.beginPath();c.arc(q[0]*r,q[1]*r,r*.075,0,TAU);c.fillStyle=col.gran;c.fill();
+      c.beginPath();c.arc(q[0]*r-r*.018,q[1]*r-r*.018,r*.025,0,TAU);c.fillStyle=col.granHi;c.fill()}c.globalAlpha=1}
+  else if(o.type==='mono'){for(const q of o.vac){c.beginPath();c.arc(q[0]*r,q[1]*r,q[2]*r,0,TAU);c.fillStyle=col.vac;c.fill();c.lineWidth=.6;c.strokeStyle=col.edge;c.stroke()}}
   /* phagosomes: engulfed microbes in a pale vacuole, fading as they are digested */
   for(const e of o.eaten){const a=Math.max(0,1-e.t/e.life);c.globalAlpha=.55*a+.15;c.beginPath();c.arc(e.ox*r,e.oy*r,7,0,TAU);c.fillStyle='#fbf3f7';c.fill();
     c.globalAlpha=a;microbe(c,e.m,e.ox*r,e.oy*r,.55,e.a);c.globalAlpha=1}
   /* nucleus */
   const wob=Math.sin(ph*.7)*.04;
-  if(o.type==='neut'){const n=o.lobes,L=[];for(let i=0;i<n;i++){const t=(i/(n-1)-.5)*2.4+wob;L.push([Math.sin(t)*r*.5,-Math.cos(t)*r*.4+r*.2,o.ls[i]])}
+  if(o.type==='lymph'){/* round, slightly eccentric, dense nucleus filling most of the cell */
+    const gn=c.createRadialGradient(-r*.2,-r*.2,r*.05,r*.04,0,r*.8);gn.addColorStop(0,col.nucHi);gn.addColorStop(1,col.nuc);c.fillStyle=gn;
+    c.beginPath();c.ellipse(r*.05,r*.02,r*.76*(1+wob*.3),r*.72,wob,0,TAU);c.fill();
+    c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=.8;for(let i=0;i<3;i++){c.beginPath();c.arc(-r*.1+i*r*.15,-r*.05+(i%2)*r*.15,r*.18,.4+i,1.7+i);c.stroke()}}
+  else if(o.type==='neut'||o.type==='eos'){const n=o.lobes,L=[];for(let i=0;i<n;i++){const t=(i/(n-1)-.5)*2.4+wob;L.push([Math.sin(t)*r*.5,-Math.cos(t)*r*.4+r*.2,o.ls[i]])}
     c.strokeStyle=col.nuc;c.lineWidth=Math.max(1,r*.045);c.beginPath();L.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();
     for(const q of L){const rr=r*.165*q[2];const gn=c.createRadialGradient(q[0]-rr*.3,q[1]-rr*.3,rr*.1,q[0],q[1],rr);gn.addColorStop(0,col.nucHi);gn.addColorStop(1,col.nuc);c.fillStyle=gn;c.beginPath();c.ellipse(q[0],q[1],rr*1.12,rr*.92,q[0]*.03,0,TAU);c.fill()}}
   else{/* kidney / horseshoe nucleus, eccentric */c.save();c.translate(r*.08,r*.05);c.rotate(wob);const gn=c.createRadialGradient(-r*.15,-r*.12,r*.05,0,0,r*.6);gn.addColorStop(0,col.nucHi);gn.addColorStop(1,col.nuc);
@@ -63,10 +73,11 @@ function drawCell(c,o,now){const r=o.r*(1+o.grow),ph=now*.0011*o.sp+o.ph0,col=CO
     c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=.8;for(let i=0;i<4;i++){c.beginPath();c.arc(-r*.12+i*r*.08,-r*.02+(i%2)*r*.08,r*.16,.3+i,1.6+i);c.stroke()}c.restore()}
   c.restore()}
 
-function mkCell(type,W,H,sc){const neut=type==='neut',r=(neut?rnd(26,30):rnd(34,38))*sc,n=Math.random()<.6?3:4;
+function mkCell(type,W,H,sc){const r=(type==='neut'?rnd(26,30):type==='eos'?rnd(28,32):type==='lymph'?rnd(18,21):rnd(34,38))*sc,n=type==='eos'?2:Math.random()<.6?3:4;
   return{type,r,x:rnd(0,W),y:rnd(0,H),ang:rnd(0,TAU),head:rnd(0,TAU),v:rnd(7,11)*sc,sp:rnd(.8,1.2),ph0:rnd(0,9),grow:0,reach:0,bAng:0,
-    lobes:n,ls:Array.from({length:n},()=>rnd(.85,1.1)),
+    lobes:n,ls:type==='eos'?[rnd(1.45,1.6),rnd(1.45,1.6)]:Array.from({length:n},()=>rnd(.85,1.1)),
     gr:Array.from({length:22},()=>{const t=rnd(0,TAU),d=Math.sqrt(Math.random())*.8;return[Math.cos(t)*d,Math.sin(t)*d]}),
+    eg:type==='eos'?Array.from({length:80},()=>{const t=rnd(0,TAU),d=Math.sqrt(Math.random())*.88;return[Math.cos(t)*d,Math.sin(t)*d]}):[],
     vac:Array.from({length:4},()=>{const t=rnd(0,TAU),d=rnd(.55,.75);return[Math.cos(t)*d,Math.sin(t)*d,rnd(.05,.09)]}),
     eaten:[],prey:null}}
 const KINDS=['coccus','diplo','chain','rod','rod','diplo'];
@@ -179,8 +190,10 @@ function stepShapes(dt){for(const b of rbcs){if(b.to===undefined)continue;if(b.d
 const cv=document.createElement('canvas');cv.id='wbcBg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
 const ctx=cv.getContext('2d');let W=0,H=0,cells=[],mics=[],rbcs=[],raf=0,last=0,phone=false;
 function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*d|0;cv.height=H*d|0;ctx.setTransform(d,0,0,d,0,0);phone=W<760;
-  const sc=phone?.85:1,nc=phone?3:Math.max(4,Math.min(6,Math.round(W*H/300000))),nm=phone?7:Math.round(nc*2.6);
-  while(cells.length<nc)cells.push(mkCell(cells.length%3===2?'mono':'neut',W,H,sc));cells.length=nc;
+  /* white cells: neutrophils, monocytes, eosinophils and lymphocytes in turn (phone 5, desktop 7-10) */
+  const sc=phone?.85:1,nc=phone?5:Math.max(7,Math.min(10,Math.round(W*H/150000))),nm=phone?7:Math.round(nc*1.8);
+  const TY=['neut','mono','eos','lymph','lymph','neut','mono','eos','lymph','mono'];
+  while(cells.length<nc)cells.push(mkCell(TY[cells.length%TY.length],W,H,sc));cells.length=nc;
   while(mics.length<nm)mics.push(mkMicrobe(W,H,false));mics.length=nm;
   const nr=phone?12:Math.max(14,Math.min(28,Math.round(W*H/55000)));
   while(rbcs.length<nr)rbcs.push(mkRbc(W,H,sc));rbcs.length=nr;rbcs.sort((a,b)=>a.z-b.z);
@@ -201,9 +214,11 @@ function step(dt){const pad=40;stepRbc(dt,performance.now());stepShapes(dt);
     if(m.x<-pad)m.x=W+pad;if(m.x>W+pad)m.x=-pad;if(m.y<-pad)m.y=H+pad;if(m.y>H+pad)m.y=-pad}
   for(const o of cells){if(o.hold)continue;
     /* chemotaxis: sense the nearest free microbe */
-    if(!o.prey||o.prey.taken&&o.prey.by!==o){o.prey=null;let best=210*210;for(const m of mics){if(m.taken)continue;const dx=m.x-o.x,dy=m.y-o.y,d=dx*dx+dy*dy;if(d<best){best=d;o.prey=m}}}
+    /* only neutrophils and monocytes hunt bacteria; eosinophils and lymphocytes just drift */
+    const hunts=o.type==='neut'||o.type==='mono';
+    if(hunts&&(!o.prey||o.prey.taken&&o.prey.by!==o)){o.prey=null;let best=210*210;for(const m of mics){if(m.taken)continue;const dx=m.x-o.x,dy=m.y-o.y,d=dx*dx+dy*dy;if(d<best){best=d;o.prey=m}}}
     let tx=Math.cos(o.head),ty=Math.sin(o.head),spd=o.v;
-    if(o.prey){const dx=o.prey.x-o.x,dy=o.prey.y-o.y,d=Math.hypot(dx,dy)||1;tx=dx/d;ty=dy/d;spd=o.v*1.8;
+    if(hunts&&o.prey){const dx=o.prey.x-o.x,dy=o.prey.y-o.y,d=Math.hypot(dx,dy)||1;tx=dx/d;ty=dy/d;spd=o.v*1.8;
       const want=Math.atan2(dy,dx);o.bAng=want-o.ang;o.reach+=(Math.max(0,1-(d-o.r)/120)-o.reach)*Math.min(1,dt*2.5);
       if(d<o.r*(1+o.grow)*.95){/* engulf */const m=o.prey;m.taken=true;m.by=o;mics.splice(mics.indexOf(m),1);
         const lx=(m.x-o.x),ly=(m.y-o.y),ca=Math.cos(-o.ang),sa=Math.sin(-o.ang),R=o.r*(1+o.grow);
@@ -329,6 +344,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-wbc],#msWb
 const DA='Dacie & Lewis Practical Haematology 12e (2017), ch. 5',WI='Williams Hematology: The Red Cell 2022, ch. 1';
 const FACTS={
   neut:{n:'Neutrophil',ar:'خلية متعادلة',t:'The main defence against pyogenic bacteria; about 13 µm across on a film, with a nucleus of usually three lobes.',r:DA+', p. 82'},
+  eos:{n:'Eosinophil',ar:'خلية حمضية',t:'A little larger than a neutrophil, 12–17 µm, usually with two nuclear lobes and cytoplasm packed with gold-orange granules.',r:DA+', p. 86'},
+  lymph:{n:'Lymphocyte',ar:'خلية لمفاوية',t:'Most are small cells with a thin rim of cytoplasm and a uniform nucleus of about 9 µm, a handy guide to red cell size.',r:DA+', p. 87'},
   mono:{n:'Monocyte',ar:'خلية وحيدة',t:'The largest circulating leucocyte, 15–18 µm, with bluish-grey cytoplasm and a large curved nucleus.',r:DA+', p. 87'},
   rbc:{n:'Red cell',ar:'كرية حمراء',t:'At rest a red cell is a biconcave disc, so its centre looks paler than its rim on a stained film.',r:WI+', pp. 10–11'},
   sphero:{n:'Spherocyte',ar:'كرية كروية',t:'Smaller and thicker than a normal red cell with no central pallor; seen in hereditary spherocytosis and immune haemolysis.',r:DA+', p. 68; '+WI+', Table 1-7, p. 15'},
