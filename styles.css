@@ -1338,3 +1338,15 @@ a{text-underline-offset:.18em}
 .wbc-card .x{position:absolute;top:.2rem;right:.35rem;border:0;background:none;color:var(--ink-2);font-size:1.2rem;line-height:1;cursor:pointer;padding:.2rem .35rem}
 @keyframes wbcCard{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media print{.wbc-card{display:none!important}}
+
+/* Welcome screen voice (#start) */
+.wv-hl{position:relative;outline:3px solid #CE1126;outline-offset:4px;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.18);z-index:2}
+.wv-ptr{position:absolute;left:-8px;top:-10px;width:44px;height:44px;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px #0007);animation:wvbob 1.2s ease-in-out infinite}
+.wv-ptr svg{width:100%;height:100%}
+@keyframes wvbob{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,6px)}}
+.wv-cap{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9999;width:min(720px,calc(100% - 20px));display:flex;gap:.6rem;align-items:center;background:rgba(17,24,39,.93);color:#fff;padding:10px 12px;border-radius:14px;box-shadow:0 6px 20px #0006}
+.wv-cap p{margin:0;flex:1;font:500 1rem/1.55 system-ui,sans-serif;text-align:right}
+.wv-cap span{display:flex;flex-direction:column;align-items:center;gap:4px}.wv-cap small{opacity:.75;font-size:.75rem}
+.wv-cap .btn{min-height:40px;min-width:40px;padding:0 .6rem}
+@media (min-width:900px){.wv-cap{bottom:24px}}
+@media (prefers-reduced-motion:reduce){.wv-ptr{animation:none}}

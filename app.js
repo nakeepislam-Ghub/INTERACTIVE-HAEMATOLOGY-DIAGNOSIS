@@ -2109,9 +2109,33 @@ const trkDoneM=()=>PG.rd('trk-done');
 function trkIsDone(st){return st.ch?!!PG.done()[st.ch]:!!trkDoneM()[st.id]}
 function trkList(k){const T=TRK[k];return T?T.steps.map(trkStep).filter(s=>!s.ch||READY.includes(s.ch)):[]}
 function trkNext(k){const L=trkList(k);return L.find(s=>!trkIsDone(s))||null}
+const WVC=["أهلا بيك في كتاب Interactive Haematology Diagnosis، من إعداد الأستاذ الدكتور عبير محمد والأستاذ الدكتور إسلام فتحي النقيب. الصفحة دي اسمها Start here، وفيها جولة قصيرة تعرّفك على الكتاب، وبعدها تختار مسار مذاكرة يناسبك.", "الجولة سبع خطوات. كل خطوة في كارت، وتحته زرار Back وزرار Next، والنقط اللي في النص بتوديك لأي خطوة على طول. وكل كارت فيه زرار Open يفتح لك الجزء ده من الكتاب.", "الخطوة الأولى: الفهرس والفصول. الكتاب متقسم أجزاء، من الدم والنخاع الطبيعي لحد الـ laboratory haematology. تقدر تفتح القايمة في أي وقت وتروح لأي فصل، والكتاب بيفتكر إنت وقفت فين.", "الخطوة التانية: الأطلس. كل صور الـ blood film والـ bone marrow وصور المعمل في مكان واحد، معاها فلاتر، وشرح بالصوت لكل صورة، واختبار Identify تتعرف فيه على الصورة بنفسك.", "الخطوة التالتة: Integrated diagnosis. صفحات للأمراض بتجمع الـ blood count والـ film والنخاع وباقي التحاليل مع بعض، ومربوطة بالفصول بتاعتها في الكتاب.", "الخطوة الرابعة: Animations and 3D. مشاهد ثلاثية الأبعاد ورسومات متحركة، بشرح بالصوت، وكل واحدة مربوطة بمكانها في الكتاب.", "الخطوة الخامسة: FlowEdu والـ virtual cytometer. محاكي للـ flow cytometry، تشغّل فيه العينة، وتعمل compensation وgating بإيدك.", "الخطوة السادسة: Practice والـ mock exam. فيها flashcards وأسئلة وحالات خطوة بخطوة، وبعدها امتحانات بوقت، ومراجعة لكل غلطة.", "الخطوة السابعة: My progress. الفصول اللي خلصتها ودرجاتك بتتحفظ على جهازك إنت بس، ومش محتاج تعمل أكونت. ولما توصل لآخر خطوة، زرار Next بيتغير لـ Choose a track وبينزلك على المسارات.", "تحت الجولة فيه تلات مسارات للمذاكرة. المسار بيقترح عليك ترتيب للفصول والصفحات الموجودة بس، ومش بيقفل عليك حاجة، وتقدر تسيبه في أي وقت. كل كارت مكتوب عليه عدد الخطوات، وتحته شريط بيوريك خلصت قد إيه.", "مسار الـ Student لطلبة الطب: تسعتاشر خطوة. بيبدأ من الدم والنخاع الطبيعي، وبعدين أشهر مواضيع الكرات الحمرا والكرات البيضا والنزيف، ومعاه تمرين كتير.", "مسار الـ Resident لنواب أمراض الدم: خمسة وعشرين خطوة. بيمشي معاك في الطريق المعملي كله: فحص النخاع، وكل مجموعة أمراض، والـ flow cytometry، وصفحات التشخيص.", "ومسار الماجستير والدكتوراه: واحد وعشرين خطوة. بيغطي كل أجزاء الكتاب بعمق، حتى الحاجات الأقل شيوعا، والكتب الأصلية بتاعة الأستاذ الدكتور عبير، وفيديوهات المحاضرات، وفي الآخر مراجعة بالـ mock exams. اختار المسار اللي يناسبك، وابدأ."];
+/* Welcome screen voice: one Egyptian Arabic clip per part, with spotlight + Egypt-flag pointer and subtitles */
+const WVPTR='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="wvhd"><path d="M2 2 L22 52 L31 31 L52 22 Z"/></clipPath></defs><g clip-path="url(#wvhd)"><rect width="64" height="18.67" fill="#CE1126"/><rect y="18.67" width="64" height="16.67" fill="#fff"/><rect y="35.33" width="64" height="30" fill="#000"/><g transform="translate(25.5 27) scale(.68)" fill="#C09300"><path d="M-3 -1.5H3V3Q3 6 0 7Q-3 6-3 3Z"/><circle cy="-4.6" r="1.7"/></g></g><path d="M2 2 L22 52 L31 31 L52 22 Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M2 2 L22 52 L31 31 L52 22 Z" fill="none" stroke="#222" stroke-width="1" stroke-linejoin="round"/></svg>';
+const WVLBL='🔊 Explain with voice · <bdi lang="ar">عربي</bdi>';
+let WV=null;
+function wvStop(){if(!WV)return;const w=WV;WV=null;try{w.au.pause()}catch(e){}document.querySelectorAll('.wv-hl').forEach(e=>e.classList.remove('wv-hl'));document.querySelectorAll('.wv-ptr,.wv-cap').forEach(e=>e.remove());
+  const b=document.getElementById('stVoice');if(b){b.innerHTML=WVLBL;b.setAttribute('aria-pressed','false')}}
+addEventListener('hashchange',wvStop);
+function wvStart(goTour){wvStop();const au=new Audio();WV={au,k:0};const w=WV;
+  const b=$('#stVoice');b.innerHTML='■ Stop voice · <bdi lang="ar">إيقاف</bdi>';b.setAttribute('aria-pressed','true');
+  const cap=document.createElement('div');cap.className='wv-cap';cap.setAttribute('role','status');
+  cap.innerHTML='<p dir="rtl" lang="ar"></p><span><small></small><button class="btn" type="button" aria-label="Stop voice">■</button></span>';
+  cap.querySelector('button').onclick=wvStop;document.body.appendChild(cap);
+  const ptr=document.createElement('div');ptr.className='wv-ptr';ptr.innerHTML=WVPTR;
+  const tgt=k=>{if(k===0)return $('#top');if(k===1)return $('.st-tour');if(k<=8){goTour(k-2);return $('#stCard')}
+    if(k===9)return $('.st-tracks');return view.querySelectorAll('.st-trk')[k-10]};
+  const play=k=>{if(WV!==w)return;if(k>=WVC.length){wvStop();return}w.k=k;
+    document.querySelectorAll('.wv-hl').forEach(e=>e.classList.remove('wv-hl'));
+    const el=tgt(k);if(el){el.classList.add('wv-hl');el.appendChild(ptr);el.scrollIntoView({block:'center',behavior:'smooth'})}
+    cap.querySelector('p').textContent=WVC[k];cap.querySelector('small').textContent=`${k+1} / ${WVC.length}`;
+    au.src=`audio/welcome/welcome_s${k+1}_ar.mp3`;au.onended=()=>setTimeout(()=>play(k+1),350);
+    au.play().catch(()=>{if(WV===w)setTimeout(()=>play(k+1),6000)})};
+  play(0)}
 function startPage(){let i=+lsGet('tour-i','0')||0;const my=lsGet('track','');
   view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Start here</div><h1>Welcome to the book</h1>
-    <p>A short tour of what is inside, then pick a study track. A track only suggests an order through the existing chapters and pages; you can leave it at any time.</p></article>
+    <p>A short tour of what is inside, then pick a study track. A track only suggests an order through the existing chapters and pages; you can leave it at any time.</p>
+    <p><button class="btn primary" id="stVoice" type="button" aria-pressed="false">${WVLBL}</button></p></article>
     <section class="wide st-tour" aria-label="Guided tour"><div class="st-card" id="stCard"></div>
     <div class="st-nav"><button class="btn" id="stPrev">← Back</button><span class="st-dots" id="stDots"></span><button class="btn primary" id="stNext">Next →</button></div></section>
     <section class="wide"><h2 id="tracks">Choose your study track</h2><div class="st-tracks">${Object.keys(TRK).map(k=>{const L=trkList(k),dn=L.filter(trkIsDone).length;
@@ -2122,6 +2146,7 @@ function startPage(){let i=+lsGet('tour-i','0')||0;const my=lsGet('track','');
   $('#stPrev').onclick=()=>{if(i>0){i--;draw()}};
   $('#stNext').onclick=()=>{if(i<TOUR.length-1){i++;draw()}else{i=0;lsSet('tour-i','0');$('#tracks').scrollIntoView({behavior:'smooth'});draw()}};
   $('#stDots').onclick=e=>{const b=e.target.closest('button');if(b){i=+b.dataset.k;draw()}};draw();
+  $('#stVoice').onclick=()=>{if(WV)wvStop();else wvStart(k=>{i=k;draw()})};
   document.title='Start here · Interactive Haematology Diagnosis';buildToc('start');crumbs([['Contents','#home'],['Start here']]);scrollTo(0,0)}
 function trackPage(k){const T=TRK[k];if(!T){startPage();return}
   const draw=()=>{const L=trkList(k),dn=L.filter(trkIsDone).length,nx=trkNext(k),my=lsGet('track','')===k;
