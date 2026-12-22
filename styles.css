@@ -1315,6 +1315,7 @@ a{text-underline-offset:.18em}
 :root[data-theme="dark"] #wbcBg{opacity:.24}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #wbcBg{opacity:.24}}
 @media (max-width:759px){#wbcBg{opacity:.28}}
+#wbcBg.wbc-fade{opacity:0!important;transition:opacity .4s}
 @media print{#wbcBg,#wbcFx,.wbc-ghost{display:none!important}}
 #wbcFx{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 .wbc-ghost{position:fixed;z-index:3;margin:0;pointer-events:none}
