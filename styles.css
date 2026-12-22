@@ -1344,15 +1344,15 @@ a{text-underline-offset:.18em}
 .wv-ptr{position:absolute;left:-8px;top:-10px;width:44px;height:44px;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px #0007);animation:wvbob 1.2s ease-in-out infinite}
 .wv-ptr svg{width:100%;height:100%}
 @keyframes wvbob{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,6px)}}
-.wv-cap{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9999;width:min(720px,calc(100% - 20px));display:flex;gap:.6rem;align-items:center;background:rgba(17,24,39,.93);color:#fff;padding:10px 12px;border-radius:14px;box-shadow:0 6px 20px #0006}
-.wv-cap p{margin:0;flex:1;font:500 1rem/1.55 system-ui,sans-serif;text-align:right}
-.wv-cap span{display:flex;flex-direction:column;align-items:center;gap:4px}.wv-cap small{opacity:.75;font-size:.75rem}
-.wv-cap .btn{min-height:40px;min-width:40px;padding:0 .6rem}
-@media (min-width:900px){.wv-cap{bottom:24px}}
+.wv-slot{min-height:44px}
+#stVoice{display:inline-flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+#stVoice.wv-on{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9999;background:#CE1126;border-color:#CE1126;color:#fff;box-shadow:0 6px 20px #0006;white-space:nowrap}
+#stVoice.wv-on small{opacity:.8;font-size:.75rem;margin-inline-start:.2rem}
+#stVoice.wv-on{flex-wrap:nowrap}
+@media (min-width:900px){#stVoice.wv-on{bottom:24px}}
 @media (prefers-reduced-motion:reduce){.wv-ptr{animation:none}}
 
 /* Arabic voice-overs play WITHOUT written Arabic subtitles (user's choice 2026-12-22): the voice, pointer,
-   red frame and Stop button stay. Welcome screen: no dark subtitle bar text and no page dimming. */
-.wv-cap{width:auto;padding:6px 10px;gap:.5rem}.wv-cap p{display:none}.wv-cap span{flex-direction:row}
+   red frame and the one play/stop button stay. Welcome screen: no dark subtitle bar text and no page dimming. */
 .wv-hl{box-shadow:none}
 .exsay[dir=rtl],.exsay-on[dir=rtl]{display:none!important}
