@@ -1345,10 +1345,16 @@ a{text-underline-offset:.18em}
 .wv-ptr svg{width:100%;height:100%}
 @keyframes wvbob{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,6px)}}
 .wv-slot{min-height:44px}
-#stVoice{display:inline-flex;align-items:center;gap:.45rem;flex-wrap:wrap}
-#stVoice.wv-on{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9999;background:#CE1126;border-color:#CE1126;color:#fff;box-shadow:0 6px 20px #0006;white-space:nowrap}
+.wv-btn{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--haem);border-radius:999px;overflow:hidden;background:var(--paper)}
+.wv-btn button{font:inherit;font-weight:600;border:0;background:transparent;color:inherit;padding:.55rem 1rem;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.wv-btn .wv-l+.wv-l{border-inline-start:1.5px solid var(--haem)}
+.wv-btn .wv-l.on{background:var(--haem);color:var(--paper)}
+.wv-btn .wv-l:not(.on):hover{background:rgba(179,38,30,.08)}
+.wv-btn button:focus-visible{outline:3px solid #1a73e8;outline-offset:-3px}
+@media (max-width:520px){.wv-btn{display:flex;border-radius:14px}.wv-btn .wv-l{flex:1 1 100%;justify-content:center}.wv-btn .wv-l+.wv-l{border-inline-start:0;border-top:1.5px solid var(--haem)}}
+#stVoice.wv-on{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9999;background:#CE1126;border-color:#CE1126;color:#fff;box-shadow:0 6px 20px #0006;white-space:nowrap;border-radius:999px;display:inline-flex;width:auto}
+#stVoice.wv-on button{color:#fff}
 #stVoice.wv-on small{opacity:.8;font-size:.75rem;margin-inline-start:.2rem}
-#stVoice.wv-on{flex-wrap:nowrap}
 @media (min-width:900px){#stVoice.wv-on{bottom:24px}}
 @media (prefers-reduced-motion:reduce){.wv-ptr{animation:none}}
 
