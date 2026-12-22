@@ -7,14 +7,19 @@
       screen on page change; white cells push through them.
    4) Red-cell chapters: part of the red cells take the shape typical of that chapter (sickle, target,
       spherocyte...). 5) Tap a cell in empty page space for a one-line fact with its textbook page.
-   Setting: localStorage 'wbcFx' = auto | on | off. "auto" switches itself off when the
-   device asks for reduced motion, data saver, or the battery is low. Paused when hidden. */
+   Setting: localStorage 'wbcFx' = auto | on | always | off.
+   auto/on = "2 seconds" (default): cells move only for 2 s after each page change, then fade
+   out (gone by 1.9 s) and the drawing loop stops, leaving a still page. always = never stop.
+   "auto" switches itself off when the device asks for reduced motion, data saver, or the
+   battery is low. Paused when hidden. */
 (function(){'use strict';
 const KEY='wbcFx',mqR=matchMedia('(prefers-reduced-motion: reduce)'),TAU=Math.PI*2;
 let batLow=false,saveData=false;
 try{saveData=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
 function pref(){try{return localStorage.getItem(KEY)||'auto'}catch(e){return'auto'}}
-function enabled(){const p=pref();return p==='on'||(p==='auto'&&!mqR.matches&&!saveData&&!batLow)}
+function enabled(){const p=pref();return p==='on'||p==='always'||(p==='auto'&&!mqR.matches&&!saveData&&!batLow)}
+const brief=()=>pref()!=='always';
+const SHOW_MS=2000,FADE_AT=1500;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- colours (Wright-Giemsa look) ---------- */
@@ -214,8 +219,15 @@ function loop(t){raf=requestAnimationFrame(loop);if(t-last<33)return;const dt=Ma
   if(document.body.classList.contains('fe-full'))return;step(dt);draw(t)}
 function start(){if(raf)return;last=performance.now();raf=requestAnimationFrame(loop)}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
-function apply(){const on=enabled();if(on)rbcPrep();cv.hidden=!on;document.documentElement.classList.toggle('wbc-on',on);if(on&&!document.hidden)start();else stop();sync()}
-addEventListener('resize',()=>{size();if(!raf&&enabled())draw(performance.now())});
+/* "2 seconds" mode: after each page change the background shows for 2 s (fade out from 1.5 s,
+   0.4 s long), then it is hidden and the loop stops. quiet = the 2 s have passed. */
+let quiet=false,wT1=0,wT2=0;
+function apply(){const on=enabled(),show=on&&!(quiet&&brief());if(on)rbcPrep();cv.hidden=!show;document.documentElement.classList.toggle('wbc-on',show);if(show&&!document.hidden)start();else stop();sync()}
+function wake(){clearTimeout(wT1);clearTimeout(wT2);cv.classList.remove('wbc-fade');quiet=false;apply();
+  if(!brief()||!enabled())return;
+  wT1=setTimeout(()=>cv.classList.add('wbc-fade'),FADE_AT);
+  wT2=setTimeout(()=>{quiet=true;apply();cv.classList.remove('wbc-fade')},SHOW_MS)}
+addEventListener('resize',()=>{size();if(!raf&&!cv.hidden&&enabled())draw(performance.now())});
 document.addEventListener('visibilitychange',apply);
 if(mqR.addEventListener)mqR.addEventListener('change',apply);
 try{navigator.getBattery&&navigator.getBattery().then(b=>{const f=()=>{const lo=!b.charging&&b.level<=.2;if(lo!==batLow){batLow=lo;apply()}};b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f);f()}).catch(()=>{})}catch(e){}
@@ -235,13 +247,15 @@ track();
 function onHash(){const k=key(location.hash);if(k===curKey)return;curKey=k;
   if(!enabled()||busy)return;const old=cur&&cur.key!==k?cur:prev&&prev.key!==k?prev:null;if(!old||!old.txt)return;
   const t0=performance.now();
-  const find=()=>{const n=viewH1();if(n&&n!==old.el){n.classList.add('wbc-hold');run(old,n);return}
+  const find=()=>{const n=viewH1();if(n&&n!==old.el){n.classList.add('wbc-hold');run(old,n,t0);return}
     if(performance.now()-t0<1500)setTimeout(find,40)};
   find()}
 addEventListener('hashchange',onHash);
 addEventListener('hashchange',()=>{closeCard();setDisease(chOf(location.hash))});
+/* every real page change wakes the background for its 2 s (same page key rule as the title pass) */
+let wakeKey=key(location.hash);addEventListener('hashchange',()=>{const k=key(location.hash);if(k!==wakeKey){wakeKey=k;wake()}});
 
-function run(snap,nh1){const nr=nh1.getBoundingClientRect(),r={left:nr.left,top:nr.top,width:Math.max(nr.width,snap.el.offsetWidth||0,40)};
+function run(snap,nh1,t0){const nr=nh1.getBoundingClientRect(),r={left:nr.left,top:nr.top,width:Math.max(nr.width,snap.el.offsetWidth||0,40)};
   if(r.top<0||r.top>innerHeight-30){nh1.classList.remove('wbc-hold');return}
   const g=document.createElement('div');g.className='wbc-ghost';g.setAttribute('aria-hidden','true');Object.assign(g.style,snap.st,{left:r.left+'px',top:r.top+'px',width:r.width+'px'});
   const arabic=/[\u0600-\u06ff]/.test(snap.txt),parts=[];
@@ -259,8 +273,10 @@ function run(snap,nh1){const nr=nh1.getBoundingClientRect(),r={left:nr.left,top:
   const minX=Math.min(...lr.map(l=>l.x)),maxX=Math.max(...lr.map(l=>l.x));
   const lh=parseFloat(snap.st.lineHeight)||parseFloat(snap.st.fontSize)*1.2||48,R=Math.max(30,Math.min(70,lh*.85)),cy=gr.top+gr.height/2;
   const lo=minX-R*1.5,hi=maxX+R*1.3,x0=dir>0?lo:hi,x1=dir>0?hi:lo,span=hi-lo;
-  /* slow, calm entrance: about twice the old duration */
-  const T=Math.min(5200,3000+span*1.4);
+  /* the whole pass lasts 2 s on every title length: cells enter before the first letter, eat along the
+     title, fade out over the last 0.3 s; the new title starts fading in at 1.4 s and is fully shown by ~1.95 s */
+  /* counted from the page change itself: if the new page took a moment to load, the pass is shorter (never under 1.2 s) */
+  const T=Math.max(1200,2000-(performance.now()-(t0||performance.now())));
   const d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d|0;fx.height=innerHeight*d|0;fc.setTransform(d,0,0,d,0,0);fx.hidden=false;
   const cell={type:'neut',r:R,x:x0,y:cy,ang:dir>0?-.25:Math.PI+.25,ph0:1,sp:1.1,grow:0,reach:.9,bAng:.25,lobes:4,ls:[1,.92,1.05,.95],
     gr:Array.from({length:30},()=>{const t=rnd(0,TAU),q=Math.sqrt(Math.random())*.8;return[Math.cos(t)*q,Math.sin(t)*q]}),vac:[],eaten:[]};
@@ -287,22 +303,24 @@ function run(snap,nh1){const nr=nh1.getBoundingClientRect(),r={left:nr.left,top:
   busy=requestAnimationFrame(function f(now){const p=Math.min(1,(now-start)/T),e=ease(p);
     cell.x=x0+(x1-x0)*e;cell.y=cy+Math.sin(p*TAU*1.2)*R*.08;
     for(const l of lr){if(!l.t&&(cell.x-l.x)*dir+R*1.05>=0)l.t=now;
-      if(l.t){const q=Math.min(1,(now-l.t)/700),k=q*q;
+      if(l.t){const q=Math.min(1,(now-l.t)/300),k=q*q;
         l.s.style.transform=`translate(${(cell.x-l.x)*k}px,${(cell.y-l.y)*k}px) scale(${1-.85*q})`;l.s.style.opacity=String(1-q);
         if(q>=1&&!l.done){l.done=1;if(cell.eaten.length<10){const a=rnd(0,TAU),dd=rnd(.15,.5);cell.eaten.push({m:{kind:'coccus'},ox:Math.cos(a)*dd,oy:Math.sin(a)*dd,a:0,t:0,life:2.2})}cell.grow=Math.min(.12,cell.grow+.006)}}}
     for(const q of cell.eaten)q.t+=.016;
     const dt=Math.min(.05,(now-lastF)/1000);lastF=now;moveS(dt,p);
-    fc.clearRect(0,0,innerWidth,innerHeight);stream(now,p,false);fc.globalAlpha=Math.min(.93,p/.08,(1-p)/.14);drawCell(fc,cell,now);fc.globalAlpha=1;stream(now,p,true);
-    if(p>.8)reveal();
+    fc.clearRect(0,0,innerWidth,innerHeight);stream(now,p,false);fc.globalAlpha=Math.min(.93,p/.06,(1-p)/.15);drawCell(fc,cell,now);fc.globalAlpha=1;stream(now,p,true);
+    if(p>.7)reveal();
     if(p<1)busy=requestAnimationFrame(f);else end()})}
 
 /* ---------- settings: Display menu + More sheet ---------- */
 function setPref(v){try{localStorage.setItem(KEY,v)}catch(e){}apply()}
-function sync(){const on=enabled();
-  document.querySelectorAll('[data-wbc]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.wbc==='on')===on)));
-  const t=document.getElementById('msWbc');if(t){t.setAttribute('aria-pressed',String(on));const s=t.querySelector('span');if(s)s.textContent='Moving cells: '+(on?'On':'Off')}}
+const mode=()=>!enabled()?'off':brief()?'on':'always';
+function sync(){const m=mode();
+  document.querySelectorAll('[data-wbc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.wbc===m)));
+  const t=document.getElementById('msWbc');if(t){t.setAttribute('aria-pressed',String(m!=='off'));const s=t.querySelector('span');if(s)s.textContent='Moving cells: '+({on:'2 seconds',always:'Always',off:'Off'})[m]}}
+/* More sheet tile cycles 2 seconds -> Always -> Off; choosing a moving mode shows it at once */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wbc],#msWbc');if(!b)return;
-  setPref(b.id==='msWbc'?(enabled()?'off':'on'):b.dataset.wbc)});
+  const m=mode(),v=b.id==='msWbc'?({on:'always',always:'off',off:'on'})[m]:b.dataset.wbc;setPref(v);if(v!=='off')wake()});
 
 /* ---------- 5) tap a background cell = one-sentence fact with its reference ----------
    The canvas never takes clicks. A document click is checked only when it lands on empty
@@ -342,7 +360,9 @@ function hitCell(x,y){let best=null,bd=1e9;const tol=phone?14:8;
   for(let i=rbcs.length-1;i>=0;i--){const b=rbcs[i];if(b.z<.25)continue;const d=Math.hypot(x-b.x,y-b.y);if(d<b.r*1.15+tol&&d<bd){bd=d;best={o:b,k:b.to!==undefined&&b.m>.5?b.to||'rbc':b.sh||'rbc'}}}
   return best}
 let card=null,held=null,cardT=0;
-function closeCard(){if(card){card.remove();card=null}if(held){held.hold=false;held=null}clearTimeout(cardT)}
+function closeCard(){const was=!!card;if(card){card.remove();card=null}if(held){held.hold=false;held=null}clearTimeout(cardT);
+  /* "2 seconds" mode: the cells stayed while the card was open; now fade them out (0.4 s) */
+  if(was&&brief()&&!quiet&&!cv.hidden){clearTimeout(wT1);clearTimeout(wT2);cv.classList.add('wbc-fade');wT2=setTimeout(()=>{quiet=true;apply();cv.classList.remove('wbc-fade')},400)}}
 function openCard(h,x,y){closeCard();const f=FACTS[h.k];if(!f)return;held=h.o;held.hold=true;
   card=document.createElement('div');card.className='wbc-card';card.setAttribute('role','status');card.setAttribute('aria-live','polite');
   const b=document.createElement('b');b.textContent=f.n;const a=document.createElement('span');a.className='ar';a.dir='rtl';a.lang='ar';a.textContent=f.ar;
@@ -350,7 +370,9 @@ function openCard(h,x,y){closeCard();const f=FACTS[h.k];if(!f)return;held=h.o;he
   const x2=document.createElement('button');x2.type='button';x2.className='x';x2.setAttribute('aria-label','Close');x2.textContent='×';x2.addEventListener('click',ev=>{ev.stopPropagation();closeCard()});
   card.append(x2,b,a,p,s);document.body.appendChild(card);
   const w=card.offsetWidth,hh=card.offsetHeight,m=10;let L=x+18,T=y-hh/2;if(L+w>innerWidth-m)L=x-18-w;L=Math.max(m,Math.min(L,innerWidth-w-m));T=Math.max(m,Math.min(T,innerHeight-hh-m));
-  card.style.left=L+'px';card.style.top=T+'px';cardT=setTimeout(closeCard,12000);if(!raf)draw(performance.now())}
+  card.style.left=L+'px';card.style.top=T+'px';cardT=setTimeout(closeCard,12000);
+  /* a tapped cell keeps the background on (and still) until the card closes */
+  clearTimeout(wT1);clearTimeout(wT2);cv.classList.remove('wbc-fade');if(!raf)draw(performance.now())}
 /* the cell must really be visible there: nothing opaque (card, table, panel) between the finger and the background */
 function covered(t){for(let el=t;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){const cs=getComputedStyle(el);
     if(cs.backgroundImage!=='none')return true;const m=/rgba?\(([^)]+)\)/.exec(cs.backgroundColor);if(m){const v=m[1].split(/[\s,\/]+/).filter(Boolean);if(v.length<4||+v[3]>.05)return true}}return false}
@@ -368,6 +390,6 @@ function drawHeld(c){if(!held)return;const o=held,r=(o.r*(1+(o.grow||0)))+7;c.sa
   c.beginPath();c.arc(o.x,o.y,r,0,TAU);c.stroke();c.restore()}
 
 size();setDisease(chOf(location.hash));for(const b of rbcs)if(b.to!==undefined){b.sh=b.to;b.to=undefined}
-apply();
+wake();
 window.__wbc={cells,mics,rbcs,RB,step,draw,enabled,pref,setDisease,CHMAP,FACTS,hitCell,openCard,closeCard}; /* for tests */
 })();
