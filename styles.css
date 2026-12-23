@@ -1362,3 +1362,16 @@ a{text-underline-offset:.18em}
    red frame and the one play/stop button stay. Welcome screen: no dark subtitle bar text and no page dimming. */
 .wv-hl{box-shadow:none}
 .exsay[dir=rtl],.exsay-on[dir=rtl]{display:none!important}
+/* Practical · Virtual Haematology Lab (#practical) */
+.pr-hero .pr-ar{margin-top:.5rem;color:var(--ink-2);font-size:1.05rem}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s4);margin-top:var(--s5)}
+.pr-card{--tc:var(--haem);display:grid;gap:.7rem;align-content:start;padding:1.15rem;border-radius:18px;background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--tc);transition:transform .15s,box-shadow .15s}
+.pr-card:not(.pr-soon):hover{transform:translateY(-2px);box-shadow:0 14px 32px -20px var(--tc)}
+.pr-card.t-stain{--tc:var(--stain)}.pr-card.t-plasma{--tc:var(--plasma)}.pr-card.t-intr{--tc:var(--intr)}.pr-card.t-ok{--tc:var(--ok)}
+.pr-top{display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:center;color:var(--ink);text-decoration:none}
+.pr-top b{display:block;font:1.2rem/1.25 var(--display)}.pr-top small{display:block;color:var(--ink-2);font-size:.92rem;margin-top:.15rem}
+.pr-card p{margin:0;color:var(--ink-2);font-size:.95rem}
+.pr-acts{display:flex;flex-wrap:wrap;gap:.5rem}
+.pr-soon{border-style:dashed;border-top-style:solid;opacity:.85}
+.pr-soon .pr-badge{white-space:nowrap;vertical-align:middle;background:var(--paper);color:var(--ink-2);border:1px solid var(--rule)}
+@media(max-width:560px){.pr-grid{grid-template-columns:1fr;gap:var(--s3)}.pr-card{padding:.95rem}}
