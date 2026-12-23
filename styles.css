@@ -1376,3 +1376,6 @@ a{text-underline-offset:.18em}
 .pr-soon{border-style:dashed;border-top-style:solid;opacity:.85}
 .pr-soon .pr-badge{white-space:nowrap;vertical-align:middle;background:var(--paper);color:var(--ink-2);border:1px solid var(--rule)}
 @media(max-width:560px){.pr-grid{grid-template-columns:1fr;gap:var(--s3)}.pr-card{padding:.95rem}}
+
+.dc-fv{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+.dc-ar{font-size:1.15rem;margin:.1rem 0 .4rem;color:#b3263f;font-weight:600}
