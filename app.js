@@ -213,12 +213,12 @@ function home(){
     ['#animations','cube','Animations','18 3D scenes and 42 animated diagrams.',0,'stain'],
     ['#who-classification','who','WHO classification','The 5th edition (2022) explained, before the myeloid and lymphoid parts.',0,'intr']]],
    ['See and diagnose','Images, cases and virtual labs',[
-    ['#practical','lab','Practical · Virtual Haematology Lab','All the virtual labs in one place: flow cytometry, Hb lab, CBC first, and a haemostasis lab coming soon.',1,'ok'],
     ['#atlas','atlas','Haematology atlas','Every blood film, marrow and lab image, narrated, with an Identify quiz.',0,'haem'],
-    ['#diagnosis','dx','Integrated diagnosis','From the blood count to the film, the marrow and the other tests.',1,'stain'],
     ['#cbc-quiz','cbc','CBC first','See the blood count first, guess the diagnosis, then reveal the film.',1,'plasma'],
+    ['#diagnosis','dx','Integrated diagnosis','From the blood count to the film, the marrow and the other tests.',1,'stain'],
     ['#hb-lab','hb','Virtual Hb lab','Electrophoresis and HPLC: 16 unknown samples to run and diagnose.',1,'intr'],
-    ['#flowedu','flow','FlowEdu','Flow cytometry course with a virtual cytometer.',0,'ok']]],
+    ['#flowedu','flow','FlowEdu','Flow cytometry course with a virtual cytometer.',0,'ok'],
+    ['#practical','lab','Practical · Virtual Haematology Lab','All the virtual labs in one place: flow cytometry, Hb lab, CBC first, and a haemostasis lab coming soon.',1,'ok']]],
    ['Practise and track','Test yourself and follow your progress',[
     ['#practice','cards','Practice','176 revision cards, 76 questions, 19 stepwise cases and algorithms.',0,'haem'],
     ['#exam','exam','Mock exam','Random timed exams from 479 questions, scored by part.',0,'stain'],
