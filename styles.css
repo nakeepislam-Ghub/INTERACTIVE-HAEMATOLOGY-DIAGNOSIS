@@ -111,6 +111,7 @@ th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:
 .video .play svg{width:64px;height:64px}
 .video .cap{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between;align-items:center;padding:.6rem .9rem;font-size:.9rem}
 .video .cap span{color:var(--ink-2)}
+.video .yt-tip{margin:0;padding:0 .9rem .6rem;font-size:.8rem;line-height:1.45;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:.15rem 1rem;justify-content:space-between}
 .video.pending .frame{background:repeating-linear-gradient(45deg,var(--paper-2) 0 12px,var(--paper) 12px 24px);color:var(--ink-2)}
 .video.pending .frame div{text-align:center;padding:1rem;font-size:.95rem}
 
