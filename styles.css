@@ -526,6 +526,7 @@ body::before{background:var(--bar1)}
 .l3-row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
 .l3-row input[type=range]{flex:1;min-width:160px;accent-color:var(--haem)}
 .l3-play{font:600 .95rem system-ui,sans-serif;padding:.5rem 1rem;border-radius:999px;border:0;color:#fff;background:linear-gradient(90deg,var(--haem),var(--stain));cursor:pointer;min-width:6.5em}
+.l3-arv{font:600 .95rem system-ui,sans-serif;padding:.45rem .9rem;border-radius:999px;border:2px solid #c8102e;background:transparent;color:inherit;cursor:pointer}.l3-arv[aria-pressed="true"]{background:#c8102e;color:#fff}.l3-arv span{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
 .l3-pct{font:600 .9rem system-ui,sans-serif;color:var(--ink-2);min-width:3em;text-align:right}
 .l3-chips{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .l3-chips>span{font:600 .85rem system-ui,sans-serif;color:var(--ink-2);margin-right:.2rem}

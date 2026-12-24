@@ -1457,7 +1457,19 @@ function animFigures(root){root.querySelectorAll('figure.redraw > img[src$=".svg
   if(img.closest('figure').querySelector('.an-bar'))return;
   const bar=document.createElement('div');bar.className='an-bar';
   bar.innerHTML=`<button type="button" class="btn sm an-go"><span aria-hidden="true">▶</span> Animate</button>`;
-  img.after(bar);bar.querySelector('.an-go').onclick=()=>animStart(img,bar)})}
+  img.after(bar);bar.querySelector('.an-go').onclick=()=>animStart(img,bar);anEx(img,bar)});
+  /* Dr Abeer's original figures (jpg) that have an Arabic narrated explanation get the same voice button */
+  root.querySelectorAll('figure img[src$=".jpg"]').forEach(img=>{if(img.nextElementSibling&&img.nextElementSibling.classList.contains('an-bar'))return;
+    exData().then(d=>{const o=d[(img.getAttribute('src')||'').replace(/^\.\//,'')];if(!o||!o.fig||(img.nextElementSibling&&img.nextElementSibling.classList.contains('an-bar')))return;
+      const bar=document.createElement('div');bar.className='an-bar';img.after(bar);anEx(img,bar)})})}
+/* narrated explanation (explain.json) for a diagram: opens it large with the voice and pointer (no written Arabic subtitles) */
+let EXD=null;const exData=()=>EXD||(EXD=fetch('explain.json').then(r=>r.ok?r.json():{}).catch(()=>({})));
+function anEx(img,bar){exData().then(d=>{
+  const o=d[(img.getAttribute('src')||'').replace(/^\.\//,'')];if(!o||!o.ar||bar.querySelector('.an-ex'))return;
+  const b=document.createElement('button');b.type='button';b.className='btn sm an-ex';
+  b.innerHTML='<span aria-hidden="true">🔊</span> Explain with voice'+(o.en?'':' · <span lang="ar">عربي</span>');
+  b.onclick=e=>{e.stopPropagation();img.click();setTimeout(()=>{const g=document.querySelector('#lb .exgo');if(g&&!g.hidden)g.click()},150)};
+  bar.prepend(b)})}
 async function animStart(img,bar){
   let txt;try{txt=await (await fetch(img.getAttribute('src'))).text()}catch(e){bar.insertAdjacentHTML('beforeend','<span class="note">Could not load the diagram.</span>');return}
   const k='an'+(++ANI)+'_';txt=txt.replace(/id="([^"]+)"/g,`id="${k}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${k}$1)`);
@@ -1490,11 +1502,11 @@ async function animStart(img,bar){
     if(!play)svg.pauseAnimations()}
   function stopFlow(){flows.forEach(c=>c.remove());flows=[]}
   function upd(){bar.querySelector('[data-a="pp"]').innerHTML=play&&(raf||flows.length)?'<span aria-hidden="true">❚❚</span> Pause':'<span aria-hidden="true">▶</span> Play'}
-  bar.innerHTML=`<button type="button" class="btn sm" data-a="pp"></button><button type="button" class="btn sm" data-a="re"><span aria-hidden="true">↺</span> Replay</button><button type="button" class="btn sm" data-a="st">Still image</button><span class="note an-hint">${reduce?'Reduced motion is on: moving dots are off.':'Dots follow each arrow, like flow along the pathway.'}</span>`;
+  bar.innerHTML=`<button type="button" class="btn sm" data-a="pp"></button><button type="button" class="btn sm" data-a="re"><span aria-hidden="true">↺</span> Replay</button><button type="button" class="btn sm" data-a="st">Still image</button><span class="note an-hint">${reduce?'Reduced motion is on: moving dots are off.':'Dots follow each arrow, like flow along the pathway.'}</span>`;anEx(img,bar);
   bar.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
     if(a==='pp'){play=!play;if(play){svg.unpauseAnimations();if(!raf&&t<end){last=0;raf=requestAnimationFrame(frame)}}else svg.pauseAnimations();upd()}
     else if(a==='re'){stopFlow();svg.unpauseAnimations();t=0;last=0;play=true;if(!raf)raf=requestAnimationFrame(frame);upd()}
-    else if(a==='st'){cancelAnimationFrame(raf);box.remove();img.hidden=false;bar.innerHTML=`<button type="button" class="btn sm an-go"><span aria-hidden="true">▶</span> Animate</button>`;bar.querySelector('.an-go').onclick=()=>animStart(img,bar);bar.onclick=null}};
+    else if(a==='st'){cancelAnimationFrame(raf);box.remove();img.hidden=false;bar.innerHTML=`<button type="button" class="btn sm an-go"><span aria-hidden="true">▶</span> Animate</button>`;bar.querySelector('.an-go').onclick=()=>animStart(img,bar);bar.onclick=null;anEx(img,bar)}};
   raf=requestAnimationFrame(frame);upd()}
 
 /* ---------- 3D lab (lazy-loads three.js) ---------- */

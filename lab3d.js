@@ -90,15 +90,21 @@ const NARR={on:false,keys:null,au:null,owner:null,
   load(){if(this.keys)return this.keys;this.keys=fetch('audio/narr.json').then(r=>r.ok?r.json():{}).then(o=>{this.map=o;return new Set(Object.keys(o))}).catch(()=>new Set());return this.keys},
   pack(n){this.pk=this.pk||{};return this.pk[n]||(this.pk[n]=fetch('audio/pk'+n+'.json').then(r=>r.json()).catch(e=>{delete this.pk[n];throw e}))},
   blob(k){return this.pack(this.map[k]).then(P=>{const b=atob(P[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:'audio/mpeg'})})},
-  say(api,text){const k=this.hash(text);this.load().then(set=>{if(!this.on||!set.has(k))return;if(!this.au)this.au=new Audio();const a=this.au;a.pause();this.owner=api;this.want=k;this.pend=true;const done=()=>{if(this.want===k)this.pend=false};this.blob(k).then(b=>{if(this.want!==k||!this.on)return;if(this.url)URL.revokeObjectURL(this.url);this.url=URL.createObjectURL(b);a.src=this.url;a.play().then(done,done)}).catch(done)})},
-  stop(){this.pend=false;this.want=null;if(this.au)this.au.pause()},
-  busy(api){const a=this.au;return!!(this.on&&a&&this.owner===api&&(this.pend||(!a.paused&&!a.ended&&a.src)))}};
+  say(api,text){const k=this.hash(text);this.ar=false;this.load().then(set=>{if(!this.on||!set.has(k))return;if(!this.au)this.au=new Audio();const a=this.au;a.pause();this.owner=api;this.want=k;this.pend=true;const done=()=>{if(this.want===k)this.pend=false};this.blob(k).then(b=>{if(this.want!==k||!this.on)return;if(this.url)URL.revokeObjectURL(this.url);this.url=URL.createObjectURL(b);a.src=this.url;a.play().then(done,done)}).catch(done)})},
+  // pre-recorded Egyptian Arabic clip (one per stage) for scenes that have one
+  clip(api,url){if(!this.au)this.au=new Audio();const a=this.au;a.pause();this.owner=api;this.want=url;this.ar=true;this.pend=true;const done=()=>{if(this.want===url)this.pend=false};a.src=url;a.play().then(done,done)},
+  stop(){this.pend=false;this.want=null;this.ar=false;if(this.au)this.au.pause()},
+  busy(api){const a=this.au;return!!((this.on||this.ar)&&a&&this.owner===api&&(this.pend||(!a.paused&&!a.ended&&a.src)))}};
 window.__narr=NARR;try{NARR.on=localStorage.getItem('l3snd')==='1'}catch(_){}
 const narrText=el=>el.textContent.replace(/\s+/g,' ').trim();
 // keep a timeline inside the current stage while its narration is still speaking
 const holdT=(api,t0,t,stages)=>{if(!NARR.busy(api))return t;const s=stages.find(s=>t0<s[2])||stages[stages.length-1];return Math.min(t,Math.max(t0,s[2]-1e-4))};
+/* ---------- Egyptian Arabic voice ---------- */
+const AR3D={'iron':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'id':['normal_s1','ida_s2','normal_s3','ida_s4'],'acd':['normal_s1','acd_s2','acd_s3','acd_s4'],'hh':['normal_s1','normal_s2','hh_s3','hh_s4']},'hb':{'hba':['hba_s1','hba_s2','hba_s3','hba_s4'],'hbf':['hbf_s1','hbf_s2','hbf_s3','hbf_s4'],'hbs':['hbs_s1','hbs_s2','hbs_s3','hbs_s4']},'rbc':{'shapes':['shapes_s1','shapes_s2','shapes_s3','shapes_s4','shapes_s5','shapes_s6','shapes_s7','shapes_s8','shapes_s9']},'membrane':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'hs':['hs_s1','hs_s2','hs_s3','hs_s4'],'he':['he_s1','he_s2','he_s3','he_s4']},'pnh':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'pnh':['pnh_s1','pnh_s2','pnh_s3','pnh_s4'],'ecu':['pnh_s1','ecu_s2','ecu_s3','ecu_s4'],'prox':['pnh_s1','prox_s2','prox_s3','prox_s4']},'spleen':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4','normal_s5'],'hs':['normal_s1','hs_s2','hs_s3','hs_s4','hs_s5'],'sickle':['normal_s1','scd_s2','scd_s3','scd_s4','scd_s5'],'aiha':['aiha_s1','aiha_s2','aiha_s3','aiha_s4','normal_s5']},'flowcyt':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4','normal_s5'],'blasts':['normal_s1','normal_s2','leuk_s3','leuk_s4','leuk_s5'],'high':['flow_s1','flow_s2','normal_s3','normal_s4','flow_s5']},'endo':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4','normal_s5','normal_s6']},'endovwf':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'ttp':['normal_s1','normal_s2','normal_s3','ttp_s4']},'endoac':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'fvl':['normal_s1','normal_s2','normal_s3','fvl_s4'],'pcd':['normal_s1','normal_s2','pcd_s3','pcd_s4']},'platelet':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4','normal_s5'],'bss':['bss_s1','bss_s2','bss_s3','bss_s4','bss_s5'],'vwd':['vwd_s1','vwd_s2','vwd_s3','vwd_s4','vwd_s5'],'gt':['normal_s1','normal_s2','normal_s3','normal_s4','gt_s5'],'spd':['normal_s1','normal_s2','normal_s3','spd_s4','spd_s5'],'gps':['normal_s1','normal_s2','normal_s3','gps_s4','normal_s5']},'coag':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'ha':['normal_s1','ha_s2','ha_s3','ha_s4'],'hb':['hb_s1','normal_s2','hb_s3','hb_s4'],'hep':['normal_s1','normal_s2','hep_s3','hep_s4']},'fib':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'txa':['normal_s1','txa_s2','txa_s3','normal_s4'],'tpa':['normal_s1','tpa_s2','tpa_s3','tpa_s4'],'pai':['normal_s1','pai_s2','pai_s3','normal_s4']},'haemo':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4','normal_s5','normal_s6']},'sickle':{'ss':['ss_s1','ss_s2','ss_s3','ss_s4','ss_s5'],'hu':['ss_s1','ss_s2','hu_s1',null,null]}};
+/* Egyptian Arabic voice clips (his Google TTS recordings): scene -> case -> one clip per stage; null = no Arabic clip for that stage */
+const arDef=n=>{const m=AR3D[n];if(!m)return null;const o={};for(const k in m)o[k]=m[k].map(x=>x&&'audio/3d/'+n+'-'+x+'_ar.mp3');return o};
 function mount(host,name){
-  const def=SCENES[name];if(!def)return;
+  const def=SCENES[name];if(!def)return;if(def.ar===undefined)def.ar=arDef(name);
   host.innerHTML='<div class="l3"><div class="l3-stage"><canvas aria-label="'+esc(def.aria)+'"></canvas><svg class="l3-lines" aria-hidden="true"></svg><div class="l3-lbs"></div>'+
     '<div class="l3-tools"><button data-a="in" title="Zoom in" aria-label="Zoom in">+</button><button data-a="out" title="Zoom out" aria-label="Zoom out">−</button>'+
     '<button data-a="reset" title="Reset view" aria-label="Reset view">⟲</button><button data-a="lbl" aria-pressed="true" title="Show or hide labels">Aa</button>'+
@@ -123,12 +129,20 @@ function mount(host,name){
     b.onclick=e=>{e.stopPropagation();lbs.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=L.pos();if(p)orbit.flyTo({tx:p,r:L.r||5.5,ph:Math.min(orbit.st.ph,1.15)});api.showInfo(L.title,'<p>'+L.text+'</p>',L.kicker)};return{L,b}});
   if(!LB.length)stage.querySelector('[data-a="lbl"]').hidden=true;
   {const sb=stage.querySelector('[data-a="snd"]');sb.setAttribute('aria-pressed',NARR.on);sb.textContent=NARR.on?'🔊':'🔈';
-   if(def.flowedu){sb.hidden=true;stage.querySelector('[data-a="max"]').hidden=true}else new MutationObserver(()=>{if(NARR.on)NARR.say(api,narrText(api.cap))}).observe(api.cap,{childList:true,characterData:true,subtree:true})}
+   if(def.flowedu){sb.hidden=true;stage.querySelector('[data-a="max"]').hidden=true}else new MutationObserver(()=>speak()).observe(api.cap,{childList:true,characterData:true,subtree:true})}
+  // Egyptian Arabic voice (def.ar = {case:[clip per stage]}): when on, each stage plays its clip and the timeline waits for it.
+  // A stage without a clip stays silent while the Arabic voice is on; scenes without Arabic clips keep the English voice.
+  const arList=()=>{const A=def.ar,st=api.story;if(!A||!st||!api.arOn)return null;return A[st.mode]||null};
+  function speak(){const L=arList();if(L){const u=L[api.story.stage()];if(u)NARR.clip(api,u);else NARR.stop()}else if(NARR.on)NARR.say(api,narrText(api.cap));else if(NARR.owner===api&&NARR.ar)NARR.stop()}
+  if(def.ar&&api.story){try{api.arOn=localStorage.getItem('l3ar')==='1'}catch(_){}
+    const row=api.ctrl.querySelector('.l3-row'),ab=document.createElement('button');ab.type='button';ab.className='l3-arv';ab.title=def.arTitle||'Egyptian Arabic voice (voice only, no written subtitles)';
+    const paint=()=>{ab.setAttribute('aria-pressed',!!api.arOn);ab.innerHTML=(api.arOn?'🔊':'🔈')+' <span lang="ar" dir="rtl">صوت عربي</span>'};paint();row.appendChild(ab);
+    ab.onclick=()=>{api.arOn=!api.arOn;try{localStorage.setItem('l3ar',api.arOn?'1':'0')}catch(_){}paint();if(api.arOn){if(NARR.owner===api)NARR.stop();if(def.ar[api.story.mode])api.story.restart();else speak()}else if(NARR.owner===api&&NARR.ar){NARR.stop();speak()}}}
   {const fb=stage.querySelector('[data-a="fx"]');if(!post)fb.hidden=true;else fb.setAttribute('aria-pressed',post.on)}
   stage.querySelector('.l3-tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
     if(a==='in')orbit.zoom(.8);else if(a==='out')orbit.zoom(1.25);else if(a==='reset'){orbit.reset();api.info.hidden=true;lbs.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}
     else if(a==='lbl'){api.showLabels=!api.showLabels;b.setAttribute('aria-pressed',api.showLabels);lbs.hidden=!api.showLabels;svg.style.display=api.showLabels?'':'none'}
-    else if(a==='snd'){NARR.on=!NARR.on;try{localStorage.setItem('l3snd',NARR.on?'1':'0')}catch(_){}document.querySelectorAll('.l3-tools [data-a="snd"]').forEach(x=>{x.setAttribute('aria-pressed',NARR.on);x.textContent=NARR.on?'🔊':'🔈'});if(NARR.on)NARR.say(api,narrText(api.cap));else NARR.stop()}
+    else if(a==='snd'){NARR.on=!NARR.on;try{localStorage.setItem('l3snd',NARR.on?'1':'0')}catch(_){}document.querySelectorAll('.l3-tools [data-a="snd"]').forEach(x=>{x.setAttribute('aria-pressed',NARR.on);x.textContent=NARR.on?'🔊':'🔈'});if(NARR.on||api.arOn)speak();else NARR.stop()}
     else if(a==='fx'&&post){post.on=!post.on;b.setAttribute('aria-pressed',post.on);try{localStorage.setItem('l3fx',post.on?'1':'0')}catch(_){}resize()}
     else if(a==='max'){const on=!box.classList.contains('max');box.classList.toggle('max',on);document.documentElement.classList.toggle('l3-lock',on);b.textContent=on?'✕':'⤢';b.setAttribute('aria-label',on?'Exit full screen':'Full screen');resize()}});
   const keyEsc=e=>{if(e.key==='Escape'&&box.classList.contains('max'))stage.querySelector('[data-a="max"]').click()};document.addEventListener('keydown',keyEsc);
@@ -365,6 +379,7 @@ function buildPlatelet(api){
     if(dis!=='normal')api.showInfo(DIS[dis].name==='Glanzmann'?'Glanzmann thrombasthenia':DIS[dis].name==='Storage pool (δ)'?'δ-storage pool disease':DIS[dis].name+(dis==='bss'||dis==='gps'?' syndrome':''),'<p>'+DIS[dis].lab+'</p>','Disorder');else api.info.hidden=true;
     api.orbit.reset();api.stage.querySelectorAll('.l3-lb.on').forEach(x=>x.classList.remove('on'));t=0;playTo=1;setPlay(true)});
   let lastStage=-1,lastDis='';
+  api.story={get mode(){return dis},stage:()=>Math.max(0,lastStage),restart:()=>{const i=Math.max(0,lastStage);t=STAGES[i][1];playTo=1;lastStage=-1;setPlay(true)}};
   function caption(){let i=STAGES.findIndex(s=>t<s[2]);if(i<0)i=4;if(i===lastStage&&dis===lastDis)return;lastStage=i;lastDis=dis;
     api.cap.innerHTML='<b>'+(i+1)+' · '+STAGES[i][0]+'.</b> '+CAP[dis][i];stB.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
   // ---- labels ----
@@ -469,12 +484,13 @@ function buildRBC(api){
     from=new Float32Array(pos.array);cur=b.dataset.s;to=shapeArr(cur);u=0;if(cur==='stomato'&&!cut)orbit.flyTo({tx:new V3(),ph:2.25,r:12.5});else if(orbit.st.ph>1.6&&!cut)orbit.flyTo({tx:new V3(),ph:1.08});cap1(cur);cutB.disabled=cur==='sickle';if(cur==='sickle'&&cut){cutB.checked=false;setCut(false)}});
   api.ctrl.querySelector('.l3-opts').addEventListener('change',e=>{const o=e.target.dataset.o;if(o==='cut')setCut(e.target.checked);else if(o==='ghost')ghost.visible=e.target.checked;else if(o==='spin')orbit.auto=e.target.checked});
   api.ctrl.querySelector('.l3-views').addEventListener('click',e=>{const v=e.target.dataset.v;if(v==='top')orbit.flyTo({tx:new V3(),ph:.02,r:13});if(v==='side')orbit.flyTo({tx:new V3(),ph:1.5,r:13})});
+  api.story={mode:'shapes',stage:()=>Math.max(0,RBC.findIndex(r=>r[0]===cur)),restart:()=>cap1(cur)};
   cap1('disc');
   return{focus:()=>orbit.st.r,fx:p=>{p.range=1.6;p.bloom=.3},tick(dt,now){bgG.rotation.y=now*.02;bgG.rotation.x=Math.sin(now*.05)*.1;if(u<1){u=Math.min(1,u+dt/.9);const e=ease(u),a=pos.array;for(let i=0;i<a.length;i++)a[i]=from[i]+(to[i]-from[i])*e;pos.needsUpdate=true;geo.computeVertexNormals();fixSeams(geo,W,H);geo.computeBoundingSphere();if(cut)buildCap()}}}}
 
 /* ---------------- shared timeline UI for story scenes ---------------- */
 function storyUI(api,o){
-  const st={t:0,playing:false,playTo:1,mode:Object.keys(o.modes)[0]};const K=Object.keys(o.modes);
+  const st={t:0,playing:false,playTo:1,mode:Object.keys(o.modes)[0]};const K=Object.keys(o.modes);api.story=st;
   api.ctrl.innerHTML='<div class="l3-row"><button class="l3-play" type="button">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="Timeline"><span class="l3-pct">0%</span></div>'+
     '<div class="l3-chips" data-k="stage" role="group" aria-label="Stage">'+o.stages.map((s,i)=>'<button type="button" data-i="'+i+'"><b>'+(i+1)+'</b> '+s[0]+'</button>').join('')+'</div>'+
     (K.length>1?'<div class="l3-chips l3-dis" data-k="dis" role="group" aria-label="'+(o.modeLabel||'Compare')+'"><span>'+(o.modeLabel||'Compare')+':</span>'+K.map(k=>'<button type="button" data-d="'+k+'" aria-pressed="'+(k===st.mode)+'">'+o.modes[k].name+'</button>').join('')+'</div>':'');
@@ -493,6 +509,7 @@ function storyUI(api,o){
     let i=o.stages.findIndex(s=>st.t<s[2]);if(i<0)i=o.stages.length-1;
     if(i!==ls||st.mode!==lm){ls=i;lm=st.mode;const caps=o.modes[st.mode].caps||o.modes[K[0]].caps;api.cap.innerHTML='<b>'+(i+1)+' · '+o.stages[i][0]+'.</b> '+caps[Math.min(i,caps.length-1)];stB.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}};
   st.stage=()=>ls;
+  st.restart=()=>{const i=Math.max(0,ls),s=o.stages[i];st.t=s[1];st.playTo=1;ls=-1;setPlay(true)};
   setTimeout(()=>setPlay(true),300);
   return st}
 
