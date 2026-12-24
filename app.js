@@ -206,7 +206,7 @@ function home(){
   const lp=lastPos();
   const G=[
    ['Learn','Read, watch and listen',[
-    ['#documentary','film','Documentary','Three narrated films: the journey of a blood cell, 120 days in the life of a red cell, and sickle cell disease step by step (Egyptian Arabic).',1,'plasma'],
+    ['#documentary','film','Documentary','Four narrated films: the journey of a blood cell, 120 days in the life of a red cell, sickle cell disease step by step (Egyptian Arabic), and iron absorption and hepcidin (English or Arabic).',1,'plasma'],
     ['#chapters','book','Chapters',`${READY.length} interactive chapters in 10 parts, with diagrams, galleries and quizzes.`,0,'haem'],
     ['#book','notes',"Original notes","Ass. Prof. Abeer Mohammed's six books in a clean reader.",0,'stain'],
     ['#videos','video','Lecture videos',"Ass. Prof. Abeer Mohammed's lectures and playlists, by chapter.",0,'haem'],
@@ -2007,13 +2007,14 @@ function hbLab(cs){
   document.title='Virtual Hb lab · Interactive Haematology Diagnosis';buildToc('hblab');scrollTo(0,0)}
 const DOCS=[['ep1','The journey of a blood cell','From marrow to blood in about three minutes. A narrated film that follows one stem cell through the bone marrow niche, the choice between the myeloid and lymphoid families, and the growth factors that steer each branch, until mature cells enter the bloodstream.','Opening scenes: AI video made with Google Veo'],
   ['ep2','120 days in the life of a red cell','One red cell, from start to finish in about three minutes: its flexible shape, the haemoglobin it carries from the lungs to the tissues, the test it faces in the spleen, its end inside a macrophage, and how its iron returns to the marrow.','Scenes from the app\'s own 3D models'],
-  ['ep3','Sickle cell disease, step by step','About eight minutes on sickle cell disease: the β6 mutation and sickling in the app\'s 3D models, the spleen, the clinical picture, the blood film, the sickling and solubility tests, electrophoresis and HPLC in the virtual Hb lab, severity and treatment. Episode 1 of the YouTube series.','Egyptian Arabic narration (no on-screen subtitles)','الأنيميا المنجلية خطوة بخطوة · بالعامية المصرية']];
+  ['ep3','Sickle cell disease, step by step','About eight minutes on sickle cell disease: the β6 mutation and sickling in the app\'s 3D models, the spleen, the clinical picture, the blood film, the sickling and solubility tests, electrophoresis and HPLC in the virtual Hb lab, severity and treatment. Episode 1 of the YouTube series.','Egyptian Arabic narration (no on-screen subtitles)','الأنيميا المنجلية خطوة بخطوة · بالعامية المصرية'],
+  ['ep4','Iron absorption and hepcidin','A 90-second film inside the duodenal enterocyte: DCYTB and DMT1 at the brush border, storage in ferritin, export by ferroportin and hephaestin, transferrin in plasma, and how hepcidin from the liver shuts the gate. Choose English or Egyptian Arabic narration above the video.','Preview: the Arabic voice is still under review','',1]];
 function documentary(epId){
   const k=Math.max(0,DOCS.findIndex(d=>d[0]===epId)),D=DOCS[k];
   view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Documentary · Episode ${k+1}</div><h1>${D[1]}</h1>${D[4]?`<p class="dc-ar" lang="ar" dir="rtl">${D[4]}</p>`:''}
     <nav class="dc-eps" aria-label="Episodes">${DOCS.map((d,i)=>`<a href="#documentary${i?'/'+d[0]:''}"${i===k?' aria-current="page"':''}><b>Episode ${i+1}</b>${d[1]}</a>`).join('')}</nav>
     <p>${D[2]}</p>
-    <div class="meta"><span>${D[4]?'Screen recording of the app':'English narration with captions'}</span><span>${D[3]}</span><span>Works offline</span><span>Tell us what you think on the <a href="#feedback">feedback page</a></span></div></article>
+    <div class="meta"><span>${D[5]?'English or Egyptian Arabic · switch above the video':D[4]?'Screen recording of the app':'English narration with captions'}</span><span>${D[3]}</span><span>Works offline</span><span>Tell us what you think on the <a href="#feedback">feedback page</a></span></div></article>
     <section class="col dc-wrap" id="dcHost"></section>`+footer();
   const load3d=()=>loadJS('vendor/three.min.js').then(()=>loadJS('lab3d.js'));
   loadJS('doc.js').then(()=>window.DocPlayer.mount($('#dcHost'),D[0],load3d)).catch(()=>{$('#dcHost').innerHTML='<p class="note">The player could not load. Open this page once while online so it is saved for offline use.</p>'});
