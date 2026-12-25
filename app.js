@@ -2017,8 +2017,8 @@ function hbLab(cs){
     <section class="wide hb-host" id="hlHost" style="margin-bottom:2rem"></section>`+footer();
   loadJS('hblab.js').then(()=>window.HbLab.mount($('#hlHost'),{caseId:cs})).catch(()=>{$('#hlHost').innerHTML='<p class="note col">The lab could not load. Open this page once while online so it is saved for offline use.</p>'});
   document.title='Virtual Hb lab · Interactive Haematology Diagnosis';buildToc('hblab');scrollTo(0,0)}
-const DOCS=[['ep1','The journey of a blood cell','From marrow to blood in about three minutes. A narrated film that follows one stem cell through the bone marrow niche, the choice between the myeloid and lymphoid families, and the growth factors that steer each branch, until mature cells enter the bloodstream.','Opening scenes: AI video made with Google Veo'],
-  ['ep2','120 days in the life of a red cell','One red cell, from start to finish in about three minutes: its flexible shape, the haemoglobin it carries from the lungs to the tissues, the test it faces in the spleen, its end inside a macrophage, and how its iron returns to the marrow.','Scenes from the app\'s own 3D models'],
+const DOCS=[['ep1','The journey of a blood cell','From marrow to blood in about three minutes. A narrated film that follows one stem cell through the bone marrow niche, the choice between the myeloid and lymphoid families, and the growth factors that steer each branch, until mature cells enter the bloodstream.','Opening scenes: AI video made with Google Veo','',1],
+  ['ep2','120 days in the life of a red cell','One red cell, from start to finish in about three minutes: its flexible shape, the haemoglobin it carries from the lungs to the tissues, the test it faces in the spleen, its end inside a macrophage, and how its iron returns to the marrow.','Scenes from the app\'s own 3D models','',1],
   ['ep3','Sickle cell disease, step by step','About eight minutes on sickle cell disease: the β6 mutation and sickling in the app\'s 3D models, the spleen, the clinical picture, the blood film, the sickling and solubility tests, electrophoresis and HPLC in the virtual Hb lab, severity and treatment. Episode 1 of the YouTube series.','Egyptian Arabic narration (no on-screen subtitles)','الأنيميا المنجلية خطوة بخطوة · بالعامية المصرية'],
   ['ep4','Iron absorption and hepcidin','A 90-second film inside the duodenal enterocyte: DCYTB and DMT1 at the brush border, storage in ferritin, export by ferroportin and hephaestin, transferrin in plasma, and how hepcidin from the liver shuts the gate. Choose English or Egyptian Arabic narration above the video.','Preview: the Arabic voice is still under review','',1]];
 function documentary(epId){
@@ -2328,3 +2328,9 @@ function open(){
   panel.innerHTML='';draw()}
 new MutationObserver(()=>{if(!lb.hidden)open()}).observe(lb,{attributes:true,attributeFilter:['hidden']});
 })();
+
+/* video language switch inside a chapter (e.g. ch28 coagulation video): buttons [data-vsrc] in a .vlang group swap the next video's file, keep the position, and remember the choice (docLang) */
+document.addEventListener('click',e=>{const b=e.target.closest('.vlang [data-vsrc]');if(!b)return;const g=b.closest('.vlang'),v=g.parentElement.querySelector('video');if(!v)return;
+  g.querySelectorAll('[data-vsrc]').forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem('docLang',b.dataset.vl)}catch(_){}
+  if(v.getAttribute('src')===b.dataset.vsrc)return;const t=v.currentTime||0,go=!v.paused&&!v.ended;v.setAttribute('src',b.dataset.vsrc);
+  if(t||go)v.addEventListener('loadedmetadata',()=>{try{v.currentTime=Math.min(t,(v.duration||t+1)-.1)}catch(_){}if(go)v.play().catch(()=>{})},{once:true});v.load()});
