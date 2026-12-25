@@ -179,10 +179,10 @@ function enhanceChapter(){
   if(PN.length){h+='<li class="og">Interactive and practice</li>';PN.forEach(p=>{OTP.push(p.id);const e=p.querySelector('header .eyebrow'),t2=p.querySelector('header h2');
     h+=`<li><a href="#${p.id}" data-id="${p.id}"><span class="n">${e?'•':''}</span>${esc(t2?t2.textContent:p.id)}</a></li>`})}
   $('#otpList').innerHTML=h;
-  if(lec&&WIDE_CH.includes(CUR))wideLec(lec,secs.filter(s=>s.classList.contains('fold')))}
+  if(lec&&typeof CUR==='number'&&!WIDE_OFF.includes(CUR))wideLec(lec,secs.filter(s=>s.classList.contains('fold')))}
 /* wide-screen chapter layout (pilot): section index on the left, figures/videos in the right margin, tables wider.
    CSS only switches it on for wide screens (styles.css .lec.wl); phones keep one column. */
-const WIDE_CH=[2];
+const WIDE_OFF=[];// chapters to keep in the single-column layout
 function wideLec(lec,secs){if(!secs.length)return;lec.classList.add('wl');
   const nm=s=>[...s.querySelector('.sec-tg').childNodes].filter(x=>!(x.classList&&(x.classList.contains('sn')||x.classList.contains('chev')))).map(x=>x.textContent).join('').trim();
   const terms=s=>{const seen=new Set(),out=[];s.querySelectorAll('.sec-body b').forEach((b,i)=>{if(b.closest('table,figure,.video'))return;const t=b.textContent.trim().replace(/[:.,;]+$/,'');const k=t.toLowerCase();if(t.length<2||t.length>38||seen.has(k)||/^(it|they|this|these|that|the|a|an)\b/i.test(t))return;seen.add(k);if(!b.id)b.id=s.id+'-k'+i;out.push([b.id,t])});return out.slice(0,10)};
