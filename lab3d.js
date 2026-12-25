@@ -1652,6 +1652,16 @@ const HP_CAPS=/*HP_CAPS*/[
 "On the lymphoid side, the common lymphoid progenitor depends on Flt3 ligand and IL-7. It gives B cells, which mature in the marrow, T cell precursors, which travel to the thymus, and natural killer cells, which depend on IL-15.",
 "Mature cells squeeze through the sinusoid wall into the circulation: red cells, neutrophils, monocytes and lymphocytes, while the megakaryocyte sheds platelets into the vessel. A block or a clonal expansion at any level gives disease: aplastic anaemia, leukaemia, myelodysplasia or a myeloproliferative neoplasm."
 ];
+/* Minimal GLB reader (meshes made in Blender, no GLTFLoader needed): returns {name: BufferGeometry}. */
+function readGLB(buf){const dv=new DataView(buf);if(dv.getUint32(0,true)!==0x46546C67)throw Error('not glb');
+  let o=12,json=null,bin=null;while(o<dv.byteLength){const len=dv.getUint32(o,true),ty=dv.getUint32(o+4,true);if(ty===0x4E4F534A)json=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,o+8,len)));else if(ty===0x004E4942)bin=o+8;o+=8+len}
+  const CT={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
+  const acc=i=>{const a=json.accessors[i],v=json.bufferViews[a.bufferView],C=CT[a.componentType],n=NC[a.type];return new C(buf.slice(bin+(v.byteOffset||0)+(a.byteOffset||0),bin+(v.byteOffset||0)+(a.byteOffset||0)+a.count*n*C.BYTES_PER_ELEMENT))};
+  const out={};(json.nodes||[]).forEach(nd=>{if(nd.mesh===undefined)return;const p=json.meshes[nd.mesh].primitives[0],g=new T.BufferGeometry();
+    g.setAttribute('position',new T.BufferAttribute(acc(p.attributes.POSITION),3));if(p.attributes.NORMAL!==undefined)g.setAttribute('normal',new T.BufferAttribute(acc(p.attributes.NORMAL),3));else g.computeVertexNormals();
+    if(p.indices!==undefined)g.setIndex(new T.BufferAttribute(acc(p.indices),1));out[nd.name]=g});return out}
+let HAEMO_GLB=null;
+function loadHaemoGLB(){if(!HAEMO_GLB)HAEMO_GLB=fetch('media/3d/haemo_cells.glb').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(readGLB);return HAEMO_GLB}
 function buildHaemo(api){
   const{scene,ren}=api;const BG=0x120810;ren.setClearColor(BG);scene.fog=new T.Fog(BG,32,90);scene.environment=envMap(ren);
   scene.add(new T.HemisphereLight(0xf2f0ff,0x2a1018,.7));const k1=new T.DirectionalLight(0xfff0e6,2.4);k1.position.set(5,12,14);scene.add(k1);const k2=new T.DirectionalLight(0x90b0ff,1.3);k2.position.set(-8,4,-8);scene.add(k2);
@@ -1705,6 +1715,10 @@ function buildHaemo(api){
    {id:'b',par:'clp',x:2.9,y:7.6,ta:.71,gf:'il7',leaf:1},{id:'t',par:'clp',x:5.2,y:7.6,ta:.74,gf:'il7',leaf:1},{id:'nk',par:'clp',x:7.4,y:7.6,ta:.77,gf:'il15',leaf:1}];
   const N={};ND.forEach(n=>{N[n.id]=n;n.g=mk[n.id]();n.g.visible=false;scene.add(n.g);n.cur=new V3(n.x,n.y,0);n.base=new V3(n.x,n.y,0);n.ph=R()*6;
     if(n.par){n.eM=new T.MeshStandardMaterial({color:GF[n.gf],emissive:GF[n.gf],emissiveIntensity:.6,transparent:true,opacity:.55,roughness:.4});n.e=new T.Mesh(CYL,n.eM);n.e.visible=false;scene.add(n.e)}});
+  // Blender cell models (media/3d/haemo_cells.glb) replace the simple spheres once loaded; ?blender=0 keeps the old look
+  if(!/[?&]blender=0/.test(location.search))loadHaemoGLB().then(GM=>{ND.forEach(n=>{const b=GM[n.id+'_body'],c=GM[n.id+'_nuc'];if(!b||!c)return;const g=n.g,bm=g.children[0].material,nm=g.children[1].material;
+    bm.bumpMap=null;bm.needsUpdate=true;const keep=n.id==='nk'?g.children.slice(2):[];g.clear();
+    const mb=new T.Mesh(b,bm);mb.renderOrder=2;g.add(mb,new T.Mesh(c,nm));const gr=GM[n.id+'_gran'];if(gr)g.add(new T.Mesh(gr,nm));keep.forEach(k=>g.add(k))})}).catch(()=>{});
   // red cell: normoblast -> extruded nucleus -> disc
   const rbcM=mat(0xc02a38,{roughness:.4}),rbc=new T.Mesh(rg,rbcM);rbc.scale.setScalar(RBCS*.95);rbc.visible=false;scene.add(rbc);
   const ejM=M(SPH,nuc(0x3a1a5a),0,0,0,.3);ejM.visible=false;scene.add(ejM);
