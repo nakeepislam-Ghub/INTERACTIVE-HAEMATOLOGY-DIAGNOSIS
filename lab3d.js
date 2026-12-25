@@ -47,15 +47,17 @@ function Post(ren){
   const main=new T.WebGLRenderTarget(1,1,{type:HF,samples:4});main.depthTexture=new T.DepthTexture(1,1);main.depthTexture.type=T.UnsignedIntType;
   const h1=mk(),h2=mk(),q1=mk(),q2=mk(),b1=mk(),b2=mk();
   const blur=new T.ShaderMaterial({uniforms:{t:{value:null},dir:{value:new T.Vector2()},th:{value:0}},vertexShader:VS,depthTest:false,depthWrite:false,
-    fragmentShader:'uniform sampler2D t;uniform vec2 dir;uniform float th;varying vec2 vUv;vec3 f(vec2 o){vec3 c=texture2D(t,vUv+o).rgb;if(th>0.){float l=dot(c,vec3(.2126,.7152,.0722));c*=smoothstep(th,th+.6,l);}return c;}void main(){vec3 c=f(vec2(0))*.227027;c+=(f(dir*1.3846)+f(-dir*1.3846))*.3162162;c+=(f(dir*3.2308)+f(-dir*3.2308))*.0702703;gl_FragColor=vec4(c,1.);}'});
+    fragmentShader:'uniform sampler2D t;uniform vec2 dir;uniform float th;varying vec2 vUv;vec3 f(vec2 o){vec3 c=texture2D(t,vUv+o).rgb;c=(any(isnan(c))||any(isinf(c)))?vec3(0.):min(c,vec3(64.));if(th>0.){float l=dot(c,vec3(.2126,.7152,.0722));c*=smoothstep(th,th+.6,l);}return c;}void main(){vec3 c=f(vec2(0))*.227027;c+=(f(dir*1.3846)+f(-dir*1.3846))*.3162162;c+=(f(dir*3.2308)+f(-dir*3.2308))*.0702703;gl_FragColor=vec4(c,1.);}'});
   const comp=new T.ShaderMaterial({uniforms:{tC:{value:null},tD:{value:null},tH:{value:null},tQ:{value:null},tB:{value:null},near:{value:.1},far:{value:200},focus:{value:8},range:{value:.35},bloom:{value:.9},time:{value:0},res:{value:new T.Vector2()},vig:{value:.55}},
     vertexShader:VS,depthTest:false,depthWrite:false,toneMapped:true,
     fragmentShader:`#include <packing>
 uniform sampler2D tC,tD,tH,tQ,tB;uniform float near,far,focus,range,bloom,time,vig;uniform vec2 res;varying vec2 vUv;
+vec3 sn(vec3 c){return (any(isnan(c))||any(isinf(c)))?vec3(0.):min(c,vec3(64.));}
 float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+time)*43758.5453);}
 void main(){float d=texture2D(tD,vUv).x;float z=-perspectiveDepthToViewZ(d,near,far);
  float coc=clamp(abs(z-focus)/(focus*range),0.,1.);
  vec3 c=texture2D(tC,vUv).rgb,h=texture2D(tH,vUv).rgb,q=texture2D(tQ,vUv).rgb;
+ c=sn(c);h=sn(h);q=sn(q);
  c=mix(c,h,smoothstep(.12,.5,coc));c=mix(c,q,smoothstep(.45,1.,coc));
  c+=texture2D(tB,vUv).rgb*bloom;
  vec2 v=vUv-.5;c*=mix(1.,smoothstep(.85,.2,length(v*vec2(res.x/res.y,1.))*.95),vig);
@@ -90,15 +92,23 @@ const NARR={on:false,keys:null,au:null,owner:null,
   load(){if(this.keys)return this.keys;this.keys=fetch('audio/narr.json').then(r=>r.ok?r.json():{}).then(o=>{this.map=o;return new Set(Object.keys(o))}).catch(()=>new Set());return this.keys},
   pack(n){this.pk=this.pk||{};return this.pk[n]||(this.pk[n]=fetch('audio/pk'+n+'.json').then(r=>r.json()).catch(e=>{delete this.pk[n];throw e}))},
   blob(k){return this.pack(this.map[k]).then(P=>{const b=atob(P[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:'audio/mpeg'})})},
-  say(api,text){const k=this.hash(text);this.ar=false;this.load().then(set=>{if(!this.on||!set.has(k))return;if(!this.au)this.au=new Audio();const a=this.au;a.pause();this.owner=api;this.want=k;this.pend=true;const done=()=>{if(this.want===k)this.pend=false};this.blob(k).then(b=>{if(this.want!==k||!this.on)return;if(this.url)URL.revokeObjectURL(this.url);this.url=URL.createObjectURL(b);a.src=this.url;a.play().then(done,done)}).catch(done)})},
+  say(api,text){const k=this.hash(text);this.ar=false;if(this.on){if(this.au)this.au.pause();this.owner=api;this.want=k;this.pend=true}this.load().then(set=>{if(!this.on||!set.has(k)){if(this.want===k){this.pend=false;this.want=null}return}if(!this.au)this.au=new Audio();const a=this.au;a.pause();this.owner=api;this.want=k;this.pend=true;const done=()=>{if(this.want===k)this.pend=false};this.blob(k).then(b=>{if(this.want!==k||!this.on)return;if(this.url)URL.revokeObjectURL(this.url);this.url=URL.createObjectURL(b);a.src=this.url;a.play().then(done,done)}).catch(done)})},
   // pre-recorded Egyptian Arabic clip (one per stage) for scenes that have one
   clip(api,url){if(!this.au)this.au=new Audio();const a=this.au;a.pause();this.owner=api;this.want=url;this.ar=true;this.pend=true;const done=()=>{if(this.want===url)this.pend=false};a.src=url;a.play().then(done,done)},
   stop(){this.pend=false;this.want=null;this.ar=false;if(this.au)this.au.pause()},
   busy(api){const a=this.au;return!!((this.on||this.ar)&&a&&this.owner===api&&(this.pend||(!a.paused&&!a.ended&&a.src)))}};
 window.__narr=NARR;try{NARR.on=localStorage.getItem('l3snd')==='1'}catch(_){}
 const narrText=el=>el.textContent.replace(/\s+/g,' ').trim();
-// keep a timeline inside the current stage while its narration is still speaking
-const holdT=(api,t0,t,stages)=>{if(!NARR.busy(api))return t;const s=stages.find(s=>t0<s[2])||stages[stages.length-1];return Math.min(t,Math.max(t0,s[2]-1e-4))};
+// voice-led pacing: while a narration clip plays, the stage's animation runs in step with it (start of clip = start of stage,
+// end of clip = end of stage), so the picture never runs ahead of the voice and there is no silent wait after a clip ends.
+// Stages without a clip keep their normal speed.
+const holdT=(api,t0,t,stages)=>{if(NARR.owner!==api||!NARR.want||!(NARR.on||NARR.ar))return t;
+  const s=stages.find(s=>t0<s[2])||stages[stages.length-1],a=NARR.au;
+  if(NARR.pend)return Math.min(t,Math.max(t0,s[1]));
+  if(!a)return t;
+  if(a.ended)return Math.max(t,Math.min(s[2],1));
+  if(!a.paused&&a.duration>0&&isFinite(a.duration)){const f=Math.min(1,(a.currentTime+.25)/a.duration);return Math.max(t0,Math.min(s[2]-1e-4,s[1]+(s[2]-s[1])*f))}
+  return t};
 /* ---------- Egyptian Arabic voice ---------- */
 const AR3D={'iron':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'id':['normal_s1','ida_s2','normal_s3','ida_s4'],'acd':['normal_s1','acd_s2','acd_s3','acd_s4'],'hh':['normal_s1','normal_s2','hh_s3','hh_s4']},'hb':{'hba':['hba_s1','hba_s2','hba_s3','hba_s4'],'hbf':['hbf_s1','hbf_s2','hbf_s3','hbf_s4'],'hbs':['hbs_s1','hbs_s2','hbs_s3','hbs_s4']},'rbc':{'shapes':['shapes_s1','shapes_s2','shapes_s3','shapes_s4','shapes_s5','shapes_s6','shapes_s7','shapes_s8','shapes_s9']},'membrane':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'hs':['hs_s1','hs_s2','hs_s3','hs_s4'],'he':['he_s1','he_s2','he_s3','he_s4']},'pnh':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'pnh':['pnh_s1','pnh_s2','pnh_s3','pnh_s4'],'ecu':['pnh_s1','ecu_s2','ecu_s3','ecu_s4'],'prox':['pnh_s1','prox_s2','prox_s3','prox_s4']},'spleen':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4','normal_s5'],'hs':['normal_s1','hs_s2','hs_s3','hs_s4','hs_s5'],'sickle':['normal_s1','scd_s2','scd_s3','scd_s4','scd_s5'],'aiha':['aiha_s1','aiha_s2','aiha_s3','aiha_s4','normal_s5']},'flowcyt':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4','normal_s5'],'blasts':['normal_s1','normal_s2','leuk_s3','leuk_s4','leuk_s5'],'high':['flow_s1','flow_s2','normal_s3','normal_s4','flow_s5']},'endo':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4','normal_s5','normal_s6']},'endovwf':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'ttp':['normal_s1','normal_s2','normal_s3','ttp_s4']},'endoac':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'fvl':['normal_s1','normal_s2','normal_s3','fvl_s4'],'pcd':['normal_s1','normal_s2','pcd_s3','pcd_s4']},'platelet':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4','normal_s5'],'bss':['bss_s1','bss_s2','bss_s3','bss_s4','bss_s5'],'vwd':['vwd_s1','vwd_s2','vwd_s3','vwd_s4','vwd_s5'],'gt':['normal_s1','normal_s2','normal_s3','normal_s4','gt_s5'],'spd':['normal_s1','normal_s2','normal_s3','spd_s4','spd_s5'],'gps':['normal_s1','normal_s2','normal_s3','gps_s4','normal_s5']},'coag':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'ha':['normal_s1','ha_s2','ha_s3','ha_s4'],'hb':['hb_s1','normal_s2','hb_s3','hb_s4'],'hep':['normal_s1','normal_s2','hep_s3','hep_s4']},'fib':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4'],'txa':['normal_s1','txa_s2','txa_s3','normal_s4'],'tpa':['normal_s1','tpa_s2','tpa_s3','tpa_s4'],'pai':['normal_s1','pai_s2','pai_s3','normal_s4']},'haemo':{'normal':['normal_s1','normal_s2','normal_s3','normal_s4','normal_s5','normal_s6']},'sickle':{'ss':['ss_s1','ss_s2','ss_s3','ss_s4','ss_s5'],'hu':['ss_s1','ss_s2','hu_s1','hu_s4','hu_s5']},'thal':{'maj':['maj_s1','maj_s2','maj_s3','maj_s4','maj_s5'],'trait':['trait_s1','trait_s2','trait_s3','trait_s4','trait_s5'],'hbh':['hbh_s1','hbh_s2','hbh_s3','hbh_s4','hbh_s5'],'norm':['norm_s1','norm_s2','norm_s3','norm_s4','norm_s5']},'cml':{'ima':['ima_s1','ima_s2','ima_s3','ima_s4','ima_s5'],'res':['ima_s1','ima_s2','ima_s3','ima_s4','res_s5']},'ttp':{'ttp':['ttp_s1','ttp_s2','ttp_s3','ttp_s4','ttp_s5'],'normal':['ttp_s1','normal_s2','normal_s3','normal_s4','normal_s5']}};
 /* Egyptian Arabic voice clips (his Google TTS recordings): scene -> case -> one clip per stage; null = no Arabic clip for that stage */
@@ -130,19 +140,40 @@ function mount(host,name){
   if(!LB.length)stage.querySelector('[data-a="lbl"]').hidden=true;
   {const sb=stage.querySelector('[data-a="snd"]');sb.setAttribute('aria-pressed',NARR.on);sb.textContent=NARR.on?'🔊':'🔈';
    if(def.flowedu){sb.hidden=true;stage.querySelector('[data-a="max"]').hidden=true}else new MutationObserver(()=>speak()).observe(api.cap,{childList:true,characterData:true,subtree:true})}
-  // Egyptian Arabic voice (def.ar = {case:[clip per stage]}): when on, each stage plays its clip and the timeline waits for it.
-  // A stage without a clip stays silent while the Arabic voice is on; scenes without Arabic clips keep the English voice.
+  // Egyptian Arabic voice (def.ar = {case:[clip per stage]}): when chosen, each stage plays its clip and the animation follows it.
+  // A stage without a clip stays silent while Arabic is chosen; cases without Arabic clips fall back to the English voice.
   const arList=()=>{const A=def.ar,st=api.story;if(!A||!st||!api.arOn)return null;return A[st.mode]||null};
-  function speak(){const L=arList();if(L){const u=L[api.story.stage()];if(u)NARR.clip(api,u);else NARR.stop()}else if(NARR.on)NARR.say(api,narrText(api.cap));else if(NARR.owner===api&&NARR.ar)NARR.stop()}
-  if(def.ar&&api.story){try{api.arOn=localStorage.getItem('l3ar')==='1'}catch(_){}
-    const row=api.ctrl.querySelector('.l3-row'),ab=document.createElement('button');ab.type='button';ab.className='l3-arv';ab.title=def.arTitle||'Egyptian Arabic voice (voice only, no written subtitles)';
-    const paint=()=>{ab.setAttribute('aria-pressed',!!api.arOn);ab.innerHTML=(api.arOn?'🔊':'🔈')+' <span lang="ar" dir="rtl">صوت عربي</span>'};paint();row.appendChild(ab);
-    ab.onclick=()=>{api.arOn=!api.arOn;try{localStorage.setItem('l3ar',api.arOn?'1':'0')}catch(_){}paint();if(api.arOn){if(NARR.owner===api)NARR.stop();if(def.ar[api.story.mode])api.story.restart();else speak()}else if(NARR.owner===api&&NARR.ar){NARR.stop();speak()}}}
+  const paused=()=>api.story&&api.story.playing===false;
+  function speak(){if(def.flowedu)return;
+    // timeline paused (slider moved, or Pause pressed): do not start a voice the picture is not playing; start it on Play
+    if(paused()){api.needSpeak=true;if(NARR.owner===api)NARR.stop();return}api.needSpeak=false;
+    const L=arList();if(L){const u=L[api.story.stage()];if(u)NARR.clip(api,u);else NARR.stop()}else if(NARR.on)NARR.say(api,narrText(api.cap));else if(NARR.owner===api)NARR.stop()}
+  // Play / Pause / Replay drive the voice together with the animation
+  api.onPlay=on=>{if(def.flowedu)return;const a=NARR.au;
+    if(!on){if(NARR.owner===api&&a&&!a.paused)a.pause();return}
+    if(api.needSpeak||NARR.owner!==api||!NARR.want){speak();return}
+    if(a&&a.paused&&!a.ended)a.play().catch(()=>{})};
+  // one clear language switch: Voice off | English | عربي
+  const LANGS=[['off','🔇 Off'],['en','English'],['ar','<span lang="ar" dir="rtl">عربي</span>']];
+  const lang=()=>api.arOn&&def.ar?'ar':NARR.on?'en':'off';
+  let vsw=null;
+  const paintLang=()=>{const L=lang();if(vsw)vsw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===L));
+    const sb=stage.querySelector('[data-a="snd"]');sb.setAttribute('aria-pressed',L!=='off');sb.textContent=L!=='off'?'🔊':'🔈'};
+  const setLang=L=>{api.arOn=L==='ar';NARR.on=L!=='off';try{localStorage.setItem('l3ar',api.arOn?'1':'0');localStorage.setItem('l3snd',NARR.on?'1':'0')}catch(_){}
+    paintLang();document.dispatchEvent(new CustomEvent('l3lang'));if(NARR.owner===api)NARR.stop();
+    if(L==='off')return;if(api.story&&api.story.restart&&api.story.playing!==undefined)api.story.restart();else speak()};
+  try{api.arOn=localStorage.getItem('l3ar')==='1'}catch(_){}
+  const row=!def.flowedu&&api.ctrl.querySelector('.l3-row');
+  if(row){vsw=document.createElement('div');vsw.className='l3-lang';vsw.setAttribute('role','group');vsw.setAttribute('aria-label','Voice language');
+    vsw.innerHTML='<span class="l3-lang-k">Voice</span>'+LANGS.filter(x=>x[0]!=='ar'||def.ar).map(x=>'<button type="button" data-l="'+x[0]+'" title="'+(x[0]==='off'?'No voice':x[0]==='en'?'English voice':'Egyptian Arabic voice (voice only, no written subtitles)')+'">'+x[1]+'</button>').join('');
+    row.appendChild(vsw);vsw.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)});
+    stage.querySelector('[data-a="snd"]').hidden=true}
+  const onLang=()=>paintLang();document.addEventListener('l3lang',onLang);paintLang();
   {const fb=stage.querySelector('[data-a="fx"]');if(!post)fb.hidden=true;else fb.setAttribute('aria-pressed',post.on)}
   stage.querySelector('.l3-tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
     if(a==='in')orbit.zoom(.8);else if(a==='out')orbit.zoom(1.25);else if(a==='reset'){orbit.reset();api.info.hidden=true;lbs.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}
     else if(a==='lbl'){api.showLabels=!api.showLabels;b.setAttribute('aria-pressed',api.showLabels);lbs.hidden=!api.showLabels;svg.style.display=api.showLabels?'':'none'}
-    else if(a==='snd'){NARR.on=!NARR.on;try{localStorage.setItem('l3snd',NARR.on?'1':'0')}catch(_){}document.querySelectorAll('.l3-tools [data-a="snd"]').forEach(x=>{x.setAttribute('aria-pressed',NARR.on);x.textContent=NARR.on?'🔊':'🔈'});if(NARR.on||api.arOn)speak();else NARR.stop()}
+    else if(a==='snd')setLang(lang()==='off'?'en':'off')
     else if(a==='fx'&&post){post.on=!post.on;b.setAttribute('aria-pressed',post.on);try{localStorage.setItem('l3fx',post.on?'1':'0')}catch(_){}resize()}
     else if(a==='max'){const on=!box.classList.contains('max');box.classList.toggle('max',on);document.documentElement.classList.toggle('l3-lock',on);b.textContent=on?'✕':'⤢';b.setAttribute('aria-label',on?'Exit full screen':'Full screen');resize()}});
   const keyEsc=e=>{if(e.key==='Escape'&&box.classList.contains('max'))stage.querySelector('[data-a="max"]').click()};document.addEventListener('keydown',keyEsc);
@@ -151,7 +182,7 @@ function mount(host,name){
   const ro=new ResizeObserver(resize);ro.observe(stage);resize();
   const pv=new V3();
   function place(){if(!api.showLabels)return;const vis=[];for(const it of LB){const{L,b}=it;const p=L.pos();let ok=!!p;if(ok){pv.copy(p).project(cam);ok=pv.z<1&&Math.abs(pv.x)<1.02&&Math.abs(pv.y)<1.02}
-    if(!ok){if(!b.hidden){b.hidden=true;L.ln.style.display=L.dt.style.display='none'}continue}if(b.hidden){b.hidden=false;L.ln.style.display=L.dt.style.display='';b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+    if(!ok){if(!b.hidden){b.hidden=true;L.ln.style.display=L.dt.style.display='none'}continue}if(b.hidden){b.hidden=false;L.ln.style.display=L.dt.style.display='';b.classList.remove('l3-pop');void b.offsetWidth;b.classList.add('l3-pop')}
     if(!it.w){it.w=b.offsetWidth;it.h=b.offsetHeight}it.ax=(pv.x+1)/2*W;it.ay=(1-pv.y)/2*H;const right=it.ax<W*.58;it.side=right?1:-1;
     it.x=right?it.ax+34:it.ax-34-it.w;it.y=it.ay-38-it.h;if(it.y<4)it.y=it.ay+22;if(it.x<4)it.x=4;if(it.x+it.w>W-4)it.x=W-4-it.w;vis.push(it)}
     vis.sort((a,b)=>a.y-b.y);for(let i=0;i<vis.length;i++){const A=vis[i];for(let j=0;j<i;j++){const B=vis[j];if(A.x<B.x+B.w+6&&B.x<A.x+A.w+6&&A.y<B.y+B.h+3&&B.y<A.y+A.h+3)A.y=B.y+B.h+3}
@@ -165,7 +196,7 @@ function mount(host,name){
   function go(){if(!raf&&!dead&&!held){last=performance.now();raf=requestAnimationFrame(frame)}}
   const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)go()});io.observe(stage);
   const onVis=()=>{if(!document.hidden&&vis)go()};document.addEventListener('visibilitychange',onVis);
-  function dispose(){if(dead)return;dead=true;if(NARR.owner===api)NARR.stop();io.disconnect();ro.disconnect();orbit.dispose();document.removeEventListener('visibilitychange',onVis);document.removeEventListener('keydown',keyEsc);document.documentElement.classList.remove('l3-lock');
+  function dispose(){if(dead)return;dead=true;if(NARR.owner===api)NARR.stop();io.disconnect();ro.disconnect();orbit.dispose();document.removeEventListener('visibilitychange',onVis);document.removeEventListener('keydown',keyEsc);document.removeEventListener('l3lang',onLang);document.documentElement.classList.remove('l3-lock');
     scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})});if(post)post.dispose();ren.dispose();try{ren.forceContextLoss()}catch(_){}}
   // optional: compile every shader in the background before the first frame, so the page never freezes and later steps do not stutter
   api.ready=held?new Promise(res=>{if(S.prep)S.prep();const t=performance.now();Promise.all([(post&&post.on&&post.target?ren.setRenderTarget(post.target):0,ren.compileAsync(scene,cam)),(ren.setRenderTarget(null),post&&post.on?post.compile():0)]).catch(()=>{}).then(()=>{api.compileMs=Math.round(performance.now()-t);held=false;go();res()})}):Promise.resolve();
@@ -366,11 +397,11 @@ function buildPlatelet(api){
       if(ok){const gm=P1.gran[D.g];P1.g.localToWorld(tmp.copy(gm.userData.p).multiplyScalar(.25).setY(P1.S.egg*.45+.1));pa.setXYZ(i,tmp.x+D.d.x*D.sp*tau+tau*1.4,tmp.y+D.d.y*D.sp*tau,tmp.z+D.d.z*D.sp*tau)}
       else pa.setXYZ(i,0,-60,0)}pa.needsUpdate=true}
   // ---- UI ----
-  api.ctrl.innerHTML='<div class="l3-row"><button class="l3-play" type="button">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="Timeline"><span class="l3-pct">0%</span></div>'+
+  api.ctrl.innerHTML='<div class="l3-row"><button class="l3-play" type="button">▶ Play</button><button class="l3-replay" type="button" title="Start again from the beginning, with the voice">↺ Replay</button><input type="range" min="0" max="1000" value="0" aria-label="Timeline"><span class="l3-pct">0%</span></div>'+
     '<div class="l3-chips" data-k="stage" role="group" aria-label="Stage">'+STAGES.map((s,i)=>'<button type="button" data-i="'+i+'"><b>'+(i+1)+'</b> '+s[0]+'</button>').join('')+'</div>'+
     '<div class="l3-chips l3-dis" data-k="dis" role="group" aria-label="Compare with a disorder"><span>Compare:</span>'+Object.keys(DIS).map(k=>'<button type="button" data-d="'+k+'" aria-pressed="'+(k==='normal')+'">'+DIS[k].name+'</button>').join('')+'</div>';
   const playB=api.ctrl.querySelector('.l3-play'),rg=api.ctrl.querySelector('input'),pct=api.ctrl.querySelector('.l3-pct'),stB=[...api.ctrl.querySelectorAll('[data-k="stage"] button')];
-  const setPlay=on=>{playing=on;playB.textContent=on?'❚❚ Pause':'▶ Play'};
+  const setPlay=on=>{const ch=playing!==on;playing=on;playB.textContent=on?'❚❚ Pause':'▶ Play';if(ch&&api.onPlay)api.onPlay(on)};
   playB.onclick=()=>{if(playing){setPlay(false);return}if(t>=.999)t=0;playTo=1;setPlay(true)};
   rg.oninput=()=>{t=rg.value/1000;setPlay(false)};
   stB.forEach(b=>b.onclick=()=>{const s=STAGES[+b.dataset.i];t=s[1];playTo=s[2];setPlay(true)});
@@ -379,7 +410,8 @@ function buildPlatelet(api){
     if(dis!=='normal')api.showInfo(DIS[dis].name==='Glanzmann'?'Glanzmann thrombasthenia':DIS[dis].name==='Storage pool (δ)'?'δ-storage pool disease':DIS[dis].name+(dis==='bss'||dis==='gps'?' syndrome':''),'<p>'+DIS[dis].lab+'</p>','Disorder');else api.info.hidden=true;
     api.orbit.reset();api.stage.querySelectorAll('.l3-lb.on').forEach(x=>x.classList.remove('on'));t=0;playTo=1;setPlay(true)});
   let lastStage=-1,lastDis='';
-  api.story={get mode(){return dis},stage:()=>Math.max(0,lastStage),restart:()=>{const i=Math.max(0,lastStage);t=STAGES[i][1];playTo=1;lastStage=-1;setPlay(true)}};
+  api.story={get mode(){return dis},get playing(){return playing},stage:()=>Math.max(0,lastStage),restart:()=>{const i=Math.max(0,lastStage);t=STAGES[i][1];playTo=1;lastStage=-1;setPlay(true)}};
+  api.ctrl.querySelector('.l3-replay').onclick=()=>{t=0;playTo=1;lastStage=-1;if(playing&&api.onPlay)api.onPlay(true);setPlay(true)};
   function caption(){let i=STAGES.findIndex(s=>t<s[2]);if(i<0)i=4;if(i===lastStage&&dis===lastDis)return;lastStage=i;lastDis=dis;
     api.cap.innerHTML='<b>'+(i+1)+' · '+STAGES[i][0]+'.</b> '+CAP[dis][i];stB.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
   // ---- labels ----
@@ -491,11 +523,11 @@ function buildRBC(api){
 /* ---------------- shared timeline UI for story scenes ---------------- */
 function storyUI(api,o){
   const st={t:0,playing:false,playTo:1,mode:Object.keys(o.modes)[0]};const K=Object.keys(o.modes);api.story=st;
-  api.ctrl.innerHTML='<div class="l3-row"><button class="l3-play" type="button">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="Timeline"><span class="l3-pct">0%</span></div>'+
+  api.ctrl.innerHTML='<div class="l3-row"><button class="l3-play" type="button">▶ Play</button><button class="l3-replay" type="button" title="Start again from the beginning, with the voice">↺ Replay</button><input type="range" min="0" max="1000" value="0" aria-label="Timeline"><span class="l3-pct">0%</span></div>'+
     '<div class="l3-chips" data-k="stage" role="group" aria-label="Stage">'+o.stages.map((s,i)=>'<button type="button" data-i="'+i+'"><b>'+(i+1)+'</b> '+s[0]+'</button>').join('')+'</div>'+
     (K.length>1?'<div class="l3-chips l3-dis" data-k="dis" role="group" aria-label="'+(o.modeLabel||'Compare')+'"><span>'+(o.modeLabel||'Compare')+':</span>'+K.map(k=>'<button type="button" data-d="'+k+'" aria-pressed="'+(k===st.mode)+'">'+o.modes[k].name+'</button>').join('')+'</div>':'');
   const playB=api.ctrl.querySelector('.l3-play'),rg=api.ctrl.querySelector('input'),pct=api.ctrl.querySelector('.l3-pct'),stB=[...api.ctrl.querySelectorAll('[data-k="stage"] button')];
-  const setPlay=on=>{st.playing=on;playB.textContent=on?'❚❚ Pause':'▶ Play'};
+  const setPlay=on=>{const ch=st.playing!==on;st.playing=on;playB.textContent=on?'❚❚ Pause':'▶ Play';if(ch&&api.onPlay)api.onPlay(on)};
   playB.onclick=()=>{if(st.playing){setPlay(false);return}if(st.t>=.999)st.t=0;st.playTo=1;setPlay(true)};
   rg.oninput=()=>{st.t=rg.value/1000;setPlay(false)};
   stB.forEach(b=>b.onclick=()=>{const s=o.stages[+b.dataset.i];st.t=s[1];st.playTo=s[2];setPlay(true)});
@@ -510,6 +542,7 @@ function storyUI(api,o){
     if(i!==ls||st.mode!==lm){ls=i;lm=st.mode;const caps=o.modes[st.mode].caps||o.modes[K[0]].caps;api.cap.innerHTML='<b>'+(i+1)+' · '+o.stages[i][0]+'.</b> '+caps[Math.min(i,caps.length-1)];stB.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}};
   st.stage=()=>ls;
   st.restart=()=>{const i=Math.max(0,ls),s=o.stages[i];st.t=s[1];st.playTo=1;ls=-1;setPlay(true)};
+  api.ctrl.querySelector('.l3-replay').onclick=()=>{st.t=0;st.playTo=1;ls=-1;if(st.playing&&api.onPlay)api.onPlay(true);setPlay(true)};
   setTimeout(()=>setPlay(true),300);
   return st}
 
@@ -1139,7 +1172,9 @@ function buildEndo(api,pk){
   scene.add(new T.HemisphereLight(0xfff0ea,0x24141c,.65));const k1=new T.DirectionalLight(0xfff0e0,2.3);k1.position.set(5,10,8);scene.add(k1);const k2=new T.DirectionalLight(0x8fb0ff,1.2);k2.position.set(-8,3,-6);scene.add(k2);
   const R=rng(211),dum=new T.Object3D(),col=new T.Color(),c2=new T.Color(),OFF=new V3(0,-90,0),dyn=[];
   const inst=(g,m,n,isDyn)=>{const I=new T.InstancedMesh(g,m,n);I.frustumCulled=false;scene.add(I);if(isDyn!==false)dyn.push(I);return I};
-  const put=(I,i,p,s,rx,ry,rz)=>{dum.position.copy(p);dum.rotation.set(rx||0,ry||0,rz||0);if(typeof s==='number')dum.scale.setScalar(s);else dum.scale.copy(s);dum.updateMatrix();I.setMatrixAt(i,dum.matrix)};
+  const put=(I,i,p,s,rx,ry,rz)=>{dum.position.copy(p);dum.rotation.set(rx||0,ry||0,rz||0);if(typeof s==='number')dum.scale.setScalar(s);else dum.scale.copy(s);
+    // an instance flattened to zero in one axis gives broken normals (NaN), which some Windows GPUs draw as a black blocky patch: hide it instead
+    if(Math.min(Math.abs(dum.scale.x),Math.abs(dum.scale.y),Math.abs(dum.scale.z))<1e-4){dum.position.copy(OFF);dum.scale.setScalar(0)}dum.updateMatrix();I.setMatrixAt(i,dum.matrix)};
   const std=(c,em,ei,rough)=>new T.MeshStandardMaterial({color:c,roughness:rough||.35,envMapIntensity:.8,emissive:em||0,emissiveIntensity:ei===undefined?1:ei});
   const mol=(n,seed,sz,c,em,cnt)=>inst(molGeo(n,seed,[1,1,1],sz),new T.MeshStandardMaterial({vertexColors:true,roughness:.35,envMapIntensity:.8,color:c,emissive:em||0}),cnt);
   const dotI=(r,c,em,ei,cnt)=>inst(new T.SphereGeometry(r,10,8),std(c,em,ei),cnt);

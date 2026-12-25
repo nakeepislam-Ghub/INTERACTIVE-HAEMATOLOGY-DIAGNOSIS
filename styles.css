@@ -514,6 +514,7 @@ body::before{background:var(--bar1)}
 .l3-lines .on{stroke:#7ee8ff}.l3-lines circle.on{fill:#7ee8ff}
 .l3-lb{position:absolute;left:0;top:0;pointer-events:auto;display:block;padding:0 1px 2px;border:0;background:none;color:#fff;font:500 13px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;white-space:nowrap;cursor:pointer;will-change:transform;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6)}
 .l3-lb:hover,.l3-lb.on{color:#9ff0ff}
+.l3-lb span{display:inline-block}.l3-lb.l3-pop span{animation:l3lbpop .6s cubic-bezier(.2,1.4,.4,1)}@keyframes l3lbpop{0%{opacity:0;transform:scale(.4) translateY(6px)}100%{opacity:1;transform:none}}
 @media (max-width:600px){.l3-lb{font-size:11.5px}}
 .l3-tools{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px}
 .l3-tools button{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(18,10,24,.7);color:#fff;font:600 16px/1 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
@@ -527,6 +528,12 @@ body::before{background:var(--bar1)}
 .l3-row input[type=range]{flex:1;min-width:160px;accent-color:var(--haem)}
 .l3-play{font:600 .95rem system-ui,sans-serif;padding:.5rem 1rem;border-radius:999px;border:0;color:#fff;background:linear-gradient(90deg,var(--haem),var(--stain));cursor:pointer;min-width:6.5em}
 .l3-arv{font:600 .95rem system-ui,sans-serif;padding:.45rem .9rem;border-radius:999px;border:2px solid #c8102e;background:transparent;color:inherit;cursor:pointer}.l3-arv[aria-pressed="true"]{background:#c8102e;color:#fff}.l3-arv span{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
+.l3-replay{font:600 .9rem system-ui,sans-serif;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.l3-lang{display:inline-flex;align-items:center;border:2px solid var(--haem);border-radius:999px;overflow:hidden;font:600 .9rem system-ui,sans-serif}
+.l3-lang-k{padding:0 .55rem 0 .75rem;color:var(--ink-2);font-weight:500}
+.l3-lang button{font:inherit;padding:.42rem .8rem;border:0;border-left:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.l3-lang button[aria-pressed="true"]{background:var(--haem);color:#fff}
+.l3-lang button span{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
 .l3-pct{font:600 .9rem system-ui,sans-serif;color:var(--ink-2);min-width:3em;text-align:right}
 .l3-chips{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .l3-chips>span{font:600 .85rem system-ui,sans-serif;color:var(--ink-2);margin-right:.2rem}
