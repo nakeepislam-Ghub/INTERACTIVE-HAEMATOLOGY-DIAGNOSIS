@@ -1401,3 +1401,36 @@ a{text-underline-offset:.18em}
 .cr-by small{display:block;font-size:.82rem;line-height:1.35;color:var(--ink-2);margin-top:.3rem}
 .cr-by span{display:block;font-size:.85rem;line-height:1.35;margin-top:.45rem}
 @media(max-width:560px){.cr-by{gap:.5rem}.cr-by>div{padding:.6rem .55rem}.cr-by b{font-size:.92rem}.cr-by small,.cr-by span{font-size:.74rem}}
+/* wide-screen chapter layout (pilot, app.js wideLec): phones and small screens unchanged */
+.lec-idx{display:none}
+@media (min-width:1300px){
+  .lec.wl{--rail:300px;--gap:2rem;max-width:none;display:grid;grid-template-columns:[txt-start] minmax(0,68ch) [txt-end] var(--rail);column-gap:var(--gap);justify-content:center}
+  .lec.wl > *{grid-column:txt}
+  .lec.wl .sec-rail{float:right;width:var(--rail);margin:.3rem calc(-1 * (var(--rail) + var(--gap))) 1rem 0;font-size:.9rem;display:flex;flex-direction:column;gap:1rem}
+  .lec.wl .sec-rail > figure,.lec.wl .sec-rail > .video{margin:0;width:100%}
+  .lec.wl .sec-rail figure img{width:100%;height:auto}
+  .lec.wl .sec-rail figcaption{max-width:none;text-align:left}
+  .lec.wl section:not(.has-rail) .sec-body > .tbl{margin-right:calc(-1 * (var(--rail) + var(--gap)))}
+  .lec.wl .sec-body::after{content:"";display:block;clear:both}
+}
+@media (min-width:1560px){
+  .lec.wl{--rail:340px;grid-template-columns:210px [txt-start] minmax(0,68ch) [txt-end] var(--rail)}
+  .lec.wl > .lec-idx{display:block;grid-column:1;position:sticky;top:7rem;align-self:start;max-height:calc(100vh - 8rem);overflow:auto;margin-top:var(--s5);padding:.8rem .7rem;border:1px solid var(--rule);border-radius:12px;background:var(--card);font-size:.84rem;line-height:1.3;scrollbar-width:thin}
+  .lec-idx .li-h{font:.68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:.2rem .3rem .45rem}
+  .lec-idx .li-h:not(:first-child){margin-top:.9rem;padding-top:.7rem;border-top:1px solid var(--rule)}
+  .lec-idx ol{list-style:none;margin:0;padding:0}
+  .lec-idx li{margin:0}
+  .lec-idx li > a{display:flex;gap:.45rem;padding:.32rem .4rem;border-radius:7px;color:var(--ink);text-decoration:none;border-left:3px solid transparent}
+  .lec-idx li > a:hover{background:var(--paper-2)}
+  .lec-idx .n{font:.72rem var(--mono);color:var(--haem);min-width:2.1em;padding-top:.1em}
+  .lec-idx li.cur > a{background:var(--paper-2);border-left-color:var(--haem);font-weight:700}
+  .lec-idx .li-k{display:none;flex-wrap:wrap;gap:.25rem;padding:.3rem .2rem .5rem 2.9em}
+  .lec-idx li.cur .li-k{display:flex}
+  .lec-idx .li-k a{font-size:.72rem;padding:.12rem .45rem;border-radius:999px;background:var(--paper);border:1px solid var(--rule);color:var(--ink-2);text-decoration:none}
+  .lec-idx .li-k a:hover{color:var(--haem);border-color:var(--haem)}
+  .lec-idx .li-j{display:flex;flex-direction:column;gap:.2rem}
+  .lec-idx .li-j a{padding:.28rem .4rem;border-radius:7px;color:var(--haem);text-decoration:none;font-weight:600}
+  .lec-idx .li-j a:hover{background:var(--paper-2)}
+}
+@media (min-width:1800px){.lec.wl{--rail:420px}}
+.li-flash{animation:liFlash 1.6s ease-out}@keyframes liFlash{0%,40%{background:color-mix(in srgb,var(--haem) 22%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--haem) 22%,transparent)}100%{background:transparent;box-shadow:none}}
