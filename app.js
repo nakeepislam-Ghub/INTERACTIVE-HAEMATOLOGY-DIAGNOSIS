@@ -148,7 +148,7 @@ function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;$(
 function otpMark(){let cur=null;for(const o of OTP){const el=document.getElementById(o);if(el&&el.getBoundingClientRect().top<innerHeight*.35)cur=o}
   document.querySelectorAll('#otpList a').forEach(a=>a.classList.toggle('cur',a.dataset.id===cur))}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
-function reveal(el){if(!el)return;const s=el.closest('.fold.shut,.panel.shut');if(s)setFold(s,true);if(el.classList&&(el.classList.contains('shut')))setFold(el,true)}
+function reveal(el){if(!el)return;stShow(el);const s=el.closest('.fold.shut,.panel.shut');if(s)setFold(s,true);if(el.classList&&(el.classList.contains('shut')))setFold(el,true)}
 function setFold(s,open){s.classList.toggle('shut',!open);const b=s.querySelector(':scope > h2 .sec-tg, :scope > .pn-tg');if(b){b.setAttribute('aria-expanded',open);if(b.classList.contains('pn-tg'))b.setAttribute('aria-label',(open?'Hide ':'Show ')+(s.querySelector('h2')||{}).textContent)}onScroll()}
 function foldAll(open){view.querySelectorAll('.lec > .fold').forEach(s=>setFold(s,open));store.set('secmode',open?'open':'closed')}
 function enhanceChapter(){
@@ -278,7 +278,58 @@ function instSync(){const b=$('#instBox');if(!b)return;b.hidden=!INST;const t=$(
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;instSync()});
 addEventListener('appinstalled',()=>{INST=null;instSync()});
 const PRE={1:[45,50],2:[45],3:[45],4:[45],5:[45],6:[45],7:[45],11:[44,49],12:[44],13:[44,49],15:[49],17:[44,46],20:[47],21:[47],24:[47],28:[48],30:[48],35:[46],36:[46],37:[47],40:[50],43:[49]};
+/* Study tabs (pilot): split a chapter page into Read / See / Practise / Revise / Whole page.
+   Only reorganises what is already on the page: no new scientific text. Revise is built from the
+   chapter's own section titles, sub-headings, bold terms and table captions. Tab choice is kept on the device. */
+const STUDY_CH=[5,17,28];
+const ST_TABS=[['read','Read','The lecture, section by section'],['see','See','3D models, interactive diagrams, figures, videos and the gallery'],['practise','Practise','Calculators, Yes/No charts, the case and the quiz'],['revise','Revise','Section headings, key terms and tables of this chapter on one page'],['all','Whole page','Everything on one long page, as before']];
+const ST_PRACT=['case','quiz','warfarin','flow','amlresp'];
+function stSet(t,scroll){const v=view;if(!v.classList.contains('st-on'))return;v.dataset.tab=t;store.set('stab',t);
+  v.querySelectorAll('.st-bar button[data-t]').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  if(scroll){const bar=v.querySelector('.st-bar');if(bar&&bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:'start'})}onScroll()}
+function stShow(el){if(!view.classList.contains('st-on')||!el||!el.closest)return;const k=el.closest('#view > [data-st]');if(k&&view.dataset.tab!=='all'&&k.dataset.st!==view.dataset.tab)stSet(k.dataset.st)}
+function studyTabs(n){const v=view;if(!STUDY_CH.includes(n))return;const lec=v.querySelector('.lec'),hd=v.querySelector('.chead');if(!lec||!hd)return;
+  const kids=[...v.children];let ns=0,np=0;
+  kids.forEach(c=>{if(c===lec){c.dataset.st='read';return}
+    if(c.matches('section.panel')){const ws=[...c.querySelectorAll('[data-widget]')].map(w=>w.dataset.widget);
+      const pr=ws.some(w=>ST_PRACT.includes(w))||/^(case|quiz|calc)$/.test(c.id);c.dataset.st=pr?'practise':'see';pr?np++:ns++;return}
+    if(c.matches('div.col')&&c.compareDocumentPosition(lec)&Node.DOCUMENT_POSITION_FOLLOWING&&c!==hd){c.dataset.st='practise';np++}});
+  const secs=[...lec.querySelectorAll(':scope > section.fold')];
+  const nm=s=>[...s.querySelector('.sec-tg').childNodes].filter(x=>!(x.classList&&(x.classList.contains('sn')||x.classList.contains('chev')))).map(x=>x.textContent).join('').trim();
+  /* See: index of the lecture's own figures and videos */
+  const figs=[...lec.querySelectorAll('figure')].filter(f=>f.querySelector('img'));const vids=[...lec.querySelectorAll('.video')];
+  const secOf=el=>{const s=el.closest('section.fold');return s?((s.querySelector('.sn')||{}).textContent||'')+' '+nm(s):''};
+  let fi='';figs.forEach((f,i)=>{if(!f.id)f.id='st-fig-'+(i+1);const im=f.querySelector('img'),cap=f.querySelector('figcaption');
+    fi+=`<a class="st-fig" href="#${f.id}" data-go="${f.id}"><span class="st-th"><img src="${esc(im.getAttribute('src'))}" alt="" loading="lazy"></span><span class="st-ft"><b>${esc((cap?cap.textContent:im.alt||'Figure').trim().slice(0,140))}</b><small>${esc(secOf(f))}</small></span></a>`});
+  vids.forEach((x,i)=>{if(!x.id)x.id='st-vid-'+(i+1);const t=x.dataset.title||x.getAttribute('aria-label')||(x.querySelector('.vt,.cap,b')||{}).textContent||'Video lecture';
+    fi+=`<a class="st-fig vid" href="#${x.id}" data-go="${x.id}"><span class="st-th">▶</span><span class="st-ft"><b>${esc(String(t).trim().slice(0,120))}</b><small>${esc(secOf(x))}</small></span></a>`});
+  /* Revise: built only from the chapter's own headings, bold terms and table captions */
+  let rv='';secs.forEach(s=>{const sub=[...s.querySelectorAll('.sec-body h3')].map(h=>h.textContent.trim());const seen=new Set(),terms=[];
+    s.querySelectorAll('.sec-body b').forEach((b,i)=>{if(b.closest('table,figure,.video,.st-skip'))return;const t=b.textContent.trim().replace(/[:.,;]+$/,'');const k=t.toLowerCase();
+      if(t.length<2||t.length>40||seen.has(k)||/^(it|they|this|these|that|the|a|an|note|tip)\b/i.test(t)||/^[a-z]{1,6}$/.test(t)||/^[A-Z][a-z]+ly$/.test(t))return;seen.add(k);if(!b.id)b.id=s.id+'-st'+i;terms.push([b.id,t])});
+    const tbls=[...s.querySelectorAll('.sec-body .tbl, .sec-body table')].filter(t=>!t.closest('.tbl')||t.classList.contains('tbl')).map((t,i)=>{if(!t.id)t.id=s.id+'-tb'+i;const c=t.querySelector('caption');const th=[...t.querySelectorAll('tr:first-child th, thead th')].slice(0,3).map(x=>x.textContent.trim()).filter(Boolean);const tx=c?c.textContent.trim():th.length?'Table: '+th.join(' / '):'';return [t.id,(tx||'Table '+(i+1)).slice(0,90)]});
+    rv+=`<div class="st-rs"><h3><a href="#${s.id}" data-go="${s.id}"><span class="sn">${esc((s.querySelector('.sn')||{}).textContent||'')}</span>${esc(nm(s))}</a></h3>`+
+      (sub.length?`<p class="st-sub">${sub.map(esc).join(' · ')}</p>`:'')+
+      (terms.length?`<p class="st-terms">${terms.slice(0,14).map(([id,t])=>`<a href="#${id}" data-go="${id}">${esc(t)}</a>`).join('')}</p>`:'')+
+      (tbls.length?`<p class="st-tbls">${tbls.map(([id,t])=>`<a href="#${id}" data-go="${id}">▦ ${esc(t)}</a>`).join('')}</p>`:'')+`</div>`});
+  const cnt={read:secs.length+' sections',see:(ns+figs.length+vids.length)+' items',practise:np+' items',revise:'key terms',all:''};
+  const bar=document.createElement('div');bar.className='col st-bar';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Study tabs');
+  bar.innerHTML=ST_TABS.map(([k,l,d])=>`<button type="button" role="tab" data-t="${k}" title="${esc(d)}"><b>${l}</b>${cnt[k]?`<small>${cnt[k]}</small>`:''}</button>`).join('');
+  hd.after(bar);
+  const see=document.createElement('section');see.className='wide st-pane';see.dataset.st='see';
+  see.innerHTML=`<header><div class="eyebrow">See · from the lecture</div><h2>Figures and videos in this chapter</h2><p>Tap one to open it in its place in the lecture.</p></header>${fi?`<div class="st-figs">${fi}</div>`:'<p class="note">This chapter has no figures in the lecture; the 3D models and gallery are below.</p>'}`;
+  const firstSee=v.querySelector('#view > [data-st="see"]');if(firstSee)firstSee.before(see);else lec.after(see);
+  const rev=document.createElement('section');rev.className='col st-pane st-rev';rev.dataset.st='revise';
+  rev.innerHTML=`<header><div class="eyebrow">Revise · ${secs.length} sections</div><h2>Chapter at a glance</h2><p class="note">Built automatically from this chapter's own section titles, sub-headings, bold terms and tables; nothing here is new text. Tap any item to read it in the lecture. When you are ready, test yourself in <a href="#" data-tab="practise">Practise</a>.</p></header>${rv}`;
+  lec.after(rev);
+  v.classList.add('st-on');
+  bar.onclick=e=>{const b=e.target.closest('button[data-t]');if(b)stSet(b.dataset.t,true)};
+  [see,rev].forEach(p=>p.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){e.preventDefault();stSet(t.dataset.tab,true);return}
+    const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.go);if(!el)return;stSet('read');reveal(el);
+    setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:el.tagName==='SECTION'?'start':'center'});if(el.tagName==='B'){el.classList.remove('li-flash');void el.offsetWidth;el.classList.add('li-flash')}},40)}));
+  const t0=store.get('stab');stSet(ST_TABS.some(x=>x[0]===t0)?t0:'read')}
 async function chapter(n){
+  view.classList.remove('st-on');delete view.dataset.tab;
   view.innerHTML='<p class="col note" style="padding-top:2rem">Loading chapter…</p>';
   try{const r=await fetch(`chapters/ch${n}.html`);if(!r.ok)throw 0;view.innerHTML=await r.text()+footer()}
   catch(e){view.innerHTML=`<div class="col"><h1>Chapter not available</h1><p>This chapter could not be loaded. If you are offline, open it once while online so it is saved for offline reading.</p><p><a href="#home">Back to contents</a></p></div>`;return}
@@ -287,7 +338,7 @@ async function chapter(n){
   const pre=PRE[n],hd=view.querySelector('.chead .jump');
   if(pre&&hd)hd.insertAdjacentHTML('beforebegin',`<p class="pre-link"><b>Foundations first:</b> ${pre.filter(k=>READY.includes(k)).map(k=>`<a href="#ch${k}">${LABEL[k]} · ${TITLES[k]}</a>`).join('')}</p>`);
   if(BKREF[n]&&hd)hd.insertAdjacentHTML('beforebegin',`<p class="pre-link bk-ref"><b>Original notes:</b> <a href="#book/${BKREF[n][0]}/pg${BKREF[n][1]}">📖 Read this chapter in Ass. Prof. Abeer's original book</a>${BKREF2[n]?` <a href="#book/${BKREF2[n][0]}/pg${BKREF2[n][1]}">📖 Concise version</a>`:''}</p>`);
-  view.querySelectorAll('.video').forEach(video);animFigures(view);enhanceChapter();
+  view.querySelectorAll('.video').forEach(video);animFigures(view);enhanceChapter();studyTabs(n);
   if(hd)dxLoad().then(D=>{const L=D.items.filter(x=>x.chs.includes(n));if(L.length&&CUR===n&&!view.querySelector('.dx-ref'))hd.insertAdjacentHTML('beforebegin',`<p class="pre-link dx-ref"><b>Integrated diagnosis:</b> ${L.map(x=>`<a href="#diagnosis/${x.id}">${x.name}</a>`).join('')}</p>`)}).catch(()=>{});
   const nx=adj(n,1),pv=adj(n,-1);
   const nav=document.createElement('nav');nav.className='wide chnav';
