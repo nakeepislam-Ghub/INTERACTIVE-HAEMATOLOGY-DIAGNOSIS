@@ -1434,3 +1434,36 @@ a{text-underline-offset:.18em}
 }
 @media (min-width:1800px){.lec.wl{--rail:420px}}
 .li-flash{animation:liFlash 1.6s ease-out}@keyframes liFlash{0%,40%{background:color-mix(in srgb,var(--haem) 22%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--haem) 22%,transparent)}100%{background:transparent;box-shadow:none}}
+/* Virtual haemostasis lab (coaglab.js): same theme as the Hb lab */
+#clHost .cl{--b:var(--paper);--p:var(--card);--q:var(--paper-2);--l:var(--rule);--t:var(--ink);--m:var(--ink-2);--g:var(--ok);--r:var(--bad);--y:var(--plasma);--a:var(--haem);
+  background:var(--paper);border:1px solid var(--rule);border-radius:20px;box-shadow:0 18px 50px -32px rgba(60,10,30,.5)}
+#clHost .cl.fs{border-radius:0}
+#clHost .cl-top{background:linear-gradient(90deg,var(--haem),var(--stain));color:#fff;border:0;padding:12px 14px}
+#clHost .cl-top h2{font:1.15rem/1.2 var(--display)}#clHost .cl-top h2 small{color:rgba(255,255,255,.85);font-family:var(--body)}
+#clHost .cl-top .cl-ib{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+#clHost .cl-top .cl-ib[aria-pressed=true]{background:#fff;color:var(--haem);border-color:#fff}
+#clHost .cl-btn{color:#fff!important}#clHost .cl-btn.ghost{color:var(--ink)!important;background:var(--card)}
+#clHost .cl-st.on{color:#fff}
+#clHost .cl-task{background:color-mix(in srgb,var(--stain) 9%,var(--card));border-color:color-mix(in srgb,var(--stain) 30%,var(--rule))}
+#clHost .cl-task b{color:var(--haem)}
+#clHost .cl-case{border-radius:14px;border-left:4px solid var(--haem);box-shadow:0 6px 18px -16px rgba(0,0,0,.6)}
+#clHost .cl-case.tr{border-left-color:var(--plasma)}
+#clHost .cl-case:hover{transform:translateY(-1px)}
+#clHost .cl h3[style]{color:var(--ink)!important;font:1.1rem var(--display)!important;margin:16px 14px 0!important}
+#clHost .cl-ib[aria-pressed=true],#clHost .cl-chip[aria-pressed=true]{background:color-mix(in srgb,var(--haem) 14%,var(--card))}
+#clHost .cl-chip.ok,#clHost .cl-dx button.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+#clHost .cl-chip.bad,#clHost .cl-dx button.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+#clHost .cl-tbl th,#clHost .cl-tbl td{border-bottom-color:var(--rule)}
+#clHost .cl-src{color:var(--intr)}
+#clHost .cl-hypo{color:var(--ink);background:color-mix(in srgb,var(--plasma) 12%,var(--card));border-color:var(--plasma)}
+#clHost .cl-hypo b{color:var(--plasma)}
+#clHost .cl-ctrl{background:var(--paper-2)}
+#clHost .cl-cap,#clHost .cl-tip{color:#e8eefc}
+#clHost .cl-stage{border-color:#1e2c47}
+#clHost .cl [style*="#3ddc84"]{color:var(--ok)!important}#clHost .cl [style*="#ff5d73"]{color:var(--bad)!important}
+#clHost .cl-ans button.ok,#clHost .cl-tube.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+#clHost .cl-ans button.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+#clHost .cl-tl button[aria-pressed=true]{background:color-mix(in srgb,var(--haem) 14%,var(--card));border-color:var(--haem)}
+.cl-flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.cl-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.cl-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
