@@ -1348,12 +1348,15 @@ a{text-underline-offset:.18em}
 @keyframes wbcCard{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media print{.wbc-card{display:none!important}}
 
-/* Welcome screen voice (#start) */
-.wv-hl{position:relative;outline:3px solid #CE1126;outline-offset:4px;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.18);z-index:2}
-.wv-ptr{position:absolute;left:-8px;top:-10px;width:44px;height:44px;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px #0007);animation:wvbob 1.2s ease-in-out infinite}
+/* Welcome screen voice (#start): dimmed screen + moving spotlight on the part being explained, gliding pointer,
+   one play/stop control that stays where it is (sticky under the top bar while playing) */
+.wv-spot{position:fixed;inset:0;pointer-events:none;z-index:9990}.wv-spot svg{display:block}.wv-dim{fill:rgba(8,6,12,.62)}.wv-rim{stroke:rgba(255,255,255,.7);stroke-width:2;filter:drop-shadow(0 0 10px rgba(255,255,255,.45))}
+.wv-ptr{position:fixed;left:0;top:0;width:42px;height:42px;margin:-2px 0 0 -2px;pointer-events:none;z-index:9992;filter:drop-shadow(0 3px 4px #0008);will-change:transform}
 .wv-ptr svg{width:100%;height:100%}
-@keyframes wvbob{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,6px)}}
+.st-head{border-bottom:0;padding-bottom:var(--s2)}
+.st-vslot{padding-bottom:var(--s5);border-bottom:1px solid var(--rule);margin-bottom:var(--s5)}
 .wv-slot{min-height:44px}
+.wv-slot.wv-on{position:sticky;top:calc(var(--hdr,3.4rem) + 8px);z-index:9995;border-bottom-color:transparent}
 .wv-btn{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--haem);border-radius:999px;overflow:hidden;background:var(--paper)}
 .wv-btn button{font:inherit;font-weight:600;border:0;background:transparent;color:inherit;padding:.55rem 1rem;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
 .wv-btn .wv-l+.wv-l{border-inline-start:1.5px solid var(--haem)}
@@ -1361,15 +1364,12 @@ a{text-underline-offset:.18em}
 .wv-btn .wv-l:not(.on):hover{background:rgba(179,38,30,.08)}
 .wv-btn button:focus-visible{outline:3px solid #1a73e8;outline-offset:-3px}
 @media (max-width:520px){.wv-btn{display:flex;border-radius:14px}.wv-btn .wv-l{flex:1 1 100%;justify-content:center}.wv-btn .wv-l+.wv-l{border-inline-start:0;border-top:1.5px solid var(--haem)}}
-#stVoice.wv-on{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9999;background:#CE1126;border-color:#CE1126;color:#fff;box-shadow:0 6px 20px #0006;white-space:nowrap;border-radius:999px;display:inline-flex;width:auto}
-#stVoice.wv-on button{color:#fff}
-#stVoice.wv-on small{opacity:.8;font-size:.75rem;margin-inline-start:.2rem}
-@media (min-width:900px){#stVoice.wv-on{bottom:24px}}
-@media (prefers-reduced-motion:reduce){.wv-ptr{animation:none}}
+#stVoice.wv-on{box-shadow:0 6px 20px #0006}
+#stVoice .wv-x{background:#CE1126;color:#fff}
+#stVoice .wv-x small{opacity:.85;font-size:.75rem;margin-inline-start:.2rem}
 
-/* Arabic voice-overs play WITHOUT written Arabic subtitles (user's choice 2026-12-22): the voice, pointer,
-   red frame and the one play/stop button stay. Welcome screen: no dark subtitle bar text and no page dimming. */
-.wv-hl{box-shadow:none}
+/* Arabic voice-overs play WITHOUT written Arabic subtitles (user's choice 2026-12-22): the voice, pointer
+   and the one play/stop button stay. */
 .exsay[dir=rtl],.exsay-on[dir=rtl]{display:none!important}
 /* Practical · Virtual Haematology Lab (#practical) */
 .pr-hero .pr-ar{margin-top:.5rem;color:var(--ink-2);font-size:1.05rem}
