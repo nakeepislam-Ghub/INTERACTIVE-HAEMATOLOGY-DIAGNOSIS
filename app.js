@@ -178,7 +178,32 @@ function enhanceChapter(){
   const PN=[...view.querySelectorAll('section.panel[id]')];
   if(PN.length){h+='<li class="og">Interactive and practice</li>';PN.forEach(p=>{OTP.push(p.id);const e=p.querySelector('header .eyebrow'),t2=p.querySelector('header h2');
     h+=`<li><a href="#${p.id}" data-id="${p.id}"><span class="n">${e?'•':''}</span>${esc(t2?t2.textContent:p.id)}</a></li>`})}
-  $('#otpList').innerHTML=h}
+  $('#otpList').innerHTML=h;
+  if(lec&&WIDE_CH.includes(CUR))wideLec(lec,secs.filter(s=>s.classList.contains('fold')))}
+/* wide-screen chapter layout (pilot): section index on the left, figures/videos in the right margin, tables wider.
+   CSS only switches it on for wide screens (styles.css .lec.wl); phones keep one column. */
+const WIDE_CH=[2];
+function wideLec(lec,secs){if(!secs.length)return;lec.classList.add('wl');
+  const nm=s=>[...s.querySelector('.sec-tg').childNodes].filter(x=>!(x.classList&&(x.classList.contains('sn')||x.classList.contains('chev')))).map(x=>x.textContent).join('').trim();
+  const terms=s=>{const seen=new Set(),out=[];s.querySelectorAll('.sec-body b').forEach((b,i)=>{if(b.closest('table,figure,.video'))return;const t=b.textContent.trim().replace(/[:.,;]+$/,'');const k=t.toLowerCase();if(t.length<2||t.length>38||seen.has(k)||/^(it|they|this|these|that|the|a|an)\b/i.test(t))return;seen.add(k);if(!b.id)b.id=s.id+'-k'+i;out.push([b.id,t])});return out.slice(0,10)};
+  const jump=[...view.querySelectorAll('.chead .jump a')].filter(a=>a.getAttribute('href')!=='#lecture');
+  const nav=document.createElement('nav');nav.className='lec-idx';nav.setAttribute('aria-label','Sections of this chapter');
+  nav.innerHTML=`<div class="li-h">In this chapter</div><ol>${secs.map(s=>{const sn=s.querySelector('.sn'),k=terms(s);
+    return `<li data-id="${s.id}"><a href="#${s.id}" data-go="${s.id}"><span class="n">${sn?sn.textContent:''}</span><span>${esc(nm(s))}</span></a>${k.length?`<div class="li-k" aria-label="Key terms">${k.map(([id,t])=>`<a href="#${id}" data-go="${id}">${esc(t)}</a>`).join('')}</div>`:''}</li>`}).join('')}</ol>`+
+    (jump.length?`<div class="li-h">Practise</div><div class="li-j">${jump.map(a=>`<a href="${a.getAttribute('href')}">${esc(a.textContent)}</a>`).join('')}</div>`:'');
+  lec.prepend(nav);nav.style.gridRow=`1 / span ${lec.children.length}`;
+  // wide screens: each section's figures and videos sit together in a side rail beside its text; restored in place on narrow screens
+  const rails=secs.map(s=>{const b=s.querySelector('.sec-body'),m=[...b.querySelectorAll(':scope > figure, :scope > .video')];if(!m.length)return null;
+    s.classList.add('has-rail');const r=document.createElement('div');r.className='sec-rail';return {b,r,m:m.map(el=>({el,ph:document.createComment('rail')}))}}).filter(Boolean);
+  const mq=matchMedia('(min-width:1300px)');const place=()=>{if(!lec.isConnected){mq.removeEventListener('change',place);return}
+    rails.forEach(({b,r,m})=>{if(mq.matches){m.forEach(({el,ph})=>{if(el.parentNode!==r){el.before(ph);r.appendChild(el)}});if(!r.isConnected)b.prepend(r)}
+      else{m.forEach(({el,ph})=>{if(ph.parentNode){ph.replaceWith(el)}});r.remove()}})};
+  mq.addEventListener('change',place);place();
+  nav.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.go);if(!el)return;reveal(el);
+    el.scrollIntoView({behavior:'smooth',block:el.tagName==='SECTION'?'start':'center'});if(el.tagName==='B'){el.classList.remove('li-flash');void el.offsetWidth;el.classList.add('li-flash')}});
+  let raf=0;const spy=()=>{raf=0;if(!nav.isConnected){removeEventListener('scroll',on);return}let cur=secs[0].id;for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;
+    nav.querySelectorAll('li[data-id]').forEach(li=>li.classList.toggle('cur',li.dataset.id===cur))};
+  const on=()=>{if(!raf)raf=requestAnimationFrame(spy)};addEventListener('scroll',on,{passive:true});spy()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(!b)return;foldAll(b.dataset.all==='open')});
 $('#otpList').addEventListener('click',e=>{if(e.target.closest('a'))popShow('otp',false)});
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const tg=e.target;if(tg.closest&&tg.closest('input,select,textarea,[contenteditable],.lb'))return;
