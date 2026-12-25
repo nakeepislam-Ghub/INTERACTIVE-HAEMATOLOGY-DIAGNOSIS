@@ -51,11 +51,11 @@ const TITLES={},LABEL={},ORDER=[];
 const BOOK=(()=>{let n=0;return PARTS.map(([p,chs,o])=>({p,items:chs.map((c,i)=>{const k=o?o.start+i:++n;TITLES[k]=c;LABEL[k]=o?o.pre+(i+1):String(k);if(READY.includes(k))ORDER.push(k);return {n:k,c}})}))})();
 const adj=(n,d)=>{const i=ORDER.indexOf(n);return i<0?null:ORDER[i+d]||null};
 let CUR=null;
-const NVI={hblab:'<path d="M4 6h16v12H4z"/><path d="M7 9v6M11 11v4M15 8v7"/><path d="M4 18l4-5 3 2 4-6 5 4"/>',dx:'<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/><circle cx="16.5" cy="15.5" r="2.2"/>',documentary:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
+const NVI={coaglab:'<path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2.5-6.5 6-11z"/><path d="M9 14.5l2 2 4-4"/>',hblab:'<path d="M4 6h16v12H4z"/><path d="M7 9v6M11 11v4M15 8v7"/><path d="M4 18l4-5 3 2 4-6 5 4"/>',dx:'<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/><circle cx="16.5" cy="15.5" r="2.2"/>',documentary:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
 NVI.who='<path d="M4 6h16M4 12h9M4 18h6"/><circle cx="17.5" cy="16" r="3.5"/><path d="M17.5 14.5v1.6l1 .8"/>';NVI.progress='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';NVI.feedback='<path d="M4 5h16v11H9l-5 4z"/>';NVI.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
 NVI.practical='<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/><circle cx="10.5" cy="17.5" r=".9"/><circle cx="13.8" cy="16.3" r=".7"/>';NVI.flowedu='<path d="M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8.5 3h7M7.5 15h9"/>';NVI.start='<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>';
 const nvi=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NVI[k]}</svg>`;
-const NAVP={atlas:['Haematology atlas','#atlas'],dx:['Integrated diagnosis','#diagnosis'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],documentary:['Documentary','#documentary'],practical:['Practical · Virtual Haematology Lab','#practical'],hblab:['Virtual Hb lab','#hb-lab'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits'],who:['WHO classification explained','#who-classification']};
+const NAVP={atlas:['Haematology atlas','#atlas'],dx:['Integrated diagnosis','#diagnosis'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],documentary:['Documentary','#documentary'],practical:['Practical · Virtual Haematology Lab','#practical'],hblab:['Virtual Hb lab','#hb-lab'],coaglab:['Virtual haemostasis lab','#coag-lab'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits'],who:['WHO classification explained','#who-classification']};
 function lastPos(){try{const o=JSON.parse(lsGet('lastpos','null'));return o&&o.h&&o.t?o:null}catch(e){return null}}
 function crumbs(list){const old=view.querySelector('.crumbs');if(old)old.remove();if(!list||!list.length)return;
   view.insertAdjacentHTML('afterbegin',`<nav class="crumbs col" aria-label="You are here"><ol>${list.map(([t,h],k)=>`<li>${h&&k<list.length-1?`<a href="${h}">${esc(t)}</a>`:`<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`)}
@@ -71,8 +71,8 @@ function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
     its.forEach(({n,c})=>{if(READY.includes(n))ready++;if(n===cur)has=true;
       items+= READY.includes(n)?`<li><a class="live${n===cur?' cur':''}" href="#ch${n}" title="${esc(LABEL[n]+' · '+c)}"${n===cur?' aria-current="page"':''}><span class="n">${LABEL[n]}</span>${c}${PG.done()[n]?'<i class="pg-tick" title="Completed">✓</i>':''}</a></li>`:`<li><span><span class="n">${LABEL[n]}</span>${c}<span class="soon">soon</span></span></li>`});
     html+=`<details class="tpart${has?' has-cur':''}"${pi===openP?' open':''}><summary><span>${p}</span><span class="tp-c" title="${ready} of ${chs.length} chapters ready">${ready}/${chs.length}</span></summary><ol>${items}</ol></details>`});
-  const mo=['who','anim','videos','hblab','credits','feedback'].includes(cur);
-  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('who','#who-classification','WHO classification')+nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('hblab','#hb-lab','Virtual Hb lab')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}${nv('feedback','#feedback','Send feedback')}</div></details>`;
+  const mo=['who','anim','videos','hblab','coaglab','credits','feedback'].includes(cur);
+  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('who','#who-classification','WHO classification')+nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('hblab','#hb-lab','Virtual Hb lab')+nv('coaglab','#coag-lab','Virtual haemostasis lab')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}${nv('feedback','#feedback','Send feedback')}</div></details>`;
   $('#tocList').innerHTML=html;
   const q=$('#tocQ');if(q&&q.value)gsearch(q.value);
   const tab=cur===0?'home':isCh?'ch':cur==='exam'?'practice':cur;
@@ -148,7 +148,7 @@ function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;$(
 function otpMark(){let cur=null;for(const o of OTP){const el=document.getElementById(o);if(el&&el.getBoundingClientRect().top<innerHeight*.35)cur=o}
   document.querySelectorAll('#otpList a').forEach(a=>a.classList.toggle('cur',a.dataset.id===cur))}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
-function reveal(el){if(!el)return;const s=el.closest('.fold.shut,.panel.shut');if(s)setFold(s,true);if(el.classList&&(el.classList.contains('shut')))setFold(el,true)}
+function reveal(el){if(!el)return;stShow(el);const s=el.closest('.fold.shut,.panel.shut');if(s)setFold(s,true);if(el.classList&&(el.classList.contains('shut')))setFold(el,true)}
 function setFold(s,open){s.classList.toggle('shut',!open);const b=s.querySelector(':scope > h2 .sec-tg, :scope > .pn-tg');if(b){b.setAttribute('aria-expanded',open);if(b.classList.contains('pn-tg'))b.setAttribute('aria-label',(open?'Hide ':'Show ')+(s.querySelector('h2')||{}).textContent)}onScroll()}
 function foldAll(open){view.querySelectorAll('.lec > .fold').forEach(s=>setFold(s,open));store.set('secmode',open?'open':'closed')}
 function enhanceChapter(){
@@ -242,8 +242,9 @@ function home(){
     ['#cbc-quiz','cbc','CBC first','See the blood count first, guess the diagnosis, then reveal the film.',1,'plasma'],
     ['#diagnosis','dx','Integrated diagnosis','From the blood count to the film, the marrow and the other tests.',1,'stain'],
     ['#hb-lab','hb','Virtual Hb lab','Electrophoresis and HPLC: 16 unknown samples to run and diagnose.',1,'intr'],
+    ['#coag-lab','clot','Virtual haemostasis lab','Tube, PT, APTT, mixing, factor and VWF assays, platelet aggregation: 20 cases.',1,'haem'],
     ['#flowedu','flow','FlowEdu','Flow cytometry course with a virtual cytometer.',0,'ok'],
-    ['#practical','lab','Practical · Virtual Haematology Lab','All the practical labs in one place: CBC first, bone marrow examination, flow cytometry, cytogenetics and molecular genetics, Hb lab, and a haemostasis lab coming soon.',1,'ok']]],
+    ['#practical','lab','Practical · Virtual Haematology Lab','All the practical labs in one place: CBC first, bone marrow examination, flow cytometry, cytogenetics and molecular genetics, Hb lab and haemostasis lab.',1,'ok']]],
    ['Practise and track','Test yourself and follow your progress',[
     ['#practice','cards','Practice','176 revision cards, 76 questions, 19 stepwise cases and algorithms.',0,'haem'],
     ['#exam','exam','Mock exam','Random timed exams from 479 questions, scored by part.',0,'stain'],
@@ -277,7 +278,58 @@ function instSync(){const b=$('#instBox');if(!b)return;b.hidden=!INST;const t=$(
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;instSync()});
 addEventListener('appinstalled',()=>{INST=null;instSync()});
 const PRE={1:[45,50],2:[45],3:[45],4:[45],5:[45],6:[45],7:[45],11:[44,49],12:[44],13:[44,49],15:[49],17:[44,46],20:[47],21:[47],24:[47],28:[48],30:[48],35:[46],36:[46],37:[47],40:[50],43:[49]};
+/* Study tabs (pilot): split a chapter page into Read / See / Practise / Revise / Whole page.
+   Only reorganises what is already on the page: no new scientific text. Revise is built from the
+   chapter's own section titles, sub-headings, bold terms and table captions. Tab choice is kept on the device. */
+const STUDY_CH=[5,17,28];
+const ST_TABS=[['read','Read','The lecture, section by section'],['see','See','3D models, interactive diagrams, figures, videos and the gallery'],['practise','Practise','Calculators, Yes/No charts, the case and the quiz'],['revise','Revise','Section headings, key terms and tables of this chapter on one page'],['all','Whole page','Everything on one long page, as before']];
+const ST_PRACT=['case','quiz','warfarin','flow','amlresp'];
+function stSet(t,scroll){const v=view;if(!v.classList.contains('st-on'))return;v.dataset.tab=t;store.set('stab',t);
+  v.querySelectorAll('.st-bar button[data-t]').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  if(scroll){const bar=v.querySelector('.st-bar');if(bar&&bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:'start'})}onScroll()}
+function stShow(el){if(!view.classList.contains('st-on')||!el||!el.closest)return;const k=el.closest('#view > [data-st]');if(k&&view.dataset.tab!=='all'&&k.dataset.st!==view.dataset.tab)stSet(k.dataset.st)}
+function studyTabs(n){const v=view;if(!STUDY_CH.includes(n))return;const lec=v.querySelector('.lec'),hd=v.querySelector('.chead');if(!lec||!hd)return;
+  const kids=[...v.children];let ns=0,np=0;
+  kids.forEach(c=>{if(c===lec){c.dataset.st='read';return}
+    if(c.matches('section.panel')){const ws=[...c.querySelectorAll('[data-widget]')].map(w=>w.dataset.widget);
+      const pr=ws.some(w=>ST_PRACT.includes(w))||/^(case|quiz|calc)$/.test(c.id);c.dataset.st=pr?'practise':'see';pr?np++:ns++;return}
+    if(c.matches('div.col')&&c.compareDocumentPosition(lec)&Node.DOCUMENT_POSITION_FOLLOWING&&c!==hd){c.dataset.st='practise';np++}});
+  const secs=[...lec.querySelectorAll(':scope > section.fold')];
+  const nm=s=>[...s.querySelector('.sec-tg').childNodes].filter(x=>!(x.classList&&(x.classList.contains('sn')||x.classList.contains('chev')))).map(x=>x.textContent).join('').trim();
+  /* See: index of the lecture's own figures and videos */
+  const figs=[...lec.querySelectorAll('figure')].filter(f=>f.querySelector('img'));const vids=[...lec.querySelectorAll('.video')];
+  const secOf=el=>{const s=el.closest('section.fold');return s?((s.querySelector('.sn')||{}).textContent||'')+' '+nm(s):''};
+  let fi='';figs.forEach((f,i)=>{if(!f.id)f.id='st-fig-'+(i+1);const im=f.querySelector('img'),cap=f.querySelector('figcaption');
+    fi+=`<a class="st-fig" href="#${f.id}" data-go="${f.id}"><span class="st-th"><img src="${esc(im.getAttribute('src'))}" alt="" loading="lazy"></span><span class="st-ft"><b>${esc((cap?cap.textContent:im.alt||'Figure').trim().slice(0,140))}</b><small>${esc(secOf(f))}</small></span></a>`});
+  vids.forEach((x,i)=>{if(!x.id)x.id='st-vid-'+(i+1);const t=x.dataset.title||x.getAttribute('aria-label')||(x.querySelector('.vt,.cap,b')||{}).textContent||'Video lecture';
+    fi+=`<a class="st-fig vid" href="#${x.id}" data-go="${x.id}"><span class="st-th">▶</span><span class="st-ft"><b>${esc(String(t).trim().slice(0,120))}</b><small>${esc(secOf(x))}</small></span></a>`});
+  /* Revise: built only from the chapter's own headings, bold terms and table captions */
+  let rv='';secs.forEach(s=>{const sub=[...s.querySelectorAll('.sec-body h3')].map(h=>h.textContent.trim());const seen=new Set(),terms=[];
+    s.querySelectorAll('.sec-body b').forEach((b,i)=>{if(b.closest('table,figure,.video,.st-skip'))return;const t=b.textContent.trim().replace(/[:.,;]+$/,'');const k=t.toLowerCase();
+      if(t.length<2||t.length>40||seen.has(k)||/^(it|they|this|these|that|the|a|an|note|tip)\b/i.test(t)||/^[a-z]{1,6}$/.test(t)||/^[A-Z][a-z]+ly$/.test(t))return;seen.add(k);if(!b.id)b.id=s.id+'-st'+i;terms.push([b.id,t])});
+    const tbls=[...s.querySelectorAll('.sec-body .tbl, .sec-body table')].filter(t=>!t.closest('.tbl')||t.classList.contains('tbl')).map((t,i)=>{if(!t.id)t.id=s.id+'-tb'+i;const c=t.querySelector('caption');const th=[...t.querySelectorAll('tr:first-child th, thead th')].slice(0,3).map(x=>x.textContent.trim()).filter(Boolean);const tx=c?c.textContent.trim():th.length?'Table: '+th.join(' / '):'';return [t.id,(tx||'Table '+(i+1)).slice(0,90)]});
+    rv+=`<div class="st-rs"><h3><a href="#${s.id}" data-go="${s.id}"><span class="sn">${esc((s.querySelector('.sn')||{}).textContent||'')}</span>${esc(nm(s))}</a></h3>`+
+      (sub.length?`<p class="st-sub">${sub.map(esc).join(' · ')}</p>`:'')+
+      (terms.length?`<p class="st-terms">${terms.slice(0,14).map(([id,t])=>`<a href="#${id}" data-go="${id}">${esc(t)}</a>`).join('')}</p>`:'')+
+      (tbls.length?`<p class="st-tbls">${tbls.map(([id,t])=>`<a href="#${id}" data-go="${id}">▦ ${esc(t)}</a>`).join('')}</p>`:'')+`</div>`});
+  const cnt={read:secs.length+' sections',see:(ns+figs.length+vids.length)+' items',practise:np+' items',revise:'key terms',all:''};
+  const bar=document.createElement('div');bar.className='col st-bar';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Study tabs');
+  bar.innerHTML=ST_TABS.map(([k,l,d])=>`<button type="button" role="tab" data-t="${k}" title="${esc(d)}"><b>${l}</b>${cnt[k]?`<small>${cnt[k]}</small>`:''}</button>`).join('');
+  hd.after(bar);
+  const see=document.createElement('section');see.className='wide st-pane';see.dataset.st='see';
+  see.innerHTML=`<header><div class="eyebrow">See · from the lecture</div><h2>Figures and videos in this chapter</h2><p>Tap one to open it in its place in the lecture.</p></header>${fi?`<div class="st-figs">${fi}</div>`:'<p class="note">This chapter has no figures in the lecture; the 3D models and gallery are below.</p>'}`;
+  const firstSee=v.querySelector('#view > [data-st="see"]');if(firstSee)firstSee.before(see);else lec.after(see);
+  const rev=document.createElement('section');rev.className='col st-pane st-rev';rev.dataset.st='revise';
+  rev.innerHTML=`<header><div class="eyebrow">Revise · ${secs.length} sections</div><h2>Chapter at a glance</h2><p class="note">Built automatically from this chapter's own section titles, sub-headings, bold terms and tables; nothing here is new text. Tap any item to read it in the lecture. When you are ready, test yourself in <a href="#" data-tab="practise">Practise</a>.</p></header>${rv}`;
+  lec.after(rev);
+  v.classList.add('st-on');
+  bar.onclick=e=>{const b=e.target.closest('button[data-t]');if(b)stSet(b.dataset.t,true)};
+  [see,rev].forEach(p=>p.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){e.preventDefault();stSet(t.dataset.tab,true);return}
+    const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.go);if(!el)return;stSet('read');reveal(el);
+    setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:el.tagName==='SECTION'?'start':'center'});if(el.tagName==='B'){el.classList.remove('li-flash');void el.offsetWidth;el.classList.add('li-flash')}},40)}));
+  const t0=store.get('stab');stSet(ST_TABS.some(x=>x[0]===t0)?t0:'read')}
 async function chapter(n){
+  view.classList.remove('st-on');delete view.dataset.tab;
   view.innerHTML='<p class="col note" style="padding-top:2rem">Loading chapter…</p>';
   try{const r=await fetch(`chapters/ch${n}.html`);if(!r.ok)throw 0;view.innerHTML=await r.text()+footer()}
   catch(e){view.innerHTML=`<div class="col"><h1>Chapter not available</h1><p>This chapter could not be loaded. If you are offline, open it once while online so it is saved for offline reading.</p><p><a href="#home">Back to contents</a></p></div>`;return}
@@ -286,7 +338,7 @@ async function chapter(n){
   const pre=PRE[n],hd=view.querySelector('.chead .jump');
   if(pre&&hd)hd.insertAdjacentHTML('beforebegin',`<p class="pre-link"><b>Foundations first:</b> ${pre.filter(k=>READY.includes(k)).map(k=>`<a href="#ch${k}">${LABEL[k]} · ${TITLES[k]}</a>`).join('')}</p>`);
   if(BKREF[n]&&hd)hd.insertAdjacentHTML('beforebegin',`<p class="pre-link bk-ref"><b>Original notes:</b> <a href="#book/${BKREF[n][0]}/pg${BKREF[n][1]}">📖 Read this chapter in Ass. Prof. Abeer's original book</a>${BKREF2[n]?` <a href="#book/${BKREF2[n][0]}/pg${BKREF2[n][1]}">📖 Concise version</a>`:''}</p>`);
-  view.querySelectorAll('.video').forEach(video);animFigures(view);enhanceChapter();
+  view.querySelectorAll('.video').forEach(video);animFigures(view);enhanceChapter();studyTabs(n);
   if(hd)dxLoad().then(D=>{const L=D.items.filter(x=>x.chs.includes(n));if(L.length&&CUR===n&&!view.querySelector('.dx-ref'))hd.insertAdjacentHTML('beforebegin',`<p class="pre-link dx-ref"><b>Integrated diagnosis:</b> ${L.map(x=>`<a href="#diagnosis/${x.id}">${x.name}</a>`).join('')}</p>`)}).catch(()=>{});
   const nx=adj(n,1),pv=adj(n,-1);
   const nav=document.createElement('nav');nav.className='wide chnav';
@@ -303,6 +355,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(h==='videos')videos();
   else if(/^documentary(\/ep\d+)?$/.test(h))documentary(h.split('/')[1]);
   else if(/^hb-lab(\/[\w-]+)?$/.test(h))hbLab(h.split('/')[1]);
+  else if(/^coag-lab(\/[\w-]+)?$/.test(h))coagLab(h.split('/')[1]);
   else if(h==='practical'||h==='virtual-lab')practicalPage();
   else if(h==='atlas')atlas();
   else if(/^diagnosis(\/[\w-]+)?$/.test(h))dxPage(h.split('/')[1]);
@@ -320,7 +373,7 @@ function route(){const h=location.hash.slice(1);document.body.classList.toggle('
   else if(!h||h==='home'||m)home();
   else{const t=document.getElementById(h);if(t){reveal(t);t.scrollIntoView()}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||/^cbc-quiz(\/\d+)?$/.test(id)||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||/^documentary(\/ep\d+)?$/.test(id)||/^hb-lab(\/[\w-]+)?$/.test(id)||id==='practical'||id==='virtual-lab'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||/^cbc-quiz(\/\d+)?$/.test(id)||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||/^documentary(\/ep\d+)?$/.test(id)||/^hb-lab(\/[\w-]+)?$/.test(id)||/^coag-lab(\/[\w-]+)?$/.test(id)||id==='practical'||id==='virtual-lab'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 addEventListener('hashchange',()=>{tocOpen(false);chPanelOpen(false);route()});
 
 /* ---------- Credits ---------- */
@@ -378,6 +431,7 @@ function credits(){
   <section><h2>Openly licensed photographs</h2><div class="tbl"><table><thead><tr><th>Image</th><th>Author</th><th>Licence</th><th>Source</th></tr></thead><tbody>${CC_PHOTOS.map(p=>`<tr><td>${p[0]}</td><td>${esc(p[1])}</td><td>${CC_LIC[p[2]]?`<a href="${CC_LIC[p[2]]}" target="_blank" rel="noopener">${p[2]}</a>`:p[2]}</td><td><a href="${p[3]}" target="_blank" rel="noopener">${p[3].includes('ncbi.nlm.nih.gov')?'PubMed Central':'Wikimedia Commons'}</a></td></tr>`).join('')}</tbody></table></div><p class="note">Each photograph keeps its own licence, not the licence of this book. Photographs under a ShareAlike licence remain under that licence; the cropped versions used here may be reused on the same terms.</p></section>
   <section><h2>Rights and removal requests</h2><p>This is a free educational edition. If you are the author or rights holder of any image or text here and want it credited or removed, write to <a href="mailto:nakeepislam@gmail.com">nakeepislam@gmail.com</a> with the chapter and image; it will be corrected or removed promptly.</p></section>
   <section><h2>Virtual haemoglobin lab</h2><p>The <a href="#hb-lab">virtual electrophoresis and HPLC lab</a> uses numbers and facts only from: <b>Dacie and Lewis Practical Haematology</b>, 12th edition (Bain, Bates, Laffan, eds., Elsevier 2017), chapter 14 (main source); <b>Variant Haemoglobins: A Guide to Identification</b> (Bain, Wild, Stephens, Wiley-Blackwell 2010); and <b>Williams Hematology: The Red Cell and Its Diseases</b> (McGraw Hill 2022). Each value carries its book and page on screen. HPLC retention windows are those published for one instrument (Bio-Rad Variant II) and are approximate. All strips, gels and chromatograms are drawn by the app from these numbers; no figure, gel photograph or chromatogram from any book is reproduced, and all text is written for this edition. Values that the books do not give are marked as illustrative and await review by Ass. Prof. Abeer Mohammed.</p></section>
+  <section><h2>Virtual haemostasis lab</h2><p>The <a href="#coag-lab">virtual haemostasis lab</a> takes its reference ranges, test patterns and rules from <b>Dacie and Lewis Practical Haematology</b>, 12th edition (Bain, Bates, Laffan, eds., Elsevier 2017), chapters 2, 18, 19 and 20 (main source), and <b>Laboratory Hematology Practice</b> (Kottke-Marchant and Davis, eds., Wiley-Blackwell 2012), chapters 32 to 41. Each value carries its book and page on screen. Every patient value is an illustrative teaching value chosen to fit the book pattern, not a real result. Tubes, clot curves, mixing bars, multimer lanes and aggregation traces are drawn by the app; no figure or table from any book is reproduced. The case values await review by Ass. Prof. Abeer Mohammed.</p></section>
   <section><h2>Interactive tools</h2><p>Calculators, flowcharts, matchers and quizzes were built from the criteria and algorithms in Dr Abeer's notes, with current WHO 5th edition and ICC 2022 terms where her notes use them. They are teaching aids: always integrate the clinical picture, morphology, immunophenotype and genetics, and check local protocols before treatment decisions.</p></section>
   <section><h2>Typefaces and software</h2><ul>
     <li><b>Young Serif</b> (Bastien Sozeau), <b>Source Sans 3</b> (Adobe) and <b>IBM Plex Mono</b> (IBM): SIL Open Font License, via Google Fonts.</li>
@@ -2022,16 +2076,27 @@ function practicalPage(){
    ['#ch49','marrow','stain','Bone marrow examination','فحص نخاع العظم','Aspirate and trephine: what the book already teaches, the marrow images in the Atlas and the marrow step of each integrated diagnosis.',[['#ch49','Marrow structure and examination'],['#ch43/sec-5','Marrow examination in malignancy'],['#atlas','Marrow images in the Atlas','marrow'],['#diagnosis','Integrated diagnosis']]],
    ['#flowedu','flow','ok','Flow cytometry','قياس التدفق الخلوي','FlowEdu course: gating, singlets, compensation, marker glossary and clinical cases, plus the Virtual cytometer that runs narrated samples.',[['#flowedu','Open FlowEdu'],['#flowedu/cytometer','Virtual cytometer']]],
    ['#ch43/sec-8','dna','haem','Cytogenetics and molecular genetics','الوراثة الخلوية والجزيئية','Karyotype, FISH, PCR, sequencing and minimal residual disease from the book, with the PCR stepper and the CML t(9;22) 3D scene.',[['#ch43/sec-8','Cytogenetics'],['#ch43/sec-9','Molecular techniques'],['#ch43/pcrlab','PCR stepper'],['#ch43/sec-10','Minimal residual disease'],['#ch13','CML t(9;22) in 3D']]],
-   ['#hb-lab','hb','intr','Haemoglobin lab','معمل الهيموجلوبين','Alkaline and acid electrophoresis and HPLC on 16 unknown samples, with narrated worked examples in English and Egyptian Arabic.',[['#hb-lab','Open the Hb lab']]]];
+   ['#hb-lab','hb','intr','Haemoglobin lab','معمل الهيموجلوبين','Alkaline and acid electrophoresis and HPLC on 16 unknown samples, with narrated worked examples in English and Egyptian Arabic.',[['#hb-lab','Open the Hb lab']]],
+   ['#coag-lab','clot','haem','Haemostasis lab','معمل التجلط','Choose the right tube, run PT, APTT, TT, fibrinogen and platelets, do the 1:1 mixing study at 0 h and 2 h, order factor, VWF, inhibitor, anticoagulant and platelet aggregation tests, then diagnose. 20 cases.',[['#coag-lab','Open the haemostasis lab'],['#coag-lab/haemA','Haemophilia A case'],['#coag-lab/la','Lupus anticoagulant case'],['#ch29','Read chapter 29']]]];
   view.innerHTML=`<div class="wide pg-hero pr-hero"><div class="pg-hero-tx"><div class="eyebrow">Practical · المعمل الافتراضي</div><h1>Virtual Haematology Lab</h1>
     <p>Every hands-on, virtual laboratory in the book gathered in one practical part: run the instrument, read the result, make the diagnosis. Chapters keep their numbers; this page links to the labs.</p>
     <p class="pr-ar" dir="rtl" lang="ar">كل المعامل الافتراضية في مكان واحد: شغّل الجهاز، اقرأ النتيجة، واكتب التشخيص.</p></div>
-    <div class="pg-stats"><div><b>5</b><span>practical areas ready</span></div><div><b>16</b><span>Hb lab samples</span></div><div><b>1</b><span>haemostasis lab coming</span></div><div><b>EN · ع</b><span>voice in the labs</span></div></div></div>
+    <div class="pg-stats"><div><b>6</b><span>practical areas ready</span></div><div><b>16</b><span>Hb lab samples</span></div><div><b>20</b><span>haemostasis lab cases</span></div><div><b>EN · ع</b><span>voice in the labs</span></div></div></div>
    <section class="wide pr-grid">${L.map(([h,ic,tone,t,ar,d,B])=>`<article class="pr-card t-${tone}"><a class="pr-top" href="${h}"><span class="hm-ic">${hIco(ic)}</span><span><b>${t}</b><small dir="rtl" lang="ar">${ar}</small></span></a><p>${d}</p><div class="pr-acts">${B.map(([bh,bt,at],k)=>`<a class="btn${k?'':' primary'}" href="${bh}"${at?` data-at="${at}"`:''}>${bt}</a>`).join('')}</div></article>`).join('')}
-    <article class="pr-card pr-soon t-haem"><div class="pr-top"><span class="hm-ic">${hIco('clot')}</span><span><b>Haemostasis lab <i class="hm-new pr-badge">Coming soon</i></b><small dir="rtl" lang="ar">معمل التجلط · قريبًا</small></span></div><p>Planned: PT, APTT, mixing studies, factor assays and platelet function, run on virtual samples. Not built yet.</p><div class="pr-acts"><a class="btn" href="#ch29">Read: laboratory evaluation of haemostasis</a></div></article></section>`+footer();
+    </section>`+footer();
   view.querySelectorAll('a[data-at]').forEach(a=>a.addEventListener('click',()=>{AT.type=a.dataset.at;AT.sys='all';AT.src='all';AT.q='';AT.mode='browse';AT.quiz=null}));
   document.title="Practical · Virtual Haematology Lab · Interactive Haematology Diagnosis";buildToc('practical');
   crumbs([['Contents','#home'],['Practical · Virtual Haematology Lab']]);scrollTo(0,0)}
+function coagLab(cs){
+  const ST=[['1','Tube','Citrate 9:1, fill line'],['2','Screen','PT, APTT, TT, fibrinogen, platelets'],['3','Mixing','1:1 at 0 h and 2 h'],['4','Specific tests','Factors, VWF, inhibitors, drugs, platelets'],['5','Diagnose','100-point report']];
+  view.innerHTML=`<div class="wide pg-hero hb-hero"><div class="pg-hero-tx"><div class="eyebrow">Virtual lab · Haemostasis</div><h1>Virtual haemostasis lab</h1>
+    <p>Work up a bleeding or clotting question the way a coagulation laboratory does: the right tube, the first-line screen, the mixing study, then only the specific tests the pattern needs. 14 core cases and 6 advanced traps, from haemophilia and von Willebrand disease to DOACs, lupus anticoagulant and platelet function defects.</p></div>
+    <div class="pg-stats"><div><b>20</b><span>cases</span></div><div><b>17</b><span>specific tests</span></div><div><b>20</b><span>diagnoses to choose from</span></div><div><b>100</b><span>points per report</span></div></div>
+    <ol class="hb-flow cl-flow">${ST.map(([n,t,d])=>`<li><b>${n}</b><span>${t}<small>${d}</small></span></li>`).join('')}</ol>
+    <div class="meta pg-meta"><span>Ranges and patterns from Dacie and Lewis 12th ed. (ch. 2, 18–20) and Laboratory Hematology Practice (2012), with pages on screen</span><span>Patient values are illustrative</span><span>All graphics simulated; no textbook figures</span><span>Works offline</span><span>Awaiting review by Ass. Prof. Abeer Mohammed</span></div></div>
+    <section class="wide hb-host" id="clHost" style="margin-bottom:2rem"></section>`+footer();
+  loadJS('coaglab.js').then(()=>window.CoagLab.mount($('#clHost'),{caseId:cs})).catch(()=>{$('#clHost').innerHTML='<p class="note col">The lab could not load. Open this page once while online so it is saved for offline use.</p>'});
+  document.title='Virtual haemostasis lab · Interactive Haematology Diagnosis';buildToc('coaglab');scrollTo(0,0)}
 function hbLab(cs){
   const ST=[['1','Load the sample','Pipette, cathode or anode'],['2','Alkaline strip','Cellulose acetate, pH 8.4'],['3','Acid gel','Citrate agar, pH 6.0'],['4','HPLC','Cation-exchange chromatogram'],['5','Compare','Patient against controls'],['6','Diagnose','100-point report']];
   view.innerHTML=`<div class="wide pg-hero hb-hero"><div class="pg-hero-tx"><div class="eyebrow">Virtual lab · Haemoglobinopathies</div><h1>Haemoglobin electrophoresis and HPLC</h1>
