@@ -2148,34 +2148,61 @@ function trkIsDone(st){return st.ch?!!PG.done()[st.ch]:!!trkDoneM()[st.id]}
 function trkList(k){const T=TRK[k];return T?T.steps.map(trkStep).filter(s=>!s.ch||READY.includes(s.ch)):[]}
 function trkNext(k){const L=trkList(k);return L.find(s=>!trkIsDone(s))||null}
 const WVC=["أهلا بيك في كتاب Interactive Haematology Diagnosis، من إعداد الأستاذ الدكتور عبير محمد والأستاذ الدكتور إسلام فتحي النقيب. الصفحة دي اسمها Start here، وفيها جولة قصيرة تعرّفك على الكتاب، وبعدها تختار مسار مذاكرة يناسبك.", "الجولة سبع خطوات. كل خطوة في كارت، وتحته زرار Back وزرار Next، والنقط اللي في النص بتوديك لأي خطوة على طول. وكل كارت فيه زرار Open يفتح لك الجزء ده من الكتاب.", "الخطوة الأولى: الفهرس والفصول. الكتاب متقسم أجزاء، من الدم والنخاع الطبيعي لحد الـ laboratory haematology. تقدر تفتح القايمة في أي وقت وتروح لأي فصل، والكتاب بيفتكر إنت وقفت فين.", "الخطوة التانية: الأطلس. كل صور الـ blood film والـ bone marrow وصور المعمل في مكان واحد، معاها فلاتر، وشرح بالصوت لكل صورة، واختبار Identify تتعرف فيه على الصورة بنفسك.", "الخطوة التالتة: Integrated diagnosis. صفحات للأمراض بتجمع الـ blood count والـ film والنخاع وباقي التحاليل مع بعض، ومربوطة بالفصول بتاعتها في الكتاب.", "الخطوة الرابعة: Animations and 3D. مشاهد ثلاثية الأبعاد ورسومات متحركة، بشرح بالصوت، وكل واحدة مربوطة بمكانها في الكتاب.", "الخطوة الخامسة: FlowEdu والـ virtual cytometer. محاكي للـ flow cytometry، تشغّل فيه العينة، وتعمل compensation وgating بإيدك.", "الخطوة السادسة: Practice والـ mock exam. فيها flashcards وأسئلة وحالات خطوة بخطوة، وبعدها امتحانات بوقت، ومراجعة لكل غلطة.", "الخطوة السابعة: My progress. الفصول اللي خلصتها ودرجاتك بتتحفظ على جهازك إنت بس، ومش محتاج تعمل أكونت. ولما توصل لآخر خطوة، زرار Next بيتغير لـ Choose a track وبينزلك على المسارات.", "تحت الجولة فيه تلات مسارات للمذاكرة. المسار بيقترح عليك ترتيب للفصول والصفحات الموجودة بس، ومش بيقفل عليك حاجة، وتقدر تسيبه في أي وقت. كل كارت مكتوب عليه عدد الخطوات، وتحته شريط بيوريك خلصت قد إيه.", "مسار الـ Student لطلبة الطب: تسعتاشر خطوة. بيبدأ من الدم والنخاع الطبيعي، وبعدين أشهر مواضيع الكرات الحمرا والكرات البيضا والنزيف، ومعاه تمرين كتير.", "مسار الـ Resident لنواب أمراض الدم: خمسة وعشرين خطوة. بيمشي معاك في الطريق المعملي كله: فحص النخاع، وكل مجموعة أمراض، والـ flow cytometry، وصفحات التشخيص.", "ومسار الماجستير والدكتوراه: واحد وعشرين خطوة. بيغطي كل أجزاء الكتاب بعمق، حتى الحاجات الأقل شيوعا، والكتب الأصلية بتاعة الأستاذ الدكتور عبير، وفيديوهات المحاضرات، وفي الآخر مراجعة بالـ mock exams. اختار المسار اللي يناسبك، وابدأ."];
-/* Welcome screen voice: one Egyptian Arabic clip per part, with red frame + Egypt-flag pointer; one play/stop button */
+/* Welcome screen voice: one clip per part (EN | Egyptian AR). While it speaks the whole screen is dimmed and only the
+   part being explained stays lit (a moving spotlight), and the Egypt-flag pointer glides over that part, element by element,
+   in time with the voice. ONE play/stop control that stays in its own place (sticky under the top bar while playing). */
 const WVPTR='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="wvhd"><path d="M2 2 L22 52 L31 31 L52 22 Z"/></clipPath></defs><g clip-path="url(#wvhd)"><rect width="64" height="18.67" fill="#CE1126"/><rect y="18.67" width="64" height="16.67" fill="#fff"/><rect y="35.33" width="64" height="30" fill="#000"/><g transform="translate(25.5 27) scale(.68)" fill="#C09300"><path d="M-3 -1.5H3V3Q3 6 0 7Q-3 6-3 3Z"/><circle cy="-4.6" r="1.7"/></g></g><path d="M2 2 L22 52 L31 31 L52 22 Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M2 2 L22 52 L31 31 L52 22 Z" fill="none" stroke="#222" stroke-width="1" stroke-linejoin="round"/></svg>';
-/* idle: ONE control with two language halves (English | عربي); the last choice is remembered and highlighted.
-   While playing, the same control floats at the bottom as the red Stop button. */
+/* ONE control with two language halves (English | عربي); the last choice is remembered and highlighted.
+   While playing, the half you pressed turns into Stop in the same place; the other half switches language. */
 const wvLang=()=>{const l=lsGet('wv-lang','')||lsGet('exlang','en');return l==='ar'?'ar':'en'};
-const WVLBL=()=>{const l=wvLang();return `<button type="button" class="wv-l${l==='en'?' on':''}" data-l="en" lang="en"><span aria-hidden="true">▶</span> Explain with voice · English</button><button type="button" class="wv-l${l==='ar'?' on':''}" data-l="ar" lang="ar" dir="rtl"><span aria-hidden="true">▶</span> شرح بالصوت · عربي</button>`};
-const wvStopLbl=(k,n,l)=>`<button type="button" class="wv-x" lang="${l}"><span aria-hidden="true">■</span> ${l==='ar'?'<bdi dir="rtl">إيقاف</bdi>':'Stop'} <small>${k} / ${n}</small></button>`;
+const WVLBL=(play,k,n)=>{const l=play?play:wvLang();
+  const h=(L,txt)=>play===L?`<button type="button" class="wv-l wv-x on" data-l="${L}" lang="${L}"${L==='ar'?' dir="rtl"':''}><span aria-hidden="true">■</span> ${L==='ar'?'إيقاف':'Stop'} <small><bdi dir="ltr">${k} / ${n}</bdi></small></button>`
+    :`<button type="button" class="wv-l${!play&&l===L?' on':''}" data-l="${L}" lang="${L}"${L==='ar'?' dir="rtl"':''}><span aria-hidden="true">▶</span> ${txt}</button>`;
+  return h('en','Explain with voice · English')+h('ar','شرح بالصوت · عربي')};
 let WV=null;
-function wvStop(){if(!WV)return;const w=WV;WV=null;try{w.au.pause()}catch(e){}document.querySelectorAll('.wv-hl').forEach(e=>e.classList.remove('wv-hl'));document.querySelectorAll('.wv-ptr').forEach(e=>e.remove());
+function wvStop(){if(!WV)return;const w=WV;WV=null;try{w.au.pause()}catch(e){}cancelAnimationFrame(w.raf);w.spot.remove();w.ptr.remove();
+  document.querySelectorAll('.wv-slot.wv-on').forEach(e=>e.classList.remove('wv-on'));
   const b=document.getElementById('stVoice');if(b){b.innerHTML=WVLBL();b.classList.remove('wv-on')}}
 addEventListener('hashchange',wvStop);
-function wvStart(goTour,lang){wvStop();lang=lang==='ar'?'ar':'en';lsSet('wv-lang',lang);const au=new Audio();WV={au,k:0,lang};const w=WV;
-  /* ONE button: the same #stVoice starts the voice and, while it plays, floats at the bottom as the Stop button */
-  const b=$('#stVoice');b.classList.add('wv-on');
-  const ptr=document.createElement('div');ptr.className='wv-ptr';ptr.innerHTML=WVPTR;
+/* the sub-parts the pointer visits for each clip, in the order the voice mentions them */
+function wvParts(k,el){const q=s=>[...el.querySelectorAll(s)].filter(x=>x.offsetWidth);
+  if(k===0)return q('.eyebrow,h1,p');
+  if(k===1)return [$('#stCard b'),$('#stPrev'),$('#stNext'),$('#stDots'),$('#stCard .btn')].filter(Boolean);
+  if(k<=8)return q('b,p,.btn');
+  if(k===9)return q('.st-trk b,.st-trk small,.st-trk .pg-bar');
+  return q('b,span:not(.eyebrow),small,.pg-bar')}
+function wvStart(goTour,lang,from){wvStop();lang=lang==='ar'?'ar':'en';lsSet('wv-lang',lang);const au=new Audio();
+  const spot=document.createElement('div');spot.className='wv-spot';spot.innerHTML='<svg width="100%" height="100%" aria-hidden="true"><path fill-rule="evenodd" class="wv-dim"/><rect class="wv-rim" fill="none"/></svg>';const ptr=document.createElement('div');ptr.className='wv-ptr';ptr.innerHTML=WVPTR;
+  document.body.append(spot,ptr);const w=WV={au,k:0,lang,spot,ptr,el:null,parts:[],raf:0,S:null,P:null};
+  const b=$('#stVoice');b.classList.add('wv-on');b.parentNode.classList.add('wv-on');
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const tgt=k=>{if(k===0)return $('#top');if(k===1)return $('.st-tour');if(k<=8){goTour(k-2);return $('#stCard')}
     if(k===9)return $('.st-tracks');return view.querySelectorAll('.st-trk')[k-10]};
+  /* each frame: spotlight eases to the lit part; pointer eases to its current sub-part and "reads" across it */
+  const L=(a,c,f)=>a+(c-a)*f;
+  const tick=()=>{if(WV!==w)return;w.raf=requestAnimationFrame(tick);if(!w.el)return;
+    const r=w.el.getBoundingClientRect(),pd=10,T={x:r.left-pd,y:r.top-pd,w:r.width+2*pd,h:r.height+2*pd};
+    w.S=w.S&&!still?{x:L(w.S.x,T.x,.14),y:L(w.S.y,T.y,.14),w:L(w.S.w,T.w,.14),h:L(w.S.h,T.h,.14)}:T;
+    {const {x,y,w:ww,h}=w.S,R=Math.min(14,ww/2,h/2),W=innerWidth,H=innerHeight;
+     spot.firstChild.firstChild.setAttribute('d',`M0 0H${W}V${H}H0Z M${x+R} ${y}H${x+ww-R}A${R} ${R} 0 0 1 ${x+ww} ${y+R}V${y+h-R}A${R} ${R} 0 0 1 ${x+ww-R} ${y+h}H${x+R}A${R} ${R} 0 0 1 ${x} ${y+h-R}V${y+R}A${R} ${R} 0 0 1 ${x+R} ${y}Z`);
+     const rm=spot.firstChild.lastChild;rm.setAttribute('x',x);rm.setAttribute('y',y);rm.setAttribute('width',Math.max(0,ww));rm.setAttribute('height',Math.max(0,h));rm.setAttribute('rx',R)}
+    const n=w.parts.length||1,d=au.duration>0&&isFinite(au.duration)?au.duration:8,f=Math.min(.999,Math.max(0,au.currentTime/d)),
+      i=Math.min(n-1,Math.floor(f*n)),u=f*n-i,p=w.parts[i]||w.el,q=p.getBoundingClientRect(),rtl=getComputedStyle(p).direction==='rtl';
+    /* glide along the part like a reading finger: 15% -> 75% of its width (right to left for Arabic text), gentle wave */
+    const sp=Math.min(q.width,360),fr=.15+.6*(u<.15?0:Math.min(1,(u-.15)/.8)),
+      x=rtl?q.right-sp*fr:q.left+Math.min(q.width,sp)*fr,y=q.top+Math.min(q.height*.55,22)+Math.sin(performance.now()/380)*2.5;
+    w.P=w.P&&!still?{x:L(w.P.x,x,.09),y:L(w.P.y,y,.09)}:{x,y};
+    ptr.style.transform=`translate(${w.P.x}px,${w.P.y}px)`};
   const play=k=>{if(WV!==w)return;if(k>=WVC.length){wvStop();return}w.k=k;
-    document.querySelectorAll('.wv-hl').forEach(e=>e.classList.remove('wv-hl'));
-    const el=tgt(k);if(el){el.classList.add('wv-hl');el.appendChild(ptr);el.scrollIntoView({block:'center',behavior:'smooth'})}
-    b.innerHTML=wvStopLbl(k+1,WVC.length,lang);
+    const el=tgt(k);w.el=el;w.parts=el?wvParts(k,el):[];if(el)el.scrollIntoView({block:'center',behavior:'smooth'});
+    b.innerHTML=WVLBL(lang,k+1,WVC.length);
     au.src=`audio/welcome/welcome_s${k+1}_${lang}.mp3`;au.onended=()=>setTimeout(()=>play(k+1),350);
     au.play().catch(()=>{if(WV===w)setTimeout(()=>play(k+1),6000)})};
-  play(0)}
+  tick();play(from||0)}
 function startPage(){let i=+lsGet('tour-i','0')||0;const my=lsGet('track','');
-  view.innerHTML=`<article class="col chead" id="top"><div class="eyebrow">Start here</div><h1>Welcome to the book</h1>
+  view.innerHTML=`<article class="col chead st-head" id="top"><div class="eyebrow">Start here</div><h1>Welcome to the book</h1>
     <p>A short tour of what is inside, then pick a study track. A track only suggests an order through the existing chapters and pages; you can leave it at any time.</p>
-    <p class="wv-slot"><span class="wv-btn" id="stVoice" role="group" aria-label="Explain this page with voice">${WVLBL()}</span></p></article>
+    </article><div class="col wv-slot st-vslot"><span class="wv-btn" id="stVoice" role="group" aria-label="Explain this page with voice">${WVLBL()}</span></div>
     <section class="wide st-tour" aria-label="Guided tour"><div class="st-card" id="stCard"></div>
     <div class="st-nav"><button class="btn" id="stPrev">← Back</button><span class="st-dots" id="stDots"></span><button class="btn primary" id="stNext">Next →</button></div></section>
     <section class="wide"><h2 id="tracks">Choose your study track</h2><div class="st-tracks">${Object.keys(TRK).map(k=>{const L=trkList(k),dn=L.filter(trkIsDone).length;
@@ -2186,7 +2213,9 @@ function startPage(){let i=+lsGet('tour-i','0')||0;const my=lsGet('track','');
   $('#stPrev').onclick=()=>{if(i>0){i--;draw()}};
   $('#stNext').onclick=()=>{if(i<TOUR.length-1){i++;draw()}else{i=0;lsSet('tour-i','0');$('#tracks').scrollIntoView({behavior:'smooth'});draw()}};
   $('#stDots').onclick=e=>{const b=e.target.closest('button');if(b){i=+b.dataset.k;draw()}};draw();
-  $('#stVoice').onclick=e=>{if(WV){wvStop();return}const c=e.target.closest('[data-l]');if(c)wvStart(k=>{i=k;draw()},c.dataset.l)};
+  $('#stVoice').onclick=e=>{const c=e.target.closest('[data-l]');if(!c)return;
+    if(WV){if(c.dataset.l===WV.lang){wvStop();return}wvStart(k=>{i=k;draw()},c.dataset.l,WV.k);return}  /* other half while playing = same part, other language */
+    wvStart(k=>{i=k;draw()},c.dataset.l)};
   document.title='Start here · Interactive Haematology Diagnosis';buildToc('start');crumbs([['Contents','#home'],['Start here']]);scrollTo(0,0)}
 function trackPage(k){const T=TRK[k];if(!T){startPage();return}
   const draw=()=>{const L=trkList(k),dn=L.filter(trkIsDone).length,nx=trkNext(k),my=lsGet('track','')===k;
