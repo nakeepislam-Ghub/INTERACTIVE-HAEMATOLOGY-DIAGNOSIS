@@ -1443,8 +1443,7 @@ a{text-underline-offset:.18em}
 .st-bar button.on{background:linear-gradient(135deg,var(--haem),var(--stain));color:#fff}
 .st-bar button.on small{color:rgba(255,255,255,.85)}
 .st-bar button:focus-visible{outline:2px solid var(--haem);outline-offset:2px}
-#view.st-on:not([data-tab="all"]) > [data-st]{display:none}
-#view.st-on[data-tab="read"] > [data-st="read"],#view.st-on[data-tab="see"] > [data-st="see"],#view.st-on[data-tab="practise"] > [data-st="practise"],#view.st-on[data-tab="revise"] > [data-st="revise"]{display:block}
+#view.st-on[data-tab="read"] > [data-st]:not([data-st="read"]),#view.st-on[data-tab="see"] > [data-st]:not([data-st="see"]),#view.st-on[data-tab="practise"] > [data-st]:not([data-st="practise"]),#view.st-on[data-tab="revise"] > [data-st]:not([data-st="revise"]){display:none}
 #view.st-on[data-tab="all"] > .st-pane{display:none}
 #view.st-on:not([data-tab="all"]) .chead .jump{display:none}
 .st-pane{margin-top:var(--s5);margin-bottom:var(--s5)}
