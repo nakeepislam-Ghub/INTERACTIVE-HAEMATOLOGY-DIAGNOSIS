@@ -19764,5 +19764,861 @@
    ]
   },
   "fig": true
+ },
+ "img/cc-b3-cml-reticulin-mf0.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-cml-reticulin-mf0-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.5,
+     "box": [
+      0.25,
+      0.5,
+      0.48,
+      0.95
+     ],
+     "say": "الجزء A: trephine biopsy لـ chronic myeloid leukaemia. الـ marrow hypercellular، وفيه granulocytic hyperplasia، بصبغة H&E."
+    },
+    {
+     "t": 10.5,
+     "x": 0.75,
+     "y": 0.5,
+     "box": [
+      0.75,
+      0.5,
+      0.48,
+      0.95
+     ],
+     "say": "الجزء B: صبغة Gomori reticulin. بنشوف ألياف قليلة متفرقة بس، يعني myelofibrosis grade MF-0. خلّي الصورة دي مرجع لشكل الـ reticulin في grade صفر."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-cml-trephine.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-cml-trephine-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.27,
+     "y": 0.31,
+     "box": [
+      0.27,
+      0.31,
+      0.53,
+      0.62
+     ],
+     "say": "الجزء A وB: trephine biopsy لـ CML في الـ chronic phase. الـ marrow hypercellular وفيه granulocytic hyperplasia."
+    },
+    {
+     "t": 9.02,
+     "x": 0.7,
+     "y": 0.24,
+     "box": [
+      0.77,
+      0.31,
+      0.46,
+      0.62
+     ],
+     "say": "الجزء C: فيه left shift، وeosinophils أكتر، وmegakaryocytes زايدة بس أصغر من الطبيعي، دي اللي عليها الأسهم الصفرا."
+    },
+    {
+     "t": 18.53,
+     "x": 0.35,
+     "y": 0.81,
+     "box": [
+      0.35,
+      0.81,
+      0.69,
+      0.37
+     ],
+     "say": "الجزء D وE: granulocytic hyperplasia فيها أشكال ناضجة وprecursors مع بعض."
+    },
+    {
+     "t": 25.18,
+     "x": 0.85,
+     "y": 0.81,
+     "box": [
+      0.85,
+      0.81,
+      0.3,
+      0.37
+     ],
+     "say": "الجزء F: صبغة reticulin فيها fibrosis بسيط، MF-1."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-pv-trephine.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-pv-trephine-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.265,
+     "y": 0.3,
+     "box": [
+      0.265,
+      0.3,
+      0.53,
+      0.6
+     ],
+     "say": "الجزء A وB: trephine biopsy لـ polycythaemia vera. الـ marrow hypercellular وفيه panmyelosis."
+    },
+    {
+     "t": 8.08,
+     "x": 0.85,
+     "y": 0.27,
+     "box": [
+      0.765,
+      0.3,
+      0.47,
+      0.6
+     ],
+     "say": "الجزء C وD: erythroid hyperplasia، والـ megakaryocytes زايدة في clusters مفككة، وأحجامها وأشكالها مختلفة."
+    },
+    {
+     "t": 16.68,
+     "x": 0.74,
+     "y": 0.8,
+     "box": [
+      0.74,
+      0.8,
+      0.52,
+      0.4
+     ],
+     "say": "الجزء E: صبغة reticulin فيها زيادة بسيطة في الألياف، MF-1."
+    }
+   ]
+  }
+ },
+ "img/cc-b2-amol-cytochem.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b2-amol-cytochem-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.12,
+     "y": 0.15,
+     "box": [
+      0.2,
+      0.5,
+      0.4,
+      1
+     ],
+     "say": "دي cytochemical panel لـ acute monocytic leukaemia. أول صورة على الشمال صبغة Giemsa، وبعدها الـ PAS."
+    },
+    {
+     "t": 7.39,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.2,
+      1
+     ],
+     "say": "بعدها الـ peroxidase، يعني POX."
+    },
+    {
+     "t": 10.3,
+     "x": 0.72,
+     "y": 0.42,
+     "box": [
+      0.8,
+      0.5,
+      0.4,
+      1
+     ],
+     "say": "وآخر اتنين: الـ non-specific esterase، وجنبها الـ non-specific esterase مع الـ inhibition بتاعها."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-cll-trephine.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-cll-trephine-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.25,
+     "box": [
+      0.25,
+      0.25,
+      0.49,
+      0.5
+     ],
+     "say": "الجزء A: CLL/SLL في trephine biopsy، والإصابة حوالي 70 لـ 80 في المية. بصبغة H&E بنشوف lymphoid infiltrates interstitial وnodular."
+    },
+    {
+     "t": 11.86,
+     "x": 0.74,
+     "y": 0.25,
+     "box": [
+      0.74,
+      0.25,
+      0.49,
+      0.5
+     ],
+     "say": "الجزء B وC: الـ CD20 والـ PAX5 بيعلّموا على الـ B cells."
+    },
+    {
+     "t": 16.94,
+     "x": 0.5,
+     "y": 0.76,
+     "box": [
+      0.5,
+      0.76,
+      0.33,
+      0.48
+     ],
+     "say": "الجزء D: فيه CD5 co-expression."
+    },
+    {
+     "t": 20.07,
+     "x": 0.83,
+     "y": 0.76,
+     "box": [
+      0.83,
+      0.76,
+      0.33,
+      0.48
+     ],
+     "say": "الجزء E: الـ Ki-67 بيبيّن proliferation index قليل. والـ CD23 مكانش موجود في المصدر ده."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-myeloma-cd138.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-myeloma-cd138-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.25,
+     "box": [
+      0.25,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "الجزء A: plasma cell myeloma في trephine biopsy. sheets من الـ plasma cells بصبغة H&E."
+    },
+    {
+     "t": 6.58,
+     "x": 0.75,
+     "y": 0.25,
+     "box": [
+      0.75,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "الجزء B: CD138 قوي على الـ membrane."
+    },
+    {
+     "t": 10.37,
+     "x": 0.5,
+     "y": 0.76,
+     "box": [
+      0.5,
+      0.76,
+      1,
+      0.48
+     ],
+     "say": "الجزء C وD: الـ kappa light chain positive، والـ lambda negative. يعني الـ plasma cells دي kappa-restricted، يعني clonal."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-trephine-panorama.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-trephine-panorama-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.65,
+     "y": 0.25,
+     "box": [
+      0.5,
+      0.5,
+      1,
+      1
+     ],
+     "say": "ده trephine core كامل على low power بصبغة H&E، ومعروض على نصّين. بنشوف الـ bony trabeculae باللون البمبي، وما بينها haematopoietic marrow ومساحات دهون."
+    },
+    {
+     "t": 10.12,
+     "x": 0.4,
+     "y": 0.7,
+     "box": [
+      0.5,
+      0.5,
+      1,
+      1
+     ],
+     "say": "استخدم الصورة دي عشان تتعلم إزاي تمسح الـ core: طوله، والـ cellularity، والـ architecture. والمصدر مش ذاكر التشخيص، فمتعتبرهاش marrow طبيعي."
+    }
+   ]
+  }
+ },
+ "img/cc-b2-megaloblastic-vs-normal.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b2-megaloblastic-vs-normal-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.24,
+     "y": 0.53,
+     "box": [
+      0.24,
+      0.53,
+      0.48,
+      0.92
+     ],
+     "say": "على الشمال: marrow normocellular بصبغة Leishman على عدسة ×100."
+    },
+    {
+     "t": 4.74,
+     "x": 0.83,
+     "y": 0.26,
+     "box": [
+      0.75,
+      0.28,
+      0.48,
+      0.46
+     ],
+     "say": "على اليمين: megaloblastic marrow. فيه erythroid hyperplasia والـ chromatin مفتوح، دي اللي عليها الأسهم البمبي والحمرا."
+    },
+    {
+     "t": 12.17,
+     "x": 0.61,
+     "y": 0.47,
+     "box": [
+      0.66,
+      0.72,
+      0.3,
+      0.55
+     ],
+     "say": "السهم الأسود على giant metamyelocyte، والسهم الأخضر على band forms."
+    }
+   ]
+  }
+ },
+ "img/cc-b2-all-pas.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b2-all-pas-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.43,
+     "y": 0.44,
+     "box": [
+      0.43,
+      0.44,
+      0.12,
+      0.11
+     ],
+     "say": "دي صبغة PAS في acute lymphoblastic leukaemia. الـ blast اللي فوق على يمين النص فيه granules لونها أحمر غامق وكتل خشنة، وده اسمه block positivity."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-ball-trephine-ihc.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-ball-trephine-ihc-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.24,
+     "y": 0.15,
+     "box": [
+      0.24,
+      0.15,
+      0.48,
+      0.3
+     ],
+     "say": "الجزء a: B-lymphoblastic leukaemia في trephine biopsy بصبغة H&E."
+    },
+    {
+     "t": 5.7,
+     "x": 0.24,
+     "y": 0.49,
+     "box": [
+      0.5,
+      0.55,
+      1,
+      0.86
+     ],
+     "say": "الأجزاء b وc وd وe: الـ blasts positive للـ CD19 والـ PAX5 والـ TdT والـ CD79a."
+    },
+    {
+     "t": 15.83,
+     "x": 0.75,
+     "y": 0.83,
+     "box": [
+      0.75,
+      0.83,
+      0.49,
+      0.3
+     ],
+     "say": "الجزء f: الـ MPO بيعلّم على الـ myeloid cells اللي في الخلفية، مش على الـ blasts."
+    }
+   ]
+  }
+ },
+ "img/cc-b2-plasmablast.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b2-plasmablast-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.4,
+     "y": 0.52,
+     "box": [
+      0.4,
+      0.53,
+      0.34,
+      0.5
+     ],
+     "say": "ده plasmablast من حالة multiple myeloma من النوع الـ plasmablastic، بصبغة Wright."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-myeloma-inclusions.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-myeloma-inclusions-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.2,
+     "y": 0.12,
+     "box": [
+      0.25,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "الجزء A: Russell bodies كتير، ودي globules من الـ immunoglobulin جوه الـ cytoplasm."
+    },
+    {
+     "t": 6.13,
+     "x": 0.75,
+     "y": 0.25,
+     "box": [
+      0.75,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "الجزء B: pseudo-signet ring cells."
+    },
+    {
+     "t": 9.11,
+     "x": 0.25,
+     "y": 0.75,
+     "box": [
+      0.25,
+      0.75,
+      0.5,
+      0.5
+     ],
+     "say": "الجزء C: nuclear pleomorphism ومعاه Dutcher bodies كتير، ودي inclusions جوه الـ nucleus."
+    },
+    {
+     "t": 15.78,
+     "x": 0.95,
+     "y": 0.72,
+     "box": [
+      0.75,
+      0.75,
+      0.5,
+      0.5
+     ],
+     "say": "الجزء D: crystalline immunoglobulin inclusions."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-mcl-trephine.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-mcl-trephine-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.165,
+     "y": 0.5,
+     "box": [
+      0.165,
+      0.5,
+      0.33,
+      1
+     ],
+     "say": "الجزء A: mantle cell lymphoma في trephine biopsy. بصبغة H&E فيه lymphoid infiltrate interstitial."
+    },
+    {
+     "t": 7.56,
+     "x": 0.665,
+     "y": 0.27,
+     "box": [
+      0.665,
+      0.27,
+      0.67,
+      0.53
+     ],
+     "say": "الجزء B وC: الـ CD20 بيعلّم على الـ B cells، والـ CD3 بيعلّم على الـ T cells اللي عددها أقل."
+    },
+    {
+     "t": 15.06,
+     "x": 0.5,
+     "y": 0.77,
+     "box": [
+      0.5,
+      0.77,
+      0.33,
+      0.47
+     ],
+     "say": "الجزء D: الـ CD5 موجود على الـ tumour B cells."
+    },
+    {
+     "t": 18.92,
+     "x": 0.83,
+     "y": 0.77,
+     "box": [
+      0.83,
+      0.77,
+      0.34,
+      0.47
+     ],
+     "say": "الجزء E: cyclin D1 في الـ nucleus بتاع الـ tumour cells."
+    }
+   ]
+  }
+ },
+ "img/cc-b2-burkitt-marrow.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b2-burkitt-marrow-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.48,
+     "y": 0.52,
+     "box": [
+      0.48,
+      0.53,
+      0.32,
+      0.58
+     ],
+     "say": "Burkitt leukaemia في الـ bone marrow: مجموعة blasts الـ cytoplasm بتاعهم basophilic جداً وفيه vacuoles، بصبغة Giemsa. والوصف ده زي ما هو في Bain، Leukaemia Diagnosis، الطبعة الخامسة 2017."
+    }
+   ]
+  }
+ },
+ "img/cc-b2-burkitt-cytochem.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b2-burkitt-cytochem-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.15,
+     "y": 0.55,
+     "box": [
+      0.125,
+      0.5,
+      0.25,
+      1
+     ],
+     "say": "ده الـ cytochemical profile لـ Burkitt leukaemia. أول صورة على الشمال صبغة Giemsa."
+    },
+    {
+     "t": 5.07,
+     "x": 0.36,
+     "y": 0.53,
+     "box": [
+      0.625,
+      0.5,
+      0.75,
+      1
+     ],
+     "say": "وبعدها الـ PAS negative، والـ peroxidase أو POX negative، والـ non-specific esterase negative."
+    }
+   ]
+  }
+ },
+ "img/cc-b2-neuroblastoma.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b2-neuroblastoma-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.45,
+     "y": 0.42,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.95
+     ],
+     "say": "metastatic neuroblastoma في marrow aspirate: tumour cells غير طبيعية عاملة clusters، والـ nuclei راكبة فوق بعض."
+    }
+   ]
+  }
+ },
+ "img/cc-b2-leishmania.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b2-leishmania-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.45,
+     "y": 0.47,
+     "box": [
+      0.45,
+      0.47,
+      0.2,
+      0.18
+     ],
+     "say": "bone marrow aspirate في الـ leishmaniasis، من مريض عامل liver transplant. في النص فيه amastigotes صغيرة كتير، ودي الـ Leishman-Donovan bodies."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-aplastic-trephine.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-aplastic-trephine-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.3,
+     "y": 0.4,
+     "box": [
+      0.25,
+      0.5,
+      0.5,
+      1
+     ],
+     "say": "الجزء A وB: aplastic anaemia في trephine biopsy بصبغة H&E، على low power وintermediate power. الـ marrow hypocellular جداً، والدهون واخدة مكانه، وفاضل بس بؤر صغيرة من الـ haematopoiesis."
+    },
+    {
+     "t": 14.7,
+     "x": 0.75,
+     "y": 0.76,
+     "box": [
+      0.75,
+      0.76,
+      0.5,
+      0.48
+     ],
+     "say": "الجزء C على high power: trilineage hypoplasia شديد، ومفيش leukaemia ولا metastasis ولا granulomas ولا dysplasia مهم."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-metastatic-ck.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-metastatic-ck-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.165,
+     "y": 0.5,
+     "box": [
+      0.165,
+      0.5,
+      0.33,
+      1
+     ],
+     "say": "الجزء A: breast carcinoma عامل metastasis للـ bone marrow في trephine. الـ marrow الطبيعي اتبدل بـ tumour cells، بصبغة H&E."
+    },
+    {
+     "t": 9.68,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.33,
+      1
+     ],
+     "say": "الجزء B: الـ reticulin زايد جداً، MF-2."
+    },
+    {
+     "t": 13.61,
+     "x": 0.835,
+     "y": 0.5,
+     "box": [
+      0.835,
+      0.5,
+      0.33,
+      1
+     ],
+     "say": "الجزء C: الـ tumour cells positive بقوة للـ cytokeratin AE1/AE3."
+    }
+   ]
+  }
+ },
+ "img/cc-b2-eos-marrow.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b2-eos-marrow-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.51,
+     "y": 0.5,
+     "box": [
+      0.51,
+      0.5,
+      0.17,
+      0.24
+     ],
+     "say": "eosinophils في مراحل نضج مختلفة في الـ bone marrow، ودي الخلايا اللي فيها granules برتقاني، بصبغة Giemsa."
+    }
+   ]
+  }
+ },
+ "img/cc-b2-trilineage.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b2-trilineage-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.53,
+     "y": 0.28,
+     "box": [
+      0.53,
+      0.28,
+      0.18,
+      0.2
+     ],
+     "say": "normal trilineage haematopoiesis في bone marrow aspirate. أولاً الـ myelomonocytic cells، ومعلّم منهم eosinophil myelocyte."
+    },
+    {
+     "t": 8.82,
+     "x": 0.33,
+     "y": 0.85,
+     "box": [
+      0.33,
+      0.85,
+      0.16,
+      0.16
+     ],
+     "say": "تانياً الـ erythroid cells، ومعلّم منهم orthochromatic erythroblast."
+    },
+    {
+     "t": 13.39,
+     "x": 0.2,
+     "y": 0.3,
+     "box": [
+      0.22,
+      0.32,
+      0.38,
+      0.5
+     ],
+     "say": "وتالتاً megakaryocyte."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-cd117-cd34.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-cd117-cd34-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.25,
+     "box": [
+      0.25,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "الجزء A: trephine biopsy لـ myeloid neoplasm with PDGFRA rearrangement في الـ blast phase، بصبغة H&E."
+    },
+    {
+     "t": 9.7,
+     "x": 0.75,
+     "y": 0.25,
+     "box": [
+      0.75,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "الجزء B وC: الـ CD117 immunohistochemistry على low power وhigher power."
+    },
+    {
+     "t": 16.81,
+     "x": 0.75,
+     "y": 0.75,
+     "box": [
+      0.75,
+      0.75,
+      0.5,
+      0.5
+     ],
+     "say": "الجزء D: الـ CD34 immunohistochemistry. استخدم الصورة دي عشان تشوف إزاي الـ CD117 والـ CD34 بيعلّموا على الخلايا الـ immature في الـ section. اللون البني يعني positive."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-hlh-trephine.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-hlh-trephine-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.4,
+     "y": 0.5,
+     "box": [
+      0.4,
+      0.52,
+      0.2,
+      0.2
+     ],
+     "say": "haemophagocytic lymphohistiocytosis في trephine biopsy، بصبغة H&E على ×400. الأسهم السودا على activated histiocytes بالعة blood cells، وسط fat cells وعناصر الـ marrow."
+    }
+   ]
+  }
+ },
+ "img/cc-b3-hlh-aspirate.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-b3-hlh-aspirate-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.15,
+     "y": 0.25,
+     "box": [
+      0.17,
+      0.26,
+      0.34,
+      0.52
+     ],
+     "say": "haemophagocytosis في marrow aspirate بصبغة MGG على ×1000. السهم الأزرق على histiocyte بالع neutrophil."
+    },
+    {
+     "t": 8.17,
+     "x": 0.5,
+     "y": 0.25,
+     "box": [
+      0.5,
+      0.5,
+      1,
+      1
+     ],
+     "say": "وكمان بالعين lymphocytes، عليها اللون الأخضر، وerythroblasts باللون الأحمر، وplatelets باللون الأسود، وred cells باللون الأبيض، وmyelocyte باللون الأصفر في الجزء E."
+    },
+    {
+     "t": 20.19,
+     "say": "والشكل ده بيدعم تشخيص الـ HLH بس لو معاه الـ clinical والـ laboratory criteria."
+    }
+   ]
+  }
  }
 }
