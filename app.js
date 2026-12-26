@@ -63,7 +63,8 @@ function partOf(n){return BOOK.findIndex(b=>b.items.some(x=>x.n===n))}
 function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
   if(isCh)lsSet('lastpos',JSON.stringify({h:'#ch'+cur,t:`${LABEL[cur]} · ${TITLES[cur]}`}));
   const lp=lastPos(),lpN=lp&&/^#ch(\d+)$/.exec(lp.h),openP=isCh?partOf(cur):lpN?partOf(+lpN[1]):-1;
-  const nv=(k,h,t)=>`<a class="nv${cur===k?' cur':''}" href="${h}"${cur===k?' aria-current="page"':''}>${nvi(typeof k==='string'?k:'home')}<span>${t}</span></a>`;
+  const LABS=['practical','hblab','coaglab','flowedu'],isK=k=>cur===k||(k==='practical'&&LABS.includes(cur));
+  const nv=(k,h,t)=>`<a class="nv${isK(k)?' cur':''}" href="${h}"${cur===k?' aria-current="page"':''}>${nvi(typeof k==='string'?k:'home')}<span>${t}</span></a>`;
   let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('start','#start','Start here')+nv('documentary','#documentary','Documentary')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('dx','#diagnosis','Integrated diagnosis')+nv('practical','#practical','Virtual Haematology Lab')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
   if(lp&&!(isCh&&lp.h==='#ch'+cur))html+=`<a class="nv-last" href="${lp.h}"><small>Continue where you stopped</small><span>${esc(lp.t)}</span></a>`;
   html+='<div class="nv-h"><span>Chapters</span><span class="toc-all"><button class="lnk" data-tall="open">Open all</button> · <button class="lnk" data-tall="close">Close all</button></span></div>';
@@ -71,11 +72,11 @@ function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
     its.forEach(({n,c})=>{if(READY.includes(n))ready++;if(n===cur)has=true;
       items+= READY.includes(n)?`<li><a class="live${n===cur?' cur':''}" href="#ch${n}" title="${esc(LABEL[n]+' · '+c)}"${n===cur?' aria-current="page"':''}><span class="n">${LABEL[n]}</span>${c}${PG.done()[n]?'<i class="pg-tick" title="Completed">✓</i>':''}</a></li>`:`<li><span><span class="n">${LABEL[n]}</span>${c}<span class="soon">soon</span></span></li>`});
     html+=`<details class="tpart${has?' has-cur':''}"${pi===openP?' open':''}><summary><span>${p}</span><span class="tp-c" title="${ready} of ${chs.length} chapters ready">${ready}/${chs.length}</span></summary><ol>${items}</ol></details>`});
-  const mo=['who','anim','videos','hblab','coaglab','credits','feedback'].includes(cur);
-  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('who','#who-classification','WHO classification')+nv('anim','#animations','Animations index')+nv('videos','#videos','Videos index')+nv('hblab','#hb-lab','Virtual Hb lab')+nv('coaglab','#coag-lab','Virtual haemostasis lab')+nv('credits','#credits','Credits and sources')}${nv('flowedu','#flowedu','FlowEdu simulator')}${nv('feedback','#feedback','Send feedback')}</div></details>`;
+  const mo=['who','videos','credits','feedback'].includes(cur);
+  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('who','#who-classification','WHO classification')+nv('videos','#videos','Videos index')+nv('credits','#credits','Credits and sources')+nv('feedback','#feedback','Send feedback')}</div></details>`;
   $('#tocList').innerHTML=html;
   const q=$('#tocQ');if(q&&q.value)gsearch(q.value);
-  const tab=cur===0?'home':isCh?'ch':cur==='exam'?'practice':cur;
+  const tab=cur===0?'home':isCh?'ch':cur==='exam'?'practice':LABS.includes(cur)?'practical':cur;
   document.querySelectorAll('#tabs [data-tab],#subbar [data-tab]').forEach(b=>b.classList.toggle('cur',b.dataset.tab===tab));
   if(isCh){const pi=partOf(cur);crumbs([['Contents','#home'],[BOOK[pi].p,'#part-'+pi],[`${LABEL[cur]} · ${TITLES[cur]}`]])}
   else if(NAVP[cur])crumbs([['Contents','#home'],[NAVP[cur][0]]]);
@@ -239,12 +240,7 @@ function home(){
     ['#who-classification','who','WHO classification','The 5th edition (2022) explained, before the myeloid and lymphoid parts.',0,'intr']]],
    ['See and diagnose','Images, cases and virtual labs',[
     ['#atlas','atlas','Haematology atlas','Every blood film, marrow and lab image, narrated, with an Identify quiz.',0,'haem'],
-    ['#cbc-quiz','cbc','CBC first','See the blood count first, guess the diagnosis, then reveal the film.',1,'plasma'],
-    ['#diagnosis','dx','Integrated diagnosis','From the blood count to the film, the marrow and the other tests.',1,'stain'],
-    ['#hb-lab','hb','Virtual Hb lab','Electrophoresis and HPLC: 16 unknown samples to run and diagnose.',1,'intr'],
-    ['#coag-lab','clot','Virtual haemostasis lab','Tube, PT, APTT, mixing, factor and VWF assays, platelet aggregation: 20 cases.',1,'haem'],
-    ['#flowedu','flow','FlowEdu','Flow cytometry course with a virtual cytometer.',0,'ok'],
-    ['#practical','lab','Practical · Virtual Haematology Lab','All the practical labs in one place: CBC first, bone marrow examination, flow cytometry, cytogenetics and molecular genetics, Hb lab and haemostasis lab.',1,'ok']]],
+    ['#practical','lab','Virtual Haematology Lab','Every practical lab in one place: CBC first, integrated diagnosis, bone marrow examination, flow cytometry (FlowEdu and the Virtual cytometer), cytogenetics and molecular genetics, the Hb lab and the haemostasis lab.',1,'ok']]],
    ['Practise and track','Test yourself and follow your progress',[
     ['#practice','cards','Practice','176 revision cards, 76 questions, 19 stepwise cases and algorithms.',0,'haem'],
     ['#exam','exam','Mock exam','Random timed exams from 479 questions, scored by part.',0,'stain'],
@@ -2073,6 +2069,7 @@ async function book(slug,a,b){
 function practicalPage(){
   const L=[
    ['#cbc-quiz','cbc','plasma','CBC first','الصورة الدموية أولًا','See only the blood count, guess the diagnosis, then reveal the film, the marrow and the other tests clue by clue.',[['#cbc-quiz','Start a case'],['#diagnosis','Integrated diagnosis']]],
+   ['#diagnosis','dx','haem','Integrated diagnosis','التشخيص المتكامل','Put it all together for each disease: the blood count, the film, the marrow and the special tests, step by step.',[['#diagnosis','Open integrated diagnosis'],['#cbc-quiz','Try CBC first']]],
    ['#ch49','marrow','stain','Bone marrow examination','فحص نخاع العظم','Aspirate and trephine: what the book already teaches, the marrow images in the Atlas and the marrow step of each integrated diagnosis.',[['#ch49','Marrow structure and examination'],['#ch43/sec-5','Marrow examination in malignancy'],['#atlas','Marrow images in the Atlas','marrow'],['#diagnosis','Integrated diagnosis']]],
    ['#flowedu','flow','ok','Flow cytometry','قياس التدفق الخلوي','FlowEdu course: gating, singlets, compensation, marker glossary and clinical cases, plus the Virtual cytometer that runs narrated samples.',[['#flowedu','Open FlowEdu'],['#flowedu/cytometer','Virtual cytometer']]],
    ['#ch43/sec-8','dna','haem','Cytogenetics and molecular genetics','الوراثة الخلوية والجزيئية','Karyotype, FISH, PCR, sequencing and minimal residual disease from the book, with the PCR stepper and the CML t(9;22) 3D scene.',[['#ch43/sec-8','Cytogenetics'],['#ch43/sec-9','Molecular techniques'],['#ch43/pcrlab','PCR stepper'],['#ch43/sec-10','Minimal residual disease'],['#ch13','CML t(9;22) in 3D']]],
@@ -2081,7 +2078,7 @@ function practicalPage(){
   view.innerHTML=`<div class="wide pg-hero pr-hero"><div class="pg-hero-tx"><div class="eyebrow">Practical · المعمل الافتراضي</div><h1>Virtual Haematology Lab</h1>
     <p>Every hands-on, virtual laboratory in the book gathered in one practical part: run the instrument, read the result, make the diagnosis. Chapters keep their numbers; this page links to the labs.</p>
     <p class="pr-ar" dir="rtl" lang="ar">كل المعامل الافتراضية في مكان واحد: شغّل الجهاز، اقرأ النتيجة، واكتب التشخيص.</p></div>
-    <div class="pg-stats"><div><b>6</b><span>practical areas ready</span></div><div><b>16</b><span>Hb lab samples</span></div><div><b>20</b><span>haemostasis lab cases</span></div><div><b>EN · ع</b><span>voice in the labs</span></div></div></div>
+    <div class="pg-stats"><div><b>7</b><span>practical areas ready</span></div><div><b>16</b><span>Hb lab samples</span></div><div><b>20</b><span>haemostasis lab cases</span></div><div><b>EN · ع</b><span>voice in the labs</span></div></div></div>
    <section class="wide pr-grid">${L.map(([h,ic,tone,t,ar,d,B])=>`<article class="pr-card t-${tone}"><a class="pr-top" href="${h}"><span class="hm-ic">${hIco(ic)}</span><span><b>${t}</b><small dir="rtl" lang="ar">${ar}</small></span></a><p>${d}</p><div class="pr-acts">${B.map(([bh,bt,at],k)=>`<a class="btn${k?'':' primary'}" href="${bh}"${at?` data-at="${at}"`:''}>${bt}</a>`).join('')}</div></article>`).join('')}
     </section>`+footer();
   view.querySelectorAll('a[data-at]').forEach(a=>a.addEventListener('click',()=>{AT.type=a.dataset.at;AT.sys='all';AT.src='all';AT.q='';AT.mode='browse';AT.quiz=null}));
