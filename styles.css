@@ -200,6 +200,9 @@ th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:
 
 footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--rule);font-size:.85rem;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* copyright line under every page; main keeps less bottom space so the line sits close to the content */
+.copyline{margin:0;padding:var(--s3) 16px var(--s4);border-top:1px solid var(--rule);text-align:center;font-size:.8rem;line-height:1.7;color:var(--ink-2)}
+.copyline [lang="ar"]{display:inline-block}
 
 /* ---- book shell additions ---- */
 .home-link{display:block;font:600 .9rem var(--body);color:var(--ink);text-decoration:none;padding:.4rem .5rem;border-radius:6px;margin-top:.5rem}
@@ -1614,3 +1617,6 @@ a{text-underline-offset:.18em}
 @media (max-width:600px){.kl-eye{width:72px;height:72px}.kl-btns button{font-size:.7rem}.kl-btns small{display:none}.kl-pad{padding:10px}}
 @media (max-width:900px){.kl{--kl-bottom:calc(3.7rem + env(safe-area-inset-bottom,0px))}}
 .kl-short{display:none}@media (max-width:600px){.kl-long{display:none}.kl-short{display:block}.kl-btns button{font-size:.78rem}}
+/* phones: the fixed bottom bars must not cover the copyright line */
+@media (max-width:900px){main{padding-bottom:var(--s6)}.copyline{padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}}
+@media (max-width:700px){body.in-ch .copyline{padding-bottom:calc(7.4rem + env(safe-area-inset-bottom,0px))}}
