@@ -345,7 +345,9 @@ async function chapter(n){
   scrollTo(0,0)}
 function footer(){return `<footer class="wide"><b>Interactive Haematology Diagnosis</b>, a free teaching book for public benefit. Lecture content by Ass. Prof. Abeer Mohammed, MD PhD (Al-Azhar University), from her notes on the Egyptian Clinical Pathology Atlas (ecpatlas.com). Concept, design and interactive edition by Ass. Prof. Islam Fathy Elnakeeb (Aswan University). For education only, not a substitute for clinical judgement. Videos stream from YouTube and need an internet connection; everything else works offline once the book is installed.</footer>`}
 function goSpot(a){let t=null;const f=/^fig-(\d+)$/.exec(a),vd=/^vid-(\d+)$/.exec(a);if(f)t=view.querySelectorAll('figure.redraw')[+f[1]];else if(vd)t=view.querySelectorAll('.video')[+vd[1]];else t=document.getElementById(a);if(!t)return;reveal(t);setTimeout(()=>t.scrollIntoView({block:f||vd?'center':'start'}),60)}
-function route(){const h=location.hash.slice(1);document.body.classList.toggle('fe-full',/^flowedu(\/|$)/.test(h));const bk=/^book(?:\/(\w+)(?:\/([\w-]+))?(?:\/([\w-]+))?)?$/.exec(h);if(bk){book(bk[1],bk[2],bk[3]);return}const fe=/^flowedu(?:\/(\w+(?:\/\w+)?))?$/.exec(h);if(fe){flowedu(fe[1]);return}const m=/^ch(\d+)(?:\/([\w-]+))?$/.exec(h);
+function route(){const h=location.hash.slice(1);
+  document.body.dataset.pg=/^ch\d/.test(h)?'ch':/^part-/.test(h)||!h?'home':h.split('/')[0];$('#lb').hidden=true;
+  document.body.classList.toggle('fe-full',/^flowedu(\/|$)/.test(h));const bk=/^book(?:\/(\w+)(?:\/([\w-]+))?(?:\/([\w-]+))?)?$/.exec(h);if(bk){book(bk[1],bk[2],bk[3]);return}const fe=/^flowedu(?:\/(\w+(?:\/\w+)?))?$/.exec(h);if(fe){flowedu(fe[1]);return}const m=/^ch(\d+)(?:\/([\w-]+))?$/.exec(h);
   if(m&&READY.includes(+m[1])){const p=chapter(+m[1]);if(m[2])p.then(()=>goSpot(m[2]))}
   else if(h==='animations')animations();
   else if(h==='videos')videos();
@@ -509,6 +511,18 @@ function atClick(e){const b=e.target.closest('button');if(!b)return;
   else if(b.dataset.sys){AT.sys=b.dataset.sys;AT.quiz=null;atDraw();view.querySelector('.at-panel').scrollIntoView({behavior:'smooth',block:'start'})}}
 $('#lbCap').addEventListener('click',e=>{if(e.target.closest('a'))$('#lb').hidden=true});
 
+/* Focus mode: hides the side columns (desktop and tablets). Remembered on the device. */
+function setFocus(on){document.body.classList.toggle('focus',on);$('#focusBtn').setAttribute('aria-pressed',on)}
+$('#focusBtn').onclick=()=>{const on=!document.body.classList.contains('focus');setFocus(on);try{localStorage.setItem('focus',on?'1':'')}catch(e){}dispatchEvent(new Event('resize'))};
+try{setFocus(localStorage.getItem('focus')==='1')}catch(e){}
+
+/* Wide-screen Atlas: the open image docks beside the grid. Keep the tapped thumbnail where the eye is and mark it. */
+function atMark(){const open=!$('#lb').hidden,src=$('#lbImg').getAttribute('src');view.querySelectorAll('.at-grid figure').forEach(f=>f.classList.toggle('on',open&&f.querySelector('button').dataset.src===src))}
+view.addEventListener('click',e=>{const b=e.target.closest('.at-grid button[data-src]');if(!b)return;const y=b.getBoundingClientRect().top;
+  setTimeout(()=>{atMark();scrollBy(0,b.getBoundingClientRect().top-y)})},true);
+new MutationObserver(atMark).observe($('#lb'),{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(atMark).observe($('#lbImg'),{attributes:true,attributeFilter:['src']});
+
 /* ---------- Integrated diagnosis ---------- */
 let DXD=null;
 async function dxLoad(){if(!DXD){const r=await fetch('dx.json');if(!r.ok)throw 0;DXD=await r.json()}if(!ATLAS){const r=await fetch('atlas.json');if(r.ok)ATLAS=await r.json()}return DXD}
@@ -594,7 +608,7 @@ async function cbcQuiz(n){
       <h3>Images of this disease</h3>${dxThumbs(d.slides.map(s=>'img/ab-s'+s+'.jpg').concat(d.atlas))}
       <div class="fc-nav" style="justify-content:flex-start"><a class="btn primary" href="#cbc-quiz/${n<ids.length?n+1:1}">Next case →</a><a class="btn" href="#diagnosis/${d.id}">Open the full ${esc(d.name)} page</a><a class="btn" href="#cbc-quiz">All cases</a></div></div>`:'';
     view.innerHTML=`<article class="col chead"><div class="eyebrow">CBC first · Case ${n} of ${ids.length}</div><h1>${S.end?esc(d.name):'Guess the diagnosis'}</h1>${S.end?'':'<p class="lede">Start from the blood count. Each wrong guess opens the next clue.</p>'}</article>
-      <section class="wide dx-grid cq">${stage1}${S.st>=2||S.end?stage2():''}${S.st>=3||S.end?stage3():''}${ask}${res}</section>
+      <section class="wide dx-grid cq"><div class="cq-ev">${stage1}${S.st>=2||S.end?stage2():''}${S.st>=3||S.end?stage3():''}</div><div class="cq-side">${ask}${res}</div></section>
       <nav class="wide chnav">${n>1?`<a href="#cbc-quiz/${n-1}">← Case ${n-1}</a>`:'<a href="#cbc-quiz">← All cases</a>'}${n<ids.length?`<a href="#cbc-quiz/${n+1}">Case ${n+1} →</a>`:'<a href="#cbc-quiz">All cases →</a>'}</nav>`+footer();
     crumbs([['Contents','#home'],['Integrated diagnosis','#diagnosis'],['CBC first','#cbc-quiz'],['Case '+n]]);view.querySelector('.cq').addEventListener('click',clk)};
   const finish=w=>{S.end=true;S.win=w;const R=cqRd(),o=R[d.id]||{b:0,t:0};o.t++;o.b=Math.max(o.b,w);R[d.id]=o;lsSet(CQK,JSON.stringify(R));draw();const t=$('#cqRes');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})};

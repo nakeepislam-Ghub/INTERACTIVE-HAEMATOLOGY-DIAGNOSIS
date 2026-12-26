@@ -1502,3 +1502,80 @@ a{text-underline-offset:.18em}
 @media (max-width:640px){.st-bar{position:sticky;top:var(--barh,3.2rem);z-index:4;gap:.15rem;padding:.25rem;border-radius:12px}.st-bar button{min-height:44px;padding:.25rem .1rem}.st-bar button b{font-size:.8rem}.st-bar button small{display:none}.st-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.st-th{height:95px}}
 .st-ft b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:640px){.st-ft{font-size:.76rem}.st-ft b{-webkit-line-clamp:3}}
+
+/* ===== Page layouts for wide screens (body[data-pg], set in route()). Phones are unchanged. ===== */
+#focusBtn{display:none}
+.cq-ev,.cq-side{display:contents}
+@media (min-width:901px){
+  #focusBtn{display:inline-block}
+  #focusBtn[aria-pressed="true"]{background:#fff;color:var(--haem)}
+  body.focus .shell{grid-template-columns:minmax(0,1fr)}
+  body.focus .toc{display:none}
+  body.focus .lec.wl{display:block;max-width:74ch}
+  body.focus .lec.wl > .lec-idx{display:none}
+  body.focus .lec.wl .sec-rail{float:none;width:auto;max-width:560px;margin:1rem auto}
+  body.focus .lec.wl section:not(.has-rail) .sec-body > .tbl{margin-right:0}
+}
+@media (min-width:1200px){
+  /* Atlas: filters in a side column, images fill the rest, the open image docks on the right */
+  body[data-pg="atlas"] .shell{grid-template-columns:minmax(0,1fr)}
+  body[data-pg="atlas"] .toc{display:none}
+  body[data-pg="atlas"] #view > .wide{max-width:1760px}
+  body[data-pg="atlas"]:not(.focus) .at{display:grid;grid-template-columns:270px minmax(0,1fr);gap:var(--s5);align-items:start}
+  body[data-pg="atlas"]:not(.focus) .at-panel{top:calc(var(--hdr,5.7rem) + .5rem);max-height:calc(100vh - var(--hdr,5.7rem) - 1rem);overflow:auto;margin:0}
+  body[data-pg="atlas"]:not(.focus) .at-row{grid-template-columns:minmax(0,1fr);gap:.35rem}
+  body[data-pg="atlas"]:not(.focus) .at-count{margin-top:0}
+
+  /* CBC first: the evidence on one side, the question stays beside it */
+  .dx-grid.cq{grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);align-items:start}
+  .dx-grid.cq .cq-ev{display:grid;gap:var(--s4);grid-column:1;min-width:0}
+  .dx-grid.cq .cq-side{display:grid;gap:var(--s4);grid-column:2;position:sticky;top:calc(var(--hdr,5.7rem) + .5rem);max-height:calc(100vh - var(--hdr,5.7rem) - 1rem);overflow:auto;min-width:0}
+  .dx-grid.cq .cq-ask .opts{grid-template-columns:minmax(0,1fr)}
+
+  /* Practice: choices on the side, the card or question beside them */
+  body[data-pg="practice"] #view > .chead,body[data-pg="practice"] #prBox{max-width:1240px}
+  body[data-pg="practice"] #prBox{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:var(--s5);align-items:start}
+  body[data-pg="practice"] #prBox > .chips{grid-column:1;flex-direction:column;align-items:stretch;margin-bottom:var(--s4)}
+  body[data-pg="practice"] #prBody{grid-column:2;grid-row:1/-1;min-width:0}
+
+  /* Exam: question map beside the question */
+  body[data-pg="exam"] #view > .chead,body[data-pg="exam"] #exBox{max-width:1160px}
+  body[data-pg="exam"] #exBox:has(> .ex-map){display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto auto auto 1fr;column-gap:var(--s5);align-items:start}
+  body[data-pg="exam"] #exBox:has(> .ex-map) > *{grid-column:1}
+  body[data-pg="exam"] #exBox > .ex-map{grid-column:2;grid-row:1/-1;position:sticky;top:calc(var(--hdr,5.7rem) + .5rem);margin:0}
+
+  /* Home, labs and lists: use the width */
+  body[data-pg="home"] #view > *,body[data-pg="practical"] #view > *,body[data-pg="hb-lab"] #view > .wide,body[data-pg="coag-lab"] #view > .wide,
+  body[data-pg="diagnosis"] #view > *,body[data-pg="cbc-quiz"] #view > *,body[data-pg="animations"] #view > *,body[data-pg="videos"] #view > *,
+  body[data-pg="progress"] #view > .col,body[data-pg="progress"] #view > .wide,body[data-pg="book"] #view > .chead,body[data-pg="book"] #view > .chead + .col{max-width:1500px}
+  body[data-pg="videos"] .vd-part{columns:440px;column-gap:var(--s6)}
+  body[data-pg="videos"] .vd-part > h2{column-span:all}
+  body[data-pg="videos"] .vd-ch{break-inside:avoid;margin-top:0}
+  body[data-pg="book"] #view > .chead + .col{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0 var(--s4)}
+  body[data-pg="documentary"] #view > .chead,body[data-pg="documentary"] #dcHost{max-width:min(1200px,calc((100vh - 15rem) * 1.7778))}
+}
+@media (min-width:1300px){
+  /* page headers in two columns so the tools start higher */
+  body[data-pg="atlas"] .pg-hero,body[data-pg="hb-lab"] .pg-hero,body[data-pg="coag-lab"] .pg-hero,body[data-pg="practical"] .pg-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:var(--s6);align-items:center}
+  body[data-pg="hb-lab"] .pg-hero > :not(.pg-hero-tx):not(.pg-stats),body[data-pg="coag-lab"] .pg-hero > :not(.pg-hero-tx):not(.pg-stats){grid-column:1/-1}
+  body[data-pg="atlas"] .pg-hero .at-mode{grid-column:1/-1;margin:0}
+  body[data-pg="hb-lab"] .hl-body,body[data-pg="coag-lab"] .cl-body{grid-template-columns:minmax(0,1.35fr) minmax(380px,1fr)}
+
+  /* Home: the three tool groups side by side, visible sooner */
+  body[data-pg="home"] .hm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s4);align-content:start}
+  body[data-pg="home"] .hm > *{grid-column:1/-1}
+  body[data-pg="home"] .hm > .hm-grp:not(#chapters){grid-column:span 1;order:0;align-content:start}
+  body[data-pg="home"] .hm > .hm-track,body[data-pg="home"] .hm > #chapters,body[data-pg="home"] .hm > .hm-foot{order:1}
+  body[data-pg="home"] .hm-hero{padding:var(--s4) var(--s6)}
+  body[data-pg="home"] .hm-hero h1{font-size:2.9rem;margin:.2rem 0 var(--s3)}
+  body[data-pg="home"] .hm-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  body[data-pg="home"] .hm-gh h2{font-size:1.35rem}
+}
+@media (min-width:1400px){
+  body[data-pg="atlas"] #lb:not([hidden]){inset:var(--hdr,5.7rem) 0 0 auto;width:var(--dock);z-index:4;border-left:1px solid #3a3342;box-shadow:-18px 0 40px -20px rgba(0,0,0,.6)}
+  body[data-pg="atlas"] #lb figure.lbfig{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+  body[data-pg="atlas"] #lb figure.lbfig > *{grid-area:auto;grid-column:1}
+  body[data-pg="atlas"]{--dock:clamp(500px,36vw,720px)}
+  body[data-pg="atlas"]:has(#lb:not([hidden])) main{padding-right:calc(var(--dock) + 16px)}
+  body[data-pg="atlas"] .at-grid figure.on{outline:3px solid var(--haem);outline-offset:2px}
+}
