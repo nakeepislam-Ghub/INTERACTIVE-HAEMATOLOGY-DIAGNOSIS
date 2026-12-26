@@ -1,0 +1,8 @@
+Cell images in this folder are derived from:
+Acevedo A, Merino A, Alferez S, Molina A, Boldu L, Rodellar J. "A dataset for microscopic peripheral blood cell
+images for development of automatic recognition systems", Mendeley Data, V1, doi:10.17632/snkd93bnjr.1
+(https://data.mendeley.com/datasets/snkd93bnjr/1). Data article: doi:10.1016/j.dib.2020.105474.
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes made: cells cut out from their frames, colour-matched to one background, resized, packed into sheets and
+rearranged by the app into simulated composite fields. No endorsement by the authors is implied.
+Copy used: https://huggingface.co/datasets/nirschl-lab/acevedo_et_al_2020 (test split).
