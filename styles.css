@@ -1215,6 +1215,9 @@ a{text-underline-offset:.18em}
 .hm-acts .btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;min-height:44px;max-width:100%}
 .hm-promo{margin:0}.hm-promo video{border-radius:14px;box-shadow:0 14px 40px -18px rgba(0,0,0,.55)}
 .hm-promo figcaption{text-align:center;margin-top:.4rem}
+.hm-vlang{display:flex;justify-content:center;gap:.5rem;margin-top:.55rem}
+.hm-vlang button{min-width:6rem;min-height:40px;padding:.3rem 1rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-vlang button[aria-pressed=true]{background:#8f1d3d;border-color:#8f1d3d;color:#fff;font-weight:700}
 .hm-stats,.pg-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--s3)}
 .hm-stats>div,.pg-stats>div{padding:.8rem 1rem;border-radius:14px;background:var(--card);border:1px solid var(--rule);display:grid;gap:.1rem}
 .hm-stats b,.pg-stats b{font:1.9rem/1 var(--display);color:var(--haem)}

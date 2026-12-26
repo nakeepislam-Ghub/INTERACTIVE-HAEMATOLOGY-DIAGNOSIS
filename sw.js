@@ -1,5 +1,5 @@
 /* Cache name is the app's runtime cache; bump only to force a full purge. Shell files are network-first, so deploys show on the next open without any bump. */
-const V='haem-book-v84';
+const V='haem-book-v86';
 /* Large files (audio, video, images, 3D vendor code) live in their own cache, so a shell update never
    throws them away. Before, every V bump deleted ~100 MB of media and the app downloaded it all again
    in the background on the next open, which made it slow. Bump MV only if an existing mp3/mp4 is
