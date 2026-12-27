@@ -1391,6 +1391,156 @@
    "changes": "format converted to JPEG",
    "refs": 1,
    "batch": "open-atlas batch 3 (2026-12-19)"
+  },
+  {
+   "file": "img/cc-p-agglutination.jpg",
+   "replaces": "img/gal-agglutination.jpg",
+   "subject": "agglutination",
+   "author": "Spicy",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Red_blood_cell_agglutination_due_to_cold_agglutinin.jpg",
+   "changes": "resized"
+  },
+  {
+   "file": "img/cc-p-aml-m6.jpg",
+   "replaces": "img/gal-aml-m6.jpg",
+   "subject": "Pure erythroid leukaemia (M6b)",
+   "author": "Chen JC et al., Clin Case Rep 2020",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7669395/",
+   "changes": "resized"
+  },
+  {
+   "file": "img/cc-p-elliptocytes.jpg",
+   "replaces": "img/gal-elliptocytes.jpg",
+   "subject": "elliptocytes",
+   "author": "Emily Patonay",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hereditary_Elliptocytosis_in_a_70-year-old_man.tif",
+   "changes": "resized; arrows added"
+  },
+  {
+   "file": "img/cc-p-flame-cell.jpg",
+   "replaces": "img/gal-flame-cell.jpg",
+   "subject": "flame cell",
+   "author": "Vladareanu AM et al., J Med Life 2008",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3018960/",
+   "changes": "resized"
+  },
+  {
+   "file": "img/cc-p-giant-metamyelocytes.jpg",
+   "replaces": "img/gal-giant-metamyelocytes.jpg",
+   "subject": "giant metamyelocytes",
+   "author": "Manuel K et al., Iran J Med Sci 2013",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3771225/",
+   "changes": "cropped to remove the border"
+  },
+  {
+   "file": "img/cc-p-hbh-inclusions.jpg",
+   "replaces": "img/gal-hbh-inclusions.jpg",
+   "subject": "hbh inclusions",
+   "author": "Gibbons R, Orphanet J Rare Dis 2006",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1464382/",
+   "changes": "resized"
+  },
+  {
+   "file": "img/cc-p-heinz-bodies.jpg",
+   "replaces": "img/gal-heinz-bodies.jpg",
+   "subject": "heinz bodies",
+   "author": "Rizzuto V et al., Front Physiol 2021",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7893112/",
+   "changes": "resized"
+  },
+  {
+   "file": "img/cc-p-marrow-megakaryocytes.jpg",
+   "replaces": "img/gal-marrow-megakaryocytes.jpg",
+   "subject": "Trephine with megakaryocytes",
+   "author": "Mohammed SK et al., Cureus 2024",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11608085/",
+   "changes": "resized"
+  },
+  {
+   "file": "img/cc-p-mdsmpn-n-film.jpg",
+   "replaces": "img/gal-mdsmpn-n-film.jpg",
+   "subject": "mdsmpn n film",
+   "author": "Wang JS et al., Case Rep Hematol 2022",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9095402/",
+   "changes": "panel A cropped"
+  },
+  {
+   "file": "img/cc-p-mdsmpn-n-trephine.jpg",
+   "replaces": "img/gal-mdsmpn-n-trephine.jpg",
+   "subject": "mdsmpn n trephine",
+   "author": "Wang JS et al., Case Rep Hematol 2022",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9095402/",
+   "changes": "panel B cropped"
+  },
+  {
+   "file": "img/cc-p-megaloblasts.jpg",
+   "replaces": "img/gal-megaloblasts.jpg",
+   "subject": "megaloblasts",
+   "author": "Makysm",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Megaloblasts_in_bone_marrow.jpg",
+   "changes": "cropped"
+  },
+  {
+   "file": "img/cc-p-plasmablast.jpg",
+   "replaces": "img/gal-plasmablast.jpg",
+   "subject": "plasmablast",
+   "author": "Mikael Häggström, M.D.",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Plasmablast,_Wright_stain,_original.jpg",
+   "changes": "resized; colour and contrast adjusted"
+  },
+  {
+   "file": "img/cc-p-pseudogaucher-pc.jpg",
+   "replaces": "img/gal-pseudogaucher-pc.jpg",
+   "subject": "pseudogaucher pc",
+   "author": "Saroha V et al., Cases J 2009",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2803944/",
+   "changes": "panel A cropped"
+  },
+  {
+   "file": "img/cc-p-pv-film.jpg",
+   "replaces": "img/gal-pv-film.jpg",
+   "subject": "Polycythaemia vera",
+   "author": "Parthasarathy V, Case Rep Hematol 2012",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3512223/",
+   "changes": "panel A cropped"
+  },
+  {
+   "file": "img/cc-p-sm-trephine.jpg",
+   "replaces": "img/gal-sm-trephine.jpg",
+   "subject": "sm trephine",
+   "author": "Blanco K et al., EJHaem 2020",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9175705/",
+   "changes": "panel D cropped and enlarged; arrows added"
   }
  ],
  "redrawn": [

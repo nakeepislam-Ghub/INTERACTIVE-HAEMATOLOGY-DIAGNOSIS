@@ -383,66 +383,6 @@
    ]
   }
  },
- "img/gal-marrow-iron.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-marrow-iron-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "The blue material is haemosiderin inside macrophages, stained by the Perls method.",
-     "x": 0.45,
-     "y": 0.74,
-     "box": [
-      0.45,
-      0.74,
-      0.8,
-      0.3
-     ]
-    },
-    {
-     "t": 5.75,
-     "say": "The cells above are marrow cells. Blue haemosiderin in the macrophages shows that iron stores are present.",
-     "x": 0.5,
-     "y": 0.2,
-     "box": [
-      0.5,
-      0.2,
-      0.9,
-      0.3
-     ]
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-marrow-iron-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "الحاجة الزرقا دي haemosiderin جوه الـ macrophages، متصبغة بطريقة Perls.",
-     "x": 0.45,
-     "y": 0.74,
-     "box": [
-      0.45,
-      0.74,
-      0.8,
-      0.3
-     ]
-    },
-    {
-     "t": 5.23,
-     "say": "والـ cells اللي فوق دي cells من الـ marrow. وجود haemosiderin أزرق في الـ macrophages معناه إن مخزون الحديد موجود.",
-     "x": 0.5,
-     "y": 0.2,
-     "box": [
-      0.5,
-      0.2,
-      0.9,
-      0.3
-     ]
-    }
-   ]
-  }
- },
  "img/cc-iron-stain.jpg": {
   "en": {
    "audio": "audio/ex/cc-iron-stain-en.mp3",
@@ -731,150 +671,6 @@
    ]
   }
  },
- "img/gal-megaloblasts.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-megaloblasts-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "This is a megaloblast: a large erythroid precursor.",
-     "x": 0.37,
-     "y": 0.44,
-     "box": [
-      0.37,
-      0.44,
-      0.24,
-      0.32
-     ]
-    },
-    {
-     "t": 4.04,
-     "say": "Look at its nucleus. The chromatin is open and finely stippled.",
-     "x": 0.82,
-     "y": 0.45,
-     "box": [
-      0.82,
-      0.45,
-      0.22,
-      0.3
-     ]
-    },
-    {
-     "t": 8.64,
-     "say": "More large precursors with the same open chromatin lie below.",
-     "x": 0.5,
-     "y": 0.8,
-     "box": [
-      0.5,
-      0.8,
-      0.25,
-      0.3
-     ]
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-megaloblasts-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "ده megaloblast: erythroid precursor كبير.",
-     "x": 0.37,
-     "y": 0.44,
-     "box": [
-      0.37,
-      0.44,
-      0.24,
-      0.32
-     ]
-    },
-    {
-     "t": 4.08,
-     "say": "بص على النواة. الـ chromatin مفتوح ومنقط بشكل ناعم.",
-     "x": 0.82,
-     "y": 0.45,
-     "box": [
-      0.82,
-      0.45,
-      0.22,
-      0.3
-     ]
-    },
-    {
-     "t": 8.73,
-     "say": "وتحت فيه precursors كبيرة تانية بنفس الـ open chromatin.",
-     "x": 0.5,
-     "y": 0.8,
-     "box": [
-      0.5,
-      0.8,
-      0.25,
-      0.3
-     ]
-    }
-   ]
-  }
- },
- "img/gal-giant-metamyelocytes.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-giant-metamyelocytes-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "These are giant metamyelocytes. They are much larger than normal, with a big curved nucleus.",
-     "x": 0.35,
-     "y": 0.55,
-     "box": [
-      0.35,
-      0.55,
-      0.3,
-      0.4
-     ]
-    },
-    {
-     "t": 6.15,
-     "say": "Giant bands lie beside them. These cells persist for a while after treatment.",
-     "x": 0.1,
-     "y": 0.55,
-     "box": [
-      0.1,
-      0.55,
-      0.2,
-      0.4
-     ]
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-giant-metamyelocytes-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "دي giant metamyelocytes. أكبر بكتير من الطبيعي، ونواتها كبيرة ومقوسة.",
-     "x": 0.35,
-     "y": 0.55,
-     "box": [
-      0.35,
-      0.55,
-      0.3,
-      0.4
-     ]
-    },
-    {
-     "t": 7.29,
-     "say": "وجنبهم giant bands. الـ cells دي بتفضل موجودة لفترة بعد العلاج.",
-     "x": 0.1,
-     "y": 0.55,
-     "box": [
-      0.1,
-      0.55,
-      0.2,
-      0.4
-     ]
-    }
-   ]
-  }
- },
  "img/gal-thal-major.jpg": {
   "en": {
    "audio": "audio/ex/gal-thal-major-en.mp3",
@@ -1060,90 +856,6 @@
      "box": [
       0.34,
       0.2,
-      0.1,
-      0.15
-     ]
-    }
-   ]
-  }
- },
- "img/gal-hbh-inclusions.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-hbh-inclusions-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "This cell shows even, golf-ball stippling. These are HbH inclusions.",
-     "x": 0.58,
-     "y": 0.18,
-     "box": [
-      0.58,
-      0.18,
-      0.1,
-      0.16
-     ]
-    },
-    {
-     "t": 5.39,
-     "say": "More cells with the same stippling lie here.",
-     "x": 0.13,
-     "y": 0.47,
-     "box": [
-      0.13,
-      0.47,
-      0.1,
-      0.16
-     ]
-    },
-    {
-     "t": 8.15,
-     "say": "Cells without inclusions stain evenly. Brilliant cresyl blue is what brings out the HbH inclusions in HbH disease.",
-     "x": 0.42,
-     "y": 0.4,
-     "box": [
-      0.42,
-      0.4,
-      0.1,
-      0.15
-     ]
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-hbh-inclusions-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "الـ cell دي فيها stippling متساوي زي كورة الجولف. دي HbH inclusions.",
-     "x": 0.58,
-     "y": 0.18,
-     "box": [
-      0.58,
-      0.18,
-      0.1,
-      0.16
-     ]
-    },
-    {
-     "t": 6.67,
-     "say": "وهنا cells تانية بنفس الـ stippling.",
-     "x": 0.13,
-     "y": 0.47,
-     "box": [
-      0.13,
-      0.47,
-      0.1,
-      0.16
-     ]
-    },
-    {
-     "t": 9.64,
-     "say": "والـ cells اللي من غير inclusions متصبغة بشكل متساوي. صبغة brilliant cresyl blue هي اللي بتظهر الـ HbH inclusions في HbH disease.",
-     "x": 0.42,
-     "y": 0.4,
-     "box": [
-      0.42,
-      0.4,
       0.1,
       0.15
      ]
@@ -1507,74 +1219,6 @@
       0.28,
       0.3
      ]
-    }
-   ]
-  }
- },
- "img/gal-elliptocytes.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-elliptocytes-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "The arrows point to elliptocytes: red cells with an elliptical shape.",
-     "x": 0.42,
-     "y": 0.25,
-     "box": [
-      0.42,
-      0.25,
-      0.14,
-      0.12
-     ]
-    },
-    {
-     "t": 4.53,
-     "say": "Another one here.",
-     "x": 0.45,
-     "y": 0.49,
-     "box": [
-      0.45,
-      0.49,
-      0.14,
-      0.12
-     ]
-    },
-    {
-     "t": 6.1,
-     "say": "In hereditary elliptocytosis most of the cells are elliptical, not only the ones marked by arrows."
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-elliptocytes-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "الأسهم بتشاور على elliptocytes: red cells شكلها بيضاوي.",
-     "x": 0.42,
-     "y": 0.25,
-     "box": [
-      0.42,
-      0.25,
-      0.14,
-      0.12
-     ]
-    },
-    {
-     "t": 4.65,
-     "say": "وهنا واحدة تانية.",
-     "x": 0.45,
-     "y": 0.49,
-     "box": [
-      0.45,
-      0.49,
-      0.14,
-      0.12
-     ]
-    },
-    {
-     "t": 6.11,
-     "say": "في hereditary elliptocytosis أغلب الـ cells بيضاوية، مش بس اللي عليها أسهم."
     }
    ]
   }
@@ -2023,66 +1667,6 @@
    ]
   }
  },
- "img/gal-heinz-bodies.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-heinz-bodies-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "The dark purple dots inside these red cells are Heinz bodies: precipitated, oxidised haemoglobin.",
-     "x": 0.5,
-     "y": 0.4,
-     "box": [
-      0.5,
-      0.4,
-      0.22,
-      0.3
-     ]
-    },
-    {
-     "t": 7.45,
-     "say": "They are seen on a supravital stain, here in many cells at once.",
-     "x": 0.75,
-     "y": 0.7,
-     "box": [
-      0.75,
-      0.7,
-      0.4,
-      0.5
-     ]
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-heinz-bodies-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "النقط البنفسجي الغامق جوه الـ red cells دي هي Heinz bodies: haemoglobin مؤكسد ومترسّب.",
-     "x": 0.5,
-     "y": 0.4,
-     "box": [
-      0.5,
-      0.4,
-      0.22,
-      0.3
-     ]
-    },
-    {
-     "t": 7.2,
-     "say": "بنشوفها بصبغة supravital، وهنا ظاهرة في cells كتير مرة واحدة.",
-     "x": 0.75,
-     "y": 0.7,
-     "box": [
-      0.75,
-      0.7,
-      0.4,
-      0.5
-     ]
-    }
-   ]
-  }
- },
  "img/lab-g6pd-spot.svg": {
   "en": {
    "audio": "audio/ex/lab-g6pd-spot-en.mp3",
@@ -2315,74 +1899,6 @@
     {
      "t": 16.26,
      "say": "فكّر في Evans syndrome لو الـ platelets كمان واطية."
-    }
-   ]
-  }
- },
- "img/gal-agglutination.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-agglutination-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "Here the red cells are clumped together in large masses, instead of lying separately. This is agglutination.",
-     "x": 0.5,
-     "y": 0.5,
-     "box": [
-      0.5,
-      0.5,
-      0.9,
-      0.9
-     ]
-    },
-    {
-     "t": 7.28,
-     "say": "Between the clumps are clear gaps with almost no single cells.",
-     "x": 0.45,
-     "y": 0.35,
-     "box": [
-      0.45,
-      0.35,
-      0.2,
-      0.2
-     ]
-    },
-    {
-     "t": 11.24,
-     "say": "This film was made at room temperature, which is typical of cold agglutinin disease."
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-agglutination-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "هنا الـ red cells متلزقة في تجمعات كبيرة، بدل ما تبقى منفصلة. ده الـ agglutination.",
-     "x": 0.5,
-     "y": 0.5,
-     "box": [
-      0.5,
-      0.5,
-      0.9,
-      0.9
-     ]
-    },
-    {
-     "t": 6.84,
-     "say": "وبين التجمعات فيه فراغات فاضية تقريبًا من غير cells منفردة.",
-     "x": 0.45,
-     "y": 0.35,
-     "box": [
-      0.45,
-      0.35,
-      0.2,
-      0.2
-     ]
-    },
-    {
-     "t": 12.69,
-     "say": "الـ film ده اتعمل في درجة حرارة الغرفة، وده مميز لـ cold agglutinin disease."
     }
    ]
   }
@@ -4087,90 +3603,6 @@
    ]
   }
  },
- "img/gal-pv-film.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-pv-film-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "ده polycythaemia vera في المرحلة المتأخرة. الـ red cells زحمة جدًا في الـ film.",
-     "x": 0.5,
-     "y": 0.55,
-     "box": [
-      0.5,
-      0.55,
-      0.9,
-      0.6
-     ]
-    },
-    {
-     "t": 6.5,
-     "say": "وفيه neutrophil هنا، وعددهم عالي.",
-     "x": 0.08,
-     "y": 0.22,
-     "box": [
-      0.08,
-      0.22,
-      0.1,
-      0.15
-     ]
-    },
-    {
-     "t": 9.25,
-     "say": "وهنا خلية تانية من الـ white cells. وعدد الـ platelets كمان عالي.",
-     "x": 0.52,
-     "y": 0.44,
-     "box": [
-      0.52,
-      0.44,
-      0.08,
-      0.12
-     ]
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-pv-film-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is polycythaemia vera in the late phase. The red cells are very crowded on the film.",
-     "x": 0.5,
-     "y": 0.55,
-     "box": [
-      0.5,
-      0.55,
-      0.9,
-      0.6
-     ]
-    },
-    {
-     "t": 6.4,
-     "say": "Here is a neutrophil, and their numbers are high.",
-     "x": 0.08,
-     "y": 0.22,
-     "box": [
-      0.08,
-      0.22,
-      0.1,
-      0.15
-     ]
-    },
-    {
-     "t": 9.54,
-     "say": "And here is another white cell. The platelet count is high as well.",
-     "x": 0.52,
-     "y": 0.44,
-     "box": [
-      0.52,
-      0.44,
-      0.08,
-      0.12
-     ]
-    }
-   ]
-  }
- },
  "img/cc-et-film.jpg": {
   "ar": {
    "audio": "audio/ex/cc-et-film-ar.mp3",
@@ -4670,66 +4102,6 @@
       0.85,
       0.3,
       0.2
-     ]
-    }
-   ]
-  }
- },
- "img/gal-sm-trephine.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-sm-trephine-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "الأسهم بتشاور على spindle-shaped mast cells.",
-     "x": 0.75,
-     "y": 0.7,
-     "box": [
-      0.75,
-      0.7,
-      0.35,
-      0.25
-     ]
-    },
-    {
-     "t": 3.74,
-     "say": "في systemic mastocytosis الـ trephine فيه infiltrate كثيف من الخلايا المغزلية دي.",
-     "x": 0.3,
-     "y": 0.5,
-     "box": [
-      0.3,
-      0.5,
-      0.5,
-      0.6
-     ]
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-sm-trephine-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "The arrows point to spindle-shaped mast cells.",
-     "x": 0.75,
-     "y": 0.7,
-     "box": [
-      0.75,
-      0.7,
-      0.35,
-      0.25
-     ]
-    },
-    {
-     "t": 2.96,
-     "say": "In systemic mastocytosis the trephine shows a dense infiltrate of these spindle cells.",
-     "x": 0.3,
-     "y": 0.5,
-     "box": [
-      0.3,
-      0.5,
-      0.5,
-      0.6
      ]
     }
    ]
@@ -6159,110 +5531,6 @@
    ]
   }
  },
- "img/gal-mdsmpn-n-film.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-mdsmpn-n-film-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "ده blood film في MDS/MPN with neutrophilia. فيه leucocytosis ومعاه immature granulocytes.",
-     "x": 0.5,
-     "y": 0.5,
-     "box": [
-      0.5,
-      0.5,
-      0.9,
-      0.9
-     ]
-    },
-    {
-     "t": 8.2,
-     "say": "والـ neutrophils dysplastic وهي hypogranular، يعني الـ granules فيها قليلة.",
-     "x": 0.45,
-     "y": 0.65,
-     "box": [
-      0.45,
-      0.65,
-      0.4,
-      0.35
-     ]
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-mdsmpn-n-film-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is a blood film in MDS/MPN with neutrophilia. There is leucocytosis with immature granulocytes.",
-     "x": 0.5,
-     "y": 0.5,
-     "box": [
-      0.5,
-      0.5,
-      0.9,
-      0.9
-     ]
-    },
-    {
-     "t": 8.44,
-     "say": "The neutrophils are dysplastic and hypogranular, with few granules.",
-     "x": 0.45,
-     "y": 0.65,
-     "box": [
-      0.45,
-      0.65,
-      0.4,
-      0.35
-     ]
-    }
-   ]
-  }
- },
- "img/gal-mdsmpn-n-trephine.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-mdsmpn-n-trephine-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "ده trephine في MDS/MPN with neutrophilia. الـ marrow hypercellular.",
-     "x": 0.5,
-     "y": 0.5,
-     "box": [
-      0.5,
-      0.5,
-      0.9,
-      0.9
-     ]
-    },
-    {
-     "t": 6.28,
-     "say": "والـ granulocytes هي الغالبة، والـ M:E ratio أكبر من 10 على 1."
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-mdsmpn-n-trephine-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is a trephine in MDS/MPN with neutrophilia. The marrow is hypercellular.",
-     "x": 0.5,
-     "y": 0.5,
-     "box": [
-      0.5,
-      0.5,
-      0.9,
-      0.9
-     ]
-    },
-    {
-     "t": 6.48,
-     "say": "Granulocytes dominate, and the M:E ratio is more than 10 to 1."
-    }
-   ]
-  }
- },
  "img/gal-sf3b1t-trephine.jpg": {
   "ar": {
    "audio": "audio/ex/gal-sf3b1t-trephine-ar.mp3",
@@ -7559,66 +6827,6 @@
    ]
   }
  },
- "img/gal-aml-m6.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-aml-m6-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "ده erythroleukaemia، أو M6. الخلية دي proerythroblast: الـ cytoplasm غامق جدًا، وفيه vacuoles.",
-     "x": 0.2,
-     "y": 0.2,
-     "box": [
-      0.2,
-      0.2,
-      0.3,
-      0.3
-     ]
-    },
-    {
-     "t": 8.83,
-     "say": "وحواليها erythroblasts dysplastic.",
-     "x": 0.7,
-     "y": 0.55,
-     "box": [
-      0.7,
-      0.55,
-      0.4,
-      0.4
-     ]
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-aml-m6-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is erythroleukaemia, or M6. This cell is a proerythroblast: the cytoplasm is very dark and has vacuoles.",
-     "x": 0.2,
-     "y": 0.2,
-     "box": [
-      0.2,
-      0.2,
-      0.3,
-      0.3
-     ]
-    },
-    {
-     "t": 8.98,
-     "say": "Around it are dysplastic erythroblasts.",
-     "x": 0.7,
-     "y": 0.55,
-     "box": [
-      0.7,
-      0.55,
-      0.4,
-      0.4
-     ]
-    }
-   ]
-  }
- },
  "img/cc-aml-m7.jpg": {
   "ar": {
    "audio": "audio/ex/cc-aml-m7-ar.mp3",
@@ -8299,66 +7507,6 @@
    ]
   }
  },
- "img/gal-plasmablast.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-plasmablast-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "دي plasmablast خبيثة.",
-     "x": 0.68,
-     "y": 0.4,
-     "box": [
-      0.68,
-      0.4,
-      0.6,
-      0.8
-     ]
-    },
-    {
-     "t": 2.06,
-     "say": "الـ chromatin متفرق، وفيه nucleolus واضح، وده علامة سيئة.",
-     "x": 0.68,
-     "y": 0.3,
-     "box": [
-      0.68,
-      0.3,
-      0.4,
-      0.4
-     ]
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-plasmablast-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is a malignant plasmablast.",
-     "x": 0.68,
-     "y": 0.4,
-     "box": [
-      0.68,
-      0.4,
-      0.6,
-      0.8
-     ]
-    },
-    {
-     "t": 2.49,
-     "say": "The chromatin is dispersed and there is a prominent nucleolus, which is a poor prognostic sign.",
-     "x": 0.68,
-     "y": 0.3,
-     "box": [
-      0.68,
-      0.3,
-      0.4,
-      0.4
-     ]
-    }
-   ]
-  }
- },
  "img/cc-myeloma-multinuc.jpg": {
   "ar": {
    "audio": "audio/ex/cc-myeloma-multinuc-ar.mp3",
@@ -8443,94 +7591,6 @@
     {
      "t": 5.41,
      "say": "They are immunoglobulin accumulated inside the cell."
-    }
-   ]
-  }
- },
- "img/gal-flame-cell.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-flame-cell-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "دي flame cell: الـ cytoplasm ليه حافة حمراء.",
-     "x": 0.65,
-     "y": 0.5,
-     "box": [
-      0.65,
-      0.5,
-      0.55,
-      0.65
-     ]
-    },
-    {
-     "t": 4.1,
-     "say": "وبتميّز IgA myeloma."
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-flame-cell-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is a flame cell: the cytoplasm has a red edge.",
-     "x": 0.65,
-     "y": 0.5,
-     "box": [
-      0.65,
-      0.5,
-      0.55,
-      0.65
-     ]
-    },
-    {
-     "t": 3.96,
-     "say": "It is characteristic of IgA myeloma."
-    }
-   ]
-  }
- },
- "img/gal-pseudogaucher-pc.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-pseudogaucher-pc-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "ده pseudo-Gaucher change. الـ plasma cells مليانة بمادة fibrillary.",
-     "x": 0.5,
-     "y": 0.5,
-     "box": [
-      0.5,
-      0.5,
-      0.9,
-      0.9
-     ]
-    },
-    {
-     "t": 5.13,
-     "say": "شكل الـ cytoplasm متكرمش وليفي."
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-pseudogaucher-pc-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is a pseudo-Gaucher change. The plasma cells are full of fibrillary material.",
-     "x": 0.5,
-     "y": 0.5,
-     "box": [
-      0.5,
-      0.5,
-      0.9,
-      0.9
-     ]
-    },
-    {
-     "t": 5.5,
-     "say": "The cytoplasm looks wrinkled and fibrous."
     }
    ]
   }
@@ -10767,66 +9827,6 @@
     {
      "t": 4.48,
      "say": "We see it in ITP, in inherited macrothrombocytopenias, and in MPN."
-    }
-   ]
-  }
- },
- "img/gal-marrow-megakaryocytes.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-marrow-megakaryocytes-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "ده marrow particle فيه megakaryocytes كتير.",
-     "x": 0.72,
-     "y": 0.35,
-     "box": [
-      0.72,
-      0.35,
-      0.25,
-      0.5
-     ]
-    },
-    {
-     "t": 3.38,
-     "say": "وهي موجودة بين الـ fat spaces.",
-     "x": 0.45,
-     "y": 0.4,
-     "box": [
-      0.45,
-      0.4,
-      0.2,
-      0.4
-     ]
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-marrow-megakaryocytes-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is a marrow particle with many megakaryocytes.",
-     "x": 0.72,
-     "y": 0.35,
-     "box": [
-      0.72,
-      0.35,
-      0.25,
-      0.5
-     ]
-    },
-    {
-     "t": 3.84,
-     "say": "They lie between the fat spaces.",
-     "x": 0.45,
-     "y": 0.4,
-     "box": [
-      0.45,
-      0.4,
-      0.2,
-      0.4
-     ]
     }
    ]
   }
@@ -26261,6 +25261,788 @@
     {
      "t": 20.19,
      "say": "والشكل ده بيدعم تشخيص الـ HLH بس لو معاه الـ clinical والـ laboratory criteria."
+    }
+   ]
+  }
+ },
+ "img/cc-p-agglutination.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-agglutination-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "Here the red cells are clumped together in large masses, instead of lying separately. This is agglutination.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 7.14,
+     "say": "This film was made at room temperature, which is typical of cold agglutinin disease."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-p-agglutination-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "هنا الـ red cells متلزقة في تجمعات كبيرة، بدل ما تبقى منفصلة. ده الـ agglutination.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 6.89,
+     "say": "الـ film ده اتعمل في درجة حرارة الغرفة، وده مميز لـ cold agglutinin disease."
+    }
+   ]
+  }
+ },
+ "img/cc-p-aml-m6.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-p-aml-m6-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "الخلية دي proerythroblast: الـ cytoplasm غامق جدًا، وفيه vacuoles.",
+     "x": 0.32,
+     "y": 0.2,
+     "box": [
+      0.32,
+      0.2,
+      0.27,
+      0.27
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-p-aml-m6-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This cell is a proerythroblast: the cytoplasm is very dark and has vacuoles.",
+     "x": 0.32,
+     "y": 0.2,
+     "box": [
+      0.32,
+      0.2,
+      0.27,
+      0.27
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-elliptocytes.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-elliptocytes-en.mp3",
+   "steps": [
+    {
+     "t": 0,
+     "say": "The arrows point to elliptocytes: red cells with an elliptical shape.",
+     "x": 0.4,
+     "y": 0.155,
+     "box": [
+      0.4,
+      0.155,
+      0.12,
+      0.14
+     ]
+    },
+    {
+     "t": 4.53,
+     "say": "Another one here.",
+     "x": 0.47,
+     "y": 0.535,
+     "box": [
+      0.47,
+      0.535,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "t": 6.1,
+     "say": "In hereditary elliptocytosis most of the cells are elliptical, not only the ones marked by arrows."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-p-elliptocytes-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "الأسهم بتشاور على elliptocytes: red cells شكلها بيضاوي.",
+     "x": 0.4,
+     "y": 0.155,
+     "box": [
+      0.4,
+      0.155,
+      0.12,
+      0.14
+     ]
+    },
+    {
+     "t": 4.65,
+     "say": "وهنا واحدة تانية.",
+     "x": 0.47,
+     "y": 0.535,
+     "box": [
+      0.47,
+      0.535,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "t": 6.11,
+     "say": "في hereditary elliptocytosis أغلب الـ cells بيضاوية، مش بس اللي عليها أسهم."
+    }
+   ]
+  }
+ },
+ "img/cc-p-flame-cell.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-p-flame-cell-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "دي flame cell: الـ cytoplasm ليه حافة حمراء.",
+     "x": 0.44,
+     "y": 0.25,
+     "box": [
+      0.44,
+      0.25,
+      0.32,
+      0.45
+     ]
+    },
+    {
+     "t": 4.1,
+     "say": "وبتميّز IgA myeloma."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-p-flame-cell-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a flame cell: the cytoplasm has a red edge.",
+     "x": 0.44,
+     "y": 0.25,
+     "box": [
+      0.44,
+      0.25,
+      0.32,
+      0.45
+     ]
+    },
+    {
+     "t": 3.96,
+     "say": "It is characteristic of IgA myeloma."
+    }
+   ]
+  }
+ },
+ "img/cc-p-giant-metamyelocytes.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-giant-metamyelocytes-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are giant metamyelocytes. They are much larger than normal, with a big curved nucleus.",
+     "x": 0.37,
+     "y": 0.6,
+     "box": [
+      0.37,
+      0.6,
+      0.16,
+      0.24
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-p-giant-metamyelocytes-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "دي giant metamyelocytes. أكبر بكتير من الطبيعي، ونواتها كبيرة ومقوسة.",
+     "x": 0.37,
+     "y": 0.6,
+     "box": [
+      0.37,
+      0.6,
+      0.16,
+      0.24
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-hbh-inclusions.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-hbh-inclusions-en.mp3",
+   "steps": [
+    {
+     "t": 0,
+     "say": "This cell shows even, golf-ball stippling. These are HbH inclusions.",
+     "x": 0.59,
+     "y": 0.21,
+     "box": [
+      0.59,
+      0.21,
+      0.14,
+      0.2
+     ]
+    },
+    {
+     "t": 5.39,
+     "say": "More cells with the same stippling lie here.",
+     "x": 0.29,
+     "y": 0.65,
+     "box": [
+      0.29,
+      0.65,
+      0.14,
+      0.2
+     ]
+    },
+    {
+     "t": 8.15,
+     "say": "Cells without inclusions stain evenly. Brilliant cresyl blue is what brings out the HbH inclusions in HbH disease.",
+     "x": 0.44,
+     "y": 0.43,
+     "box": [
+      0.44,
+      0.43,
+      0.12,
+      0.18
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-p-hbh-inclusions-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "الـ cell دي فيها stippling متساوي زي كورة الجولف. دي HbH inclusions.",
+     "x": 0.59,
+     "y": 0.21,
+     "box": [
+      0.59,
+      0.21,
+      0.14,
+      0.2
+     ]
+    },
+    {
+     "t": 6.67,
+     "say": "وهنا cells تانية بنفس الـ stippling.",
+     "x": 0.29,
+     "y": 0.65,
+     "box": [
+      0.29,
+      0.65,
+      0.14,
+      0.2
+     ]
+    },
+    {
+     "t": 9.64,
+     "say": "والـ cells اللي من غير inclusions متصبغة بشكل متساوي. صبغة brilliant cresyl blue هي اللي بتظهر الـ HbH inclusions في HbH disease.",
+     "x": 0.44,
+     "y": 0.43,
+     "box": [
+      0.44,
+      0.43,
+      0.12,
+      0.18
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-heinz-bodies.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-heinz-bodies-en.mp3",
+   "steps": [
+    {
+     "t": 0,
+     "say": "The dark purple dots inside these red cells are Heinz bodies: precipitated, oxidised haemoglobin.",
+     "x": 0.49,
+     "y": 0.33,
+     "box": [
+      0.49,
+      0.33,
+      0.25,
+      0.3
+     ]
+    },
+    {
+     "t": 7.45,
+     "say": "They are seen on a supravital stain, here in many cells at once.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-p-heinz-bodies-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "النقط البنفسجي الغامق جوه الـ red cells دي هي Heinz bodies: haemoglobin مؤكسد ومترسّب.",
+     "x": 0.49,
+     "y": 0.33,
+     "box": [
+      0.49,
+      0.33,
+      0.25,
+      0.3
+     ]
+    },
+    {
+     "t": 7.2,
+     "say": "بنشوفها بصبغة supravital، وهنا ظاهرة في cells كتير مرة واحدة.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-marrow-megakaryocytes.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-marrow-megakaryocytes-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a marrow trephine with many megakaryocytes.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-mdsmpn-n-film.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-p-mdsmpn-n-film-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "ده blood film في MDS/MPN with neutrophilia. فيه leucocytosis ومعاه immature granulocytes.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-p-mdsmpn-n-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a blood film in MDS/MPN with neutrophilia. There is leucocytosis with immature granulocytes.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-mdsmpn-n-trephine.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-p-mdsmpn-n-trephine-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "ده trephine في MDS/MPN with neutrophilia. الـ marrow hypercellular.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 6.28,
+     "say": "والـ granulocytes هي الغالبة، والـ M:E ratio أكبر من 10 على 1."
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-p-mdsmpn-n-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trephine in MDS/MPN with neutrophilia. The marrow is hypercellular.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 6.48,
+     "say": "Granulocytes dominate, and the M:E ratio is more than 10 to 1."
+    }
+   ]
+  }
+ },
+ "img/cc-p-megaloblasts.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-megaloblasts-en.mp3",
+   "steps": [
+    {
+     "t": 0,
+     "say": "This is a megaloblast: a large erythroid precursor.",
+     "x": 0.49,
+     "y": 0.25,
+     "box": [
+      0.49,
+      0.25,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "t": 4.04,
+     "say": "Look at its nucleus. The chromatin is open and finely stippled.",
+     "x": 0.49,
+     "y": 0.25,
+     "box": [
+      0.49,
+      0.25,
+      0.14,
+      0.14
+     ]
+    },
+    {
+     "t": 8.64,
+     "say": "More large precursors with the same open chromatin lie below.",
+     "x": 0.21,
+     "y": 0.57,
+     "box": [
+      0.21,
+      0.57,
+      0.22,
+      0.22
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-p-megaloblasts-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "ده megaloblast: erythroid precursor كبير.",
+     "x": 0.49,
+     "y": 0.25,
+     "box": [
+      0.49,
+      0.25,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "t": 4.08,
+     "say": "بص على النواة. الـ chromatin مفتوح ومنقط بشكل ناعم.",
+     "x": 0.49,
+     "y": 0.25,
+     "box": [
+      0.49,
+      0.25,
+      0.14,
+      0.14
+     ]
+    },
+    {
+     "t": 8.73,
+     "say": "وتحت فيه precursors كبيرة تانية بنفس الـ open chromatin.",
+     "x": 0.21,
+     "y": 0.57,
+     "box": [
+      0.21,
+      0.57,
+      0.22,
+      0.22
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-plasmablast.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-p-plasmablast-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "دي plasmablast خبيثة.",
+     "x": 0.4,
+     "y": 0.52,
+     "box": [
+      0.4,
+      0.52,
+      0.34,
+      0.5
+     ]
+    },
+    {
+     "t": 2.06,
+     "say": "الـ chromatin متفرق، وفيه nucleolus واضح، وده علامة سيئة.",
+     "x": 0.37,
+     "y": 0.42,
+     "box": [
+      0.37,
+      0.42,
+      0.22,
+      0.3
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-p-plasmablast-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a malignant plasmablast.",
+     "x": 0.4,
+     "y": 0.52,
+     "box": [
+      0.4,
+      0.52,
+      0.34,
+      0.5
+     ]
+    },
+    {
+     "t": 2.49,
+     "say": "The chromatin is dispersed and there is a prominent nucleolus, which is a poor prognostic sign.",
+     "x": 0.37,
+     "y": 0.42,
+     "box": [
+      0.37,
+      0.42,
+      0.22,
+      0.3
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-pseudogaucher-pc.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-pseudogaucher-pc-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These are pseudo-Gaucher cells in a myeloma marrow. The double arrows point to them, and the single arrow marks a plasma cell.",
+     "x": 0.4,
+     "y": 0.08,
+     "box": [
+      0.4,
+      0.08,
+      0.2,
+      0.17
+     ]
+    },
+    {
+     "t": 7.9,
+     "say": "They are histiocytes with abundant pale cytoplasm, not plasma cells."
+    }
+   ]
+  }
+ },
+ "img/cc-p-pv-film.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-p-pv-film-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "الـ red cells زحمة جدًا في الـ film.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 2.85,
+     "say": "وفيه neutrophil هنا، وعددهم عالي.",
+     "x": 0.4,
+     "y": 0.6,
+     "box": [
+      0.4,
+      0.6,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "t": 5.6,
+     "say": "وهنا خلية تانية من الـ white cells. وعدد الـ platelets كمان عالي.",
+     "x": 0.52,
+     "y": 0.85,
+     "box": [
+      0.52,
+      0.85,
+      0.12,
+      0.12
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-p-pv-film-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "The red cells are very crowded on the film.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 3.25,
+     "say": "Here is a neutrophil, and their numbers are high.",
+     "x": 0.4,
+     "y": 0.6,
+     "box": [
+      0.4,
+      0.6,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "t": 6.39,
+     "say": "And here is another white cell. The platelet count is high as well.",
+     "x": 0.52,
+     "y": 0.85,
+     "box": [
+      0.52,
+      0.85,
+      0.12,
+      0.12
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-sm-trephine.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-p-sm-trephine-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "الأسهم بتشاور على spindle-shaped mast cells.",
+     "x": 0.64,
+     "y": 0.47,
+     "box": [
+      0.64,
+      0.47,
+      0.25,
+      0.42
+     ]
+    },
+    {
+     "t": 3.74,
+     "say": "في systemic mastocytosis الـ trephine فيه infiltrate كثيف من الخلايا المغزلية دي.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-p-sm-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "The arrows point to spindle-shaped mast cells.",
+     "x": 0.64,
+     "y": 0.47,
+     "box": [
+      0.64,
+      0.47,
+      0.25,
+      0.42
+     ]
+    },
+    {
+     "t": 2.96,
+     "say": "In systemic mastocytosis the trephine shows a dense infiltrate of these spindle cells.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
     }
    ]
   }
