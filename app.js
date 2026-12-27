@@ -223,6 +223,17 @@ const view=$('#view');
 const HI={marrow:'<path d="M7 4a2.5 2.5 0 00-2 4l3 3v2l-3 3a2.5 2.5 0 102 4 2.5 2.5 0 004-2l3-3h2l3 3a2.5 2.5 0 102-4"/><circle cx="12" cy="12" r="1.6"/>',dna:'<path d="M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/><path d="M8.5 6.5h7M8.5 17.5h7M10 12h4"/>',lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/><circle cx="10.5" cy="17.5" r=".9"/><circle cx="13.8" cy="16.3" r=".7"/>',clot:'<path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2.5-6.5 6-11z"/><path d="M9 14.5l2 2 4-4"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>',notes:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',cube:'<path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="M4 7l8 4.2L20 7M12 11.2v10"/>',film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',who:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',dx:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',cbc:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/>',hb:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h8"/>',flow:'<path d="M3 20V4M3 20h18"/><circle cx="8" cy="14" r="1.4"/><circle cx="11" cy="9" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="18" cy="6" r="1.4"/>',cards:'<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V4h14v14h-2"/>',exam:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',prog:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',start:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',play:'<path d="m8 5 11 7-11 7z"/>',down:'<path d="M12 4v12M6 10l6 6 6-6M5 20h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'};
 const hIco=(k,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HI[k]}</svg>`;
 const hTile=([h,ic,t,d,nw,tone])=>`<a class="hm-tile t-${tone||'haem'}" href="${h}"><span class="hm-ic">${hIco(ic)}</span><span class="hm-tx"><b>${t}${nw?'<i class="hm-new">New</i>':''}</b><span>${d}</span></span><span class="hm-go" aria-hidden="true">›</span></a>`;
+/* one-minute video on Home: same two cuts and same saved language choice as the opening intro */
+function homeVideoLang(){
+  const fig=document.querySelector('.hm-promo');if(!fig)return;
+  const v=fig.querySelector('video'),bs=[...fig.querySelectorAll('[data-vlang]')];
+  const set=l=>{bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vlang===l)));
+    const src='media/promo-'+l+'.mp4';if(v.getAttribute('src')===src)return false;v.pause();v.src=src;return true};
+  let lang='en';try{lang=localStorage.getItem('introLang3')==='ar'?'ar':'en'}catch(e){}
+  set(lang);
+  bs.forEach(b=>b.onclick=()=>{const l=b.dataset.vlang,started=v.currentTime>0||!v.paused;try{localStorage.setItem('introLang3',l)}catch(e){}
+    if(set(l)&&started){const p=v.play();if(p&&p.catch)p.catch(()=>{})}});
+}
 function home(){
   let parts='',pn=0;
   BOOK.forEach(({p,items:its},pi)=>{if(pi===HONI)parts+=`<section class="hpart hm-part" id="part-hon"><header><span class="hm-pn">P3</span><h3>${HONP.replace(/^Part 3 · /,'')}</h3><small>1 page</small></header><ol><li><a href="#who-classification"><span class="n">W</span>${HONT}</a></li></ol></section>`;
@@ -256,7 +267,7 @@ function home(){
      <p class="ded">Offered free by the authors for public benefit.</p>
      <div class="hm-acts">${lp?`<a class="btn primary" href="${lp.h}">${hIco('play',16)} Continue: ${esc(lp.t)}</a>`:''}<a class="btn${lp?'':' primary'}" href="#start">${hIco('start',16)} Start here</a><a class="btn" href="#chapters">${hIco('book',16)} Contents</a><span id="instBox" hidden><button class="btn" id="instBtn">${hIco('down',16)} Install</button></span></div>
     </div>
-    <figure class="promo hm-promo"><div class="vloc"><video controls preload="none" playsinline poster="media/promo.jpg" src="media/promo-ar.mp4">Your browser does not play this video.</video></div><figcaption class="note">One-minute introduction · <span dir="rtl" lang="ar">فيديو تعريفي في دقيقة</span></figcaption></figure>
+    <figure class="promo hm-promo"><div class="vloc"><video controls preload="none" playsinline poster="media/promo.jpg" src="media/promo-en.mp4">Your browser does not play this video.</video></div><div class="hm-vlang" role="group" aria-label="Video voice language / لغة صوت الفيديو"><button type="button" data-vlang="en" aria-pressed="true">English</button><button type="button" data-vlang="ar" aria-pressed="false" lang="ar">عربي</button></div><figcaption class="note">One-minute introduction · <span dir="rtl" lang="ar">فيديو تعريفي في دقيقة</span></figcaption></figure>
    </section>
    <div class="hm-stats"><div><b>${READY.length}</b><span>chapters</span></div><div><b id="hmAt">248</b><span>atlas images</span></div><div><b>60</b><span>3D scenes and animations</span></div><div><b>479</b><span>exam questions</span></div><div><b>16</b><span>virtual lab cases</span></div></div>
    <div class="hm-track">${startCta()}</div>
@@ -266,6 +277,7 @@ function home(){
   </div>`;
   instSync();
   if(ATLAS)$('#hmAt').textContent=ATLAS.length;
+  homeVideoLang();
   view.querySelectorAll('a[href="#chapters"]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#chapters').scrollIntoView({behavior:'smooth'})});
   document.title="Interactive Haematology Diagnosis";buildToc(0);scrollTo(0,0)}
 
