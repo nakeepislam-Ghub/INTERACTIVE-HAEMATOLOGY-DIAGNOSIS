@@ -203,6 +203,7 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--rul
 /* copyright line under every page; main keeps less bottom space so the line sits close to the content */
 .copyline{margin:0;padding:var(--s3) 16px var(--s4);border-top:1px solid var(--rule);text-align:center;font-size:.8rem;line-height:1.7;color:var(--ink-2)}
 .copyline [lang="ar"]{display:inline-block}
+.copyline .cl-use{display:block}.copyline .cl-use>span{display:inline-block;padding:0 .35rem}
 
 /* ---- book shell additions ---- */
 .home-link{display:block;font:600 .9rem var(--body);color:var(--ink);text-decoration:none;padding:.4rem .5rem;border-radius:6px;margin-top:.5rem}
