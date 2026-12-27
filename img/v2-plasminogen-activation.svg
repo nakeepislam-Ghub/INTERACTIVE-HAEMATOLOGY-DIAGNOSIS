@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" font-family="'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif">
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b3540"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3223a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f7d4f"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d5fa8"/></marker></defs>
+<rect width="880" height="500" fill="#fff"/>
+<text x="440.0" y="30.0" font-size="20" font-weight="700" fill="#1d1a24" text-anchor="middle">Two routes from Glu-plasminogen to Lys-plasmin</text>
+<text x="165.0" y="98.0" font-size="15" font-weight="700" fill="#1d1a24" text-anchor="middle">Glu-plasminogen</text>
+<text x="42.0" y="132.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="start">H₂N</text>
+<rect x="72" y="110" width="180" height="34" rx="8" fill="#3d5fa8"/>
+<text x="92.0" y="132.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Glu</text>
+<path d="M180 144v14h50v-14" fill="none" stroke="#1d1a24" stroke-width="1.5"/>
+<text x="205.0" y="172.0" font-size="12" font-weight="400" fill="#1d1a24" text-anchor="middle">S–S</text>
+<text x="258.0" y="132.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="start">COOH</text>
+<text x="685.0" y="98.0" font-size="15" font-weight="700" fill="#1d1a24" text-anchor="middle">Lys-plasminogen</text>
+<text x="562.0" y="132.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="start">H₂N</text>
+<rect x="592" y="110" width="180" height="34" rx="8" fill="#3d5fa8"/>
+<text x="612.0" y="132.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Lys</text>
+<path d="M700 144v14h50v-14" fill="none" stroke="#1d1a24" stroke-width="1.5"/>
+<text x="725.0" y="172.0" font-size="12" font-weight="400" fill="#1d1a24" text-anchor="middle">S–S</text>
+<text x="778.0" y="132.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="start">COOH</text>
+<text x="165.0" y="348.0" font-size="15" font-weight="700" fill="#1d1a24" text-anchor="middle">Glu-plasmin</text>
+<text x="42.0" y="382.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="start">H₂N</text>
+<rect x="72" y="360" width="140" height="34" rx="8" fill="#3d5fa8"/>
+<text x="92.0" y="382.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Glu</text>
+<text x="192.0" y="382.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Arg</text>
+<rect x="218" y="360" width="40" height="34" rx="8" fill="#b3541e"/>
+<text x="238.0" y="382.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Val</text>
+<path d="M190 394v14h50v-14" fill="none" stroke="#1d1a24" stroke-width="1.5"/>
+<text x="215.0" y="422.0" font-size="12" font-weight="400" fill="#1d1a24" text-anchor="middle">S–S</text>
+<text x="264.0" y="382.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="start">COOH</text>
+<text x="685.0" y="348.0" font-size="15" font-weight="700" fill="#1d1a24" text-anchor="middle">Lys-plasmin</text>
+<text x="562.0" y="382.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="start">H₂N</text>
+<rect x="592" y="360" width="140" height="34" rx="8" fill="#3d5fa8"/>
+<text x="612.0" y="382.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Lys</text>
+<text x="712.0" y="382.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Arg</text>
+<rect x="738" y="360" width="40" height="34" rx="8" fill="#b3541e"/>
+<text x="758.0" y="382.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Val</text>
+<path d="M710 394v14h50v-14" fill="none" stroke="#1d1a24" stroke-width="1.5"/>
+<text x="735.0" y="422.0" font-size="12" font-weight="400" fill="#1d1a24" text-anchor="middle">S–S</text>
+<text x="784.0" y="382.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="start">COOH</text>
+<path d="M305 127L552 127" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<text x="430.0" y="115.0" font-size="14" font-weight="700" fill="#1d1a24" text-anchor="middle">Plasmin</text>
+<text x="430.0" y="148.0" font-size="12" font-weight="400" fill="#6b6573" text-anchor="middle">removes a small N-terminal peptide</text>
+<path d="M165 185L165 335" fill="none" stroke="#a3223a" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="180.0" y="265.0" font-size="14" font-weight="700" fill="#a3223a" text-anchor="start">tPA or uPA</text>
+<path d="M685 185L685 335" fill="none" stroke="#a3223a" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="700.0" y="265.0" font-size="14" font-weight="700" fill="#a3223a" text-anchor="start">tPA or uPA</text>
+<path d="M312 377L552 377" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<text x="432.0" y="365.0" font-size="14" font-weight="700" fill="#1d1a24" text-anchor="middle">Plasmin</text>
+<text x="440.0" y="470.0" font-size="13" font-weight="400" fill="#6b6573" text-anchor="middle">Activation cuts the Arg–Val bond; the two chains stay joined by disulphide (S–S) bonds</text>
+</svg>

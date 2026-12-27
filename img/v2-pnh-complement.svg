@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif">
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b3540"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3223a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f7d4f"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d5fa8"/></marker></defs>
+<rect width="880" height="440" fill="#fff"/>
+<text x="440.0" y="30.0" font-size="20" font-weight="700" fill="#1d1a24" text-anchor="middle">Complement attack: normal red cell versus PNH red cell</text>
+<circle cx="230.0" cy="230.0" r="90" fill="#d9485c" stroke="#a3223a" stroke-width="3" opacity="1"/>
+<circle cx="230.0" cy="230.0" r="38" fill="#f2a7b1" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="320.9" cy="266.7" r="11" fill="#3d5fa8" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="268.3" cy="320.2" r="11" fill="#2f7d4f" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="193.3" cy="320.9" r="11" fill="#3d5fa8" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="139.8" cy="268.3" r="11" fill="#2f7d4f" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="139.1" cy="193.3" r="11" fill="#3d5fa8" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="191.7" cy="139.8" r="11" fill="#2f7d4f" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="266.7" cy="139.1" r="11" fill="#3d5fa8" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="320.2" cy="191.7" r="11" fill="#2f7d4f" stroke="none" stroke-width="1.3" opacity="1"/>
+<path transform="translate(119 166) rotate(-60)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<path transform="translate(230 102) rotate(0)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<path transform="translate(341 166) rotate(60)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<path transform="translate(335 303) rotate(125)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<path transform="translate(125 303) rotate(235)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<path d="M739 243A90 90 0 0 1 710 297L691 276A62 62 0 0 0 711 239z" fill="#d9485c" stroke="#a3223a" stroke-width="2"/>
+<path transform="translate(693 300) rotate(148.0)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<path d="M684 313A90 90 0 0 1 622 316L631 289A62 62 0 0 0 673 287z" fill="#d9485c" stroke="#a3223a" stroke-width="2"/>
+<path transform="translate(612 302) rotate(208.0)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<path d="M595 301A90 90 0 0 1 562 249L589 243A62 62 0 0 0 612 279z" fill="#d9485c" stroke="#a3223a" stroke-width="2"/>
+<path transform="translate(568 233) rotate(268.0)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<path d="M561 217A90 90 0 0 1 590 163L609 184A62 62 0 0 0 589 221z" fill="#d9485c" stroke="#a3223a" stroke-width="2"/>
+<path transform="translate(607 160) rotate(328.0)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<path d="M616 147A90 90 0 0 1 678 144L669 171A62 62 0 0 0 627 173z" fill="#d9485c" stroke="#a3223a" stroke-width="2"/>
+<path transform="translate(688 158) rotate(388.0)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<path d="M705 159A90 90 0 0 1 738 211L711 217A62 62 0 0 0 688 181z" fill="#d9485c" stroke="#a3223a" stroke-width="2"/>
+<path transform="translate(732 227) rotate(448.0)" d="M-6 -34L8 -16L-2 -14L8 6L-10 -18L0 -20z" fill="#f3d24f" stroke="#a8700f"/>
+<circle cx="650.0" cy="215.0" r="10" fill="#a3223a" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="628.0" cy="250.0" r="10" fill="#a3223a" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="672.0" cy="255.0" r="10" fill="#a3223a" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="548.0" cy="170.0" r="10" fill="#a3223a" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="752.0" cy="180.0" r="10" fill="#a3223a" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="765.0" cy="285.0" r="10" fill="#a3223a" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="540.0" cy="300.0" r="10" fill="#a3223a" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="690.0" cy="100.0" r="10" fill="#a3223a" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="610.0" cy="105.0" r="10" fill="#a3223a" stroke="none" stroke-width="1.3" opacity="1"/>
+<circle cx="655.0" cy="350.0" r="10" fill="#a3223a" stroke="none" stroke-width="1.3" opacity="1"/>
+<text x="778.0" y="152.0" font-size="15" font-weight="700" fill="#1d1a24" text-anchor="middle">LDH</text>
+<path d="M775 155L761 171" fill="none" stroke="#3b3540" stroke-width="1.8"/>
+<text x="230.0" y="385.0" font-size="15" font-weight="700" fill="#1d1a24" text-anchor="middle">Normal red cell: CD55 and CD59</text>
+<text x="230.0" y="405.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">block the attack</text>
+<text x="650.0" y="385.0" font-size="15" font-weight="700" fill="#1d1a24" text-anchor="middle">PNH red cell: no CD55 / CD59</text>
+<text x="650.0" y="405.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">lysis releases haemoglobin and LDH</text>
+<circle cx="400.0" cy="90.0" r="9" fill="#3d5fa8" stroke="none" stroke-width="1.3" opacity="1"/>
+<text x="416.0" y="95.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="start">CD55</text>
+<circle cx="400.0" cy="115.0" r="9" fill="#2f7d4f" stroke="none" stroke-width="1.3" opacity="1"/>
+<text x="416.0" y="120.0" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="start">CD59</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 690" width="980" height="690" font-family="'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif">
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b3540"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3223a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f7d4f"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d5fa8"/></marker></defs>
+<rect width="980" height="690" fill="#fff"/>
+<text x="490.0" y="30.0" font-size="20" font-weight="700" fill="#1d1a24" text-anchor="middle">Prolonged APTT: working through the mixing studies</text>
+<rect x="10" y="75" width="150" height="56" rx="8" fill="#e3eaf6" stroke="#3d5fa8" stroke-width="1.3"/>
+<text x="85.0" y="99.4" font-size="13" font-weight="700" fill="#3d5fa8" text-anchor="middle">Prolonged APTT:</text>
+<text x="85.0" y="115.7" font-size="13" font-weight="700" fill="#3d5fa8" text-anchor="middle">mix with normal plasma</text>
+<path d="M160 103H182V103H240" fill="none" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="234.0" y="97.0" font-size="11" font-weight="700" fill="#2f7d4f" text-anchor="end">corrects</text>
+<path d="M160 103H182V620H240" fill="none" stroke="#a3223a" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="234.0" y="614.0" font-size="11" font-weight="700" fill="#a3223a" text-anchor="end">no</text>
+<rect x="240" y="600" width="150" height="40" rx="8" fill="#f6d9de" stroke="#a3223a" stroke-width="1.3"/>
+<text x="315.0" y="624.5" font-size="13" font-weight="700" fill="#a3223a" text-anchor="middle">Inhibitor</text>
+<rect x="240" y="78" width="150" height="50" rx="8" fill="#ffffff" stroke="#c9c4d0" stroke-width="1.3"/>
+<text x="315.0" y="99.4" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">Repeat after</text>
+<text x="315.0" y="115.7" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">2 hours</text>
+<path d="M390 103H412V103H470" fill="none" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="464.0" y="97.0" font-size="11" font-weight="700" fill="#2f7d4f" text-anchor="end">corrects</text>
+<path d="M390 103H412V540H470" fill="none" stroke="#a3223a" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="464.0" y="534.0" font-size="11" font-weight="700" fill="#a3223a" text-anchor="end">no</text>
+<rect x="470" y="517" width="170" height="46" rx="8" fill="#f6d9de" stroke="#a3223a" stroke-width="1.3"/>
+<text x="555.0" y="536.4" font-size="13" font-weight="700" fill="#a3223a" text-anchor="middle">Time-dependent</text>
+<text x="555.0" y="552.7" font-size="13" font-weight="700" fill="#a3223a" text-anchor="middle">inhibitor</text>
+<rect x="470" y="72" width="200" height="62" rx="8" fill="#ffffff" stroke="#c9c4d0" stroke-width="1.3"/>
+<text x="570.0" y="91.3" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">XII, XI, IX, VIII, X, V, II or I</text>
+<text x="570.0" y="107.5" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">deficient: mix with adsorbed</text>
+<text x="570.0" y="123.8" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">plasma (XII, XI, VIII, V, I)</text>
+<path d="M670 103H692V103H750" fill="none" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="744.0" y="97.0" font-size="11" font-weight="700" fill="#2f7d4f" text-anchor="end">corrects</text>
+<path d="M670 103H692V458H750" fill="none" stroke="#a3223a" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="744.0" y="452.0" font-size="11" font-weight="700" fill="#a3223a" text-anchor="end">no</text>
+<rect x="750" y="72" width="220" height="62" rx="8" fill="#ffffff" stroke="#c9c4d0" stroke-width="1.3"/>
+<text x="860.0" y="91.3" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">XII, XI, VIII, V or I deficient:</text>
+<text x="860.0" y="107.5" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">mix with aged plasma</text>
+<text x="860.0" y="123.8" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">(VII, XII, XI, IX, X, II, I)</text>
+<path d="M760 134V187H772" fill="none" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="754.0" y="191.0" font-size="11" font-weight="700" fill="#2f7d4f" text-anchor="end">corrects</text>
+<rect x="772" y="170" width="198" height="34" rx="8" fill="#ffffff" stroke="#c9c4d0" stroke-width="1.3"/>
+<text x="871.0" y="191.6" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">XII, XI or I: do a PT</text>
+<path d="M820 204L820 216" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<rect x="772" y="218" width="96" height="40" rx="8" fill="#fbe3d2" stroke="#b3541e" stroke-width="1.3"/>
+<text x="820.0" y="234.4" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">Factor XII / XI</text>
+<text x="820.0" y="250.7" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">deficiency</text>
+<path d="M922 204L922 216" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<rect x="874" y="218" width="96" height="40" rx="8" fill="#fbe3d2" stroke="#b3541e" stroke-width="1.3"/>
+<text x="922.0" y="234.4" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">Factor I</text>
+<text x="922.0" y="250.7" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">deficiency</text>
+<path d="M760 134V327H772" fill="none" stroke="#a3223a" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="754.0" y="331.0" font-size="11" font-weight="700" fill="#a3223a" text-anchor="end">no</text>
+<rect x="772" y="310" width="198" height="34" rx="8" fill="#ffffff" stroke="#c9c4d0" stroke-width="1.3"/>
+<text x="871.0" y="331.6" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">VIII or V: do a PT</text>
+<path d="M820 344L820 356" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<rect x="772" y="358" width="96" height="40" rx="8" fill="#fbe3d2" stroke="#b3541e" stroke-width="1.3"/>
+<text x="820.0" y="374.4" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">Factor VIII</text>
+<text x="820.0" y="390.7" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">deficiency</text>
+<path d="M922 344L922 356" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<rect x="874" y="358" width="96" height="40" rx="8" fill="#fbe3d2" stroke="#b3541e" stroke-width="1.3"/>
+<text x="922.0" y="374.4" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">Factor V</text>
+<text x="922.0" y="390.7" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">deficiency</text>
+<rect x="750" y="458" width="220" height="36" rx="8" fill="#ffffff" stroke="#c9c4d0" stroke-width="1.3"/>
+<text x="860.0" y="480.6" font-size="13" font-weight="400" fill="#1d1a24" text-anchor="middle">IX, X or II deficient: do a PT</text>
+<path d="M800 494L800 520" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<text x="800.0" y="580.0" font-size="11" font-weight="700" fill="#6b6573" text-anchor="middle">PT normal</text>
+<rect x="752" y="522" width="96" height="42" rx="8" fill="#fbe3d2" stroke="#b3541e" stroke-width="1.3"/>
+<text x="800.0" y="539.4" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">Factor IX</text>
+<text x="800.0" y="555.7" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">deficiency</text>
+<path d="M922 494L922 520" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<text x="922.0" y="580.0" font-size="11" font-weight="700" fill="#6b6573" text-anchor="middle">PT long</text>
+<rect x="874" y="522" width="96" height="42" rx="8" fill="#fbe3d2" stroke="#b3541e" stroke-width="1.3"/>
+<text x="922.0" y="539.4" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">Factor X or II</text>
+<text x="922.0" y="555.7" font-size="13" font-weight="700" fill="#b3541e" text-anchor="middle">deficiency</text>
+<text x="820.0" y="270.0" font-size="11" font-weight="700" fill="#6b6573" text-anchor="middle">PT normal</text>
+<text x="922.0" y="270.0" font-size="11" font-weight="700" fill="#6b6573" text-anchor="middle">PT long</text>
+<text x="820.0" y="410.0" font-size="11" font-weight="700" fill="#6b6573" text-anchor="middle">PT normal</text>
+<text x="922.0" y="410.0" font-size="11" font-weight="700" fill="#6b6573" text-anchor="middle">PT long</text>
+</svg>

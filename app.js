@@ -355,6 +355,20 @@ function studyTabs(n){const v=view;if(!STUDY_CH.includes(n))return;const lec=v.q
     const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.go);if(!el)return;stSet('read');reveal(el);
     setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:el.tagName==='SECTION'?'start':'center'});if(el.tagName==='B'){el.classList.remove('li-flash');void el.offsetWidth;el.classList.add('li-flash')}},40)}));
   const t0=store.get('stab');stSet(ST_TABS.some(x=>x[0]===t0)?t0:'read')}
+/* A short film inside a chapter, in two languages. Shares the language choice with the Documentary page (docLang). */
+function chFilm(box){
+  const src={en:box.dataset.en,ar:box.dataset.ar};let k='en';try{if(localStorage.getItem('docLang')==='ar')k='ar'}catch(_){}
+  box.insertAdjacentHTML('beforeend',`<div class="dc-lang" role="group" aria-label="Video language · لغة الفيديو"><span aria-hidden="true">Language · اللغة</span><button type="button" data-k="en">English</button><button type="button" data-k="ar" lang="ar">عربي</button></div><video controls playsinline preload="none" poster="${box.dataset.poster}" src="${src[k]}"></video>`);
+  const v=box.querySelector('video'),B=[...box.querySelectorAll('button[data-k]')];let sv=null;
+  const mark=()=>B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));mark();
+  const narr=on=>{const n=window.__narr;if(!n)return;if(on){if(sv===null){sv=n.on;n.on=false;n.stop()}}else if(sv!==null){n.on=sv;sv=null}};
+  v.addEventListener('play',()=>narr(true));v.addEventListener('pause',()=>narr(false));
+  B.forEach(b=>b.onclick=()=>{if(b.dataset.k===k)return;k=b.dataset.k;try{localStorage.setItem('docLang',k)}catch(_){}mark();
+    const t=v.currentTime||0,go=!v.paused&&!v.ended;v.src=src[k];v.preload='metadata';
+    if(t)v.addEventListener('loadedmetadata',()=>{v.currentTime=Math.min(t,v.duration-.1);if(go)v.play().catch(()=>{})},{once:true});v.load()});
+  const at=location.hash.split('/')[0];
+  addEventListener('hashchange',function h(){if(box.isConnected&&location.hash.split('/')[0]===at)return;v.pause();narr(false);removeEventListener('hashchange',h)});
+}
 async function chapter(n){
   view.classList.remove('st-on');delete view.dataset.tab;
   view.innerHTML='<p class="col note" style="padding-top:2rem">Loading chapter…</p>';
@@ -365,7 +379,7 @@ async function chapter(n){
   const pre=PRE[n],hd=view.querySelector('.chead .jump');
   if(pre&&hd)hd.insertAdjacentHTML('beforebegin',`<p class="pre-link"><b>Foundations first:</b> ${pre.filter(k=>READY.includes(k)).map(k=>`<a href="#ch${k}">${LABEL[k]} · ${TITLES[k]}</a>`).join('')}</p>`);
   if(BKREF[n]&&hd)hd.insertAdjacentHTML('beforebegin',`<p class="pre-link bk-ref"><b>Original notes:</b> <a href="#book/${BKREF[n][0]}/pg${BKREF[n][1]}">📖 Read this chapter in Ass. Prof. Abeer's original book</a>${BKREF2[n]?` <a href="#book/${BKREF2[n][0]}/pg${BKREF2[n][1]}">📖 Concise version</a>`:''}</p>`);
-  view.querySelectorAll('.video').forEach(video);animFigures(view);enhanceChapter();studyTabs(n);
+  view.querySelectorAll('.video').forEach(video);view.querySelectorAll('.ch-film').forEach(chFilm);animFigures(view);enhanceChapter();studyTabs(n);
   if(hd)dxLoad().then(D=>{const L=D.items.filter(x=>x.chs.includes(n));if(L.length&&CUR===n&&!view.querySelector('.dx-ref'))hd.insertAdjacentHTML('beforebegin',`<p class="pre-link dx-ref"><b>Integrated diagnosis:</b> ${L.map(x=>`<a href="#diagnosis/${x.id}">${x.name}</a>`).join('')}</p>`)}).catch(()=>{});
   const nx=adj(n,1),pv=adj(n,-1);
   const nav=document.createElement('nav');nav.className='wide chnav';
