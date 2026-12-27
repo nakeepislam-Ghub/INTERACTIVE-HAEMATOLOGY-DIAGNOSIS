@@ -1559,114 +1559,6 @@
    ]
   }
  },
- "img/gal-bite-cells.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-bite-cells-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "The upper arrow points to a bite cell: a red cell with a piece removed from its edge.",
-     "x": 0.51,
-     "y": 0.13,
-     "box": [
-      0.51,
-      0.13,
-      0.13,
-      0.15
-     ]
-    },
-    {
-     "t": 5.43,
-     "say": "The lower arrow points to another bite cell.",
-     "x": 0.34,
-     "y": 0.81,
-     "box": [
-      0.34,
-      0.81,
-      0.13,
-      0.15
-     ]
-    },
-    {
-     "t": 8.23,
-     "say": "The arrowhead points to a blister cell, which has a thin, clear area at the edge.",
-     "x": 0.71,
-     "y": 0.3,
-     "box": [
-      0.71,
-      0.3,
-      0.13,
-      0.15
-     ]
-    },
-    {
-     "t": 13.21,
-     "say": "Another blister cell is at the bottom. These cells are typical of G6PD haemolysis.",
-     "x": 0.56,
-     "y": 0.89,
-     "box": [
-      0.56,
-      0.89,
-      0.13,
-      0.15
-     ]
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-bite-cells-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "السهم اللي فوق بيشاور على bite cell: red cell شكلها زي ما حد عضّ حتة من حافتها.",
-     "x": 0.51,
-     "y": 0.13,
-     "box": [
-      0.51,
-      0.13,
-      0.13,
-      0.15
-     ]
-    },
-    {
-     "t": 9.74,
-     "say": "والسهم اللي تحت بيشاور على bite cell تانية.",
-     "x": 0.34,
-     "y": 0.81,
-     "box": [
-      0.34,
-      0.81,
-      0.13,
-      0.15
-     ]
-    },
-    {
-     "t": 13.19,
-     "say": "رأس السهم بيشاور على blister cell، وليها منطقة رقيقة وفاتحة عند الحافة.",
-     "x": 0.71,
-     "y": 0.3,
-     "box": [
-      0.71,
-      0.3,
-      0.13,
-      0.15
-     ]
-    },
-    {
-     "t": 19.21,
-     "say": "وفيه blister cell تانية تحت. الـ cells دي مميزة للـ G6PD haemolysis.",
-     "x": 0.56,
-     "y": 0.89,
-     "box": [
-      0.56,
-      0.89,
-      0.13,
-      0.15
-     ]
-    }
-   ]
-  }
- },
  "img/lab-g6pd-spot.svg": {
   "en": {
    "audio": "audio/ex/lab-g6pd-spot-en.mp3",
@@ -3903,66 +3795,6 @@
    ]
   }
  },
- "img/gal-collagen-fibrosis.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-collagen-fibrosis-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "ده trichrome stain. الجزء الأحمر هو الـ bone trabeculae.",
-     "x": 0.25,
-     "y": 0.5,
-     "box": [
-      0.25,
-      0.5,
-      0.3,
-      0.8
-     ]
-    },
-    {
-     "t": 4.36,
-     "say": "واللون الأزرق ده collagen fibrosis بين الـ trabeculae، في myelofibrosis متقدم.",
-     "x": 0.65,
-     "y": 0.3,
-     "box": [
-      0.65,
-      0.3,
-      0.5,
-      0.45
-     ]
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-collagen-fibrosis-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is a trichrome stain. The red part is the bone trabeculae.",
-     "x": 0.25,
-     "y": 0.5,
-     "box": [
-      0.25,
-      0.5,
-      0.3,
-      0.8
-     ]
-    },
-    {
-     "t": 4.3,
-     "say": "And this blue is collagen fibrosis between the trabeculae, in advanced myelofibrosis.",
-     "x": 0.65,
-     "y": 0.3,
-     "box": [
-      0.65,
-      0.3,
-      0.5,
-      0.45
-     ]
-    }
-   ]
-  }
- },
  "img/cc-cel-film.jpg": {
   "ar": {
    "audio": "audio/ex/cc-cel-film-ar.mp3",
@@ -4518,90 +4350,6 @@
       0.6,
       0.5,
       0.5
-     ]
-    }
-   ]
-  }
- },
- "img/gal-dysgranulo.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-dysgranulo-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "على الشمال neutrophil hypogranular، الـ granules فيها قليلة.",
-     "x": 0.17,
-     "y": 0.55,
-     "box": [
-      0.17,
-      0.55,
-      0.3,
-      0.9
-     ]
-    },
-    {
-     "t": 4.72,
-     "say": "في النص خلية نواتها على شكل حلقة.",
-     "x": 0.5,
-     "y": 0.55,
-     "box": [
-      0.5,
-      0.55,
-      0.3,
-      0.9
-     ]
-    },
-    {
-     "t": 7.65,
-     "say": "وعلى اليمين خلية pseudo-Pelger، نواتها فصين. ودي كلها علامات dysgranulopoiesis.",
-     "x": 0.85,
-     "y": 0.55,
-     "box": [
-      0.85,
-      0.55,
-      0.3,
-      0.9
-     ]
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-dysgranulo-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "On the left is a hypogranular neutrophil, with few granules.",
-     "x": 0.17,
-     "y": 0.55,
-     "box": [
-      0.17,
-      0.55,
-      0.3,
-      0.9
-     ]
-    },
-    {
-     "t": 4.37,
-     "say": "In the middle is a cell with a ring-shaped nucleus.",
-     "x": 0.5,
-     "y": 0.55,
-     "box": [
-      0.5,
-      0.55,
-      0.3,
-      0.9
-     ]
-    },
-    {
-     "t": 7.68,
-     "say": "And on the right is a pseudo-Pelger cell with a two-lobed nucleus. All of these are signs of dysgranulopoiesis.",
-     "x": 0.85,
-     "y": 0.55,
-     "box": [
-      0.85,
-      0.55,
-      0.3,
-      0.9
      ]
     }
    ]
@@ -26042,6 +25790,42 @@
       0.5,
       0.9,
       0.9
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-collagen-fibrosis.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-collagen-fibrosis-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These blue streaks are collagen fibrosis in the marrow between the bone trabeculae, in primary myelofibrosis.",
+     "x": 0.48,
+     "y": 0.55,
+     "box": [
+      0.48,
+      0.55,
+      0.14,
+      0.6
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-p-collagen-fibrosis-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "واللون الأزرق ده collagen fibrosis بين الـ trabeculae، في myelofibrosis متقدم.",
+     "x": 0.48,
+     "y": 0.55,
+     "box": [
+      0.48,
+      0.55,
+      0.14,
+      0.6
      ]
     }
    ]
