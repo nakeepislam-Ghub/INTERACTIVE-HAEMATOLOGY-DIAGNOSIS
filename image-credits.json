@@ -1541,6 +1541,16 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9175705/",
    "changes": "panel D cropped and enlarged; arrows added"
+  },
+  {
+   "file": "img/cc-p-collagen-fibrosis.jpg",
+   "replaces": "img/gal-collagen-fibrosis.jpg",
+   "subject": "Collagen fibrosis (trichrome)",
+   "author": "Mahgoub EK et al., Diagn Pathol 2025",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12619198/",
+   "changes": "panel A cropped and enlarged"
   }
  ],
  "redrawn": [
