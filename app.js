@@ -51,7 +51,7 @@ const TITLES={},LABEL={},ORDER=[];
 const BOOK=(()=>{let n=0;return PARTS.map(([p,chs,o])=>({p,items:chs.map((c,i)=>{const k=o?o.start+i:++n;TITLES[k]=c;LABEL[k]=o?o.pre+(i+1):String(k);if(READY.includes(k))ORDER.push(k);return {n:k,c}})}))})();
 const adj=(n,d)=>{const i=ORDER.indexOf(n);return i<0?null:ORDER[i+d]||null};
 let CUR=null;
-const NVI={coaglab:'<path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2.5-6.5 6-11z"/><path d="M9 14.5l2 2 4-4"/>',hblab:'<path d="M4 6h16v12H4z"/><path d="M7 9v6M11 11v4M15 8v7"/><path d="M4 18l4-5 3 2 4-6 5 4"/>',dx:'<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/><circle cx="16.5" cy="15.5" r="2.2"/>',documentary:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
+const NVI={coaglab:'<path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2.5-6.5 6-11z"/><path d="M9 14.5l2 2 4-4"/>',hblab:'<path d="M4 6h16v12H4z"/><path d="M7 9v6M11 11v4M15 8v7"/><path d="M4 18l4-5 3 2 4-6 5 4"/>',dx:'<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/><circle cx="16.5" cy="15.5" r="2.2"/>',documentary:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',book:'<path d="M5 4h13v16H6.5A1.5 1.5 0 015 18.5z"/><path d="M5 18.5A1.5 1.5 0 016.5 17H18"/>',atlas:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',practice:'<path d="M8.5 12l2.5 2.5 5-5"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/>',exam:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',anim:'<path d="M8 5.5v13l11-6.5z"/>',videos:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',install:'<path d="M12 4v10M7.5 10l4.5 4.5 4.5-4.5M5 19h14"/>',credits:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'};
 NVI.who='<path d="M4 6h16M4 12h9M4 18h6"/><circle cx="17.5" cy="16" r="3.5"/><path d="M17.5 14.5v1.6l1 .8"/>';NVI.progress='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';NVI.feedback='<path d="M4 5h16v11H9l-5 4z"/>';NVI.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
 NVI.practical='<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/><circle cx="10.5" cy="17.5" r=".9"/><circle cx="13.8" cy="16.3" r=".7"/>';NVI.flowedu='<path d="M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8.5 3h7M7.5 15h9"/>';NVI.start='<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>';
 const nvi=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NVI[k]}</svg>`;
@@ -72,8 +72,8 @@ function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
     its.forEach(({n,c})=>{if(READY.includes(n))ready++;if(n===cur)has=true;
       items+= READY.includes(n)?`<li><a class="live${n===cur?' cur':''}" href="#ch${n}" title="${esc(LABEL[n]+' · '+c)}"${n===cur?' aria-current="page"':''}><span class="n">${LABEL[n]}</span>${c}${PG.done()[n]?'<i class="pg-tick" title="Completed">✓</i>':''}</a></li>`:`<li><span><span class="n">${LABEL[n]}</span>${c}<span class="soon">soon</span></span></li>`});
     html+=`<details class="tpart${has?' has-cur':''}"${pi===openP?' open':''}><summary><span>${p}</span><span class="tp-c" title="${ready} of ${chs.length} chapters ready">${ready}/${chs.length}</span></summary><ol>${items}</ol></details>`});
-  const mo=['who','videos','credits','feedback'].includes(cur);
-  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('who','#who-classification','WHO classification')+nv('videos','#videos','Videos index')+nv('credits','#credits','Credits and sources')+nv('feedback','#feedback','Send feedback')}</div></details>`;
+  const mo=['who','videos','install','credits','feedback'].includes(cur);
+  html+=`<details class="tpart nv-more"${mo?' open':''}><summary><span>More</span></summary><div class="nv-main">${nv('who','#who-classification','WHO classification')+nv('videos','#videos','Videos index')+nv('install','#install','Install the app')+nv('credits','#credits','Credits and sources')+nv('feedback','#feedback','Send feedback')}</div></details>`;
   $('#tocList').innerHTML=html;
   const q=$('#tocQ');if(q&&q.value)gsearch(q.value);
   const tab=cur===0?'home':isCh?'ch':cur==='exam'?'practice':LABS.includes(cur)?'practical':cur;
@@ -265,7 +265,7 @@ function home(){
      <div class="hm-by"><div><b>Ass. Prof. Abeer Mohammed, MD PhD</b><small>Assistant Professor of Clinical Pathology, Faculty of Medicine for Girls, Al-Azhar University</small></div><div><b>Ass. Prof. Islam Fathy Elnakeeb</b><small>Assistant Professor of Clinical Pathology, Faculty of Medicine, Aswan University</small></div></div>
      <p class="lede">For medical students, haematology residents, and Master's and MD candidates: Ass. Prof. Abeer Mohammed's lecture notes rebuilt with her videos, 3D animations, clickable diagrams, blood film galleries, calculators, cases and quizzes.</p>
      <p class="ded">Offered free by the authors for public benefit.</p>
-     <div class="hm-acts">${lp?`<a class="btn primary" href="${lp.h}">${hIco('play',16)} Continue: ${esc(lp.t)}</a>`:''}<a class="btn${lp?'':' primary'}" href="#start">${hIco('start',16)} Start here</a><a class="btn" href="#chapters">${hIco('book',16)} Contents</a><span id="instBox" hidden><button class="btn" id="instBtn">${hIco('down',16)} Install</button></span></div>
+     <div class="hm-acts">${lp?`<a class="btn primary" href="${lp.h}">${hIco('play',16)} Continue: ${esc(lp.t)}</a>`:''}<a class="btn${lp?'':' primary'}" href="#start">${hIco('start',16)} Start here</a><a class="btn" href="#chapters">${hIco('book',16)} Contents</a><a class="btn inst-go" href="#install">${hIco('down',16)} Install app · تثبيت</a></div>
     </div>
     <figure class="promo hm-promo"><div class="vloc"><video controls preload="none" playsinline poster="media/promo.jpg" src="media/promo-en.mp4">Your browser does not play this video.</video></div><div class="hm-vlang" role="group" aria-label="Video voice language / لغة صوت الفيديو"><button type="button" data-vlang="en" aria-pressed="true">English</button><button type="button" data-vlang="ar" aria-pressed="false" lang="ar">عربي</button></div><figcaption class="note">One-minute introduction · <span dir="rtl" lang="ar">فيديو تعريفي في دقيقة</span></figcaption></figure>
    </section>
@@ -275,14 +275,33 @@ function home(){
    <section class="hm-grp" id="chapters"><div class="hm-gh"><h2>Contents</h2><span>All parts and chapters</span></div><div class="hparts hm-parts">${parts}</div></section>
    <p class="hm-foot"><a href="#credits">Credits and sources</a><a href="#feedback">Send feedback</a><a href="#search">Search the book</a></p>
   </div>`;
-  instSync();
   if(ATLAS)$('#hmAt').textContent=ATLAS.length;
   homeVideoLang();
   view.querySelectorAll('a[href="#chapters"]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#chapters').scrollIntoView({behavior:'smooth'})});
   document.title="Interactive Haematology Diagnosis";buildToc(0);scrollTo(0,0)}
 
 let INST=null;
-function instSync(){const b=$('#instBox');if(!b)return;b.hidden=!INST;const t=$('#instBtn');if(t)t.onclick=async()=>{if(!INST)return;INST.prompt();try{await INST.userChoice}catch(e){}INST=null;instSync()}}
+/* ---------- Install the app (#install): one button where the browser allows it, short steps everywhere else ---------- */
+const APK='download/interactive-haematology.apk';
+const inApp=()=>!!window.HaemApp||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(inApp())document.documentElement.classList.add('is-app');
+function deviceKind(){const u=navigator.userAgent;if(/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return'ios';if(/Android/.test(u))return'android';if(/Windows/.test(u))return'windows';if(/Macintosh/.test(u))return'mac';return''}
+function installPage(){
+  const me=deviceKind();
+  const now=INST?`<button class="btn primary" data-inst>${hIco('down',16)} Install now · ثبّت الآن</button>`:'';
+  const C=[
+   ['windows','Windows',`<ol><li>Open this book in <b>Microsoft Edge</b> or <b>Google Chrome</b>.</li><li>Press <b>Install now</b> here, or the install icon at the right end of the address bar.</li><li>It appears in the Start menu with its own icon.</li></ol>`,'افتح الكتاب في Edge أو Chrome، ثم اضغط «ثبّت الآن» أو أيقونة التثبيت في شريط العنوان.',now],
+   ['mac','Mac',`<ol><li><b>Chrome or Edge:</b> press <b>Install now</b> here, or the install icon in the address bar.</li><li><b>Safari</b> (macOS Sonoma or later): menu <b>File</b>, then <b>Add to Dock</b>.</li></ol>`,'في Safari: من قائمة File اختر Add to Dock. في Chrome اضغط أيقونة التثبيت.',now],
+   ['android','Android phone or tablet',`<p><a class="btn" href="${APK}" download>${hIco('down',16)} Download APK · تنزيل</a></p><ol><li>Open the downloaded file.</li><li>If Android asks, allow your browser to <b>install unknown apps</b>, then press <b>Install</b>.</li><li>Open it once while online and wait a few minutes, so it can save the book for offline use.</li></ol><p class="note">Without the APK: in Chrome press the menu ⋮, then <b>Install app</b> or <b>Add to Home screen</b>. The APK cannot print.</p>`,'نزّل الملف وافتحه، واسمح بالتثبيت من هذا المصدر. افتحه أول مرة وأنت متصل بالإنترنت.',now],
+   ['ios','iPhone and iPad',`<ol><li>Open this book in <b>Safari</b>.</li><li>Press the <b>Share</b> button (a square with an arrow pointing up).</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol><p class="note">APK files do not work on iPhone or iPad.</p>`,'في Safari اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». ملف APK لا يعمل على الآيفون.','']];
+  C.sort((a,b)=>(b[0]===me)-(a[0]===me));
+  view.innerHTML=`<div class="wide inst-page"><header class="inst-h"><img src="img/icon-192.png" alt="" width="72" height="72"><div><h1>Install the app</h1><p lang="ar" dir="rtl">ثبّت البرنامج على جهازك</p></div></header>
+   ${inApp()?'<p class="inst-ok">✓ You are using the installed app. · أنت تستخدم التطبيق المثبّت.</p>':''}
+   <p>Free, with its own icon, and it works without internet after the book has been saved. Videos from YouTube always need internet.</p>
+   <div class="inst-grid">${C.map(([k,t,h,ar,btn])=>`<section class="inst-card${k===me?' me':''}"><h2>${t}${k===me?' <span>your device</span>':''}</h2>${k===me&&btn?`<p>${btn}</p>`:''}${h}<p class="inst-ar" lang="ar" dir="rtl">${ar}</p></section>`).join('')}</div></div>`+footer();
+  view.querySelectorAll('[data-inst]').forEach(b=>b.onclick=async()=>{if(!INST)return;INST.prompt();try{await INST.userChoice}catch(e){}INST=null;instSync()});
+  document.title='Install the app · Interactive Haematology Diagnosis';buildToc('install');scrollTo(0,0)}
+function instSync(){if(location.hash==='#install')installPage()}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;instSync()});
 addEventListener('appinstalled',()=>{INST=null;instSync()});
 const PRE={1:[45,50],2:[45],3:[45],4:[45],5:[45],6:[45],7:[45],11:[44,49],12:[44],13:[44,49],15:[49],17:[44,46],20:[47],21:[47],24:[47],28:[48],30:[48],35:[46],36:[46],37:[47],40:[50],43:[49]};
@@ -372,6 +391,7 @@ function route(){const h=location.hash.slice(1);
   else if(/^diagnosis(\/[\w-]+)?$/.test(h))dxPage(h.split('/')[1]);
   else if(/^cbc-quiz(\/\d+)?$/.test(h))cbcQuiz(+h.split('/')[1]||0);
   else if(h==='credits')credits();
+  else if(h==='install')installPage();
   else if(h==='who-classification'||h==='haematoncology')whoPage();
   else if(h==='progress')progressPage();
   else if(h==='start')startPage();
@@ -384,7 +404,7 @@ function route(){const h=location.hash.slice(1);
   else if(!h||h==='home'||m)home();
   else{const t=document.getElementById(h);if(t){reveal(t);t.scrollIntoView()}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||/^cbc-quiz(\/\d+)?$/.test(id)||id==='credits'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||/^documentary(\/ep\d+)?$/.test(id)||/^count-lab(\/\d+)?$/.test(id)||/^hb-lab(\/[\w-]+)?$/.test(id)||/^coag-lab(\/[\w-]+)?$/.test(id)||id==='practical'||id==='virtual-lab'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||/^cbc-quiz(\/\d+)?$/.test(id)||id==='credits'||id==='install'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||/^documentary(\/ep\d+)?$/.test(id)||/^count-lab(\/\d+)?$/.test(id)||/^hb-lab(\/[\w-]+)?$/.test(id)||/^coag-lab(\/[\w-]+)?$/.test(id)||id==='practical'||id==='virtual-lab'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 addEventListener('hashchange',()=>{tocOpen(false);chPanelOpen(false);route()});
 
 /* ---------- Credits ---------- */
@@ -2213,7 +2233,8 @@ function progressPage(){
   document.title='My progress · Interactive Haematology Diagnosis';buildToc('progress');scrollTo(0,0);
   const RX=/^(pg-|qres-|quiz-|exam-hist|practice-|lastpos)/;
   const keys=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(RX.test(x))a.push(x)}}catch(e){}return a};
-  $('#pgExp').onclick=()=>{const o={app:'haem-progress',v:1};keys().forEach(x=>o[x]=store.get(x));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='haematology-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+  $('#pgExp').onclick=()=>{const o={app:'haem-progress',v:1};keys().forEach(x=>o[x]=store.get(x));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='haematology-progress.json';
+    if(window.HaemApp){HaemApp.saveFile(a.download,JSON.stringify(o));return}a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
   $('#pgImp').onclick=()=>$('#pgFile').click();
   $('#pgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(o.app!=='haem-progress')throw 0;Object.keys(o).forEach(x=>{if(RX.test(x)&&typeof o[x]==='string')store.set(x,o[x])});progressPage();$('#pgMsg').textContent='Progress restored.'}).catch(()=>{$('#pgMsg').textContent='That file is not a progress backup from this app.'})};
   $('#pgClr').onclick=function(){if(!this.dataset.s){this.dataset.s=1;this.textContent='Tap again to erase all progress on this device';return}keys().forEach(x=>{try{localStorage.removeItem(x)}catch(e){}});progressPage()}}
