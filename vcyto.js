@@ -139,7 +139,7 @@ const LINES={"c01":["Welcome to the virtual cytometer. You will prepare a sample
 "c29":["Correct. The medians of the positive and negative populations now line up.","مظبوط. الـ median بتاع الموجب والسالب بقوا على نفس الخط."],
 "c30":["Correct diagnosis. You prepared, ran, gated and read this sample yourself.","تشخيص صح. إنت حضّرت العينة وشغّلتها وعملت gating وقريتها بنفسك."],
 "c31":["Not quite. Look again at which markers the gated cells carry.","مش بالظبط. بص تاني على الـ markers اللي على الخلايا اللي عملتلها gate."],
-/* new case hints (2026-12-16): English audio not made yet, Arabic to be recorded by the user (see project-files vcyto/coach-lines-c32-c37.md) */
+/* new case hints (2026-12-16), see project-files vcyto/coach-lines-c32-c37.md */
 "c32":["This marrow is full of blasts. Find their lineage: myeloid markers such as CD13, CD33 and CD117, with CD34 for immaturity.","النخاع ده مليان blasts. اعرف هما من أنهي lineage: markers الـ myeloid زي CD13 وCD33 وCD117، ومعاهم CD34 للـ immaturity."],
 "c33":["Bleeding with DIC is a warning sign. Look at the side scatter, and check whether CD34 and HLA-DR are present or absent.","النزيف مع الـ DIC علامة خطر. بص على الـ side scatter، وشوف CD34 وHLA-DR موجودين ولا مش موجودين."],
 "c34":["A mediastinal mass in a teenager. The T-lineage marker is cytoplasmic CD3, so the cells must be permeabilised. Add CD7 too.","كتلة في المنصف عند مراهق. الـ marker بتاع الـ T-lineage هو الـ CD3 اللي جوه السيتوبلازم، فلازم نعمل permeabilisation للخلايا. وضيف CD7 كمان."],

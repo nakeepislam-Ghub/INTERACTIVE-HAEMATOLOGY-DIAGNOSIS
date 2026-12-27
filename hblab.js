@@ -191,14 +191,14 @@ function sayStep(id,n,t,L){if(!voice)return Promise.resolve();stopAud();L=L||'en
     try{const a=aud=new Audio(u);a.preload='auto';let bad=0;const fb=()=>{if(bad)return;bad=1;if(aud===a)aud=null;tryNext()};a.onended=()=>{if(aud===a)aud=null;fin()};a.onerror=fb;
       const p=a.play();if(p&&p.catch)p.catch(fb)}catch(e){tryNext()}};tryNext()})}
 
-/* Egyptian Arabic clips recorded by Dr Islam (narration-scripts/hb-lab-ar-part2.txt): audio/hblab/hblab-<key>_ar.mp3.
-   Coach lines and diagnosis feedback interrupt; case story and "Now" guidance queue behind them. English mode is unchanged. */
+/* Recorded lines: audio/hblab/hblab-<key>_<en|ar>.mp3 (Arabic recorded by Dr Islam, narration-scripts/hb-lab-ar-part2.txt; English Kokoro af_heart).
+   Coach lines and diagnosis feedback interrupt; case story and "Now" guidance queue behind them. */
 let arQ=[],arBusy=0,lastTk='';
 function arPlay(k,intr,kind){if(!voice)return;if(intr){stopAud()}if(kind==='t')arQ=arQ.filter(x=>x.kind!=='t');arQ.push({k,kind});if(!arBusy)arNext()}
 function arNext(){const it=arQ.shift();if(!it){arBusy=0;return}arBusy=1;
-  try{const a=aud=new Audio('audio/hblab/hblab-'+it.k+'_ar.mp3');a.preload='auto';let d=0;const nx=()=>{if(d)return;d=1;if(aud===a)aud=null;arNext()};a.onended=nx;a.onerror=nx;const p=a.play();if(p&&p.catch)p.catch(nx)}catch(e){arBusy=0;arNext()}}
-function sayK(k,t){if(vlang==='ar'){if(!demo)arPlay(k,1);return Promise.resolve()}return say(t)}
-/* "Now" bar guidance: English text -> Arabic clip key (spoken in Arabic mode only, once per change) */
+  try{const a=aud=new Audio('audio/hblab/hblab-'+it.k+'_'+vlang+'.mp3');a.preload='auto';let d=0;const nx=()=>{if(d)return;d=1;if(aud===a)aud=null;arNext()};a.onended=nx;a.onerror=nx;const p=a.play();if(p&&p.catch)p.catch(nx)}catch(e){arBusy=0;arNext()}}
+function sayK(k){if(!demo)arPlay(k,1)}
+/* "Now" bar guidance: on-screen text -> clip key (spoken once per change) */
 const TK={'Tap the pipette button, then tap the spot on the strip where the sample should go. Hint: at pH 8.4–8.6 haemoglobins carry a negative charge.':'t-load',
  'Now tap one of the two glowing spots on the strip: near the cathode (−) or near the anode (+).':'t-pip','Sample loaded. Go to step 2 and run the alkaline strip.':'t-loaded',
  'Switch on the power supply and watch the bands travel towards the anode.':'t-alk-run','Tap any band to see which haemoglobins can sit there. Then tick every position where the patient (lane 3) has a band.':'t-alk-tick',
@@ -208,7 +208,7 @@ const TK={'Tap the pipette button, then tap the spot on the strip where the samp
  'Now read the A2 window value and choose its category.':'t-hplc-a2','Done. Step 5 compares your patient with controls.':'t-hplc-done',
  'Compare your patient with the controls on all three methods, then go to step 6 and make the diagnosis.':'t-cmp','Choose the diagnosis that fits all three methods.':'c-pick',
  'Read your report. Try another case from ☰ Cases.':'t-report','Worked example finished. Read the report, then try a case yourself from ☰ Cases.':'t-demo-end'};
-function tkSay(t){const k=TK[t];if(!k||k===lastTk)return;lastTk=k;const fromDemo=k==='t-demo-end';setTimeout(()=>{if(vlang==='ar'&&root&&root.isConnected&&(fromDemo||!demo))arPlay(k,0,'t')},0)}
+function tkSay(t){const k=TK[t];if(!k||k===lastTk)return;lastTk=k;const fromDemo=k==='t-demo-end';setTimeout(()=>{if(root&&root.isConnected&&(fromDemo||!demo))arPlay(k,0,'t')},0)}
 
 /* ---------- mount ---------- */
 function mount(host,opt){opt=opt||{};if(!$('#hlcss')){const s=document.createElement('style');s.id='hlcss';s.textContent=CSS;document.head.appendChild(s)}
@@ -240,7 +240,7 @@ function start(c){stopAnim();st=fresh(c);shell();
    <div class="hl-body"><div><div class="hl-stage" id="hlStage"><canvas id="hlCv"></canvas><div class="hl-cap" id="hlCap"></div></div><div class="hl-ctrl" id="hlCtrl"></div></div><div class="hl-side" id="hlSide"></div></div>${footHTML()}`;
   root.appendChild(w);
   const cv=$('#hlCv',root);cv.addEventListener('click',tap);cv.addEventListener('mousemove',hover);cv.addEventListener('mouseleave',()=>tip(null));
-  lastTk='';setTimeout(()=>{if(vlang==='ar'&&!demo&&st&&st.c===c&&root.isConnected)arPlay('case-'+c.id,0,'s')},0);go('case')}
+  lastTk='';setTimeout(()=>{if(!demo&&st&&st.c===c&&root.isConnected)arPlay('case-'+c.id,0,'s')},0);go('case')}
 function stepsBar(){const done={case:!!st.load,alk:st.q.alk!=null,acid:st.q.acid!=null,hplc:st.q.a2!=null,cmp:st.cmpSeen,dx:st.dxPick!=null};
   const open={case:1,alk:!!st.load,acid:st.alk.done,hplc:st.acid.done,cmp:st.hplc.done,dx:st.hplc.done};
   $('.hl-steps',root).innerHTML=STEPS.map(([k,t])=>`<button class="hl-st${st.step===k?' on':''}${done[k]&&st.step!==k?' ok':''}" data-s="${k}" ${open[k]?'':'disabled'}>${done[k]?'✓ ':''}${t}</button>`).join('');
@@ -301,7 +301,7 @@ function vDx(){const c=st.c;task(st.dxPick==null?'Choose the diagnosis that fits
   side(`<div class="hl-card"><h3>Diagnosis</h3><div class="hl-dx">${opts.map(k=>`<button data-x="${k}" class="${st.dxPick==null?'':k===c.dx?'ok':k===st.dxPick?(NEAR[c.dx]||[]).includes(k)?'near':'bad':''}">${esc(DX[k])}</button>`).join('')}</div></div><div id="hlRep"></div>`);
   ctrl('<button class="hl-btn ghost" id="hlAgain">↺ Same case again</button><button class="hl-btn" id="hlOther">☰ Another case</button>');
   $('#hlAgain',root).onclick=()=>start(c);$('#hlOther',root).onclick=()=>picker();
-  if(st.dxPick==null)$('.hl-dx',root).onclick=e=>{const b=e.target.closest('button');if(!b)return;st.dxPick=b.dataset.x;const ok=st.dxPick===c.dx;if(vlang==='ar'){if(!(demoSB&&demoSB.isConnected)){arPlay(ok?'ok':'no-'+c.dx,1);arPlay('why-'+c.dx)}}else say(ok?'Correct. '+WHY[c.dx]:'Not quite. The answer is '+DX[c.dx]+'. '+WHY[c.dx]);vDx();stepsBar()};
+  if(st.dxPick==null)$('.hl-dx',root).onclick=e=>{const b=e.target.closest('button');if(!b)return;st.dxPick=b.dataset.x;const ok=st.dxPick===c.dx;if(!(demoSB&&demoSB.isConnected)){arPlay(ok?'ok':'no-'+c.dx,1);arPlay('why-'+c.dx)}vDx();stepsBar()};
   if(st.dxPick!=null)report()}
 function report(){const c=st.c,s=st.q,dOk=st.dxPick===c.dx,dNear=(NEAR[c.dx]||[]).includes(st.dxPick);
   const rows=[['Sample loaded at the right end',st.loadTry===1?10:st.loadTry===2?5:0,10],['Alkaline strip read',s.alk||0,15],['Acid gel read',s.acid||0,15],['HPLC windows read',s.win||0,10],['A2 window category',s.a2||0,10],['Compared with controls',st.cmpSeen?10:0,10],['Diagnosis',dOk?30:dNear?12:0,30]];
