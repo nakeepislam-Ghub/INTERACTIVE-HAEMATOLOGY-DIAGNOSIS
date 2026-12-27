@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Haem Diagnosis</string>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#7d1d2e</item>
+        <item name="android:navigationBarColor">#7d1d2e</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

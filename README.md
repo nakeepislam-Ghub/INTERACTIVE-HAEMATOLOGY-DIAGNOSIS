@@ -24,7 +24,9 @@ The authors offer this book free for public benefit.
 ## Install it on your device
 
 1. Open the link above in Chrome or Edge (Safari on iPhone and iPad).
-2. Computer: press the Install icon in the address bar. Phone: choose "Add to Home screen".
+2. Press **Install app** in the book (or open `#install`) and follow the steps for your device.
+
+Android also has an APK: [download](download/interactive-haematology.apk). Its source and build notes are in [android/](android/README.md).
 3. The book then opens like an app and works without internet. It updates itself the next time you open it while online.
 
 Lecture videos stream from YouTube and need an internet connection.

@@ -1,0 +1,6 @@
+
+# Android signing keys never go in the repository
+*.p12
+*.jks
+*.keystore
+password.txt
