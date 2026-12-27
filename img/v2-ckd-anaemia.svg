@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" font-family="'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif">
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b3540"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3223a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f7d4f"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d5fa8"/></marker></defs>
+<rect width="880" height="500" fill="#fff"/>
+<text x="440.0" y="30.0" font-size="20" font-weight="700" fill="#1d1a24" text-anchor="middle">Anaemia in chronic kidney disease: contributing factors</text>
+<text x="225.0" y="68.0" font-size="15" font-weight="700" fill="#3d5fa8" text-anchor="middle">Making red cells</text>
+<rect x="20" y="82" width="410" height="51" rx="8" fill="#e3eaf6" stroke="#3d5fa8" stroke-width="1.3"/>
+<text x="225.0" y="112.4" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">Decreased erythropoietin production</text>
+<rect x="20" y="145" width="410" height="85" rx="8" fill="#e3eaf6" stroke="#3d5fa8" stroke-width="1.3"/>
+<text x="225.0" y="174.9" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">High hepcidin, inflammation, infection:</text>
+<text x="225.0" y="192.4" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">functional iron deficiency and poor</text>
+<text x="225.0" y="209.9" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">marrow response to erythropoietin</text>
+<rect x="20" y="242" width="410" height="51" rx="8" fill="#e3eaf6" stroke="#3d5fa8" stroke-width="1.3"/>
+<text x="225.0" y="272.4" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">Bone marrow suppression by uraemia</text>
+<rect x="20" y="305" width="410" height="51" rx="8" fill="#e3eaf6" stroke="#3d5fa8" stroke-width="1.3"/>
+<text x="225.0" y="335.4" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">CKD mineral and bone disorder</text>
+<text x="655.0" y="68.0" font-size="15" font-weight="700" fill="#b3541e" text-anchor="middle">Supplies, loss and survival</text>
+<rect x="450" y="82" width="410" height="68" rx="8" fill="#fbe3d2" stroke="#b3541e" stroke-width="1.3"/>
+<text x="655.0" y="112.2" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">Absolute iron deficiency</text>
+<text x="655.0" y="129.7" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">(malnutrition, poor absorption)</text>
+<rect x="450" y="162" width="410" height="51" rx="8" fill="#fbe3d2" stroke="#b3541e" stroke-width="1.3"/>
+<text x="655.0" y="192.4" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">Vitamin B12 and folate deficiency</text>
+<rect x="450" y="225" width="410" height="51" rx="8" fill="#fbe3d2" stroke="#b3541e" stroke-width="1.3"/>
+<text x="655.0" y="255.4" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">Blood loss</text>
+<rect x="450" y="288" width="410" height="51" rx="8" fill="#fbe3d2" stroke="#b3541e" stroke-width="1.3"/>
+<text x="655.0" y="318.4" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">Short red cell life span</text>
+<rect x="20" y="370" width="410" height="48" rx="8" fill="#f1eff3" stroke="#8a8492" stroke-width="1.3"/>
+<text x="225.0" y="398.9" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">Medicines, e.g. ACE inhibitors</text>
+<rect x="450" y="370" width="410" height="48" rx="8" fill="#f1eff3" stroke="#8a8492" stroke-width="1.3"/>
+<text x="655.0" y="398.9" font-size="14" font-weight="400" fill="#1d1a24" text-anchor="middle">Co-morbidities</text>
+<rect x="300" y="440" width="280" height="46" rx="8" fill="#f6d9de" stroke="#a3223a" stroke-width="1.3"/>
+<text x="440.0" y="468.9" font-size="17" font-weight="700" fill="#a3223a" text-anchor="middle">Anaemia in CKD</text>
+<path d="M225 418L335 438" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<path d="M655 418L545 438" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+</svg>

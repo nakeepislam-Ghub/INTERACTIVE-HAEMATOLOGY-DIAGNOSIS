@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 620" width="700" height="620" font-family="'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif">
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b3540"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3223a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f7d4f"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d5fa8"/></marker></defs>
+<rect width="700" height="620" fill="#fff"/>
+<text x="350.0" y="30.0" font-size="20" font-weight="700" fill="#1d1a24" text-anchor="middle">SDS-PAGE of red cell membrane proteins</text>
+<text x="350.0" y="50.0" font-size="13" font-weight="400" fill="#6b6573" text-anchor="middle">Schematic drawing of a normal pattern, not a real gel</text>
+<rect x="330" y="75" width="330" height="520" rx="10" fill="#eee9fb" stroke="#8a8492"/>
+<rect x="355" y="100.5" width="80" height="9" rx="4.5" fill="#3b1fa3" opacity="0.9"/>
+<rect x="355" y="123.5" width="80" height="9" rx="4.5" fill="#3b1fa3" opacity="0.85"/>
+<rect x="355" y="149.0" width="80" height="6" rx="3.0" fill="#3b1fa3" opacity="0.6"/>
+<rect x="355" y="277.0" width="80" height="46" rx="10" fill="#3b1fa3" opacity="0.9"/>
+<rect x="355" y="388.0" width="80" height="8" rx="4.0" fill="#3b1fa3" opacity="0.65"/>
+<rect x="355" y="414.0" width="80" height="8" rx="4.0" fill="#3b1fa3" opacity="0.55"/>
+<rect x="355" y="200" width="80" height="4" fill="#3b1fa3" opacity="0.18"/>
+<rect x="355" y="235" width="80" height="4" fill="#3b1fa3" opacity="0.15"/>
+<rect x="355" y="455" width="80" height="6" fill="#3b1fa3" opacity="0.3"/>
+<rect x="355" y="500" width="80" height="7" fill="#3b1fa3" opacity="0.28"/>
+<rect x="355" y="540" width="80" height="5" fill="#3b1fa3" opacity="0.15"/>
+<rect x="455" y="100.5" width="80" height="9" rx="4.5" fill="#3b1fa3" opacity="0.9"/>
+<rect x="455" y="123.5" width="80" height="9" rx="4.5" fill="#3b1fa3" opacity="0.85"/>
+<rect x="455" y="149.0" width="80" height="6" rx="3.0" fill="#3b1fa3" opacity="0.6"/>
+<rect x="455" y="277.0" width="80" height="46" rx="10" fill="#3b1fa3" opacity="0.9"/>
+<rect x="455" y="388.0" width="80" height="8" rx="4.0" fill="#3b1fa3" opacity="0.65"/>
+<rect x="455" y="414.0" width="80" height="8" rx="4.0" fill="#3b1fa3" opacity="0.55"/>
+<rect x="455" y="200" width="80" height="4" fill="#3b1fa3" opacity="0.18"/>
+<rect x="455" y="235" width="80" height="4" fill="#3b1fa3" opacity="0.15"/>
+<rect x="455" y="455" width="80" height="6" fill="#3b1fa3" opacity="0.3"/>
+<rect x="455" y="500" width="80" height="7" fill="#3b1fa3" opacity="0.28"/>
+<rect x="455" y="540" width="80" height="5" fill="#3b1fa3" opacity="0.15"/>
+<rect x="555" y="100.5" width="80" height="9" rx="4.5" fill="#3b1fa3" opacity="0.9"/>
+<rect x="555" y="123.5" width="80" height="9" rx="4.5" fill="#3b1fa3" opacity="0.85"/>
+<rect x="555" y="149.0" width="80" height="6" rx="3.0" fill="#3b1fa3" opacity="0.6"/>
+<rect x="555" y="277.0" width="80" height="46" rx="10" fill="#3b1fa3" opacity="0.9"/>
+<rect x="555" y="388.0" width="80" height="8" rx="4.0" fill="#3b1fa3" opacity="0.65"/>
+<rect x="555" y="414.0" width="80" height="8" rx="4.0" fill="#3b1fa3" opacity="0.55"/>
+<rect x="555" y="200" width="80" height="4" fill="#3b1fa3" opacity="0.18"/>
+<rect x="555" y="235" width="80" height="4" fill="#3b1fa3" opacity="0.15"/>
+<rect x="555" y="455" width="80" height="6" fill="#3b1fa3" opacity="0.3"/>
+<rect x="555" y="500" width="80" height="7" fill="#3b1fa3" opacity="0.28"/>
+<rect x="555" y="540" width="80" height="5" fill="#3b1fa3" opacity="0.15"/>
+<text x="230.0" y="105.0" font-size="17" font-weight="700" fill="#1d1a24" text-anchor="end">α-spectrin</text>
+<path d="M242 100L346 105" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<text x="230.0" y="133.0" font-size="17" font-weight="700" fill="#1d1a24" text-anchor="end">β-spectrin</text>
+<path d="M242 128L346 128" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<text x="230.0" y="165.0" font-size="17" font-weight="700" fill="#1d1a24" text-anchor="end">Ankyrin</text>
+<path d="M242 160L346 152" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<text x="230.0" y="305.0" font-size="17" font-weight="700" fill="#1d1a24" text-anchor="end">Band 3</text>
+<path d="M242 300L346 300" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<text x="230.0" y="390.0" font-size="17" font-weight="700" fill="#1d1a24" text-anchor="end">Protein 4.1</text>
+<path d="M242 385L346 392" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+<text x="230.0" y="430.0" font-size="17" font-weight="700" fill="#1d1a24" text-anchor="end">Protein 4.2</text>
+<path d="M242 425L346 418" fill="none" stroke="#3b3540" stroke-width="1.8" marker-end="url(#k)"/>
+</svg>
