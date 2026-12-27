@@ -1641,3 +1641,10 @@ a.inst-go{text-decoration:none}
 .inst-card ol{padding-left:1.2rem}.inst-card .btn{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none}
 .inst-ar{border-top:1px solid var(--rule);padding-top:.6rem;color:var(--ink-2)}
 .inst-ok{font-weight:600}
+
+/* printed textbook references (chapters 1-43) */
+.refbox{margin-top:var(--s6);padding-top:var(--s5);border-top:2px solid var(--ink);font-size:.92em;overflow-wrap:anywhere}
+.refbox ul{padding-left:1.2em}
+.refbox li{margin:.35em 0}
+.refbox .refnote,.refbox .refsec{opacity:.75}
+.sidenote{margin:.6em 0;padding:.5em .8em;border-inline-start:3px solid var(--stain);font-size:.9em;opacity:.85}
