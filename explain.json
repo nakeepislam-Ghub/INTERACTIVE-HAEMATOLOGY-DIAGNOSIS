@@ -14616,6 +14616,95 @@
   }
  },
  "img/iron-cycle.svg": {
+  "en": {
+   "audio": "audio/ex/iron-cycle-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.2,
+     "box": [
+      0.5,
+      0.2,
+      0.3,
+      0.14
+     ],
+     "say": "This is the iron cycle. Most iron is recycled, and the body absorbs and loses only 1 to 2 milligrams a day. The diet contains 10 to 20 milligrams a day, and the duodenum absorbs 1 to 2 milligrams."
+    },
+    {
+     "t": 14.51,
+     "x": 0.5,
+     "y": 0.57,
+     "box": [
+      0.5,
+      0.57,
+      0.25,
+      0.12
+     ],
+     "say": "In the plasma, iron is carried on transferrin. This pool is about 3 milligrams and turns over 6 to 8 times a day."
+    },
+    {
+     "t": 22.48,
+     "x": 0.84,
+     "y": 0.53,
+     "box": [
+      0.84,
+      0.53,
+      0.2,
+      0.14
+     ],
+     "say": "In the bone marrow, the erythroblasts take up 20 to 25 milligrams a day and turn into new red cells."
+    },
+    {
+     "t": 29.64,
+     "x": 0.84,
+     "y": 0.88,
+     "box": [
+      0.84,
+      0.88,
+      0.2,
+      0.1
+     ],
+     "say": "The red cells hold about 2.5 grams of iron in haemoglobin, and they live for about 120 days."
+    },
+    {
+     "t": 36.81,
+     "x": 0.5,
+     "y": 0.9,
+     "box": [
+      0.5,
+      0.9,
+      0.28,
+      0.1
+     ],
+     "say": "Macrophages in the spleen engulf old red cells and recycle 20 to 25 milligrams a day."
+    },
+    {
+     "t": 43.42,
+     "x": 0.16,
+     "y": 0.53,
+     "box": [
+      0.16,
+      0.53,
+      0.2,
+      0.14
+     ],
+     "say": "The liver stores about 1 gram of iron, as ferritin and haemosiderin."
+    },
+    {
+     "t": 48.19,
+     "x": 0.16,
+     "y": 0.9,
+     "box": [
+      0.16,
+      0.9,
+      0.2,
+      0.1
+     ],
+     "say": "The daily loss is 1 to 2 milligrams, from intestinal cells, the skin and menstruation."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/iron-cycle-ar.mp3",
    "steps": [
@@ -14707,6 +14796,107 @@
   }
  },
  "img/hepcidin-regulation.svg": {
+  "en": {
+   "audio": "audio/ex/hepcidin-regulation-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.48,
+     "box": [
+      0.5,
+      0.48,
+      0.22,
+      0.16
+     ],
+     "say": "This is what controls hepcidin. It is made by the hepatocytes in the liver. Hepcidin destroys ferroportin, so it locks iron out of the plasma."
+    },
+    {
+     "t": 9.45,
+     "x": 0.16,
+     "y": 0.28,
+     "box": [
+      0.16,
+      0.28,
+      0.22,
+      0.1
+     ],
+     "say": "What raises hepcidin: first, high iron stores, acting through BMP6."
+    },
+    {
+     "t": 14.7,
+     "x": 0.16,
+     "y": 0.65,
+     "box": [
+      0.16,
+      0.65,
+      0.22,
+      0.1
+     ],
+     "say": "Also inflammation, acting through IL-6 and STAT3."
+    },
+    {
+     "t": 18.68,
+     "x": 0.87,
+     "y": 0.2,
+     "box": [
+      0.87,
+      0.2,
+      0.22,
+      0.1
+     ],
+     "say": "What lowers hepcidin: anaemia and hypoxia, acting through HIF."
+    },
+    {
+     "t": 23.62,
+     "x": 0.87,
+     "y": 0.4,
+     "box": [
+      0.87,
+      0.4,
+      0.22,
+      0.1
+     ],
+     "say": "Erythropoietin, acting through erythroferrone."
+    },
+    {
+     "t": 26.92,
+     "x": 0.87,
+     "y": 0.58,
+     "box": [
+      0.87,
+      0.58,
+      0.22,
+      0.1
+     ],
+     "say": "Ineffective erythropoiesis, as in thalassaemia."
+    },
+    {
+     "t": 30.42,
+     "x": 0.87,
+     "y": 0.76,
+     "box": [
+      0.87,
+      0.76,
+      0.22,
+      0.1
+     ],
+     "say": "And iron deficiency, acting through TMPRSS6, which is matriptase-2."
+    },
+    {
+     "t": 36.13,
+     "x": 0.5,
+     "y": 0.91,
+     "box": [
+      0.5,
+      0.91,
+      0.5,
+      0.12
+     ],
+     "say": "High hepcidin means less absorption from the duodenum and iron trapped in macrophages, so serum iron falls. This is what happens in anaemia of chronic disease."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/hepcidin-regulation-ar.mp3",
    "steps": [
@@ -14810,6 +15000,71 @@
   }
  },
  "img/tibc-bars.svg": {
+  "en": {
+   "audio": "audio/ex/tibc-bars-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.3,
+     "box": [
+      0.5,
+      0.3,
+      0.7,
+      0.1
+     ],
+     "say": "This is serum iron within the total iron-binding capacity. In a normal person the iron is about 20 and the TIBC about 60 micromoles per litre."
+    },
+    {
+     "t": 10.07,
+     "x": 0.55,
+     "y": 0.46,
+     "box": [
+      0.55,
+      0.46,
+      0.65,
+      0.1
+     ],
+     "say": "In iron overload the iron is high, about 45, and the TIBC is low to normal, about 50."
+    },
+    {
+     "t": 16.66,
+     "x": 0.55,
+     "y": 0.62,
+     "box": [
+      0.55,
+      0.62,
+      0.7,
+      0.1
+     ],
+     "say": "In iron deficiency and pregnancy the iron is low, about 6, and the TIBC is high, about 80."
+    },
+    {
+     "t": 23.07,
+     "x": 0.55,
+     "y": 0.78,
+     "box": [
+      0.55,
+      0.78,
+      0.65,
+      0.1
+     ],
+     "say": "In infection and cancer, that is anaemia of chronic disease, the iron is low, about 7, and the TIBC is also low, about 40."
+    },
+    {
+     "t": 31.92,
+     "x": 0.45,
+     "y": 0.97,
+     "box": [
+      0.45,
+      0.97,
+      0.8,
+      0.06
+     ],
+     "say": "The first part of the bar is the serum iron bound to transferrin. The rest is the unsaturated iron-binding capacity, or UIBC."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/tibc-bars-ar.mp3",
    "steps": [
@@ -14877,6 +15132,83 @@
   }
  },
  "img/heme-synthesis.svg": {
+  "en": {
+   "audio": "audio/ex/heme-synthesis-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.18,
+     "y": 0.1,
+     "box": [
+      0.18,
+      0.1,
+      0.3,
+      0.06
+     ],
+     "say": "This is haem synthesis. It starts inside the mitochondrion from glycine and succinyl CoA."
+    },
+    {
+     "t": 6.34,
+     "x": 0.4,
+     "y": 0.15,
+     "box": [
+      0.4,
+      0.15,
+      0.4,
+      0.08
+     ],
+     "say": "The first enzyme is ALA synthase, or ALAS2, which needs vitamin B6. A defect causes X-linked sideroblastic anaemia."
+    },
+    {
+     "t": 16.0,
+     "x": 0.3,
+     "y": 0.24,
+     "box": [
+      0.3,
+      0.24,
+      0.3,
+      0.06
+     ],
+     "say": "Lead inhibits ALA dehydratase, and it also inhibits ferrochelatase at the end of the pathway."
+    },
+    {
+     "t": 22.39,
+     "x": 0.68,
+     "y": 0.5,
+     "box": [
+      0.68,
+      0.5,
+      0.34,
+      0.4
+     ],
+     "say": "A defect in each of the middle enzymes causes a different porphyria: acute intermittent porphyria, congenital erythropoietic porphyria, porphyria cutanea tarda, hereditary coproporphyria and variegate porphyria."
+    },
+    {
+     "t": 36.62,
+     "x": 0.4,
+     "y": 0.81,
+     "box": [
+      0.4,
+      0.81,
+      0.4,
+      0.08
+     ],
+     "say": "In the last step, ferrochelatase adds ferrous iron to protoporphyrin IX to give haem. A defect causes erythropoietic protoporphyria."
+    },
+    {
+     "t": 46.62,
+     "x": 0.35,
+     "y": 0.95,
+     "box": [
+      0.35,
+      0.95,
+      0.65,
+      0.08
+     ],
+     "say": "The acute types are neurovisceral, the cutaneous types cause photosensitivity, and a defect of the first enzyme causes sideroblastic anaemia."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/heme-synthesis-ar.mp3",
    "steps": [
@@ -14956,6 +15288,71 @@
   }
  },
  "img/b12-absorption.svg": {
+  "en": {
+   "audio": "audio/ex/b12-absorption-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.14,
+     "y": 0.4,
+     "box": [
+      0.14,
+      0.4,
+      0.24,
+      0.4
+     ],
+     "say": "Step one is in the stomach. Acid and pepsin release cobalamin from food protein. Cobalamin binds to haptocorrin, and the parietal cells secrete intrinsic factor, or IF."
+    },
+    {
+     "t": 12.27,
+     "x": 0.38,
+     "y": 0.4,
+     "box": [
+      0.38,
+      0.4,
+      0.24,
+      0.4
+     ],
+     "say": "Step two is in the duodenum. Pancreatic proteases digest haptocorrin in the alkaline medium, so cobalamin is freed and binds to intrinsic factor."
+    },
+    {
+     "t": 22.57,
+     "x": 0.62,
+     "y": 0.4,
+     "box": [
+      0.62,
+      0.4,
+      0.24,
+      0.4
+     ],
+     "say": "Step three is in the terminal ileum. The cubilin receptor takes up the IF–cobalamin complex. Intrinsic factor is broken down, and cobalamin leaves the enterocyte."
+    },
+    {
+     "t": 33.95,
+     "x": 0.86,
+     "y": 0.4,
+     "box": [
+      0.86,
+      0.4,
+      0.24,
+      0.4
+     ],
+     "say": "Step four is in the plasma. Cobalamin is carried on transcobalamin to the marrow and tissues. The liver stores 2 to 5 milligrams."
+    },
+    {
+     "t": 42.84,
+     "x": 0.5,
+     "y": 0.92,
+     "box": [
+      0.5,
+      0.92,
+      0.85,
+      0.08
+     ],
+     "say": "The process takes 3 to 4 hours and happens only in the ileum. If intrinsic factor is lost, as in pernicious anaemia or gastrectomy, or if the terminal ileum is removed or affected by Crohn disease, absorption stops."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/b12-absorption-ar.mp3",
    "steps": [
@@ -15023,6 +15420,71 @@
   }
  },
  "img/methionine-cycle.svg": {
+  "en": {
+   "audio": "audio/ex/methionine-cycle-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.61,
+     "y": 0.23,
+     "box": [
+      0.61,
+      0.23,
+      0.2,
+      0.08
+     ],
+     "say": "This is the methionine cycle, where vitamin B12 and folate meet. Methionine is converted to SAM using ATP."
+    },
+    {
+     "t": 8.88,
+     "x": 0.76,
+     "y": 0.45,
+     "box": [
+      0.76,
+      0.45,
+      0.2,
+      0.12
+     ],
+     "say": "SAM donates a methyl group to DNA, proteins and myelin, and becomes SAH and then homocysteine."
+    },
+    {
+     "t": 16.49,
+     "x": 0.25,
+     "y": 0.25,
+     "box": [
+      0.25,
+      0.25,
+      0.3,
+      0.16
+     ],
+     "say": "Homocysteine is turned back into methionine by methionine synthase, which needs vitamin B12 and converts 5-methyl-THF to THF."
+    },
+    {
+     "t": 26.47,
+     "x": 0.25,
+     "y": 0.8,
+     "box": [
+      0.25,
+      0.8,
+      0.3,
+      0.2
+     ],
+     "say": "Homocysteine is also converted to cystathionine and then cysteine, and this needs vitamin B6."
+    },
+    {
+     "t": 33.31,
+     "x": 0.72,
+     "y": 0.85,
+     "box": [
+      0.72,
+      0.85,
+      0.36,
+      0.18
+     ],
+     "say": "When B12 is low, the methyl-folate trap occurs: folate is trapped as 5-methyl-THF, so DNA synthesis fails. Homocysteine rises in both deficiencies, but methylmalonic acid rises only in B12 deficiency."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/methionine-cycle-ar.mp3",
    "steps": [
@@ -15090,6 +15552,107 @@
   }
  },
  "img/folate-pathway.svg": {
+  "en": {
+   "audio": "audio/ex/folate-pathway-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.28,
+     "y": 0.92,
+     "box": [
+      0.28,
+      0.92,
+      0.4,
+      0.06
+     ],
+     "say": "This is folate, from food to DNA. In the gut, dietary folate polyglutamates are converted to the monoglutamate, then reduced and methylated."
+    },
+    {
+     "t": 9.96,
+     "x": 0.28,
+     "y": 0.77,
+     "box": [
+      0.28,
+      0.77,
+      0.34,
+      0.1
+     ],
+     "say": "In the plasma it travels as 5-methyl-THF, and it enters the erythroblast by carrier-mediated uptake."
+    },
+    {
+     "t": 17.19,
+     "x": 0.5,
+     "y": 0.55,
+     "box": [
+      0.5,
+      0.55,
+      0.4,
+      0.1
+     ],
+     "say": "Inside the cell, B12-dependent methionine synthase converts homocysteine to methionine, and 5-methyl-THF to THF."
+    },
+    {
+     "t": 26.34,
+     "x": 0.29,
+     "y": 0.38,
+     "box": [
+      0.29,
+      0.38,
+      0.4,
+      0.1
+     ],
+     "say": "THF is polyglutamated, which traps folate inside the cell."
+    },
+    {
+     "t": 30.62,
+     "x": 0.62,
+     "y": 0.33,
+     "box": [
+      0.62,
+      0.33,
+      0.2,
+      0.08
+     ],
+     "say": "It is then converted to 5,10-methylene-THF."
+    },
+    {
+     "t": 34.11,
+     "x": 0.7,
+     "y": 0.42,
+     "box": [
+      0.7,
+      0.42,
+      0.22,
+      0.12
+     ],
+     "say": "Thymidylate synthase converts dUMP to dTMP. This is the step that fails in B12 or folate deficiency."
+    },
+    {
+     "t": 42.96,
+     "x": 0.84,
+     "y": 0.2,
+     "box": [
+      0.84,
+      0.2,
+      0.1,
+      0.2
+     ],
+     "say": "Then comes dTTP, and then DNA."
+    },
+    {
+     "t": 45.99,
+     "x": 0.18,
+     "y": 0.18,
+     "box": [
+      0.18,
+      0.18,
+      0.2,
+      0.08
+     ],
+     "say": "DHF reductase is inhibited by methotrexate."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/folate-pathway-ar.mp3",
    "steps": [
@@ -15193,6 +15756,71 @@
   }
  },
  "img/pernicious-anaemia.svg": {
+  "en": {
+   "audio": "audio/ex/pernicious-anaemia-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.26,
+     "y": 0.4,
+     "box": [
+      0.26,
+      0.4,
+      0.46,
+      0.3
+     ],
+     "say": "This is why B12 is not absorbed in pernicious anaemia. Normally, the parietal cell secretes intrinsic factor, which binds B12 to form the IF–B12 complex."
+    },
+    {
+     "t": 11.86,
+     "x": 0.26,
+     "y": 0.8,
+     "box": [
+      0.26,
+      0.8,
+      0.4,
+      0.1
+     ],
+     "say": "Cubilin in the ileum takes up the complex, and B12 reaches the plasma."
+    },
+    {
+     "t": 16.76,
+     "x": 0.6,
+     "y": 0.42,
+     "box": [
+      0.6,
+      0.42,
+      0.26,
+      0.2
+     ],
+     "say": "In pernicious anaemia, the parietal cell is destroyed, with anti-parietal cell antibodies."
+    },
+    {
+     "t": 23.12,
+     "x": 0.82,
+     "y": 0.55,
+     "box": [
+      0.82,
+      0.55,
+      0.26,
+      0.18
+     ],
+     "say": "There are also anti-intrinsic factor antibodies, which stop B12 from binding to intrinsic factor."
+    },
+    {
+     "t": 29.72,
+     "x": 0.74,
+     "y": 0.8,
+     "box": [
+      0.74,
+      0.8,
+      0.4,
+      0.1
+     ],
+     "say": "So no IF–B12 complex forms, and B12 is not absorbed in the ileum."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/pernicious-anaemia-ar.mp3",
    "steps": [
@@ -15260,6 +15888,143 @@
   }
  },
  "img/beta-thal-patho.svg": {
+  "en": {
+   "audio": "audio/ex/beta-thal-patho-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.15,
+     "box": [
+      0.5,
+      0.15,
+      0.4,
+      0.07
+     ],
+     "say": "This is the path of β thalassaemia major from the gene to the complications. It starts with a mutation in the β-globin gene, of the β zero or β plus type."
+    },
+    {
+     "t": 11.63,
+     "x": 0.5,
+     "y": 0.26,
+     "box": [
+      0.5,
+      0.26,
+      0.4,
+      0.08
+     ],
+     "say": "The result is reduced β chains, so excess free α chains are left over."
+    },
+    {
+     "t": 16.83,
+     "x": 0.5,
+     "y": 0.4,
+     "box": [
+      0.5,
+      0.4,
+      0.45,
+      0.08
+     ],
+     "say": "These α chains precipitate inside the red cell precursors, forming inclusion bodies and damaging the membrane."
+    },
+    {
+     "t": 24.12,
+     "x": 0.26,
+     "y": 0.55,
+     "box": [
+      0.26,
+      0.55,
+      0.25,
+      0.08
+     ],
+     "say": "The precursors die in the marrow. This is ineffective erythropoiesis."
+    },
+    {
+     "t": 28.98,
+     "x": 0.74,
+     "y": 0.55,
+     "box": [
+      0.74,
+      0.55,
+      0.25,
+      0.08
+     ],
+     "say": "The cells that do reach the blood are destroyed in the spleen."
+    },
+    {
+     "t": 32.71,
+     "x": 0.5,
+     "y": 0.69,
+     "box": [
+      0.5,
+      0.69,
+      0.2,
+      0.05
+     ],
+     "say": "So severe anaemia develops."
+    },
+    {
+     "t": 34.94,
+     "x": 0.17,
+     "y": 0.84,
+     "box": [
+      0.17,
+      0.84,
+      0.28,
+      0.09
+     ],
+     "say": "EPO rises, so the marrow expands. This affects the bones of the skull and face, and fractures can occur."
+    },
+    {
+     "t": 42.02,
+     "x": 0.5,
+     "y": 0.84,
+     "box": [
+      0.5,
+      0.84,
+      0.25,
+      0.09
+     ],
+     "say": "There is extramedullary haemopoiesis and an enlarged spleen."
+    },
+    {
+     "t": 45.96,
+     "x": 0.83,
+     "y": 0.84,
+     "box": [
+      0.83,
+      0.84,
+      0.18,
+      0.05
+     ],
+     "say": "Treatment is regular blood transfusion."
+    },
+    {
+     "t": 48.66,
+     "x": 0.74,
+     "y": 0.95,
+     "box": [
+      0.74,
+      0.95,
+      0.4,
+      0.05
+     ],
+     "say": "Transfusion causes iron overload in the heart, liver and endocrine glands."
+    },
+    {
+     "t": 53.86,
+     "x": 0.03,
+     "y": 0.93,
+     "box": [
+      0.03,
+      0.93,
+      0.2,
+      0.05
+     ],
+     "say": "Hepcidin falls, so the body absorbs more iron."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/beta-thal-patho-ar.mp3",
    "steps": [
@@ -15399,6 +16164,95 @@
   }
  },
  "img/alpha-genes.svg": {
+  "en": {
+   "audio": "audio/ex/alpha-genes-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.12,
+     "box": [
+      0.5,
+      0.12,
+      0.6,
+      0.06
+     ],
+     "say": "This counts the working α genes in α thalassaemia. There are four genes, two on each chromosome 16, and each lost gene removes about a quarter of α chain production."
+    },
+    {
+     "t": 11.67,
+     "x": 0.35,
+     "y": 0.28,
+     "box": [
+      0.35,
+      0.28,
+      0.4,
+      0.06
+     ],
+     "say": "All four genes intact, αα over αα: normal."
+    },
+    {
+     "t": 16.08,
+     "x": 0.4,
+     "y": 0.42,
+     "box": [
+      0.4,
+      0.42,
+      0.4,
+      0.06
+     ],
+     "say": "Loss of one gene: silent carrier, with a normal or slightly low MCV."
+    },
+    {
+     "t": 21.45,
+     "x": 0.45,
+     "y": 0.56,
+     "box": [
+      0.45,
+      0.56,
+      0.45,
+      0.06
+     ],
+     "say": "Loss of two genes: α thalassaemia trait, with microcytosis, with no anaemia or mild anaemia."
+    },
+    {
+     "t": 28.72,
+     "x": 0.45,
+     "y": 0.7,
+     "box": [
+      0.45,
+      0.7,
+      0.4,
+      0.06
+     ],
+     "say": "Loss of three genes: HbH disease, a moderate haemolytic anaemia with formation of HbH, which is β4."
+    },
+    {
+     "t": 37.46,
+     "x": 0.45,
+     "y": 0.85,
+     "box": [
+      0.45,
+      0.85,
+      0.45,
+      0.06
+     ],
+     "say": "Loss of all four genes: Hb Bart's hydrops fetalis. Hb Bart's is γ4, and the fetus dies in the womb or at birth."
+    },
+    {
+     "t": 46.74,
+     "x": 0.5,
+     "y": 0.98,
+     "box": [
+      0.5,
+      0.98,
+      0.9,
+      0.04
+     ],
+     "say": "Note: the trait is drawn in cis, which is common in Asia. The trans form is common in Africa and the Mediterranean."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/alpha-genes-ar.mp3",
    "steps": [
@@ -15490,6 +16344,95 @@
   }
  },
  "img/o2-curve.svg": {
+  "en": {
+   "audio": "audio/ex/o2-curve-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.4,
+     "y": 0.5,
+     "box": [
+      0.4,
+      0.5,
+      0.55,
+      0.5
+     ],
+     "say": "This is the oxygen dissociation curve. It relates the PO2 on the horizontal axis to haemoglobin saturation on the vertical axis."
+    },
+    {
+     "t": 9.94,
+     "x": 0.51,
+     "y": 0.18,
+     "box": [
+      0.51,
+      0.18,
+      0.12,
+      0.06
+     ],
+     "say": "This is the normal curve."
+    },
+    {
+     "t": 11.9,
+     "x": 0.29,
+     "y": 0.83,
+     "box": [
+      0.29,
+      0.83,
+      0.18,
+      0.06
+     ],
+     "say": "The P50 is about 27 millimetres of mercury."
+    },
+    {
+     "t": 15.52,
+     "x": 0.2,
+     "y": 0.29,
+     "box": [
+      0.2,
+      0.29,
+      0.12,
+      0.06
+     ],
+     "say": "A shift to the left means haemoglobin holds oxygen more tightly: higher affinity."
+    },
+    {
+     "t": 20.83,
+     "x": 0.84,
+     "y": 0.33,
+     "box": [
+      0.84,
+      0.33,
+      0.28,
+      0.2
+     ],
+     "say": "The causes are HbF, high-affinity haemoglobins, low 2,3-DPG, alkalosis and low temperature. The result is less oxygen delivered to the tissues."
+    },
+    {
+     "t": 32.04,
+     "x": 0.42,
+     "y": 0.44,
+     "box": [
+      0.42,
+      0.44,
+      0.12,
+      0.06
+     ],
+     "say": "A shift to the right means lower affinity."
+    },
+    {
+     "t": 34.75,
+     "x": 0.84,
+     "y": 0.68,
+     "box": [
+      0.84,
+      0.68,
+      0.28,
+      0.2
+     ],
+     "say": "The causes are raised 2,3-DPG, as in anaemia, acidosis, which is the Bohr effect, fever and raised CO2. The result is more oxygen delivered to the tissues."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/o2-curve-ar.mp3",
    "steps": [
@@ -15581,6 +16524,83 @@
   }
  },
  "img/spherocyte-formation.svg": {
+  "en": {
+   "audio": "audio/ex/spherocyte-formation-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.12,
+     "y": 0.7,
+     "box": [
+      0.12,
+      0.7,
+      0.18,
+      0.12
+     ],
+     "say": "This is how a spherocyte forms. It starts with a normal biconcave red cell, which has a large surface area for its volume."
+    },
+    {
+     "t": 8.17,
+     "x": 0.5,
+     "y": 0.15,
+     "box": [
+      0.5,
+      0.15,
+      0.8,
+      0.06
+     ],
+     "say": "There is a defect in the vertical interactions of the membrane: spectrin, ankyrin, band 3 or protein 4.2. So the lipid bilayer separates from it."
+    },
+    {
+     "t": 18.66,
+     "x": 0.34,
+     "y": 0.7,
+     "box": [
+      0.34,
+      0.7,
+      0.18,
+      0.12
+     ],
+     "say": "The cell loses part of its membrane as small vesicles."
+    },
+    {
+     "t": 22.33,
+     "x": 0.56,
+     "y": 0.7,
+     "box": [
+      0.56,
+      0.7,
+      0.18,
+      0.12
+     ],
+     "say": "It turns into a dense spherocyte with no central pallor."
+    },
+    {
+     "t": 25.93,
+     "x": 0.82,
+     "y": 0.45,
+     "box": [
+      0.82,
+      0.45,
+      0.25,
+      0.4
+     ],
+     "say": "In the spleen it cannot pass through the gaps between the sinus cells, so it is trapped and eaten by macrophages."
+    },
+    {
+     "t": 32.71,
+     "x": 0.5,
+     "y": 0.89,
+     "box": [
+      0.5,
+      0.89,
+      0.9,
+      0.06
+     ],
+     "say": "The result is extravascular haemolysis, a high MCHC and increased osmotic fragility. Removing the spleen stops the destruction, but not the defect itself."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/spherocyte-formation-ar.mp3",
    "steps": [
@@ -15660,6 +16680,107 @@
   }
  },
  "img/g6pd-patho.svg": {
+  "en": {
+   "audio": "audio/ex/g6pd-patho-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.15,
+     "y": 0.31,
+     "box": [
+      0.15,
+      0.31,
+      0.2,
+      0.5
+     ],
+     "say": "This is why oxidants cause haemolysis in G6PD deficiency. The pentose phosphate shunt is the only source of NADPH in the red cell. It starts from glucose-6-phosphate, which G6PD converts to 6-phosphogluconate."
+    },
+    {
+     "t": 15.75,
+     "x": 0.42,
+     "y": 0.31,
+     "box": [
+      0.42,
+      0.31,
+      0.2,
+      0.06
+     ],
+     "say": "In this step, NADPH is formed from NADP."
+    },
+    {
+     "t": 18.32,
+     "x": 0.68,
+     "y": 0.31,
+     "box": [
+      0.68,
+      0.31,
+      0.2,
+      0.3
+     ],
+     "say": "Glutathione reductase uses NADPH to turn oxidised GSSG into reduced GSH."
+    },
+    {
+     "t": 25.23,
+     "x": 0.68,
+     "y": 0.56,
+     "box": [
+      0.68,
+      0.56,
+      0.25,
+      0.07
+     ],
+     "say": "GSH is what removes hydrogen peroxide and free radicals."
+    },
+    {
+     "t": 30.07,
+     "x": 0.16,
+     "y": 0.78,
+     "box": [
+      0.16,
+      0.78,
+      0.28,
+      0.1
+     ],
+     "say": "When G6PD is low and an oxidant arrives, such as primaquine, dapsone, fava beans or an infection,"
+    },
+    {
+     "t": 37.83,
+     "x": 0.48,
+     "y": 0.78,
+     "box": [
+      0.48,
+      0.78,
+      0.25,
+      0.1
+     ],
+     "say": "haemoglobin is oxidised and denatured, and Heinz bodies form on the membrane."
+    },
+    {
+     "t": 42.96,
+     "x": 0.8,
+     "y": 0.78,
+     "box": [
+      0.8,
+      0.78,
+      0.28,
+      0.1
+     ],
+     "say": "The spleen bites out the Heinz bodies, making bite cells, and some cells lyse inside the vessels."
+    },
+    {
+     "t": 49.25,
+     "x": 0.5,
+     "y": 0.94,
+     "box": [
+      0.5,
+      0.94,
+      0.8,
+      0.05
+     ],
+     "say": "The result is acute haemolysis one to three days later: dark urine, jaundice and a fall in haemoglobin."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/g6pd-patho-ar.mp3",
    "steps": [
@@ -15763,6 +16884,143 @@
   }
  },
  "img/aiha-destruction.svg": {
+  "en": {
+   "audio": "audio/ex/aiha-destruction-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.18,
+     "y": 0.24,
+     "box": [
+      0.18,
+      0.24,
+      0.2,
+      0.1
+     ],
+     "say": "This shows where antibody-coated red cells are destroyed. First, warm AIHA: IgG on the cell."
+    },
+    {
+     "t": 6.55,
+     "x": 0.18,
+     "y": 0.62,
+     "box": [
+      0.18,
+      0.62,
+      0.22,
+      0.15
+     ],
+     "say": "Macrophages in the spleen bite off part of the membrane through their Fc receptors."
+    },
+    {
+     "t": 11.64,
+     "x": 0.18,
+     "y": 0.77,
+     "box": [
+      0.18,
+      0.77,
+      0.15,
+      0.06
+     ],
+     "say": "So spherocytes form."
+    },
+    {
+     "t": 13.45,
+     "x": 0.18,
+     "y": 0.9,
+     "box": [
+      0.18,
+      0.9,
+      0.25,
+      0.05
+     ],
+     "say": "This is extravascular haemolysis."
+    },
+    {
+     "t": 15.96,
+     "x": 0.5,
+     "y": 0.24,
+     "box": [
+      0.5,
+      0.24,
+      0.2,
+      0.1
+     ],
+     "say": "The second situation: IgM cold agglutinins, with C3b on the cell."
+    },
+    {
+     "t": 21.42,
+     "x": 0.5,
+     "y": 0.62,
+     "box": [
+      0.5,
+      0.62,
+      0.22,
+      0.15
+     ],
+     "say": "Kupffer cells in the liver take up the coated cells through their C3 receptors."
+    },
+    {
+     "t": 26.3,
+     "x": 0.5,
+     "y": 0.77,
+     "box": [
+      0.5,
+      0.77,
+      0.2,
+      0.06
+     ],
+     "say": "Agglutination is seen on the film."
+    },
+    {
+     "t": 28.71,
+     "x": 0.82,
+     "y": 0.24,
+     "box": [
+      0.82,
+      0.24,
+      0.2,
+      0.1
+     ],
+     "say": "The third situation: complete complement activation, through C5 to C9 and the attack complex."
+    },
+    {
+     "t": 35.63,
+     "x": 0.82,
+     "y": 0.62,
+     "box": [
+      0.82,
+      0.62,
+      0.22,
+      0.15
+     ],
+     "say": "The membrane attack complex punches holes in the cell inside the vessels."
+    },
+    {
+     "t": 40.26,
+     "x": 0.82,
+     "y": 0.8,
+     "box": [
+      0.82,
+      0.8,
+      0.2,
+      0.1
+     ],
+     "say": "So there is haemoglobinaemia and haemoglobinuria."
+    },
+    {
+     "t": 43.71,
+     "x": 0.82,
+     "y": 0.9,
+     "box": [
+      0.82,
+      0.9,
+      0.25,
+      0.05
+     ],
+     "say": "This is intravascular haemolysis."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/aiha-destruction-ar.mp3",
    "steps": [
@@ -15902,6 +17160,95 @@
   }
  },
  "img/gpi-anchor.svg": {
+  "en": {
+   "audio": "audio/ex/gpi-anchor-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.26,
+     "y": 0.24,
+     "box": [
+      0.26,
+      0.24,
+      0.22,
+      0.1
+     ],
+     "say": "This is PNH: red cells without their GPI-anchored protectors. First, the normal red cell."
+    },
+    {
+     "t": 6.85,
+     "x": 0.15,
+     "y": 0.42,
+     "box": [
+      0.15,
+      0.42,
+      0.14,
+      0.14
+     ],
+     "say": "It carries CD55, which blocks the C3 convertase."
+    },
+    {
+     "t": 11.22,
+     "x": 0.35,
+     "y": 0.42,
+     "box": [
+      0.35,
+      0.42,
+      0.14,
+      0.14
+     ],
+     "say": "It also carries CD59, which blocks the membrane attack complex."
+    },
+    {
+     "t": 16.23,
+     "x": 0.26,
+     "y": 0.87,
+     "box": [
+      0.26,
+      0.87,
+      0.4,
+      0.06
+     ],
+     "say": "The GPI anchor, in green, is what holds both of them on the outer layer of the membrane."
+    },
+    {
+     "t": 22.07,
+     "x": 0.74,
+     "y": 0.24,
+     "box": [
+      0.74,
+      0.24,
+      0.25,
+      0.08
+     ],
+     "say": "Now the PNH red cell, which has a PIGA mutation."
+    },
+    {
+     "t": 25.84,
+     "x": 0.74,
+     "y": 0.35,
+     "box": [
+      0.74,
+      0.35,
+      0.25,
+      0.1
+     ],
+     "say": "There is no anchor, so there is no CD55 or CD59, and complement lets the membrane attack complex in."
+    },
+    {
+     "t": 34.15,
+     "x": 0.74,
+     "y": 0.9,
+     "box": [
+      0.74,
+      0.9,
+      0.45,
+      0.1
+     ],
+     "say": "So complement lyses the cell. This is intravascular haemolysis, and flow cytometry shows the loss of CD59."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/gpi-anchor-ar.mp3",
    "steps": [
@@ -15993,6 +17340,119 @@
   }
  },
  "img/acd-patho.svg": {
+  "en": {
+   "audio": "audio/ex/acd-patho-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.19,
+     "box": [
+      0.5,
+      0.19,
+      0.4,
+      0.07
+     ],
+     "say": "This is anaemia of chronic disease, which has three mechanisms. It starts with chronic infection, immune disease or cancer,"
+    },
+    {
+     "t": 8.39,
+     "x": 0.5,
+     "y": 0.33,
+     "box": [
+      0.5,
+      0.33,
+      0.5,
+      0.07
+     ],
+     "say": "which releases cytokines: IL-6, IL-1, TNF-α and interferon-γ."
+    },
+    {
+     "t": 14.12,
+     "x": 0.2,
+     "y": 0.58,
+     "box": [
+      0.2,
+      0.58,
+      0.25,
+      0.18
+     ],
+     "say": "The first mechanism: hepcidin rises because of IL-6, so ferroportin is destroyed, iron is trapped in macrophages and absorption falls."
+    },
+    {
+     "t": 23.74,
+     "x": 0.2,
+     "y": 0.75,
+     "box": [
+      0.2,
+      0.75,
+      0.25,
+      0.06
+     ],
+     "say": "So there is iron-restricted erythropoiesis."
+    },
+    {
+     "t": 26.74,
+     "x": 0.5,
+     "y": 0.58,
+     "box": [
+      0.5,
+      0.58,
+      0.25,
+      0.18
+     ],
+     "say": "The second mechanism: EPO falls, and the marrow does not respond to it well."
+    },
+    {
+     "t": 31.98,
+     "x": 0.5,
+     "y": 0.75,
+     "box": [
+      0.5,
+      0.75,
+      0.25,
+      0.06
+     ],
+     "say": "So not enough new red cells are made."
+    },
+    {
+     "t": 34.3,
+     "x": 0.8,
+     "y": 0.58,
+     "box": [
+      0.8,
+      0.58,
+      0.25,
+      0.18
+     ],
+     "say": "The third mechanism: red cell life is shortened because activated macrophages remove them early."
+    },
+    {
+     "t": 40.84,
+     "x": 0.8,
+     "y": 0.75,
+     "box": [
+      0.8,
+      0.75,
+      0.25,
+      0.06
+     ],
+     "say": "So they live a little less long."
+    },
+    {
+     "t": 42.72,
+     "x": 0.5,
+     "y": 0.92,
+     "box": [
+      0.5,
+      0.92,
+      0.8,
+      0.08
+     ],
+     "say": "The result is a normocytic anaemia that can later become microcytic. Serum iron is low, TIBC is low, and ferritin is normal or high."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/acd-patho-ar.mp3",
    "steps": [
@@ -16108,6 +17568,107 @@
   }
  },
  "img/ckd-anaemia.svg": {
+  "en": {
+   "audio": "audio/ex/ckd-anaemia-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.16,
+     "box": [
+      0.5,
+      0.16,
+      0.25,
+      0.08
+     ],
+     "say": "This is why patients with chronic kidney disease are anaemic. The main cause is lack of erythropoietin."
+    },
+    {
+     "t": 6.89,
+     "x": 0.27,
+     "y": 0.27,
+     "box": [
+      0.27,
+      0.27,
+      0.22,
+      0.08
+     ],
+     "say": "Blood loss, poor platelet function and blood sampling."
+    },
+    {
+     "t": 10.19,
+     "x": 0.73,
+     "y": 0.27,
+     "box": [
+      0.73,
+      0.27,
+      0.28,
+      0.08
+     ],
+     "say": "Iron deficiency, from blood loss, dialysis and poor absorption."
+    },
+    {
+     "t": 14.67,
+     "x": 0.83,
+     "y": 0.54,
+     "box": [
+      0.83,
+      0.54,
+      0.2,
+      0.1
+     ],
+     "say": "Hepcidin is high because of inflammation and poor clearance by the kidney."
+    },
+    {
+     "t": 19.46,
+     "x": 0.73,
+     "y": 0.81,
+     "box": [
+      0.73,
+      0.81,
+      0.22,
+      0.08
+     ],
+     "say": "Red cell life is shortened by uraemic toxins."
+    },
+    {
+     "t": 22.87,
+     "x": 0.5,
+     "y": 0.92,
+     "box": [
+      0.5,
+      0.92,
+      0.35,
+      0.08
+     ],
+     "say": "The marrow is suppressed by uraemia and by the fibrosis of hyperparathyroidism."
+    },
+    {
+     "t": 28.22,
+     "x": 0.27,
+     "y": 0.81,
+     "box": [
+      0.27,
+      0.81,
+      0.25,
+      0.08
+     ],
+     "say": "Loss of vitamins: folate and B12 are lost in dialysis."
+    },
+    {
+     "t": 32.89,
+     "x": 0.17,
+     "y": 0.54,
+     "box": [
+      0.17,
+      0.54,
+      0.2,
+      0.08
+     ],
+     "say": "And drugs, such as ACE inhibitors, and aluminium in the past."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/ckd-anaemia-ar.mp3",
    "steps": [
@@ -16211,6 +17772,107 @@
   }
  },
  "img/ph-chromosome.svg": {
+  "en": {
+   "audio": "audio/ex/ph-chromosome-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.07,
+     "box": [
+      0.5,
+      0.07,
+      0.5,
+      0.06
+     ],
+     "say": "This is the Philadelphia chromosome, the translocation t(9;22) at q34 and q11."
+    },
+    {
+     "t": 7.4,
+     "x": 0.13,
+     "y": 0.5,
+     "box": [
+      0.13,
+      0.5,
+      0.1,
+      0.6
+     ],
+     "say": "This is chromosome 9, with the ABL1 gene at q34."
+    },
+    {
+     "t": 12.03,
+     "x": 0.32,
+     "y": 0.5,
+     "box": [
+      0.32,
+      0.5,
+      0.1,
+      0.6
+     ],
+     "say": "And this is chromosome 22, with the BCR gene at q11."
+    },
+    {
+     "t": 16.89,
+     "x": 0.48,
+     "y": 0.45,
+     "box": [
+      0.48,
+      0.45,
+      0.08,
+      0.06
+     ],
+     "say": "The two exchange material."
+    },
+    {
+     "t": 18.87,
+     "x": 0.64,
+     "y": 0.5,
+     "box": [
+      0.64,
+      0.5,
+      0.12,
+      0.6
+     ],
+     "say": "The der(9) takes part of chromosome 22."
+    },
+    {
+     "t": 22.62,
+     "x": 0.84,
+     "y": 0.38,
+     "box": [
+      0.84,
+      0.38,
+      0.12,
+      0.4
+     ],
+     "say": "The der(22) is the Philadelphia chromosome, with BCR and ABL1 side by side."
+    },
+    {
+     "t": 29.95,
+     "x": 0.84,
+     "y": 0.58,
+     "box": [
+      0.84,
+      0.58,
+      0.28,
+      0.14
+     ],
+     "say": "This forms the BCR::ABL1 fusion gene, a tyrosine kinase that is always switched on. It is the target of imatinib."
+    },
+    {
+     "t": 38.82,
+     "x": 0.5,
+     "y": 0.94,
+     "box": [
+      0.5,
+      0.94,
+      0.9,
+      0.08
+     ],
+     "say": "It is found in more than 95% of CML, in some ALL, where it is p190, and rarely in AML. It is detected by karyotype, FISH or RT-PCR. In CML the protein is p210."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/ph-chromosome-ar.mp3",
    "steps": [
@@ -16314,6 +17976,131 @@
   }
  },
  "img/sm-kit-mediators.svg": {
+  "en": {
+   "audio": "audio/ex/sm-kit-mediators-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.12,
+     "y": 0.3,
+     "box": [
+      0.12,
+      0.3,
+      0.18,
+      0.3
+     ],
+     "say": "This is systemic mastocytosis, from the KIT mutation to the symptoms. Normal KIT works only when stem cell factor binds to it."
+    },
+    {
+     "t": 9.67,
+     "x": 0.3,
+     "y": 0.38,
+     "box": [
+      0.3,
+      0.38,
+      0.2,
+      0.25
+     ],
+     "say": "The KIT D816V mutation, in about 90% of cases, keeps it switched on without stem cell factor."
+    },
+    {
+     "t": 18.32,
+     "x": 0.6,
+     "y": 0.4,
+     "box": [
+      0.6,
+      0.4,
+      0.22,
+      0.2
+     ],
+     "say": "So the clonal mast cells multiply, survive and accumulate in the marrow, skin and organs."
+    },
+    {
+     "t": 24.23,
+     "x": 0.87,
+     "y": 0.38,
+     "box": [
+      0.87,
+      0.38,
+      0.2,
+      0.35
+     ],
+     "say": "They release mediators: histamine, tryptase, prostaglandin D2, leukotrienes, heparin and cytokines such as IL-6 and TNF."
+    },
+    {
+     "t": 33.93,
+     "x": 0.11,
+     "y": 0.8,
+     "box": [
+      0.11,
+      0.8,
+      0.16,
+      0.18
+     ],
+     "say": "In the skin: flushing and itching, urticaria pigmentosa and Darier's sign."
+    },
+    {
+     "t": 39.0,
+     "x": 0.3,
+     "y": 0.8,
+     "box": [
+      0.3,
+      0.8,
+      0.16,
+      0.15
+     ],
+     "say": "In the gut: abdominal pain, diarrhoea and ulcers."
+    },
+    {
+     "t": 42.54,
+     "x": 0.5,
+     "y": 0.8,
+     "box": [
+      0.5,
+      0.8,
+      0.16,
+      0.15
+     ],
+     "say": "In the circulation: low blood pressure, fainting and anaphylaxis."
+    },
+    {
+     "t": 46.92,
+     "x": 0.7,
+     "y": 0.8,
+     "box": [
+      0.7,
+      0.8,
+      0.16,
+      0.15
+     ],
+     "say": "In the bones: pain, osteoporosis and fractures."
+    },
+    {
+     "t": 50.82,
+     "x": 0.89,
+     "y": 0.8,
+     "box": [
+      0.89,
+      0.8,
+      0.16,
+      0.15
+     ],
+     "say": "In the marrow and organs: cytopenias and an enlarged spleen and liver. These are the C findings."
+    },
+    {
+     "t": 57.47,
+     "x": 0.5,
+     "y": 0.96,
+     "box": [
+      0.5,
+      0.96,
+      0.9,
+      0.06
+     ],
+     "say": "The serum tryptase reflects the number of mast cells: above 20 nanograms per millilitre is a minor criterion, and 200 or more is a B finding."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/sm-kit-mediators-ar.mp3",
    "steps": [
@@ -16441,6 +18228,131 @@
   }
  },
  "img/mds-concept.svg": {
+  "en": {
+   "audio": "audio/ex/mds-concept-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.11,
+     "box": [
+      0.5,
+      0.11,
+      0.8,
+      0.06
+     ],
+     "say": "This is MDS: a crowded marrow and empty blood. A clone from a mutated stem cell grows, but its cells die before they are released. This is ineffective haemopoiesis."
+    },
+    {
+     "t": 12.03,
+     "x": 0.16,
+     "y": 0.4,
+     "box": [
+      0.16,
+      0.4,
+      0.2,
+      0.4
+     ],
+     "say": "First, the normal stem cell. It produces red cells, white cells and platelets in balance, so the counts are normal."
+    },
+    {
+     "t": 19.41,
+     "x": 0.33,
+     "y": 0.45,
+     "box": [
+      0.33,
+      0.45,
+      0.1,
+      0.05
+     ],
+     "say": "Mutations occur."
+    },
+    {
+     "t": 21.0,
+     "x": 0.5,
+     "y": 0.4,
+     "box": [
+      0.5,
+      0.4,
+      0.3,
+      0.12
+     ],
+     "say": "So the clone expands and the marrow becomes hypercellular."
+    },
+    {
+     "t": 24.82,
+     "x": 0.5,
+     "y": 0.62,
+     "box": [
+      0.5,
+      0.62,
+      0.3,
+      0.12
+     ],
+     "say": "But the dysplastic precursors die by apoptosis because of TNF-α, FAS and TRAIL."
+    },
+    {
+     "t": 30.91,
+     "x": 0.5,
+     "y": 0.71,
+     "box": [
+      0.5,
+      0.71,
+      0.3,
+      0.06
+     ],
+     "say": "So there are cytopenias with dysplasia in 10% or more of cells."
+    },
+    {
+     "t": 35.69,
+     "x": 0.67,
+     "y": 0.45,
+     "box": [
+      0.67,
+      0.45,
+      0.1,
+      0.05
+     ],
+     "say": "If further mutations occur,"
+    },
+    {
+     "t": 37.67,
+     "x": 0.84,
+     "y": 0.5,
+     "box": [
+      0.84,
+      0.5,
+      0.25,
+      0.3
+     ],
+     "say": "maturation stops and blasts take over. This is AML when blasts reach 20% or more."
+    },
+    {
+     "t": 44.23,
+     "x": 0.5,
+     "y": 0.9,
+     "box": [
+      0.5,
+      0.9,
+      0.9,
+      0.05
+     ],
+     "say": "Blasts rise along a spectrum: below 5% in the marrow is low blasts, then 5 to 19% is increased blasts, then 20% or more is AML."
+    },
+    {
+     "t": 55.62,
+     "x": 0.5,
+     "y": 0.94,
+     "box": [
+      0.5,
+      0.94,
+      0.9,
+      0.05
+     ],
+     "say": "There are other mechanisms: immune attack in hypoplastic MDS, angiogenesis driven by VEGF, and a poor response to growth factors."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/mds-concept-ar.mp3",
    "steps": [
@@ -16568,6 +18480,119 @@
   }
  },
  "img/mdsmpn-concept.svg": {
+  "en": {
+   "audio": "audio/ex/mdsmpn-concept-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.1,
+     "box": [
+      0.5,
+      0.1,
+      0.85,
+      0.06
+     ],
+     "say": "This is MDS/MPN: dysplasia and proliferation in one clone. Effective growth in one cell line raises a count, and ineffective growth in another line causes a cytopenia."
+    },
+    {
+     "t": 12.76,
+     "x": 0.21,
+     "y": 0.37,
+     "box": [
+      0.21,
+      0.37,
+      0.2,
+      0.2
+     ],
+     "say": "On the left is the dysplastic side, MDS: cytopenias and dysplasia."
+    },
+    {
+     "t": 18.07,
+     "x": 0.79,
+     "y": 0.37,
+     "box": [
+      0.79,
+      0.37,
+      0.2,
+      0.2
+     ],
+     "say": "On the right is the proliferative side, MPN: high counts and enlarged organs."
+    },
+    {
+     "t": 23.59,
+     "x": 0.5,
+     "y": 0.34,
+     "box": [
+      0.5,
+      0.34,
+      0.15,
+      0.08
+     ],
+     "say": "MDS/MPN is both together."
+    },
+    {
+     "t": 26.44,
+     "x": 0.14,
+     "y": 0.7,
+     "box": [
+      0.14,
+      0.7,
+      0.2,
+      0.18
+     ],
+     "say": "CMML: monocytes above 0.5 times ten to the nine per litre and above 10%, with TET2, SRSF2 and ASXL1 mutations."
+    },
+    {
+     "t": 37.8,
+     "x": 0.38,
+     "y": 0.7,
+     "box": [
+      0.38,
+      0.7,
+      0.2,
+      0.18
+     ],
+     "say": "MDS/MPN with neutrophilia: white cells above 13, more than 10% immature granulocytes and monocytes below 10%, with SETBP1 and ETNK1 mutations."
+    },
+    {
+     "t": 50.75,
+     "x": 0.62,
+     "y": 0.7,
+     "box": [
+      0.62,
+      0.7,
+      0.2,
+      0.18
+     ],
+     "say": "MDS/MPN with SF3B1 mutation and thrombocytosis: platelets above 450, ring sideroblasts above 15%, and SF3B1 mutation with JAK2, CALR or MPL."
+    },
+    {
+     "t": 66.4,
+     "x": 0.86,
+     "y": 0.7,
+     "box": [
+      0.86,
+      0.7,
+      0.2,
+      0.18
+     ],
+     "say": "MDS/MPN, not otherwise specified: mixed features with no other type fitting, with TET2, NRAS and RUNX1 mutations."
+    },
+    {
+     "t": 76.27,
+     "x": 0.5,
+     "y": 0.91,
+     "box": [
+      0.5,
+      0.91,
+      0.9,
+      0.08
+     ],
+     "say": "First we exclude: BCR::ABL1, which means CML, rearrangements of PDGFRA, PDGFRB or FGFR1, PCM1::JAK2, previous chemotherapy, and any known MPN that later acquired dysplasia, because that is progression, not MDS/MPN."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/mdsmpn-concept-ar.mp3",
    "steps": [
@@ -16683,6 +18708,131 @@
   }
  },
  "img/aml-clonal-evolution.svg": {
+  "en": {
+   "audio": "audio/ex/aml-clonal-evolution-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.11,
+     "box": [
+      0.5,
+      0.11,
+      0.8,
+      0.06
+     ],
+     "say": "This is how AML arises by clonal evolution. Each new mutation gives a subclone that grows faster, until blasts fill the marrow."
+    },
+    {
+     "t": 9.22,
+     "x": 0.11,
+     "y": 0.2,
+     "box": [
+      0.11,
+      0.2,
+      0.15,
+      0.1
+     ],
+     "say": "We start with a normal stem cell and balanced production."
+    },
+    {
+     "t": 12.78,
+     "x": 0.31,
+     "y": 0.2,
+     "box": [
+      0.31,
+      0.2,
+      0.15,
+      0.1
+     ],
+     "say": "First mutation: clonal haemopoiesis."
+    },
+    {
+     "t": 15.69,
+     "x": 0.5,
+     "y": 0.2,
+     "box": [
+      0.5,
+      0.2,
+      0.15,
+      0.1
+     ],
+     "say": "Second mutation: a pre-cancerous clone."
+    },
+    {
+     "t": 18.61,
+     "x": 0.69,
+     "y": 0.2,
+     "box": [
+      0.69,
+      0.2,
+      0.15,
+      0.1
+     ],
+     "say": "Third mutation: a growth advantage."
+    },
+    {
+     "t": 21.38,
+     "x": 0.89,
+     "y": 0.2,
+     "box": [
+      0.89,
+      0.2,
+      0.15,
+      0.1
+     ],
+     "say": "Fourth mutation or later: acute leukaemia."
+    },
+    {
+     "t": 24.51,
+     "x": 0.8,
+     "y": 0.62,
+     "box": [
+      0.8,
+      0.62,
+      0.35,
+      0.14
+     ],
+     "say": "Blasts of 20% or more, or a disease-defining genetic change: differentiation stops and normal haemopoiesis is suppressed."
+    },
+    {
+     "t": 33.63,
+     "x": 0.5,
+     "y": 0.78,
+     "box": [
+      0.5,
+      0.78,
+      0.3,
+      0.06
+     ],
+     "say": "Two kinds of mutation work together."
+    },
+    {
+     "t": 35.98,
+     "x": 0.27,
+     "y": 0.88,
+     "box": [
+      0.27,
+      0.88,
+      0.4,
+      0.12
+     ],
+     "say": "One kind blocks differentiation: PML::RARA, RUNX1::RUNX1T1, CBFB::MYH11, CEBPA, NPM1 and KMT2A."
+    },
+    {
+     "t": 46.55,
+     "x": 0.73,
+     "y": 0.88,
+     "box": [
+      0.73,
+      0.88,
+      0.4,
+      0.12
+     ],
+     "say": "The other drives proliferation and survival: FLT3-ITD, KIT, NRAS and KRAS, together with epigenetic genes such as DNMT3A, TET2, IDH1 and IDH2."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/aml-clonal-evolution-ar.mp3",
    "steps": [
@@ -16810,6 +18960,131 @@
   }
  },
  "img/apl-mechanism.svg": {
+  "en": {
+   "audio": "audio/ex/apl-mechanism-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.15,
+     "y": 0.25,
+     "box": [
+      0.15,
+      0.25,
+      0.3,
+      0.2
+     ],
+     "say": "This is acute promyelocytic leukaemia, the t(15;17), and how ATRA works. The PML gene and the RARA gene."
+    },
+    {
+     "t": 8.77,
+     "x": 0.38,
+     "y": 0.38,
+     "box": [
+      0.38,
+      0.38,
+      0.28,
+      0.14
+     ],
+     "say": "The translocation makes a fusion protein, PML::RARA, with breakpoints bcr1, bcr2 and bcr3."
+    },
+    {
+     "t": 17.53,
+     "x": 0.75,
+     "y": 0.37,
+     "box": [
+      0.75,
+      0.37,
+      0.3,
+      0.2
+     ],
+     "say": "Without treatment, PML::RARA binds the co-repressor, so retinoic acid genes are switched off and maturation stops at the promyelocyte."
+    },
+    {
+     "t": 26.57,
+     "x": 0.75,
+     "y": 0.47,
+     "box": [
+      0.75,
+      0.47,
+      0.3,
+      0.1
+     ],
+     "say": "The promyelocyte granules release tissue factor and annexin II, causing DIC with hyperfibrinolysis and early fatal bleeding."
+    },
+    {
+     "t": 35.95,
+     "x": 0.12,
+     "y": 0.75,
+     "box": [
+      0.12,
+      0.75,
+      0.15,
+      0.12
+     ],
+     "say": "With treatment, ATRA binds to RARA and releases the co-repressor."
+    },
+    {
+     "t": 40.3,
+     "x": 0.31,
+     "y": 0.75,
+     "box": [
+      0.31,
+      0.75,
+      0.15,
+      0.12
+     ],
+     "say": "Arsenic trioxide degrades PML::RARA through its PML part."
+    },
+    {
+     "t": 44.99,
+     "x": 0.5,
+     "y": 0.75,
+     "box": [
+      0.5,
+      0.75,
+      0.15,
+      0.12
+     ],
+     "say": "So the genes are switched on and differentiation returns."
+    },
+    {
+     "t": 48.61,
+     "x": 0.69,
+     "y": 0.75,
+     "box": [
+      0.69,
+      0.75,
+      0.15,
+      0.12
+     ],
+     "say": "The promyelocytes mature into neutrophils."
+    },
+    {
+     "t": 51.55,
+     "x": 0.88,
+     "y": 0.75,
+     "box": [
+      0.88,
+      0.75,
+      0.15,
+      0.12
+     ],
+     "say": "Cure is achieved in more than 90% of patients."
+    },
+    {
+     "t": 54.98,
+     "x": 0.5,
+     "y": 0.91,
+     "box": [
+      0.5,
+      0.91,
+      0.9,
+      0.08
+     ],
+     "say": "We start ATRA as soon as APL is suspected on the film, before genetic confirmation. We watch for differentiation syndrome: fever, breathlessness, lung infiltrates and weight gain, and treat it with dexamethasone."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/apl-mechanism-ar.mp3",
    "steps": [
@@ -16937,6 +19212,143 @@
   }
  },
  "img/alal-concept.svg": {
+  "en": {
+   "audio": "audio/ex/alal-concept-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.12,
+     "box": [
+      0.5,
+      0.12,
+      0.8,
+      0.06
+     ],
+     "say": "This is acute leukaemia of ambiguous lineage. Blasts are 20% or more and do not commit to one lineage, and flow cytometry assigns the lineage."
+    },
+    {
+     "t": 10.33,
+     "x": 0.17,
+     "y": 0.22,
+     "box": [
+      0.17,
+      0.22,
+      0.25,
+      0.1
+     ],
+     "say": "First, biphenotypic MPAL: one population with two lineages."
+    },
+    {
+     "t": 14.93,
+     "x": 0.17,
+     "y": 0.49,
+     "box": [
+      0.17,
+      0.49,
+      0.28,
+      0.06
+     ],
+     "say": "For example, CD19, CD10 and MPO on the same cell."
+    },
+    {
+     "t": 20.0,
+     "x": 0.5,
+     "y": 0.22,
+     "box": [
+      0.5,
+      0.22,
+      0.25,
+      0.1
+     ],
+     "say": "Second, bilineal MPAL: a separate population for each lineage."
+    },
+    {
+     "t": 24.65,
+     "x": 0.5,
+     "y": 0.49,
+     "box": [
+      0.5,
+      0.49,
+      0.25,
+      0.06
+     ],
+     "say": "For example, B lymphoblasts together with myeloblasts."
+    },
+    {
+     "t": 28.46,
+     "x": 0.83,
+     "y": 0.22,
+     "box": [
+      0.83,
+      0.22,
+      0.25,
+      0.1
+     ],
+     "say": "Third, acute undifferentiated leukaemia: no lineage marker at all."
+    },
+    {
+     "t": 33.19,
+     "x": 0.83,
+     "y": 0.49,
+     "box": [
+      0.83,
+      0.49,
+      0.25,
+      0.06
+     ],
+     "say": "Only CD34, HLA-DR and CD38, and MPO is negative."
+    },
+    {
+     "t": 39.46,
+     "x": 0.18,
+     "y": 0.79,
+     "box": [
+      0.18,
+      0.79,
+      0.28,
+      0.2
+     ],
+     "say": "WHO 2022 criteria for lineage. B lineage: strong CD19 with one of CD10, CD22 or CD79a strongly, or weak CD19 with two of them."
+    },
+    {
+     "t": 54.17,
+     "x": 0.5,
+     "y": 0.79,
+     "box": [
+      0.5,
+      0.79,
+      0.28,
+      0.2
+     ],
+     "say": "T lineage: cytoplasmic or surface CD3 brighter than 50% of normal mature T cells."
+    },
+    {
+     "t": 61.08,
+     "x": 0.82,
+     "y": 0.79,
+     "box": [
+      0.82,
+      0.79,
+      0.28,
+      0.2
+     ],
+     "say": "Myeloid lineage: MPO above 50% of the level of a mature neutrophil, or at least two monocytic markers such as NSE, CD11c, CD14, CD64 and lysozyme."
+    },
+    {
+     "t": 75.37,
+     "x": 0.5,
+     "y": 0.93,
+     "box": [
+      0.5,
+      0.93,
+      0.9,
+      0.06
+     ],
+     "say": "Single aberrant markers, such as CD13 or CD33 on ALL, or CD7 or CD19 on AML, are common and do not make MPAL."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/alal-concept-ar.mp3",
    "steps": [
@@ -17076,6 +19488,107 @@
   }
  },
  "img/tk-fusions.svg": {
+  "en": {
+   "audio": "audio/ex/tk-fusions-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.1,
+     "box": [
+      0.5,
+      0.1,
+      0.8,
+      0.06
+     ],
+     "say": "These are the myeloid and lymphoid neoplasms with eosinophilia and tyrosine kinase fusions. The fused, always-active kinase drives a clone from a stem cell, and the partner gene decides the picture and the drug."
+    },
+    {
+     "t": 14.55,
+     "x": 0.5,
+     "y": 0.24,
+     "box": [
+      0.5,
+      0.24,
+      0.8,
+      0.08
+     ],
+     "say": "PDGFRA with FIP1L1, after a cryptic deletion on 4q12: a chronic eosinophilia picture, high tryptase and B12, mostly in men, 7 to 1. The response to imatinib is excellent."
+    },
+    {
+     "t": 29.37,
+     "x": 0.5,
+     "y": 0.35,
+     "box": [
+      0.5,
+      0.35,
+      0.8,
+      0.07
+     ],
+     "say": "PDGFRB with ETV6 in t(5;12): presents as CMML with eosinophilia or MDS/MPN with neutrophilia. Imatinib also works very well."
+    },
+    {
+     "t": 42.06,
+     "x": 0.5,
+     "y": 0.46,
+     "box": [
+      0.5,
+      0.46,
+      0.8,
+      0.07
+     ],
+     "say": "FGFR1 with ZMYM2 in t(8;13) at 8p11: T-lymphoblastic lymphoma with MPN, lymph nodes and a mediastinal mass. It is resistant, and treatment is pemigatinib and transplantation."
+    },
+    {
+     "t": 57.48,
+     "x": 0.5,
+     "y": 0.57,
+     "box": [
+      0.5,
+      0.57,
+      0.8,
+      0.07
+     ],
+     "say": "JAK2 with PCM1 in t(8;9): eosinophilia, erythroid aggregates and fibrosis. We use ruxolitinib as a bridge, then transplantation."
+    },
+    {
+     "t": 68.93,
+     "x": 0.5,
+     "y": 0.68,
+     "box": [
+      0.5,
+      0.68,
+      0.8,
+      0.07
+     ],
+     "say": "FLT3 with ETV6 in t(12;13): MPN or lymphoblastic disease, with lytic lesions. It is aggressive, and we use FLT3 inhibitors."
+    },
+    {
+     "t": 80.7,
+     "x": 0.5,
+     "y": 0.79,
+     "box": [
+      0.5,
+      0.79,
+      0.8,
+      0.07
+     ],
+     "say": "ETV6::ABL1 in the cryptic t(9;12): resembles CML with eosinophilia and basophilia, and ABL1 inhibitors work well."
+    },
+    {
+     "t": 91.28,
+     "x": 0.5,
+     "y": 0.91,
+     "box": [
+      0.5,
+      0.91,
+      0.8,
+      0.07
+     ],
+     "say": "There are other rare kinases, such as ETV6::FGFR2, LYN, NTRK3 and RANBP2::ALK."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/tk-fusions-ar.mp3",
    "steps": [
@@ -17179,6 +19692,107 @@
   }
  },
  "img/bcell-stages.svg": {
+  "en": {
+   "audio": "audio/ex/bcell-stages-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.1,
+     "box": [
+      0.5,
+      0.1,
+      0.8,
+      0.06
+     ],
+     "say": "These are the B-cell precursor stages and their markers. Lymphoblasts are frozen at one of them, while haematogones pass through all of them in order."
+    },
+    {
+     "t": 9.52,
+     "x": 0.28,
+     "y": 0.36,
+     "box": [
+      0.28,
+      0.36,
+      0.12,
+      0.08
+     ],
+     "say": "The first stage is the pro-B, or early pre-B, cell."
+    },
+    {
+     "t": 12.97,
+     "x": 0.43,
+     "y": 0.36,
+     "box": [
+      0.43,
+      0.36,
+      0.12,
+      0.08
+     ],
+     "say": "Next is the common B cell, which is CD10 positive."
+    },
+    {
+     "t": 16.89,
+     "x": 0.58,
+     "y": 0.36,
+     "box": [
+      0.58,
+      0.36,
+      0.12,
+      0.08
+     ],
+     "say": "Then the pre-B cell, with cytoplasmic μ chain."
+    },
+    {
+     "t": 20.25,
+     "x": 0.73,
+     "y": 0.36,
+     "box": [
+      0.73,
+      0.36,
+      0.12,
+      0.08
+     ],
+     "say": "Then the transitional cell, with surface μ but no κ or λ."
+    },
+    {
+     "t": 24.51,
+     "x": 0.88,
+     "y": 0.36,
+     "box": [
+      0.88,
+      0.36,
+      0.12,
+      0.08
+     ],
+     "say": "Finally the mature B cell, with surface IgM and κ or λ."
+    },
+    {
+     "t": 29.12,
+     "x": 0.5,
+     "y": 0.65,
+     "box": [
+      0.5,
+      0.65,
+      0.9,
+      0.45
+     ],
+     "say": "The table shows the markers: TdT and CD34 appear early and disappear; CD19, CD79a and CD22 stay throughout; CD10 is in the middle; then CD20 and a surface light chain appear at the end."
+    },
+    {
+     "t": 46.05,
+     "x": 0.74,
+     "y": 0.95,
+     "box": [
+      0.74,
+      0.95,
+      0.45,
+      0.08
+     ],
+     "say": "In MRD testing, blasts are told apart from haematogones: dim CD45, CD38 and CD81, bright CD19 and CD58, and gain of CD66c, CD73, CD86, CD123 and CD304."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/bcell-stages-ar.mp3",
    "steps": [
@@ -17282,6 +19896,107 @@
   }
  },
  "img/bcell-origin.svg": {
+  "en": {
+   "audio": "audio/ex/bcell-origin-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.21,
+     "y": 0.22,
+     "box": [
+      0.21,
+      0.22,
+      0.2,
+      0.12
+     ],
+     "say": "This is the origin of B-cell neoplasms. Each lymphoma resembles the stage at which its clone was frozen. First, the bone marrow: the progenitor, pre-B and immature B cells."
+    },
+    {
+     "t": 12.55,
+     "x": 0.55,
+     "y": 0.22,
+     "box": [
+      0.55,
+      0.22,
+      0.3,
+      0.05
+     ],
+     "say": "From these comes B-lymphoblastic leukaemia or lymphoma."
+    },
+    {
+     "t": 16.34,
+     "x": 0.25,
+     "y": 0.4,
+     "box": [
+      0.25,
+      0.4,
+      0.22,
+      0.1
+     ],
+     "say": "Before the germinal centre: naive B cells in the mantle zone."
+    },
+    {
+     "t": 20.49,
+     "x": 0.55,
+     "y": 0.4,
+     "box": [
+      0.55,
+      0.4,
+      0.25,
+      0.05
+     ],
+     "say": "From these comes mantle cell lymphoma."
+    },
+    {
+     "t": 23.03,
+     "x": 0.29,
+     "y": 0.61,
+     "box": [
+      0.29,
+      0.61,
+      0.25,
+      0.12
+     ],
+     "say": "The germinal centre: centrocytes, centroblasts and follicular dendritic cells."
+    },
+    {
+     "t": 28.18,
+     "x": 0.55,
+     "y": 0.61,
+     "box": [
+      0.55,
+      0.61,
+      0.3,
+      0.16
+     ],
+     "say": "From these come follicular lymphoma, Burkitt lymphoma, germinal centre type DLBCL and Hodgkin lymphoma."
+    },
+    {
+     "t": 35.6,
+     "x": 0.33,
+     "y": 0.86,
+     "box": [
+      0.33,
+      0.86,
+      0.25,
+      0.1
+     ],
+     "say": "After the germinal centre: memory B cells, marginal zone B cells and plasma cells."
+    },
+    {
+     "t": 41.51,
+     "x": 0.55,
+     "y": 0.87,
+     "box": [
+      0.55,
+      0.87,
+      0.3,
+      0.16
+     ],
+     "say": "From these come marginal zone lymphoma, lymphoplasmacytic lymphoma, plasmacytoma, myeloma, non-germinal centre type DLBCL and CLL/SLL."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/bcell-origin-ar.mp3",
    "steps": [
@@ -17385,6 +20100,191 @@
   }
  },
  "img/bcell-bullseye.svg": {
+  "en": {
+   "audio": "audio/ex/bcell-bullseye-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.36,
+     "y": 0.5,
+     "box": [
+      0.36,
+      0.5,
+      0.3,
+      0.3
+     ],
+     "say": "This separates the small B-cell lymphomas by CD5 and CD10. We start from the centre of the circle: CD10 first, then CD5, then the specific markers in the outer ring."
+    },
+    {
+     "t": 12.93,
+     "x": 0.36,
+     "y": 0.55,
+     "box": [
+      0.36,
+      0.55,
+      0.12,
+      0.1
+     ],
+     "say": "If CD10 is positive, it is follicular lymphoma, with t(14;18) and BCL2."
+    },
+    {
+     "t": 19.86,
+     "x": 0.36,
+     "y": 0.33,
+     "box": [
+      0.36,
+      0.33,
+      0.15,
+      0.07
+     ],
+     "say": "If CD5 is positive and CD10 negative,"
+    },
+    {
+     "t": 23.61,
+     "x": 0.22,
+     "y": 0.54,
+     "box": [
+      0.22,
+      0.54,
+      0.12,
+      0.1
+     ],
+     "say": "it is mantle cell lymphoma, with cyclin D1, SOX11 and t(11;14),"
+    },
+    {
+     "t": 29.96,
+     "x": 0.49,
+     "y": 0.55,
+     "box": [
+      0.49,
+      0.55,
+      0.1,
+      0.08
+     ],
+     "say": "or CLL/SLL, which is positive for CD23 and CD200."
+    },
+    {
+     "t": 36.2,
+     "x": 0.36,
+     "y": 0.19,
+     "box": [
+      0.36,
+      0.19,
+      0.15,
+      0.07
+     ],
+     "say": "If both CD5 and CD10 are negative,"
+    },
+    {
+     "t": 39.83,
+     "x": 0.11,
+     "y": 0.55,
+     "box": [
+      0.11,
+      0.55,
+      0.1,
+      0.08
+     ],
+     "say": "it is marginal zone lymphoma,"
+    },
+    {
+     "t": 42.04,
+     "x": 0.61,
+     "y": 0.55,
+     "box": [
+      0.61,
+      0.55,
+      0.1,
+      0.08
+     ],
+     "say": "or hairy cell leukaemia,"
+    },
+    {
+     "t": 43.87,
+     "x": 0.36,
+     "y": 0.9,
+     "box": [
+      0.36,
+      0.9,
+      0.15,
+      0.08
+     ],
+     "say": "or lymphoplasmacytic lymphoma, with MYD88 L265P."
+    },
+    {
+     "t": 49.5,
+     "x": 0.69,
+     "y": 0.3,
+     "box": [
+      0.69,
+      0.3,
+      0.25,
+      0.1
+     ],
+     "say": "The other markers: CLL has bright CD23 and CD200, dim surface Ig and CD20, and negative FMC7."
+    },
+    {
+     "t": 59.37,
+     "x": 0.69,
+     "y": 0.41,
+     "box": [
+      0.69,
+      0.41,
+      0.25,
+      0.08
+     ],
+     "say": "Mantle cell: cyclin D1 and SOX11, negative CD23 and bright surface Ig."
+    },
+    {
+     "t": 66.38,
+     "x": 0.69,
+     "y": 0.52,
+     "box": [
+      0.69,
+      0.52,
+      0.25,
+      0.08
+     ],
+     "say": "Follicular: BCL6 and CD10, with BCL2 protein in the follicles."
+    },
+    {
+     "t": 72.31,
+     "x": 0.69,
+     "y": 0.63,
+     "box": [
+      0.69,
+      0.63,
+      0.25,
+      0.1
+     ],
+     "say": "Hairy cell: CD11c, CD103, CD25, CD123, annexin A1 and BRAF V600E."
+    },
+    {
+     "t": 82.82,
+     "x": 0.69,
+     "y": 0.75,
+     "box": [
+      0.69,
+      0.75,
+      0.25,
+      0.08
+     ],
+     "say": "Marginal zone: no specific marker, CD11c is possible, and deletion 7q in the splenic type."
+    },
+    {
+     "t": 90.64,
+     "x": 0.69,
+     "y": 0.87,
+     "box": [
+      0.69,
+      0.87,
+      0.25,
+      0.08
+     ],
+     "say": "Lymphoplasmacytic: plasmacytoid cells, an IgM paraprotein and MYD88 L265P."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/bcell-bullseye-ar.mp3",
    "steps": [
@@ -17572,6 +20472,71 @@
   }
  },
  "img/follicle-lymphomas.svg": {
+  "en": {
+   "audio": "audio/ex/follicle-lymphomas-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.3,
+     "y": 0.5,
+     "box": [
+      0.3,
+      0.5,
+      0.4,
+      0.8
+     ],
+     "say": "This is one follicle and four lymphomas. Each one copies the zone where its cell of origin lives."
+    },
+    {
+     "t": 6.7,
+     "x": 0.64,
+     "y": 0.54,
+     "box": [
+      0.64,
+      0.54,
+      0.3,
+      0.08
+     ],
+     "say": "The germinal centre: follicular lymphoma, with CD10, BCL6, BCL2 and t(14;18), IGH::BCL2."
+    },
+    {
+     "t": 16.25,
+     "x": 0.64,
+     "y": 0.35,
+     "box": [
+      0.64,
+      0.35,
+      0.3,
+      0.08
+     ],
+     "say": "The mantle zone: mantle cell lymphoma, with CD5, cyclin D1, SOX11 and t(11;14), CCND1::IGH."
+    },
+    {
+     "t": 26.19,
+     "x": 0.64,
+     "y": 0.2,
+     "box": [
+      0.64,
+      0.2,
+      0.3,
+      0.08
+     ],
+     "say": "The marginal zone: marginal zone lymphoma, without CD5 or CD10, including MALT, nodal and splenic types, with trisomy 3 and 18."
+    },
+    {
+     "t": 36.76,
+     "x": 0.64,
+     "y": 0.91,
+     "box": [
+      0.64,
+      0.91,
+      0.3,
+      0.08
+     ],
+     "say": "And the plasma cells: lymphoplasmacytic lymphoma, with an IgM paraprotein, MYD88 L265P and CXCR4."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/follicle-lymphomas-ar.mp3",
    "steps": [
@@ -17639,6 +20604,179 @@
   }
  },
  "img/hans-algorithm.svg": {
+  "en": {
+   "audio": "audio/ex/hans-algorithm-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.12,
+     "box": [
+      0.5,
+      0.12,
+      0.8,
+      0.07
+     ],
+     "say": "This is the Hans algorithm for the cell of origin in DLBCL. There are three immunostains, and each is positive if 30% or more of the tumour cells stain."
+    },
+    {
+     "t": 11.01,
+     "x": 0.14,
+     "y": 0.33,
+     "box": [
+      0.14,
+      0.33,
+      0.12,
+      0.07
+     ],
+     "say": "We start with CD10."
+    },
+    {
+     "t": 12.9,
+     "x": 0.16,
+     "y": 0.5,
+     "box": [
+      0.16,
+      0.5,
+      0.1,
+      0.07
+     ],
+     "say": "If it is 30% or more, it is GCB, meaning germinal centre."
+    },
+    {
+     "t": 17.59,
+     "x": 0.14,
+     "y": 0.7,
+     "box": [
+      0.14,
+      0.7,
+      0.14,
+      0.1
+     ],
+     "say": "And this is the GCB result."
+    },
+    {
+     "t": 20.0,
+     "x": 0.31,
+     "y": 0.3,
+     "box": [
+      0.31,
+      0.3,
+      0.1,
+      0.06
+     ],
+     "say": "If it is below 30%, we move to BCL6."
+    },
+    {
+     "t": 23.94,
+     "x": 0.48,
+     "y": 0.33,
+     "box": [
+      0.48,
+      0.33,
+      0.12,
+      0.07
+     ],
+     "say": "BCL6."
+    },
+    {
+     "t": 25.58,
+     "x": 0.49,
+     "y": 0.5,
+     "box": [
+      0.49,
+      0.5,
+      0.1,
+      0.07
+     ],
+     "say": "If it is below 30%, it is non-GCB, meaning activated B cell."
+    },
+    {
+     "t": 30.9,
+     "x": 0.48,
+     "y": 0.7,
+     "box": [
+      0.48,
+      0.7,
+      0.14,
+      0.1
+     ],
+     "say": "And this is non-GCB."
+    },
+    {
+     "t": 32.99,
+     "x": 0.64,
+     "y": 0.3,
+     "box": [
+      0.64,
+      0.3,
+      0.1,
+      0.06
+     ],
+     "say": "If it is 30% or more, we move to MUM1."
+    },
+    {
+     "t": 36.63,
+     "x": 0.81,
+     "y": 0.33,
+     "box": [
+      0.81,
+      0.33,
+      0.12,
+      0.07
+     ],
+     "say": "MUM1."
+    },
+    {
+     "t": 37.86,
+     "x": 0.73,
+     "y": 0.49,
+     "box": [
+      0.73,
+      0.49,
+      0.1,
+      0.06
+     ],
+     "say": "If it is below 30%, it is GCB."
+    },
+    {
+     "t": 41.06,
+     "x": 0.89,
+     "y": 0.49,
+     "box": [
+      0.89,
+      0.49,
+      0.1,
+      0.06
+     ],
+     "say": "If it is 30% or more, it is non-GCB."
+    },
+    {
+     "t": 44.47,
+     "x": 0.5,
+     "y": 0.87,
+     "box": [
+      0.5,
+      0.87,
+      0.9,
+      0.06
+     ],
+     "say": "GCB has EZH2, GNA13, MEF2B, KMT2D and CREBBP mutations, and t(14;18) with BCL2."
+    },
+    {
+     "t": 53.91,
+     "x": 0.5,
+     "y": 0.92,
+     "box": [
+      0.5,
+      0.92,
+      0.9,
+      0.06
+     ],
+     "say": "Non-GCB, or ABC, has MYD88, CD79B, PIM1 and PRDM1 mutations, active NF-κB and BCL6 rearrangement, and responds less well to R-CHOP."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/hans-algorithm-ar.mp3",
    "steps": [
@@ -17814,6 +20952,203 @@
   }
  },
  "img/myeloma-patho.svg": {
+  "en": {
+   "audio": "audio/ex/myeloma-patho-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.2,
+     "box": [
+      0.5,
+      0.2,
+      0.2,
+      0.08
+     ],
+     "say": "This is how myeloma makes people ill. There are four routes from the clone to the symptoms, with the CRAB features in red. We start with the clonal plasma cells in the bone marrow."
+    },
+    {
+     "t": 10.84,
+     "x": 0.13,
+     "y": 0.43,
+     "box": [
+      0.13,
+      0.43,
+      0.2,
+      0.15
+     ],
+     "say": "First, the bones: cytokines such as IL-6, TNF-α and VEGF switch on the osteoclasts and switch off the osteoblasts."
+    },
+    {
+     "t": 19.77,
+     "x": 0.13,
+     "y": 0.64,
+     "box": [
+      0.13,
+      0.64,
+      0.2,
+      0.08
+     ],
+     "say": "So there is bone pain, lytic lesions and fractures."
+    },
+    {
+     "t": 23.27,
+     "x": 0.13,
+     "y": 0.76,
+     "box": [
+      0.13,
+      0.76,
+      0.2,
+      0.05
+     ],
+     "say": "There is hypercalcaemia,"
+    },
+    {
+     "t": 25.1,
+     "x": 0.13,
+     "y": 0.88,
+     "box": [
+      0.13,
+      0.88,
+      0.2,
+      0.05
+     ],
+     "say": "and there may be cord compression."
+    },
+    {
+     "t": 27.16,
+     "x": 0.38,
+     "y": 0.43,
+     "box": [
+      0.38,
+      0.43,
+      0.2,
+      0.15
+     ],
+     "say": "Second, the marrow: infiltration crowds out haemopoiesis, and inflammation and kidney failure add to it."
+    },
+    {
+     "t": 34.13,
+     "x": 0.38,
+     "y": 0.62,
+     "box": [
+      0.38,
+      0.62,
+      0.15,
+      0.05
+     ],
+     "say": "So there is anaemia,"
+    },
+    {
+     "t": 35.77,
+     "x": 0.38,
+     "y": 0.74,
+     "box": [
+      0.38,
+      0.74,
+      0.2,
+      0.05
+     ],
+     "say": "with infection and bleeding."
+    },
+    {
+     "t": 37.64,
+     "x": 0.62,
+     "y": 0.43,
+     "box": [
+      0.62,
+      0.43,
+      0.2,
+      0.15
+     ],
+     "say": "Third, the M protein: whole immunoglobulin or free light chains circulate, and deposit or block the tubules."
+    },
+    {
+     "t": 45.4,
+     "x": 0.62,
+     "y": 0.64,
+     "box": [
+      0.62,
+      0.64,
+      0.2,
+      0.08
+     ],
+     "say": "So there is kidney failure from cast nephropathy."
+    },
+    {
+     "t": 48.32,
+     "x": 0.62,
+     "y": 0.76,
+     "box": [
+      0.62,
+      0.76,
+      0.2,
+      0.05
+     ],
+     "say": "There is hyperviscosity,"
+    },
+    {
+     "t": 50.25,
+     "x": 0.62,
+     "y": 0.88,
+     "box": [
+      0.62,
+      0.88,
+      0.2,
+      0.05
+     ],
+     "say": "and amyloid and light chain deposition disease."
+    },
+    {
+     "t": 53.34,
+     "x": 0.87,
+     "y": 0.43,
+     "box": [
+      0.87,
+      0.43,
+      0.2,
+      0.15
+     ],
+     "say": "Fourth, immunity: low normal immunoglobulins, T cell and dendritic cell defects, and treatment."
+    },
+    {
+     "t": 59.99,
+     "x": 0.87,
+     "y": 0.62,
+     "box": [
+      0.87,
+      0.62,
+      0.2,
+      0.05
+     ],
+     "say": "So there are repeated infections,"
+    },
+    {
+     "t": 62.1,
+     "x": 0.87,
+     "y": 0.75,
+     "box": [
+      0.87,
+      0.75,
+      0.2,
+      0.07
+     ],
+     "say": "and a poor response to vaccines."
+    },
+    {
+     "t": 64.27,
+     "x": 0.5,
+     "y": 0.96,
+     "box": [
+      0.5,
+      0.96,
+      0.9,
+      0.06
+     ],
+     "say": "The myeloma-defining events: CRAB, or 60% or more plasma cells in the marrow, or an involved to uninvolved free light chain ratio of 100 or more, or more than one focal lesion on MRI."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/myeloma-patho-ar.mp3",
    "steps": [
@@ -18013,6 +21348,107 @@
   }
  },
  "img/tcell-stages.svg": {
+  "en": {
+   "audio": "audio/ex/tcell-stages-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.11,
+     "box": [
+      0.5,
+      0.11,
+      0.8,
+      0.06
+     ],
+     "say": "These are the T-cell precursor stages and the types of T-ALL. Thymocytes mature from early precursors to single-positive T cells, and T-ALL is frozen at one stage."
+    },
+    {
+     "t": 12.38,
+     "x": 0.28,
+     "y": 0.36,
+     "box": [
+      0.28,
+      0.36,
+      0.12,
+      0.08
+     ],
+     "say": "The first is ETP, the early T precursor."
+    },
+    {
+     "t": 15.66,
+     "x": 0.43,
+     "y": 0.36,
+     "box": [
+      0.43,
+      0.36,
+      0.12,
+      0.08
+     ],
+     "say": "Next is pro-T, which is T-I."
+    },
+    {
+     "t": 18.15,
+     "x": 0.58,
+     "y": 0.36,
+     "box": [
+      0.58,
+      0.36,
+      0.12,
+      0.08
+     ],
+     "say": "Then pre-T, which is T-II."
+    },
+    {
+     "t": 20.47,
+     "x": 0.73,
+     "y": 0.36,
+     "box": [
+      0.73,
+      0.36,
+      0.12,
+      0.08
+     ],
+     "say": "Then cortical, which is T-III."
+    },
+    {
+     "t": 22.79,
+     "x": 0.88,
+     "y": 0.36,
+     "box": [
+      0.88,
+      0.36,
+      0.12,
+      0.08
+     ],
+     "say": "And finally medullary, which is T-IV."
+    },
+    {
+     "t": 25.6,
+     "x": 0.5,
+     "y": 0.7,
+     "box": [
+      0.5,
+      0.7,
+      0.9,
+      0.45
+     ],
+     "say": "The markers: cytoplasmic CD3 and CD7 from early on; TdT and CD34 disappear; then CD5, CD2 and CD1a, then CD4 and CD8, and last of all surface CD3."
+    },
+    {
+     "t": 42.08,
+     "x": 0.73,
+     "y": 0.99,
+     "box": [
+      0.73,
+      0.99,
+      0.45,
+      0.06
+     ],
+     "say": "CD4 and CD8 are both present in the cortical stage, and only one in the medullary stage. ETP has CD1a and CD8 below 5%, CD5 below 75%, with myeloid or stem cell markers above 25% and MPO below 3%."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/tcell-stages-ar.mp3",
    "steps": [
@@ -18116,6 +21552,167 @@
   }
  },
  "img/flow-cytometer.svg": {
+  "en": {
+   "audio": "audio/ex/flow-cytometer-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.08,
+     "box": [
+      0.5,
+      0.08,
+      0.8,
+      0.05
+     ],
+     "say": "This is how a flow cytometer works. The fluidics line up the cells, the optics read the light, and the electronics turn it into numbers."
+    },
+    {
+     "t": 8.41,
+     "x": 0.15,
+     "y": 0.3,
+     "box": [
+      0.15,
+      0.3,
+      0.2,
+      0.2
+     ],
+     "say": "First, the fluidics: the sample enters, together with the sheath fluid."
+    },
+    {
+     "t": 12.75,
+     "x": 0.19,
+     "y": 0.74,
+     "box": [
+      0.19,
+      0.74,
+      0.2,
+      0.07
+     ],
+     "say": "Hydrodynamic focusing makes the cells pass one after another."
+    },
+    {
+     "t": 17.1,
+     "x": 0.19,
+     "y": 0.86,
+     "box": [
+      0.19,
+      0.86,
+      0.2,
+      0.07
+     ],
+     "say": "If two cells enter the beam together, that is a coincident event, and we lose their data."
+    },
+    {
+     "t": 22.64,
+     "x": 0.07,
+     "y": 0.67,
+     "box": [
+      0.07,
+      0.67,
+      0.1,
+      0.08
+     ],
+     "say": "Then the laser hits the cell."
+    },
+    {
+     "t": 24.58,
+     "x": 0.41,
+     "y": 0.68,
+     "box": [
+      0.41,
+      0.68,
+      0.18,
+      0.1
+     ],
+     "say": "Forward scatter is measured by a photodiode at an angle below 20 degrees, and reflects cell size."
+    },
+    {
+     "t": 31.16,
+     "x": 0.22,
+     "y": 0.62,
+     "box": [
+      0.22,
+      0.62,
+      0.15,
+      0.07
+     ],
+     "say": "Side scatter is the light at 90 degrees, and reflects granularity."
+    },
+    {
+     "t": 35.62,
+     "x": 0.37,
+     "y": 0.27,
+     "box": [
+      0.37,
+      0.27,
+      0.12,
+      0.12
+     ],
+     "say": "The side scatter PMT reads the side scatter."
+    },
+    {
+     "t": 38.83,
+     "x": 0.51,
+     "y": 0.27,
+     "box": [
+      0.51,
+      0.27,
+      0.12,
+      0.12
+     ],
+     "say": "FL1 reads green, 530 over 30."
+    },
+    {
+     "t": 42.65,
+     "x": 0.66,
+     "y": 0.27,
+     "box": [
+      0.66,
+      0.27,
+      0.12,
+      0.12
+     ],
+     "say": "FL2 reads orange, 585 over 42."
+    },
+    {
+     "t": 46.93,
+     "x": 0.52,
+     "y": 0.49,
+     "box": [
+      0.52,
+      0.49,
+      0.35,
+      0.06
+     ],
+     "say": "Dichroic mirrors split the colours, and BP means band-pass filter."
+    },
+    {
+     "t": 51.34,
+     "x": 0.42,
+     "y": 0.88,
+     "box": [
+      0.42,
+      0.88,
+      0.3,
+      0.2
+     ],
+     "say": "The filters: a long pass lets through light above a set wavelength, a short pass below it, a band pass a narrow range such as 530 over 30, and a tilted dichroic passes some colours and reflects the rest."
+    },
+    {
+     "t": 65.76,
+     "x": 0.87,
+     "y": 0.4,
+     "box": [
+      0.87,
+      0.4,
+      0.2,
+      0.16
+     ],
+     "say": "In the electronics, photons become electrons, each cell gives a voltage pulse, and the converter turns it into numbers."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/flow-cytometer-ar.mp3",
    "steps": [
@@ -18279,6 +21876,143 @@
   }
  },
  "img/cd45-ssc.svg": {
+  "en": {
+   "audio": "audio/ex/cd45-ssc-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.11,
+     "box": [
+      0.5,
+      0.11,
+      0.8,
+      0.06
+     ],
+     "say": "This is CD45 against side scatter, the flow differential. It is the first gate in almost every leukaemia panel. The drawing is a schematic, not patient data."
+    },
+    {
+     "t": 11.33,
+     "x": 0.39,
+     "y": 0.68,
+     "box": [
+      0.39,
+      0.68,
+      0.12,
+      0.1
+     ],
+     "say": "In normal marrow: lymphocytes have bright CD45 and low side scatter."
+    },
+    {
+     "t": 16.66,
+     "x": 0.37,
+     "y": 0.52,
+     "box": [
+      0.37,
+      0.52,
+      0.1,
+      0.08
+     ],
+     "say": "Above them are the monocytes."
+    },
+    {
+     "t": 18.74,
+     "x": 0.33,
+     "y": 0.28,
+     "box": [
+      0.33,
+      0.28,
+      0.15,
+      0.1
+     ],
+     "say": "And at the top the granulocytes, with high side scatter."
+    },
+    {
+     "t": 22.22,
+     "x": 0.26,
+     "y": 0.67,
+     "box": [
+      0.26,
+      0.67,
+      0.1,
+      0.08
+     ],
+     "say": "Blasts have dim CD45 and low side scatter."
+    },
+    {
+     "t": 26.03,
+     "x": 0.14,
+     "y": 0.68,
+     "box": [
+      0.14,
+      0.68,
+      0.1,
+      0.08
+     ],
+     "say": "The CD45-negative events are on the left."
+    },
+    {
+     "t": 29.71,
+     "x": 0.77,
+     "y": 0.2,
+     "box": [
+      0.77,
+      0.2,
+      0.2,
+      0.05
+     ],
+     "say": "This is AML: blasts with dim CD45 and low side scatter."
+    },
+    {
+     "t": 34.87,
+     "x": 0.74,
+     "y": 0.62,
+     "box": [
+      0.74,
+      0.62,
+      0.15,
+      0.1
+     ],
+     "say": "Myeloblasts in the blast gate."
+    },
+    {
+     "t": 37.19,
+     "x": 0.88,
+     "y": 0.69,
+     "box": [
+      0.88,
+      0.69,
+      0.1,
+      0.08
+     ],
+     "say": "The lymphocytes."
+    },
+    {
+     "t": 38.62,
+     "x": 0.82,
+     "y": 0.27,
+     "box": [
+      0.82,
+      0.27,
+      0.12,
+      0.08
+     ],
+     "say": "And the granulocytes."
+    },
+    {
+     "t": 40.27,
+     "x": 0.53,
+     "y": 0.96,
+     "box": [
+      0.53,
+      0.96,
+      0.9,
+      0.06
+     ],
+     "say": "The CD45-negative events are nucleated red cells, plasma cells, debris and non-blood cells. Blasts sit in the blast gate: dim CD45 and low to variable side scatter."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cd45-ssc-ar.mp3",
    "steps": [
@@ -18418,6 +22152,119 @@
   }
  },
  "img/megakaryopoiesis.svg": {
+  "en": {
+   "audio": "audio/ex/megakaryopoiesis-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.13,
+     "box": [
+      0.5,
+      0.13,
+      0.85,
+      0.06
+     ],
+     "say": "This is megakaryopoiesis. Thrombopoietin, or TPO, from the liver, drives every step. The nuclei copy their DNA without dividing, which is endomitosis."
+    },
+    {
+     "t": 11.52,
+     "x": 0.09,
+     "y": 0.5,
+     "box": [
+      0.09,
+      0.5,
+      0.12,
+      0.3
+     ],
+     "say": "We start with the stem cell, with a ploidy of 2N."
+    },
+    {
+     "t": 14.76,
+     "x": 0.25,
+     "y": 0.5,
+     "box": [
+      0.25,
+      0.5,
+      0.14,
+      0.3
+     ],
+     "say": "Next is the megakaryocyte progenitor, 2N."
+    },
+    {
+     "t": 18.08,
+     "x": 0.43,
+     "y": 0.5,
+     "box": [
+      0.43,
+      0.5,
+      0.14,
+      0.3
+     ],
+     "say": "Then the immature megakaryocyte, 4 to 8N."
+    },
+    {
+     "t": 21.28,
+     "x": 0.66,
+     "y": 0.5,
+     "box": [
+      0.66,
+      0.5,
+      0.14,
+      0.3
+     ],
+     "say": "Then the mature megakaryocyte, 16 to 64N."
+    },
+    {
+     "t": 25.11,
+     "x": 0.8,
+     "y": 0.35,
+     "box": [
+      0.8,
+      0.35,
+      0.12,
+      0.08
+     ],
+     "say": "This is the cell that sends out proplatelets,"
+    },
+    {
+     "t": 27.84,
+     "x": 0.93,
+     "y": 0.64,
+     "box": [
+      0.93,
+      0.64,
+      0.12,
+      0.12
+     ],
+     "say": "and platelets, one to three thousand from each cell."
+    },
+    {
+     "t": 31.01,
+     "x": 0.5,
+     "y": 0.84,
+     "box": [
+      0.5,
+      0.84,
+      0.9,
+      0.05
+     ],
+     "say": "The cytokines: TPO at all stages, and stem cell factor, IL-3, IL-6, IL-11 and LIF at the early stages."
+    },
+    {
+     "t": 40.22,
+     "x": 0.5,
+     "y": 0.89,
+     "box": [
+      0.5,
+      0.89,
+      0.9,
+      0.05
+     ],
+     "say": "Platelets live for 7 to 10 days, and a third of them are held in the spleen."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/megakaryopoiesis-ar.mp3",
    "steps": [
@@ -18533,6 +22380,131 @@
   }
  },
  "img/arachidonic-acid.svg": {
+  "en": {
+   "audio": "audio/ex/arachidonic-acid-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.17,
+     "box": [
+      0.5,
+      0.17,
+      0.25,
+      0.06
+     ],
+     "say": "This is arachidonic acid, which gives two products with opposite effects. We start with the membrane phospholipids."
+    },
+    {
+     "t": 7.36,
+     "x": 0.51,
+     "y": 0.25,
+     "box": [
+      0.51,
+      0.25,
+      0.25,
+      0.05
+     ],
+     "say": "The enzyme phospholipase A2 releases it,"
+    },
+    {
+     "t": 10.64,
+     "x": 0.5,
+     "y": 0.32,
+     "box": [
+      0.5,
+      0.32,
+      0.2,
+      0.05
+     ],
+     "say": "giving arachidonic acid."
+    },
+    {
+     "t": 12.64,
+     "x": 0.51,
+     "y": 0.4,
+     "box": [
+      0.51,
+      0.4,
+      0.25,
+      0.05
+     ],
+     "say": "The enzyme cyclo-oxygenase, COX-1, converts it."
+    },
+    {
+     "t": 16.54,
+     "x": 0.28,
+     "y": 0.4,
+     "box": [
+      0.28,
+      0.4,
+      0.22,
+      0.06
+     ],
+     "say": "Aspirin disables this enzyme for the whole life of the platelet."
+    },
+    {
+     "t": 20.78,
+     "x": 0.5,
+     "y": 0.48,
+     "box": [
+      0.5,
+      0.48,
+      0.25,
+      0.05
+     ],
+     "say": "This gives PGG2 and then PGH2, the endoperoxides."
+    },
+    {
+     "t": 25.6,
+     "x": 0.26,
+     "y": 0.72,
+     "box": [
+      0.26,
+      0.72,
+      0.2,
+      0.06
+     ],
+     "say": "Inside the platelet: thromboxane synthase."
+    },
+    {
+     "t": 28.64,
+     "x": 0.26,
+     "y": 0.83,
+     "box": [
+      0.26,
+      0.83,
+      0.2,
+      0.12
+     ],
+     "say": "It makes thromboxane A2: aggregation and vasoconstriction. It raises calcium and lowers cyclic AMP."
+    },
+    {
+     "t": 36.23,
+     "x": 0.74,
+     "y": 0.72,
+     "box": [
+      0.74,
+      0.72,
+      0.2,
+      0.06
+     ],
+     "say": "Inside the endothelium: prostacyclin synthase."
+    },
+    {
+     "t": 39.77,
+     "x": 0.74,
+     "y": 0.83,
+     "box": [
+      0.74,
+      0.83,
+      0.2,
+      0.12
+     ],
+     "say": "It makes prostacyclin, PGI2: it prevents aggregation, dilates the vessels and raises cyclic AMP."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/arachidonic-acid-ar.mp3",
    "steps": [
@@ -18660,6 +22632,107 @@
   }
  },
  "img/plasminogen-activation.svg": {
+  "en": {
+   "audio": "audio/ex/plasminogen-activation-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.18,
+     "box": [
+      0.5,
+      0.18,
+      0.25,
+      0.06
+     ],
+     "say": "This is plasminogen activation. Native Glu-plasminogen can be activated directly,"
+    },
+    {
+     "t": 5.89,
+     "x": 0.17,
+     "y": 0.35,
+     "box": [
+      0.17,
+      0.35,
+      0.2,
+      0.08
+     ],
+     "say": "by tPA or uPA, which cut between Arg561 and Val562."
+    },
+    {
+     "t": 13.24,
+     "x": 0.19,
+     "y": 0.54,
+     "box": [
+      0.19,
+      0.54,
+      0.2,
+      0.12
+     ],
+     "say": "This gives Glu-plasmin, a serine protease."
+    },
+    {
+     "t": 16.18,
+     "x": 0.83,
+     "y": 0.35,
+     "box": [
+      0.83,
+      0.35,
+      0.2,
+      0.08
+     ],
+     "say": "Or plasmin cuts off the first 77 amino acids, from Glu1 to Lys77."
+    },
+    {
+     "t": 22.81,
+     "x": 0.81,
+     "y": 0.54,
+     "box": [
+      0.81,
+      0.54,
+      0.2,
+      0.1
+     ],
+     "say": "This gives Lys-plasminogen, which binds fibrin better and is activated faster."
+    },
+    {
+     "t": 28.01,
+     "x": 0.81,
+     "y": 0.79,
+     "box": [
+      0.81,
+      0.79,
+      0.2,
+      0.06
+     ],
+     "say": "It is also activated by tPA or uPA."
+    },
+    {
+     "t": 31.48,
+     "x": 0.5,
+     "y": 0.84,
+     "box": [
+      0.5,
+      0.84,
+      0.25,
+      0.1
+     ],
+     "say": "This gives Lys-plasmin, the most active form."
+    },
+    {
+     "t": 34.62,
+     "x": 0.19,
+     "y": 0.79,
+     "box": [
+      0.19,
+      0.79,
+      0.15,
+      0.06
+     ],
+     "say": "Plasmin also converts Glu-plasmin to Lys-plasmin."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/plasminogen-activation-ar.mp3",
    "steps": [
@@ -18763,6 +22836,179 @@
   }
  },
  "img/plt-function-algorithm.svg": {
+  "en": {
+   "audio": "audio/ex/plt-function-algorithm-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.12,
+     "box": [
+      0.5,
+      0.12,
+      0.3,
+      0.06
+     ],
+     "say": "These are the steps for testing platelet function by aggregation. We start with platelet aggregation tests."
+    },
+    {
+     "t": 6.85,
+     "x": 0.09,
+     "y": 0.3,
+     "box": [
+      0.09,
+      0.3,
+      0.15,
+      0.12
+     ],
+     "say": "If there is no aggregation with ADP, collagen and adrenaline, and ristocetin is normal, we do flow cytometry for GPIIb/IIIa."
+    },
+    {
+     "t": 16.79,
+     "x": 0.09,
+     "y": 0.62,
+     "box": [
+      0.09,
+      0.62,
+      0.15,
+      0.1
+     ],
+     "say": "If it is missing, it is Glanzmann thrombasthenia."
+    },
+    {
+     "t": 20.07,
+     "x": 0.43,
+     "y": 0.3,
+     "box": [
+      0.43,
+      0.3,
+      0.18,
+      0.12
+     ],
+     "say": "If we see only the primary wave with ADP and adrenaline, and ristocetin is normal, we try arachidonic acid."
+    },
+    {
+     "t": 27.78,
+     "x": 0.36,
+     "y": 0.6,
+     "box": [
+      0.36,
+      0.6,
+      0.15,
+      0.1
+     ],
+     "say": "If that is abnormal, we try an endoperoxide analogue."
+    },
+    {
+     "t": 31.53,
+     "x": 0.22,
+     "y": 0.79,
+     "box": [
+      0.22,
+      0.79,
+      0.15,
+      0.1
+     ],
+     "say": "If that is normal, it is a cyclo-oxygenase defect or aspirin."
+    },
+    {
+     "t": 35.96,
+     "x": 0.43,
+     "y": 0.79,
+     "box": [
+      0.43,
+      0.79,
+      0.15,
+      0.1
+     ],
+     "say": "If it is abnormal, we measure granule ATP and ADP."
+    },
+    {
+     "t": 40.14,
+     "x": 0.36,
+     "y": 0.96,
+     "box": [
+      0.36,
+      0.96,
+      0.17,
+      0.08
+     ],
+     "say": "If they are normal, it is a thromboxane A2 synthase or signalling defect."
+    },
+    {
+     "t": 45.26,
+     "x": 0.5,
+     "y": 0.96,
+     "box": [
+      0.5,
+      0.96,
+      0.15,
+      0.08
+     ],
+     "say": "If they are abnormal, it is storage pool disease."
+    },
+    {
+     "t": 48.56,
+     "x": 0.64,
+     "y": 0.6,
+     "box": [
+      0.64,
+      0.6,
+      0.15,
+      0.1
+     ],
+     "say": "If the endoperoxide response is normal: storage pool or receptor defect."
+    },
+    {
+     "t": 53.88,
+     "x": 0.84,
+     "y": 0.3,
+     "box": [
+      0.84,
+      0.3,
+      0.18,
+      0.12
+     ],
+     "say": "If the response to ADP is normal and there is no response to ristocetin, we do von Willebrand factor assays."
+    },
+    {
+     "t": 61.37,
+     "x": 0.78,
+     "y": 0.6,
+     "box": [
+      0.78,
+      0.6,
+      0.15,
+      0.1
+     ],
+     "say": "If they are abnormal, it is von Willebrand disease."
+    },
+    {
+     "t": 64.86,
+     "x": 0.91,
+     "y": 0.6,
+     "box": [
+      0.91,
+      0.6,
+      0.12,
+      0.1
+     ],
+     "say": "If they are normal, we do flow cytometry for GPIb."
+    },
+    {
+     "t": 68.57,
+     "x": 0.91,
+     "y": 0.79,
+     "box": [
+      0.91,
+      0.79,
+      0.12,
+      0.1
+     ],
+     "say": "And if it is missing, it is Bernard–Soulier syndrome."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/plt-function-algorithm-ar.mp3",
    "steps": [
@@ -18938,6 +23184,131 @@
   }
  },
  "img/mixing-aptt.svg": {
+  "en": {
+   "audio": "audio/ex/mixing-aptt-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.12,
+     "box": [
+      0.5,
+      0.12,
+      0.4,
+      0.08
+     ],
+     "say": "This is the prolonged APTT and the mixing study. We mix the patient's plasma 1 to 1 with normal plasma."
+    },
+    {
+     "t": 6.83,
+     "x": 0.4,
+     "y": 0.23,
+     "box": [
+      0.4,
+      0.23,
+      0.15,
+      0.05
+     ],
+     "say": "If it corrects, we repeat after two hours at 37 degrees."
+    },
+    {
+     "t": 10.83,
+     "x": 0.31,
+     "y": 0.42,
+     "box": [
+      0.31,
+      0.42,
+      0.15,
+      0.05
+     ],
+     "say": "If it still corrects, we mix with adsorbed plasma, which lacks factors II, VII, IX and X."
+    },
+    {
+     "t": 18.23,
+     "x": 0.21,
+     "y": 0.6,
+     "box": [
+      0.21,
+      0.6,
+      0.15,
+      0.05
+     ],
+     "say": "If it corrects, we mix with aged plasma, which lacks factors V and VIII."
+    },
+    {
+     "t": 23.3,
+     "x": 0.12,
+     "y": 0.82,
+     "box": [
+      0.12,
+      0.82,
+      0.15,
+      0.1
+     ],
+     "say": "If it corrects, it is factor XII or XI, or factor I if the PT is long."
+    },
+    {
+     "t": 29.27,
+     "x": 0.31,
+     "y": 0.82,
+     "box": [
+      0.31,
+      0.82,
+      0.15,
+      0.1
+     ],
+     "say": "If it does not correct, it is factor VIII or V, and factor V if the PT is long."
+    },
+    {
+     "t": 35.03,
+     "x": 0.5,
+     "y": 0.64,
+     "box": [
+      0.5,
+      0.64,
+      0.15,
+      0.1
+     ],
+     "say": "If it does not correct with adsorbed plasma, it is factor IX, X or II, and factor IX if the PT is normal."
+    },
+    {
+     "t": 43.75,
+     "x": 0.69,
+     "y": 0.45,
+     "box": [
+      0.69,
+      0.45,
+      0.15,
+      0.1
+     ],
+     "say": "If it no longer corrects after two hours, it is a time-dependent inhibitor, against factor VIII."
+    },
+    {
+     "t": 50.23,
+     "x": 0.88,
+     "y": 0.26,
+     "box": [
+      0.88,
+      0.26,
+      0.15,
+      0.1
+     ],
+     "say": "If it never corrects from the start, it is an immediate inhibitor, the lupus anticoagulant."
+    },
+    {
+     "t": 56.13,
+     "x": 0.5,
+     "y": 0.98,
+     "box": [
+      0.5,
+      0.98,
+      0.9,
+      0.05
+     ],
+     "say": "Adsorbed plasma keeps factors I, V, VIII, XI and XII, and aged plasma keeps all factors except V and VIII. The missing factor is the one the corrector supplies."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/mixing-aptt-ar.mp3",
    "steps": [
@@ -19065,6 +23436,155 @@
   }
  },
  "img/bcell-journey.svg": {
+  "en": {
+   "audio": "audio/ex/bcell-journey-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.19,
+     "y": 0.2,
+     "box": [
+      0.19,
+      0.2,
+      0.3,
+      0.06
+     ],
+     "say": "This is the journey of the B cell. Antigen-independent maturation in the marrow, then antigen-dependent maturation in the lymph node and spleen."
+    },
+    {
+     "t": 9.41,
+     "x": 0.1,
+     "y": 0.31,
+     "box": [
+      0.1,
+      0.31,
+      0.18,
+      0.12
+     ],
+     "say": "The pro-B cell: TdT and CD19 positive, with heavy chain VDJ rearrangement on chromosome 14."
+    },
+    {
+     "t": 17.81,
+     "x": 0.1,
+     "y": 0.48,
+     "box": [
+      0.1,
+      0.48,
+      0.18,
+      0.14
+     ],
+     "say": "The pre-B cell: cytoplasmic μ chain, and light chain VJ rearrangement, κ on chromosome 2 or λ on 22, with no D segment."
+    },
+    {
+     "t": 28.0,
+     "x": 0.1,
+     "y": 0.66,
+     "box": [
+      0.1,
+      0.66,
+      0.18,
+      0.14
+     ],
+     "say": "The immature B cell: IgM appears on the surface, and self-reactive clones are removed."
+    },
+    {
+     "t": 33.93,
+     "x": 0.1,
+     "y": 0.83,
+     "box": [
+      0.1,
+      0.83,
+      0.18,
+      0.14
+     ],
+     "say": "The naive B cell: IgM and IgD positive and CD5 positive. It circulates and fills the primary follicles and mantle zones."
+    },
+    {
+     "t": 43.74,
+     "x": 0.37,
+     "y": 0.8,
+     "box": [
+      0.37,
+      0.8,
+      0.12,
+      0.06
+     ],
+     "say": "When it meets antigen,"
+    },
+    {
+     "t": 45.42,
+     "x": 0.62,
+     "y": 0.32,
+     "box": [
+      0.62,
+      0.32,
+      0.15,
+      0.06
+     ],
+     "say": "it enters the germinal centre, with the mantle zone around it."
+    },
+    {
+     "t": 49.36,
+     "x": 0.62,
+     "y": 0.47,
+     "box": [
+      0.62,
+      0.47,
+      0.22,
+      0.14
+     ],
+     "say": "The dark zone: centroblasts proliferate, and somatic hypermutation of the variable regions occurs."
+    },
+    {
+     "t": 55.9,
+     "x": 0.62,
+     "y": 0.66,
+     "box": [
+      0.62,
+      0.66,
+      0.22,
+      0.14
+     ],
+     "say": "The light zone: centrocytes are selected on follicular dendritic cells and TFH cells, and class switching occurs."
+    },
+    {
+     "t": 63.38,
+     "x": 0.62,
+     "y": 0.9,
+     "box": [
+      0.62,
+      0.9,
+      0.3,
+      0.08
+     ],
+     "say": "Germinal centre markers: CD10, BCL6, LMO2 and HGAL, with low BCL2. MYC is switched on again in light zone cells."
+    },
+    {
+     "t": 74.32,
+     "x": 0.89,
+     "y": 0.4,
+     "box": [
+      0.89,
+      0.4,
+      0.15,
+      0.16
+     ],
+     "say": "The memory B cell: IgM and weak IgD, CD5 and CD10 negative. It goes to the marginal zones and MALT."
+    },
+    {
+     "t": 82.81,
+     "x": 0.89,
+     "y": 0.86,
+     "box": [
+      0.89,
+      0.86,
+      0.15,
+      0.14
+     ],
+     "say": "And the plasma cell: IRF4, CD38, CD138 and CD79a, secreting IgG or IgA."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/bcell-journey-ar.mp3",
    "steps": [
@@ -19216,6 +23736,155 @@
   }
  },
  "img/alps-fas.svg": {
+  "en": {
+   "audio": "audio/ex/alps-fas-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.26,
+     "y": 0.25,
+     "box": [
+      0.26,
+      0.25,
+      0.15,
+      0.06
+     ],
+     "say": "This is why lymphocytes accumulate in ALPS. Normally, after an infection, activated lymphocytes are removed by FAS-mediated apoptosis."
+    },
+    {
+     "t": 9.88,
+     "x": 0.33,
+     "y": 0.56,
+     "box": [
+      0.33,
+      0.56,
+      0.25,
+      0.1
+     ],
+     "say": "On the membrane of the activated T cell,"
+    },
+    {
+     "t": 12.52,
+     "x": 0.17,
+     "y": 0.29,
+     "box": [
+      0.17,
+      0.29,
+      0.12,
+      0.06
+     ],
+     "say": "FAS ligand binds"
+    },
+    {
+     "t": 14.37,
+     "x": 0.24,
+     "y": 0.45,
+     "box": [
+      0.24,
+      0.45,
+      0.14,
+      0.08
+     ],
+     "say": "to the FAS trimer."
+    },
+    {
+     "t": 16.18,
+     "x": 0.18,
+     "y": 0.62,
+     "box": [
+      0.18,
+      0.62,
+      0.2,
+      0.07
+     ],
+     "say": "It recruits FADD and caspases 8 and 10,"
+    },
+    {
+     "t": 19.03,
+     "x": 0.17,
+     "y": 0.72,
+     "box": [
+      0.17,
+      0.72,
+      0.12,
+      0.06
+     ],
+     "say": "and apoptosis occurs."
+    },
+    {
+     "t": 20.86,
+     "x": 0.26,
+     "y": 0.85,
+     "box": [
+      0.26,
+      0.85,
+      0.3,
+      0.1
+     ],
+     "say": "So the expanded clone shrinks, and the lymph nodes and spleen return to normal."
+    },
+    {
+     "t": 25.63,
+     "x": 0.74,
+     "y": 0.25,
+     "box": [
+      0.74,
+      0.25,
+      0.12,
+      0.06
+     ],
+     "say": "In ALPS it is different."
+    },
+    {
+     "t": 27.36,
+     "x": 0.72,
+     "y": 0.46,
+     "box": [
+      0.72,
+      0.46,
+      0.25,
+      0.14
+     ],
+     "say": "FAS is mutated, inherited as autosomal dominant. Less often FASLG or CASP10."
+    },
+    {
+     "t": 34.01,
+     "x": 0.64,
+     "y": 0.63,
+     "box": [
+      0.64,
+      0.63,
+      0.1,
+      0.06
+     ],
+     "say": "So the signal is cut."
+    },
+    {
+     "t": 35.77,
+     "x": 0.74,
+     "y": 0.72,
+     "box": [
+      0.74,
+      0.72,
+      0.2,
+      0.06
+     ],
+     "say": "There is no apoptosis, and the cells survive."
+    },
+    {
+     "t": 38.8,
+     "x": 0.74,
+     "y": 0.85,
+     "box": [
+      0.74,
+      0.85,
+      0.3,
+      0.12
+     ],
+     "say": "The result is enlarged lymph nodes and spleen, double-negative T cells, immune cytopenias, and lymphoma in about 10%."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/alps-fas-ar.mp3",
    "steps": [
@@ -19367,6 +24036,119 @@
   }
  },
  "img/pct-patterns.svg": {
+  "en": {
+   "audio": "audio/ex/pct-patterns-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.12,
+     "box": [
+      0.5,
+      0.12,
+      0.6,
+      0.06
+     ],
+     "say": "These are myeloid neoplasms after chemotherapy or radiotherapy, with two classic patterns. The type of drug decides the latency, the genetics and the course."
+    },
+    {
+     "t": 10.99,
+     "x": 0.12,
+     "y": 0.2,
+     "box": [
+      0.12,
+      0.2,
+      0.15,
+      0.05
+     ],
+     "say": "We start from the point of cytotoxic therapy."
+    },
+    {
+     "t": 14.03,
+     "x": 0.5,
+     "y": 0.3,
+     "box": [
+      0.5,
+      0.3,
+      0.85,
+      0.08
+     ],
+     "say": "The axis shows the years after treatment, from 0 to 10."
+    },
+    {
+     "t": 17.93,
+     "x": 0.29,
+     "y": 0.44,
+     "box": [
+      0.29,
+      0.44,
+      0.2,
+      0.05
+     ],
+     "say": "Topoisomerase II inhibitor cases appear after one to three years."
+    },
+    {
+     "t": 23.0,
+     "x": 0.26,
+     "y": 0.68,
+     "box": [
+      0.26,
+      0.68,
+      0.22,
+      0.3
+     ],
+     "say": "This is type 2: etoposide, anthracyclines and mitoxantrone, 20 to 30% of post-cytotoxic AML. Overt AML appears with no MDS phase."
+    },
+    {
+     "t": 34.95,
+     "x": 0.26,
+     "y": 0.85,
+     "box": [
+      0.26,
+      0.85,
+      0.22,
+      0.12
+     ],
+     "say": "The translocations are balanced: KMT2A at 11q23, t(15;17), inv(16), t(8;21) and RUNX1. The outcome is close to that of de novo AML."
+    },
+    {
+     "t": 48.89,
+     "x": 0.62,
+     "y": 0.44,
+     "box": [
+      0.62,
+      0.44,
+      0.2,
+      0.05
+     ],
+     "say": "Alkylator and radiation cases appear after five to seven years."
+    },
+    {
+     "t": 53.54,
+     "x": 0.74,
+     "y": 0.65,
+     "box": [
+      0.74,
+      0.65,
+      0.22,
+      0.25
+     ],
+     "say": "This is type 1: alkylators and radiation, such as melphalan, cyclophosphamide, busulfan and platinum. They are 60 to 70% of post-cytotoxic AML, with an MDS phase first."
+    },
+    {
+     "t": 67.61,
+     "x": 0.74,
+     "y": 0.85,
+     "box": [
+      0.74,
+      0.85,
+      0.22,
+      0.12
+     ],
+     "say": "The karyotype is complex and unbalanced: loss of 5 or 7, loss of 17p, and often TP53 with two hits. Survival is under one year."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/pct-patterns-ar.mp3",
    "steps": [
@@ -19482,6 +24264,47 @@
   }
  },
  "img/mdsmpn-venn.jpg": {
+  "en": {
+   "audio": "audio/ex/mdsmpn-venn-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.2,
+     "y": 0.45,
+     "box": [
+      0.2,
+      0.45,
+      0.3,
+      0.5
+     ],
+     "say": "This is a Venn diagram of MDS/MPN. The left circle is dysplastic disease, meaning MDS."
+    },
+    {
+     "t": 7.79,
+     "x": 0.8,
+     "y": 0.45,
+     "box": [
+      0.8,
+      0.45,
+      0.3,
+      0.5
+     ],
+     "say": "The right circle is proliferative disease, meaning MPN."
+    },
+    {
+     "t": 11.58,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.25,
+      0.5
+     ],
+     "say": "The red area in the middle, where the two overlap, is the myelodysplastic/myeloproliferative neoplasms: disease with dysplasia and proliferation together."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/mdsmpn-venn-ar.mp3",
    "steps": [
@@ -19526,6 +24349,71 @@
   "fig": true
  },
  "img/aml-clonal-original.jpg": {
+  "en": {
+   "audio": "audio/ex/aml-clonal-original-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.12,
+     "y": 0.15,
+     "box": [
+      0.12,
+      0.15,
+      0.15,
+      0.15
+     ],
+     "say": "This is how AML arises by clonal evolution. We start with a normal cell at the top."
+    },
+    {
+     "t": 6.1,
+     "x": 0.37,
+     "y": 0.22,
+     "box": [
+      0.37,
+      0.22,
+      0.15,
+      0.2
+     ],
+     "say": "After the first mutation, yellow cells appear, a new subclone."
+    },
+    {
+     "t": 10.24,
+     "x": 0.57,
+     "y": 0.36,
+     "box": [
+      0.57,
+      0.36,
+      0.15,
+      0.25
+     ],
+     "say": "After the second mutation, the cells become orange and multiply."
+    },
+    {
+     "t": 14.67,
+     "x": 0.75,
+     "y": 0.5,
+     "box": [
+      0.75,
+      0.5,
+      0.15,
+      0.25
+     ],
+     "say": "After the third mutation, the cells become light red."
+    },
+    {
+     "t": 18.18,
+     "x": 0.85,
+     "y": 0.65,
+     "box": [
+      0.85,
+      0.65,
+      0.15,
+      0.25
+     ],
+     "say": "After the fourth mutation or later, the dark red cell appears, which is the malignant one."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/aml-clonal-original-ar.mp3",
    "steps": [
@@ -19594,6 +24482,107 @@
   "fig": true
  },
  "img/classical-cascade.jpg": {
+  "en": {
+   "audio": "audio/ex/classical-cascade-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.15,
+     "box": [
+      0.25,
+      0.15,
+      0.35,
+      0.12
+     ],
+     "say": "This is the classical coagulation cascade. On the left is the intrinsic pathway, which starts with a damaged surface, kininogen and kallikrein."
+    },
+    {
+     "t": 9.71,
+     "x": 0.3,
+     "y": 0.3,
+     "box": [
+      0.3,
+      0.3,
+      0.3,
+      0.25
+     ],
+     "say": "Factor XII activates XI, XI activates IX, and IX with activated VIII forms the tenase complex."
+    },
+    {
+     "t": 19.54,
+     "x": 0.7,
+     "y": 0.18,
+     "box": [
+      0.7,
+      0.18,
+      0.35,
+      0.2
+     ],
+     "say": "On the right is the extrinsic pathway, which starts with trauma and tissue factor and uses activated factor VII."
+    },
+    {
+     "t": 27.06,
+     "x": 0.5,
+     "y": 0.42,
+     "box": [
+      0.5,
+      0.42,
+      0.15,
+      0.1
+     ],
+     "say": "The two meet at activated factor X, with factor V."
+    },
+    {
+     "t": 30.81,
+     "x": 0.5,
+     "y": 0.55,
+     "box": [
+      0.5,
+      0.55,
+      0.2,
+      0.1
+     ],
+     "say": "This is the start of the final common pathway."
+    },
+    {
+     "t": 33.99,
+     "x": 0.55,
+     "y": 0.65,
+     "box": [
+      0.55,
+      0.65,
+      0.3,
+      0.1
+     ],
+     "say": "Prothrombin, factor II, is converted to thrombin."
+    },
+    {
+     "t": 37.74,
+     "x": 0.55,
+     "y": 0.78,
+     "box": [
+      0.55,
+      0.78,
+      0.3,
+      0.1
+     ],
+     "say": "Thrombin converts fibrinogen to fibrin."
+    },
+    {
+     "t": 40.44,
+     "x": 0.65,
+     "y": 0.92,
+     "box": [
+      0.65,
+      0.92,
+      0.25,
+      0.08
+     ],
+     "say": "And activated factor XIII forms the cross-linked fibrin clot."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/classical-cascade-ar.mp3",
    "steps": [
@@ -19698,6 +24687,71 @@
   "fig": true
  },
  "img/ema-flow.jpg": {
+  "en": {
+   "audio": "audio/ex/ema-flow-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.6,
+     "y": 0.2,
+     "box": [
+      0.6,
+      0.2,
+      0.5,
+      0.35
+     ],
+     "say": "This is the EMA binding test by flow cytometry, used to diagnose hereditary spherocytosis. At the top is the healthy person, with a plot of side scatter against forward scatter and the gate R1."
+    },
+    {
+     "t": 13.85,
+     "x": 0.55,
+     "y": 0.1,
+     "box": [
+      0.55,
+      0.1,
+      0.15,
+      0.08
+     ],
+     "say": "The mean fluorescence of the healthy person is 523."
+    },
+    {
+     "t": 18.19,
+     "x": 0.6,
+     "y": 0.65,
+     "box": [
+      0.6,
+      0.65,
+      0.5,
+      0.3
+     ],
+     "say": "Below is the patient with the same R1 gate, shown in red dots."
+    },
+    {
+     "t": 22.65,
+     "x": 0.55,
+     "y": 0.55,
+     "box": [
+      0.55,
+      0.55,
+      0.15,
+      0.08
+     ],
+     "say": "The patient's mean fluorescence is 443, which is lower."
+    },
+    {
+     "t": 27.04,
+     "x": 0.75,
+     "y": 0.5,
+     "box": [
+      0.75,
+      0.5,
+      0.2,
+      0.6
+     ],
+     "say": "The histogram on the right shows the patient's red curve shifted to the left of the healthy black curve: EMA binding is reduced, consistent with hereditary spherocytosis."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/ema-flow-ar.mp3",
    "steps": [
@@ -19766,6 +24820,35 @@
   "fig": true
  },
  "img/cc-b3-cml-reticulin-mf0.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-cml-reticulin-mf0-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.5,
+     "box": [
+      0.25,
+      0.5,
+      0.48,
+      0.95
+     ],
+     "say": "Panel A: a trephine biopsy in chronic myeloid leukaemia. The marrow is hypercellular with granulocytic hyperplasia, on H&E stain."
+    },
+    {
+     "t": 9.96,
+     "x": 0.75,
+     "y": 0.5,
+     "box": [
+      0.75,
+      0.5,
+      0.48,
+      0.95
+     ],
+     "say": "Panel B: Gomori reticulin stain. There are only a few scattered fibres, which is myelofibrosis grade MF-0. Keep this image as your reference for grade zero reticulin."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-cml-reticulin-mf0-ar.mp3",
    "steps": [
@@ -19797,6 +24880,59 @@
   }
  },
  "img/cc-b3-cml-trephine.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-cml-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.27,
+     "y": 0.31,
+     "box": [
+      0.27,
+      0.31,
+      0.53,
+      0.62
+     ],
+     "say": "Panels A and B: a trephine biopsy in chronic phase CML. The marrow is hypercellular with granulocytic hyperplasia."
+    },
+    {
+     "t": 8.77,
+     "x": 0.7,
+     "y": 0.24,
+     "box": [
+      0.77,
+      0.31,
+      0.46,
+      0.62
+     ],
+     "say": "Panel C: there is a left shift, more eosinophils, and megakaryocytes that are increased but smaller than normal, marked by the yellow arrows."
+    },
+    {
+     "t": 17.62,
+     "x": 0.35,
+     "y": 0.81,
+     "box": [
+      0.35,
+      0.81,
+      0.69,
+      0.37
+     ],
+     "say": "Panels D and E: granulocytic hyperplasia with mature forms and precursors together."
+    },
+    {
+     "t": 24.01,
+     "x": 0.85,
+     "y": 0.81,
+     "box": [
+      0.85,
+      0.81,
+      0.3,
+      0.37
+     ],
+     "say": "Panel F: the reticulin stain shows mild fibrosis, MF-1."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-cml-trephine-ar.mp3",
    "steps": [
@@ -19852,6 +24988,47 @@
   }
  },
  "img/cc-b3-pv-trephine.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-pv-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.265,
+     "y": 0.3,
+     "box": [
+      0.265,
+      0.3,
+      0.53,
+      0.6
+     ],
+     "say": "Panels A and B: a trephine biopsy in polycythaemia vera. The marrow is hypercellular with panmyelosis."
+    },
+    {
+     "t": 8.07,
+     "x": 0.85,
+     "y": 0.27,
+     "box": [
+      0.765,
+      0.3,
+      0.47,
+      0.6
+     ],
+     "say": "Panels C and D: erythroid hyperplasia, and increased megakaryocytes in loose clusters, varying in size and shape."
+    },
+    {
+     "t": 16.27,
+     "x": 0.74,
+     "y": 0.8,
+     "box": [
+      0.74,
+      0.8,
+      0.52,
+      0.4
+     ],
+     "say": "Panel E: the reticulin stain shows a mild increase in fibres, MF-1."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-pv-trephine-ar.mp3",
    "steps": [
@@ -19895,6 +25072,47 @@
   }
  },
  "img/cc-b2-amol-cytochem.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b2-amol-cytochem-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.12,
+     "y": 0.15,
+     "box": [
+      0.2,
+      0.5,
+      0.4,
+      1
+     ],
+     "say": "This is a cytochemical panel in acute monocytic leukaemia. The first image on the left is the Giemsa stain, followed by PAS."
+    },
+    {
+     "t": 9.0,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.2,
+      1
+     ],
+     "say": "Next is peroxidase, or POX."
+    },
+    {
+     "t": 11.35,
+     "x": 0.72,
+     "y": 0.42,
+     "box": [
+      0.8,
+      0.5,
+      0.4,
+      1
+     ],
+     "say": "The last two are non-specific esterase, and beside it non-specific esterase with its inhibition."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b2-amol-cytochem-ar.mp3",
    "steps": [
@@ -19938,6 +25156,59 @@
   }
  },
  "img/cc-b3-cll-trephine.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-cll-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.25,
+     "box": [
+      0.25,
+      0.25,
+      0.49,
+      0.5
+     ],
+     "say": "Panel A: CLL/SLL in a trephine biopsy, with about 70 to 80 per cent involvement. H&E shows interstitial and nodular lymphoid infiltrates."
+    },
+    {
+     "t": 11.84,
+     "x": 0.74,
+     "y": 0.25,
+     "box": [
+      0.74,
+      0.25,
+      0.49,
+      0.5
+     ],
+     "say": "Panels B and C: CD20 and PAX5 mark the B cells."
+    },
+    {
+     "t": 16.81,
+     "x": 0.5,
+     "y": 0.76,
+     "box": [
+      0.5,
+      0.76,
+      0.33,
+      0.48
+     ],
+     "say": "Panel D: there is CD5 co-expression."
+    },
+    {
+     "t": 20.04,
+     "x": 0.83,
+     "y": 0.76,
+     "box": [
+      0.83,
+      0.76,
+      0.33,
+      0.48
+     ],
+     "say": "Panel E: Ki-67 shows a low proliferation index. CD23 was not available in this source."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-cll-trephine-ar.mp3",
    "steps": [
@@ -19993,6 +25264,47 @@
   }
  },
  "img/cc-b3-myeloma-cd138.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-myeloma-cd138-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.25,
+     "box": [
+      0.25,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "Panel A: plasma cell myeloma in a trephine biopsy. Sheets of plasma cells on H&E."
+    },
+    {
+     "t": 6.7,
+     "x": 0.75,
+     "y": 0.25,
+     "box": [
+      0.75,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "Panel B: strong membrane CD138."
+    },
+    {
+     "t": 10.49,
+     "x": 0.5,
+     "y": 0.76,
+     "box": [
+      0.5,
+      0.76,
+      1,
+      0.48
+     ],
+     "say": "Panels C and D: kappa light chain positive and lambda negative. These plasma cells are kappa-restricted, meaning clonal."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-myeloma-cd138-ar.mp3",
    "steps": [
@@ -20036,6 +25348,35 @@
   }
  },
  "img/cc-b3-trephine-panorama.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-trephine-panorama-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.65,
+     "y": 0.25,
+     "box": [
+      0.5,
+      0.5,
+      1,
+      1
+     ],
+     "say": "This is a whole trephine core at low power on H&E, shown in two halves. The pink structures are bony trabeculae, with haematopoietic marrow and fat spaces between them."
+    },
+    {
+     "t": 11.65,
+     "x": 0.4,
+     "y": 0.7,
+     "box": [
+      0.5,
+      0.5,
+      1,
+      1
+     ],
+     "say": "Use this image to learn how to scan a core: its length, cellularity and architecture. The source does not give the diagnosis, so do not take it as normal marrow."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-trephine-panorama-ar.mp3",
    "steps": [
@@ -20067,6 +25408,47 @@
   }
  },
  "img/cc-b2-megaloblastic-vs-normal.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b2-megaloblastic-vs-normal-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.24,
+     "y": 0.53,
+     "box": [
+      0.24,
+      0.53,
+      0.48,
+      0.92
+     ],
+     "say": "On the left: normocellular marrow, Leishman stain, with the 100 times objective."
+    },
+    {
+     "t": 5.68,
+     "x": 0.83,
+     "y": 0.26,
+     "box": [
+      0.75,
+      0.28,
+      0.48,
+      0.46
+     ],
+     "say": "On the right: megaloblastic marrow. There is erythroid hyperplasia with open chromatin, marked by the pink and red arrows."
+    },
+    {
+     "t": 13.71,
+     "x": 0.61,
+     "y": 0.47,
+     "box": [
+      0.66,
+      0.72,
+      0.3,
+      0.55
+     ],
+     "say": "The black arrow is on a giant metamyelocyte, and the green arrow on band forms."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b2-megaloblastic-vs-normal-ar.mp3",
    "steps": [
@@ -20110,6 +25492,23 @@
   }
  },
  "img/cc-b2-all-pas.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b2-all-pas-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.43,
+     "y": 0.44,
+     "box": [
+      0.43,
+      0.44,
+      0.12,
+      0.11
+     ],
+     "say": "This is a PAS stain in acute lymphoblastic leukaemia. The blast at the upper right of centre has dark red granules and coarse clumps. This is called block positivity."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b2-all-pas-ar.mp3",
    "steps": [
@@ -20129,6 +25528,47 @@
   }
  },
  "img/cc-b3-ball-trephine-ihc.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-ball-trephine-ihc-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.24,
+     "y": 0.15,
+     "box": [
+      0.24,
+      0.15,
+      0.48,
+      0.3
+     ],
+     "say": "Panel a: B-lymphoblastic leukaemia in a trephine biopsy on H&E."
+    },
+    {
+     "t": 5.21,
+     "x": 0.24,
+     "y": 0.49,
+     "box": [
+      0.5,
+      0.55,
+      1,
+      0.86
+     ],
+     "say": "Panels b, c, d and e: the blasts are positive for CD19, PAX5, TdT and CD79a."
+    },
+    {
+     "t": 14.2,
+     "x": 0.75,
+     "y": 0.83,
+     "box": [
+      0.75,
+      0.83,
+      0.49,
+      0.3
+     ],
+     "say": "Panel f: MPO marks the background myeloid cells, not the blasts."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-ball-trephine-ihc-ar.mp3",
    "steps": [
@@ -20172,6 +25612,23 @@
   }
  },
  "img/cc-b2-plasmablast.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b2-plasmablast-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.4,
+     "y": 0.52,
+     "box": [
+      0.4,
+      0.53,
+      0.34,
+      0.5
+     ],
+     "say": "This is a plasmablast from a case of plasmablastic multiple myeloma, on Wright stain."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b2-plasmablast-ar.mp3",
    "steps": [
@@ -20191,6 +25648,59 @@
   }
  },
  "img/cc-b3-myeloma-inclusions.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-myeloma-inclusions-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.2,
+     "y": 0.12,
+     "box": [
+      0.25,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "Panel A: many Russell bodies, which are globules of immunoglobulin in the cytoplasm."
+    },
+    {
+     "t": 6.02,
+     "x": 0.75,
+     "y": 0.25,
+     "box": [
+      0.75,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "Panel B: pseudo-signet ring cells."
+    },
+    {
+     "t": 8.72,
+     "x": 0.25,
+     "y": 0.75,
+     "box": [
+      0.25,
+      0.75,
+      0.5,
+      0.5
+     ],
+     "say": "Panel C: nuclear pleomorphism with many Dutcher bodies, which are inclusions in the nucleus."
+    },
+    {
+     "t": 14.9,
+     "x": 0.95,
+     "y": 0.72,
+     "box": [
+      0.75,
+      0.75,
+      0.5,
+      0.5
+     ],
+     "say": "Panel D: crystalline immunoglobulin inclusions."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-myeloma-inclusions-ar.mp3",
    "steps": [
@@ -20246,6 +25756,59 @@
   }
  },
  "img/cc-b3-mcl-trephine.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-mcl-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.165,
+     "y": 0.5,
+     "box": [
+      0.165,
+      0.5,
+      0.33,
+      1
+     ],
+     "say": "Panel A: mantle cell lymphoma in a trephine biopsy. H&E shows an interstitial lymphoid infiltrate."
+    },
+    {
+     "t": 7.68,
+     "x": 0.665,
+     "y": 0.27,
+     "box": [
+      0.665,
+      0.27,
+      0.67,
+      0.53
+     ],
+     "say": "Panels B and C: CD20 marks the B cells, and CD3 marks the T cells, which are fewer."
+    },
+    {
+     "t": 14.74,
+     "x": 0.5,
+     "y": 0.77,
+     "box": [
+      0.5,
+      0.77,
+      0.33,
+      0.47
+     ],
+     "say": "Panel D: CD5 is present on the tumour B cells."
+    },
+    {
+     "t": 18.83,
+     "x": 0.83,
+     "y": 0.77,
+     "box": [
+      0.83,
+      0.77,
+      0.34,
+      0.47
+     ],
+     "say": "Panel E: cyclin D1 in the nuclei of the tumour cells."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-mcl-trephine-ar.mp3",
    "steps": [
@@ -20301,6 +25864,23 @@
   }
  },
  "img/cc-b2-burkitt-marrow.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b2-burkitt-marrow-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.48,
+     "y": 0.52,
+     "box": [
+      0.48,
+      0.53,
+      0.32,
+      0.58
+     ],
+     "say": "Burkitt leukaemia in the bone marrow: a group of blasts with deeply basophilic, vacuolated cytoplasm, on Giemsa stain. This description follows Bain, Leukaemia Diagnosis, fifth edition, 2017."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b2-burkitt-marrow-ar.mp3",
    "steps": [
@@ -20320,6 +25900,35 @@
   }
  },
  "img/cc-b2-burkitt-cytochem.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b2-burkitt-cytochem-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.15,
+     "y": 0.55,
+     "box": [
+      0.125,
+      0.5,
+      0.25,
+      1
+     ],
+     "say": "This is the cytochemical profile of Burkitt leukaemia. The first image on the left is the Giemsa stain."
+    },
+    {
+     "t": 6.85,
+     "x": 0.36,
+     "y": 0.53,
+     "box": [
+      0.625,
+      0.5,
+      0.75,
+      1
+     ],
+     "say": "Then PAS negative, peroxidase, or POX, negative, and non-specific esterase negative."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b2-burkitt-cytochem-ar.mp3",
    "steps": [
@@ -20351,6 +25960,23 @@
   }
  },
  "img/cc-b2-neuroblastoma.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b2-neuroblastoma-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.45,
+     "y": 0.42,
+     "box": [
+      0.5,
+      0.5,
+      0.85,
+      0.95
+     ],
+     "say": "Metastatic neuroblastoma in a marrow aspirate: abnormal tumour cells forming clusters, with overlapping nuclei."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b2-neuroblastoma-ar.mp3",
    "steps": [
@@ -20370,6 +25996,23 @@
   }
  },
  "img/cc-b2-leishmania.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b2-leishmania-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.45,
+     "y": 0.47,
+     "box": [
+      0.45,
+      0.47,
+      0.2,
+      0.18
+     ],
+     "say": "Bone marrow aspirate in leishmaniasis, from a liver transplant patient. In the centre are many small amastigotes, the Leishman-Donovan bodies."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b2-leishmania-ar.mp3",
    "steps": [
@@ -20389,6 +26032,35 @@
   }
  },
  "img/cc-b3-aplastic-trephine.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-aplastic-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.3,
+     "y": 0.4,
+     "box": [
+      0.25,
+      0.5,
+      0.5,
+      1
+     ],
+     "say": "Panels A and B: aplastic anaemia in a trephine biopsy on H&E, at low and intermediate power. The marrow is very hypocellular and replaced by fat, with only small foci of haematopoiesis left."
+    },
+    {
+     "t": 15.04,
+     "x": 0.75,
+     "y": 0.76,
+     "box": [
+      0.75,
+      0.76,
+      0.5,
+      0.48
+     ],
+     "say": "Panel C at high power: severe trilineage hypoplasia, with no leukaemia, no metastasis, no granulomas and no significant dysplasia."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-aplastic-trephine-ar.mp3",
    "steps": [
@@ -20420,6 +26092,47 @@
   }
  },
  "img/cc-b3-metastatic-ck.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-metastatic-ck-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.165,
+     "y": 0.5,
+     "box": [
+      0.165,
+      0.5,
+      0.33,
+      1
+     ],
+     "say": "Panel A: breast carcinoma that has spread to the bone marrow, in a trephine. Normal marrow is replaced by tumour cells, on H&E."
+    },
+    {
+     "t": 9.09,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.33,
+      1
+     ],
+     "say": "Panel B: reticulin is markedly increased, MF-2."
+    },
+    {
+     "t": 13.03,
+     "x": 0.835,
+     "y": 0.5,
+     "box": [
+      0.835,
+      0.5,
+      0.33,
+      1
+     ],
+     "say": "Panel C: the tumour cells are strongly positive for cytokeratin AE1/AE3."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-metastatic-ck-ar.mp3",
    "steps": [
@@ -20463,6 +26176,23 @@
   }
  },
  "img/cc-b2-eos-marrow.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b2-eos-marrow-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.51,
+     "y": 0.5,
+     "box": [
+      0.51,
+      0.5,
+      0.17,
+      0.24
+     ],
+     "say": "Eosinophils at different stages of maturation in the bone marrow. These are the cells with orange granules, on Giemsa stain."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b2-eos-marrow-ar.mp3",
    "steps": [
@@ -20482,6 +26212,47 @@
   }
  },
  "img/cc-b2-trilineage.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b2-trilineage-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.53,
+     "y": 0.28,
+     "box": [
+      0.53,
+      0.28,
+      0.18,
+      0.2
+     ],
+     "say": "Normal trilineage haematopoiesis in a bone marrow aspirate. First, the myelomonocytic cells, with an eosinophil myelocyte labelled."
+    },
+    {
+     "t": 9.52,
+     "x": 0.33,
+     "y": 0.85,
+     "box": [
+      0.33,
+      0.85,
+      0.16,
+      0.16
+     ],
+     "say": "Second, the erythroid cells, with an orthochromatic erythroblast labelled."
+    },
+    {
+     "t": 14.44,
+     "x": 0.2,
+     "y": 0.3,
+     "box": [
+      0.22,
+      0.32,
+      0.38,
+      0.5
+     ],
+     "say": "And third, a megakaryocyte."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b2-trilineage-ar.mp3",
    "steps": [
@@ -20525,6 +26296,47 @@
   }
  },
  "img/cc-b3-cd117-cd34.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-cd117-cd34-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.25,
+     "y": 0.25,
+     "box": [
+      0.25,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "Panel A: a trephine biopsy of a myeloid neoplasm with PDGFRA rearrangement in blast phase, on H&E."
+    },
+    {
+     "t": 8.66,
+     "x": 0.75,
+     "y": 0.25,
+     "box": [
+      0.75,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "say": "Panels B and C: CD117 immunohistochemistry at low and higher power."
+    },
+    {
+     "t": 15.46,
+     "x": 0.75,
+     "y": 0.75,
+     "box": [
+      0.75,
+      0.75,
+      0.5,
+      0.5
+     ],
+     "say": "Panel D: CD34 immunohistochemistry. Use this image to see how CD117 and CD34 mark the immature cells in a section. Brown means positive."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-cd117-cd34-ar.mp3",
    "steps": [
@@ -20568,6 +26380,23 @@
   }
  },
  "img/cc-b3-hlh-trephine.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-hlh-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.4,
+     "y": 0.5,
+     "box": [
+      0.4,
+      0.52,
+      0.2,
+      0.2
+     ],
+     "say": "Haemophagocytic lymphohistiocytosis in a trephine biopsy, H&E at 400 times. The black arrows are on activated histiocytes that have engulfed blood cells, among fat cells and marrow elements."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-hlh-trephine-ar.mp3",
    "steps": [
@@ -20587,6 +26416,39 @@
   }
  },
  "img/cc-b3-hlh-aspirate.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-b3-hlh-aspirate-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.15,
+     "y": 0.25,
+     "box": [
+      0.17,
+      0.26,
+      0.34,
+      0.52
+     ],
+     "say": "Haemophagocytosis in a marrow aspirate, MGG stain at 1000 times. The blue arrow is on a histiocyte that has engulfed a neutrophil."
+    },
+    {
+     "t": 10.03,
+     "x": 0.5,
+     "y": 0.25,
+     "box": [
+      0.5,
+      0.5,
+      1,
+      1
+     ],
+     "say": "Also engulfed are lymphocytes, marked in green, erythroblasts in red, platelets in black, red cells in white, and a myelocyte in yellow in panel E."
+    },
+    {
+     "t": 20.35,
+     "say": "This appearance supports a diagnosis of HLH only together with the clinical and laboratory criteria."
+    }
+   ]
+  },
   "ar": {
    "audio": "audio/ex/cc-b3-hlh-aspirate-ar.mp3",
    "steps": [

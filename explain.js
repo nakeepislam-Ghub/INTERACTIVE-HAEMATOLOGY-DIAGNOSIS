@@ -40,8 +40,9 @@ let ptr2=null,frm2=null;
 function xvEls(){const v=LBV();if(!v)return null;if(!ptr2){ptr2=ptr.cloneNode(true);frm2=frm.cloneNode(true);ptr2.hidden=frm2.hidden=true;v.xv.append(frm2,ptr2);v.xv.dataset.exsty=sty}return v}
 function refresh(){stop();manual();resetZoom();if(!lb.hidden&&img.getAttribute('src'))hint();stage.classList.toggle('exok',!!(DATA&&DATA[key()]));cur=DATA&&DATA[key()]||null;const P=pairs();bar.hidden=!cur&&!P.length;
   bar.querySelector('.exgo').hidden=!cur;bar.querySelector('.exgo2').hidden=!P.length;
-  const has=l=>!!(cur&&cur[l])||P.some(p=>p[l]);if(!has(lang))lang=has('en')?'en':'ar';
-  bar.querySelectorAll('[data-l]').forEach(b=>{b.hidden=!has(b.dataset.l);b.setAttribute('aria-pressed',b.dataset.l===lang)})}
+  /* the saved choice is kept; an image without that language only shows the other one (NAR() falls back) */
+  const has=l=>!!(cur&&cur[l])||P.some(p=>p[l]),eff=has(lang)?lang:has('en')?'en':'ar';
+  bar.querySelectorAll('[data-l]').forEach(x=>{x.hidden=!has(x.dataset.l);x.setAttribute('aria-pressed',x.dataset.l===eff)})}
 function box(el,f,s,X,Y,W,H){if(s.box&&sty!=='arrow'){f.hidden=false;const[bx,by,bw,bh]=s.box;f.style.left=X(bx-bw/2)+'px';f.style.top=Y(by-bh/2)+'px';f.style.width=W(bw)+'px';f.style.height=H(bh)+'px'}else f.hidden=true}
 function place(s){if(ptr2){ptr2.hidden=true;frm2.hidden=true}
   if(s.x==null){ptr.hidden=true;frm.hidden=true;return}
