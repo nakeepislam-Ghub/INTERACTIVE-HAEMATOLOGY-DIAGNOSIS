@@ -1397,6 +1397,8 @@ a{text-underline-offset:.18em}
 .dc-lang span{font-size:.85rem;color:var(--ink-2);margin-inline-end:.2rem}
 .dc-lang button{font:600 .95rem/1 var(--sans,inherit);padding:.5rem .95rem;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
 .dc-lang button[aria-pressed=true]{background:var(--haem);border-color:var(--haem);color:#fff}
+.ch-film{max-width:860px;margin:1.2rem auto 0}
+.ch-film video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px}
 .dc-lang button[lang=ar]{font-family:'Noto Sans Arabic',system-ui,sans-serif}
 .dc-ar{font-size:1.15rem;margin:.1rem 0 .4rem;color:#b3263f;font-weight:600}
 
