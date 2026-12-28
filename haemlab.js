@@ -1,6 +1,6 @@
 /* Virtual haemolysis lab: the CBC, the blood film, the haemolysis screen (is it haemolysis, and where?), specific
    tests (DAT, cold agglutinins, Donath-Landsteiner, EMA, osmotic fragility, G6PD, PK, Heinz bodies, Hb stability,
-   PNH flow, ADAMTS13) and the diagnosis (100-point report). The same cases feed "CBC first".
+   PNH flow, ADAMTS13) and the diagnosis (100-point report). Seven patients are the same as in "CBC first", with the same blood counts.
    SCIENCE RULE: reference ranges, test patterns and rules come from Dacie and Lewis Practical Haematology 12e (2017)
    ch. 2, 11, 12, 13 and 14, with the printed page on screen. Every PATIENT number is an illustrative teaching value
    chosen to fit the book pattern; none is a real patient result. LDH is not part of the book's scheme and is shown
@@ -16,15 +16,17 @@ const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch
 
 /* ---------- reference ranges (D&L Table 2-1 p11; every laboratory sets its own) ---------- */
 const CBC={
-  hb:{n:'Haemoglobin',u:'g/L',r:s=>s==='f'?[120,150]:[130,170]},
+  hb:{n:'Haemoglobin',u:'g/dL',d:10,r:s=>s==='f'?[120,150]:[130,170]},
   mcv:{n:'MCV',u:'fL',r:()=>[83,101]},
-  mchc:{n:'MCHC',u:'g/L',r:()=>[315,345]},
+  mchc:{n:'MCHC',u:'g/dL',d:10,r:()=>[315,345]},
   ret:{n:'Reticulocytes',u:'×10⁹/L',r:()=>[50,100]},
   wbc:{n:'White cells',u:'×10⁹/L',r:()=>[4,10]},
   plt:{n:'Platelets',u:'×10⁹/L',r:()=>[150,410]}};
-const CORD=['hb','mcv','mchc','ret','wbc','plt'],ASK=['hb','mcv','mchc','ret','plt'];
+const ASK=['hb','mcv','mchc','ret','plt'];
 const cls=(c,k)=>{const [lo,hi]=CBC[k].r(c.sex),v=c.cbc[k];return v<lo?'low':v>hi?'high':'n'};
-const rng=(c,k)=>CBC[k].r(c.sex).join('–');
+/* Hb and MCHC are stored in g/L and shown in g/dL, as on the CBC-first cases */
+const shown=(k,v)=>CBC[k].d?(v/CBC[k].d).toFixed(1):v;
+const rng=(c,k)=>CBC[k].r(c.sex).map(v=>shown(k,v)).join('–');
 
 /* ---------- film features ---------- */
 const FEAT={sph:'Spherocytes',poly:'Polychromasia (young red cells)',schi:'Fragments (schistocytes)',agg:'Red cell agglutination',
@@ -83,7 +85,7 @@ const CASES=[
  {id:'cad',sex:'m',title:'Man, 68 · blue fingers in winter',story:'A 68-year-old man has painful blue fingertips in cold weather and passes dark urine on cold days. The counter gives strange red cell indices.',
   cbc:hb(91,118,382,170,7.6,240),film:{agg:9,sph:5,poly:7},feat:['agg','poly','sph'],s:{bili:'34 µmol/L',ldh:'2.1 × ULN',hapt:'<0.1 g/L',phb:'180 mg/L',uhs:'positive',malb:'present'},site:'intra',
   t:{dat:'POSITIVE: anti-C3d 3+, anti-IgG −',cold:'titre 2048 at 4 °C; still reacting at 30 °C'},key:['dat','cold'],dx:'cad',near:['pch','mixed'],
-  why:'Agglutination on the film, a DAT positive with complement only and a high-titre cold agglutinin with a wide thermal range: cold haemagglutinin disease (D&L p266, p269). Cold agglutinin syndromes can cause marked haemoglobinaemia (D&L p217). The high MCV and MCHC are artefacts of clumping (illustrative; for Dr Abeer to confirm).'},
+  why:'Agglutination on the film, a DAT positive with complement only and a high-titre cold agglutinin with a wide thermal range: cold haemagglutinin disease (D&L p266, p269). Cold agglutinin syndromes can cause marked haemoglobinaemia (D&L p217). The high MCV is factitious because clumps are sized as single cells (D&L p35), and the MCHC is unreliable for the same reason.'},
  {id:'pch',sex:'m',title:'Young man, 19 · dark urine after a cold',story:'A 19-year-old man had a viral illness last week. After walking in the cold he developed back pain, fever and very dark urine.',
   cbc:hb(72,99,335,160,13.2,280),film:{sph:9,poly:6,phago:3},feat:['phago','sph','poly'],s:{bili:'46 µmol/L',ldh:'4.5 × ULN',hapt:'<0.1 g/L',phb:'900 mg/L (pink plasma)',uhs:'positive',malb:'present'},site:'intra',
   t:{dat:'POSITIVE: anti-C3d 2+, anti-IgG −',dl:'POSITIVE: lysis only in the sample chilled then warmed'},key:['dat','dl'],dx:'pch',near:['cad','pnh'],
@@ -288,7 +290,7 @@ const ansClass=(ans,right,a)=>ans?(a===right?(a===ans?'ok':'miss'):a===ans?'bad'
 
 /* ---------- step 1: CBC ---------- */
 function vCbc(){const c=st.c;task(cbcDone()?'Blood count read. Now look at the film.':'Classify the results against the reference ranges.');
-  const row=k=>{const ans=st.ans[k],right=cls(c,k),R=CBC[k];return `<div class="cl-tg">${R.n} <span class="cl-src">ref ${rng(c,k)} ${R.u} · D&amp;L p11</span></div><div><b>${c.cbc[k]} ${R.u}</b></div><div class="cl-ans" data-k="${k}">${[['low','Low'],['n','Normal'],['high','High']].map(([a,t])=>`<button data-v="${a}" class="${ansClass(ans,right,a)}" ${ans?'disabled':''}>${t}</button>`).join('')}</div>`};
+  const row=k=>{const ans=st.ans[k],right=cls(c,k),R=CBC[k];return `<div class="cl-tg">${R.n} <span class="cl-src">ref ${rng(c,k)} ${R.u} · D&amp;L p11</span></div><div><b>${shown(k,c.cbc[k])} ${R.u}</b></div><div class="cl-ans" data-k="${k}">${[['low','Low'],['n','Normal'],['high','High']].map(([a,t])=>`<button data-v="${a}" class="${ansClass(ans,right,a)}" ${ans?'disabled':''}>${t}</button>`).join('')}</div>`};
   side(story()+`<div class="cl-card"><h3>Blood count</h3>${ASK.map(row).join('')}<p class="cl-sub">White cells: ${c.cbc.wbc} ×10⁹/L (ref 4–10).</p></div>`);
   next('film',cbcDone()?'Next: blood film':'Answer all five.',cbcDone());
   $('#hmSide',root).querySelectorAll('.cl-ans').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.ans[g.dataset.k]=b.dataset.v;vCbc();stepsBar();draw()})}
@@ -337,7 +339,7 @@ function vDx(){const c=st.c;task(st.dxPick?'Read your report. Try another case f
 
 /* ---------- book values card ---------- */
 function refCard(){const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px';
-  const rows=[['Haemoglobin','men 130–170, women 120–150 g/L','D&L p11'],['MCV · MCHC','83–101 fL · 315–345 g/L','D&L p11'],['Reticulocytes','50–100 ×10⁹/L','D&L p11']].concat(Object.values(SCR).map(S=>[S.n,S.ref,S.src]),TESTS.flatMap(g=>g[1].map(t=>[t[1],t[3],t[4]])));
+  const rows=[['Haemoglobin','men 13.0–17.0, women 12.0–15.0 g/dL','D&L p11'],['MCV · MCHC','83–101 fL · 31.5–34.5 g/dL','D&L p11'],['Reticulocytes','50–100 ×10⁹/L','D&L p11']].concat(Object.values(SCR).map(S=>[S.n,S.ref,S.src]),TESTS.flatMap(g=>g[1].map(t=>[t[1],t[3],t[4]])));
   ov.innerHTML=`<div class="cl" style="max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:14px"><div class="cl-row" style="justify-content:space-between"><h3 style="margin:0">Book values</h3><button class="cl-btn ghost" data-x="1">✕ Close</button></div>
    <table class="cl-tbl"><tr><th>Test</th><th>Reference or rule</th><th>Source</th></tr>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="cl-src">${esc(r[2])}</td></tr>`).join('')}</table></div>`;
   document.body.appendChild(ov);ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-x]'))ov.remove()})}
@@ -368,15 +370,5 @@ function draw(){const cv=root&&$('#hmCv',root);if(!cv||!st)return;const c=st.c,W
   else if(k==='pnh'){axes();const pos=/clone:/.test(res(c,k)),R=rnd(c.id+'pnh');for(let i=0;i<700;i++){const bad=pos&&i<280,X=P+24+(W-2*P-24)*(bad?.18:.72)+(R()+R()+R()-1.5)*W*.07,Y=40+(H-76)*.45+(R()+R()+R()-1.5)*H*.13;x.fillStyle=bad?'#ffc24b':'#6fb3ff';x.fillRect(X,Y,2,2)}
     T(x,'CD59 →  (amber: GPI-deficient cells)',P+24,H-14,'#9fb0d0','12px system-ui')}}
 
-/* ---------- cases for "CBC first" (same patients, same illustrative values) ---------- */
-const QUIZ={waiha:['hs','cad','ttp'],cad:['waiha','pch','mech'],hs:['waiha','pkd','g6pd'],g6pd:['oxid','waiha','pnh'],ttp:['mech','waiha','pnh'],pnh:['pkd','mech','waiha']};
-const QNAME={g6pd:'G6PD deficiency (acute haemolysis)'};
-function quiz(){return Object.entries(QUIZ).map(([id,la])=>{const c=CASES.find(c=>c.id===id);
-  return {id:'hl-'+id,lab:id,g:'Haemolytic anaemia',name:QNAME[id]||DX[id],la:la.map(a=>a),sum:'Haemolytic anaemia. Work the same patient up step by step in the virtual haemolysis lab.',
-    cbc:CORD.map(k=>{const f=cls(c,k);return [CBC[k].n,c.cbc[k],CBC[k].u,rng(c,k),f==='low'?'L':f==='high'?'H':'']}),
-    cbcn:'Hypothetical values. '+c.story,diff:[],pb:c.feat.map(f=>FEAT[f]),bm:[],cyto:[],gen:[],fpos:[],fneg:[],slides:[],atlas:[],
-    oth:Object.keys(c.s).map(k=>SCR[k].n+': '+c.s[k]).concat(c.key.map(k=>TEST[k][1]+': '+res(c,k))),pit:[c.why]}})}
-const names=()=>Object.assign({},DX);
-
-window.HaemLab={mount,quiz,names,CASES};
+window.HaemLab={mount,CASES};
 })();

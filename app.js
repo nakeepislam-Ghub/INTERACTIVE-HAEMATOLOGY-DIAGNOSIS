@@ -55,7 +55,7 @@ const NVI={coaglab:'<path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2.5-6.
 NVI.who='<path d="M4 6h16M4 12h9M4 18h6"/><circle cx="17.5" cy="16" r="3.5"/><path d="M17.5 14.5v1.6l1 .8"/>';NVI.progress='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';NVI.feedback='<path d="M4 5h16v11H9l-5 4z"/>';NVI.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
 NVI.practical='<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/><circle cx="10.5" cy="17.5" r=".9"/><circle cx="13.8" cy="16.3" r=".7"/>';NVI.flowedu='<path d="M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8.5 3h7M7.5 15h9"/>';NVI.start='<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>';
 const nvi=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NVI[k]}</svg>`;
-const NAVP={atlas:['Haematology atlas','#atlas'],dx:['Integrated diagnosis','#diagnosis'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],documentary:['Documentary','#documentary'],practical:['Practical · Virtual Haematology Lab','#practical'],hblab:['Virtual Hb lab','#hb-lab'],coaglab:['Virtual haemostasis lab','#coag-lab'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits'],who:['WHO classification explained','#who-classification']};
+const NAVP={atlas:['Haematology atlas','#atlas'],dx:['Integrated diagnosis','#diagnosis'],practice:['Practice','#practice'],anim:['Animations','#animations'],videos:['Videos','#videos'],documentary:['Documentary','#documentary'],practical:['Practical · Virtual Haematology Lab','#practical'],hblab:['Virtual Hb lab','#hb-lab'],coaglab:['Virtual haemostasis lab','#coag-lab'],haemlab:['Virtual haemolysis lab','#haemolysis-lab'],book:['Original notes','#book'],exam:['Mock exam','#exam'],progress:['My progress','#progress'],feedback:['Feedback','#feedback'],search:['Search','#search'],credits:['Credits and sources','#credits'],who:['WHO classification explained','#who-classification']};
 function lastPos(){try{const o=JSON.parse(lsGet('lastpos','null'));return o&&o.h&&o.t?o:null}catch(e){return null}}
 function crumbs(list){const old=view.querySelector('.crumbs');if(old)old.remove();if(!list||!list.length)return;
   view.insertAdjacentHTML('afterbegin',`<nav class="crumbs col" aria-label="You are here"><ol>${list.map(([t,h],k)=>`<li>${h&&k<list.length-1?`<a href="${h}">${esc(t)}</a>`:`<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`)}
@@ -63,7 +63,7 @@ function partOf(n){return BOOK.findIndex(b=>b.items.some(x=>x.n===n))}
 function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
   if(isCh)lsSet('lastpos',JSON.stringify({h:'#ch'+cur,t:`${LABEL[cur]} · ${TITLES[cur]}`}));
   const lp=lastPos(),lpN=lp&&/^#ch(\d+)$/.exec(lp.h),openP=isCh?partOf(cur):lpN?partOf(+lpN[1]):-1;
-  const LABS=['practical','hblab','coaglab','countlab','flowedu'],isK=k=>cur===k||(k==='practical'&&LABS.includes(cur));
+  const LABS=['practical','hblab','coaglab','haemlab','countlab','flowedu'],isK=k=>cur===k||(k==='practical'&&LABS.includes(cur));
   const nv=(k,h,t)=>`<a class="nv${isK(k)?' cur':''}" href="${h}"${cur===k?' aria-current="page"':''}>${nvi(typeof k==='string'?k:'home')}<span>${t}</span></a>`;
   let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('start','#start','Start here')+nv('documentary','#documentary','Documentary')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('dx','#diagnosis','Integrated diagnosis')+nv('practical','#practical','Virtual Haematology Lab')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
   if(lp&&!(isCh&&lp.h==='#ch'+cur))html+=`<a class="nv-last" href="${lp.h}"><small>Continue where you stopped</small><span>${esc(lp.t)}</span></a>`;
@@ -251,7 +251,7 @@ function home(){
     ['#who-classification','who','WHO classification','The 5th edition (2022) explained, before the myeloid and lymphoid parts.',0,'intr']]],
    ['See and diagnose','Images, cases and virtual labs',[
     ['#atlas','atlas','Haematology atlas','Every blood film, marrow and lab image, narrated, with an Identify quiz.',0,'haem'],
-    ['#practical','lab','Virtual Haematology Lab','Every practical lab in one place: CBC first, integrated diagnosis, bone marrow examination, flow cytometry (FlowEdu and the Virtual cytometer), cytogenetics and molecular genetics, the Hb lab and the haemostasis lab.',1,'ok']]],
+    ['#practical','lab','Virtual Haematology Lab','Every practical lab in one place: CBC first, integrated diagnosis, bone marrow examination, flow cytometry (FlowEdu and the Virtual cytometer), cytogenetics and molecular genetics, the Hb lab, the haemolysis lab and the haemostasis lab.',1,'ok']]],
    ['Practise and track','Test yourself and follow your progress',[
     ['#practice','cards','Practice','176 revision cards, 76 questions, 19 stepwise cases and algorithms.',0,'haem'],
     ['#exam','exam','Mock exam','Random timed exams from 479 questions, scored by part.',0,'stain'],
@@ -399,6 +399,7 @@ function route(){const h=location.hash.slice(1);
   else if(/^documentary(\/ep\d+)?$/.test(h))documentary(h.split('/')[1]);
   else if(/^hb-lab(\/[\w-]+)?$/.test(h))hbLab(h.split('/')[1]);
   else if(/^coag-lab(\/[\w-]+)?$/.test(h))coagLab(h.split('/')[1]);
+  else if(/^haemolysis-lab(\/[\w-]+)?$/.test(h))haemLab(h.split('/')[1]);
   else if(/^count-lab(\/\d+)?$/.test(h))countLab(h.split('/')[1]);
   else if(h==='practical'||h==='virtual-lab')practicalPage();
   else if(h==='atlas')atlas();
@@ -418,7 +419,7 @@ function route(){const h=location.hash.slice(1);
   else if(!h||h==='home'||m)home();
   else{const t=document.getElementById(h);if(t){reveal(t);t.scrollIntoView()}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||/^cbc-quiz(\/\d+)?$/.test(id)||id==='credits'||id==='install'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||/^documentary(\/ep\d+)?$/.test(id)||/^count-lab(\/\d+)?$/.test(id)||/^hb-lab(\/[\w-]+)?$/.test(id)||/^coag-lab(\/[\w-]+)?$/.test(id)||id==='practical'||id==='virtual-lab'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  if(id==='home'||id==='atlas'||/^diagnosis(\/[\w-]+)?$/.test(id)||/^cbc-quiz(\/\d+)?$/.test(id)||id==='credits'||id==='install'||id==='who-classification'||id==='haematoncology'||id==='progress'||id==='start'||/^track\/\w+$/.test(id)||/^feedback(\/\d+)?$/.test(id)||/^search(\/|$)/.test(id)||/^practice(\/|$)/.test(id)||id==='exam'||id==='animations'||id==='videos'||/^documentary(\/ep\d+)?$/.test(id)||/^count-lab(\/\d+)?$/.test(id)||/^hb-lab(\/[\w-]+)?$/.test(id)||/^coag-lab(\/[\w-]+)?$/.test(id)||/^haemolysis-lab(\/[\w-]+)?$/.test(id)||id==='practical'||id==='virtual-lab'||/^book(\/|$)/.test(id)||/^flowedu(\/|$)/.test(id)||/^ch\d+(\/[\w-]+)?$/.test(id))return;const t=document.getElementById(id);if(t){e.preventDefault();reveal(t);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 addEventListener('hashchange',()=>{tocOpen(false);chPanelOpen(false);route()});
 
 /* ---------- Credits ---------- */
@@ -478,6 +479,7 @@ function credits(){
   <section><h2>Virtual haemoglobin lab</h2><p>The <a href="#hb-lab">virtual electrophoresis and HPLC lab</a> uses numbers and facts only from: <b>Dacie and Lewis Practical Haematology</b>, 12th edition (Bain, Bates, Laffan, eds., Elsevier 2017), chapter 14 (main source); <b>Variant Haemoglobins: A Guide to Identification</b> (Bain, Wild, Stephens, Wiley-Blackwell 2010); and <b>Williams Hematology: The Red Cell and Its Diseases</b> (McGraw Hill 2022). Each value carries its book and page on screen. HPLC retention windows are those published for one instrument (Bio-Rad Variant II) and are approximate. All strips, gels and chromatograms are drawn by the app from these numbers; no figure, gel photograph or chromatogram from any book is reproduced, and all text is written for this edition. Values that the books do not give are marked as illustrative and await review by Ass. Prof. Abeer Mohammed.</p></section>
   <section><h2>Cell counting lab</h2><p>The fields in the <a href="#count-lab">cell counting lab</a> are composite simulations. The cells are real photographs from: Acevedo A, Merino A, Alférez S, Molina Á, Boldú L, Rodellar J. <a href="https://data.mendeley.com/datasets/snkd93bnjr/1" target="_blank" rel="noopener">A dataset for microscopic peripheral blood cell images for development of automatic recognition systems</a>, Mendeley Data V1 (2020), doi:10.17632/snkd93bnjr.1; data article in Data in Brief, doi:10.1016/j.dib.2020.105474. Licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: cells cut out, colour-matched, resized and rearranged into simulated fields. The authors do not endorse this use. These images keep their own licence, not the licence of this book. Counting method and reference ranges: Dacie and Lewis Practical Haematology, 12th edition, pages 11, 15, 26, 27 and 85 to 87.</p></section>
   <section><h2>Virtual haemostasis lab</h2><p>The <a href="#coag-lab">virtual haemostasis lab</a> takes its reference ranges, test patterns and rules from <b>Dacie and Lewis Practical Haematology</b>, 12th edition (Bain, Bates, Laffan, eds., Elsevier 2017), chapters 2, 18, 19 and 20 (main source), and <b>Laboratory Hematology Practice</b> (Kottke-Marchant and Davis, eds., Wiley-Blackwell 2012), chapters 32 to 41. Each value carries its book and page on screen. Every patient value is an illustrative teaching value chosen to fit the book pattern, not a real result. Tubes, clot curves, mixing bars, multimer lanes and aggregation traces are drawn by the app; no figure or table from any book is reproduced. The case values await review by Ass. Prof. Abeer Mohammed.</p></section>
+  <section><h2>Virtual haemolysis lab</h2><p>The <a href="#haemolysis-lab">virtual haemolysis lab</a> takes its reference ranges, test patterns and rules from <b>Dacie and Lewis Practical Haematology</b>, 12th edition (Bain, Bates, Laffan, eds., Elsevier 2017), chapters 2 and 11 to 14. Each value carries its page on screen. Every patient value is an illustrative teaching value, not a real result. Blood films, tubes and plots are drawn by the app; no figure or table from any book is reproduced. The case values await review by Ass. Prof. Abeer Mohammed.</p></section>
   <section><h2>Interactive tools</h2><p>Calculators, flowcharts, matchers and quizzes were built from the criteria and algorithms in Dr Abeer's notes, with current WHO 5th edition and ICC 2022 terms where her notes use them. They are teaching aids: always integrate the clinical picture, morphology, immunophenotype and genetics, and check local protocols before treatment decisions.</p></section>
   <section><h2>Typefaces and software</h2><ul>
     <li><b>Young Serif</b> (Bastien Sozeau), <b>Source Sans 3</b> (Adobe) and <b>IBM Plex Mono</b> (IBM): SIL Open Font License, via Google Fonts.</li>
@@ -581,6 +583,9 @@ function dxThumbs(list){if(!ATLAS)return '';return `<div class="dx-th">${list.ma
 /* Integrated diagnosis <-> FlowEdu virtual cytometer: disease id -> cytometer case(s) [case id, label] */
 const DXCY={'aml-m2':[['aml','AML case']],apl:[['apl','APL case']],all:[['ball','B-ALL case'],['tall','T-ALL case']],cll:[['cll','CLL case']],hcl:[['hcl','Hairy cell leukaemia case']],plasma:[['pcm','Plasma cell myeloma case']]};
 const dxCy=id=>DXCY[id]?`<div class="dx-cy"><p><b>Try it yourself.</b> Run a matching patient sample in the virtual flow cytometer: prepare the tube, gate the cells and make the diagnosis from the markers.</p>${DXCY[id].map(([c,t])=>`<a class="btn primary" href="#flowedu/cytometer/${c}">🧪 Try the case in the cytometer${DXCY[id].length>1?` · ${t}`:''}</a>`).join('')}</div>`:'';
+/* Integrated diagnosis <-> virtual haemolysis lab: disease id -> lab case (same patient and blood count) */
+const DXHL={hs:'hs',pkd:'pkd',g6pd:'g6pd',aiha:'waiha',cad:'cad',pnh:'pnh',ttp:'ttp'};
+const dxHl=id=>DXHL[id]?`<div class="dx-cy"><p><b>Work it up yourself.</b> The same patient in the virtual haemolysis lab: film, haemolysis screen and the tests you choose.</p><a class="btn primary" href="#haemolysis-lab/${DXHL[id]}">Open this case in the haemolysis lab</a></div>`:'';
 const dxUl=l=>l&&l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
 async function dxPage(id){
   view.innerHTML='<p class="col note" style="padding-top:2rem">Loading…</p>';
@@ -603,7 +608,7 @@ async function dxPage(id){
     ${hasBm?`<div class="dx-box" id="dx-bm"><h2><span class="dx-n">3</span>Bone marrow</h2>${dxUl(d.bm)}${bm}</div>`:''}
     <div class="dx-box" id="dx-tests"><h2><span class="dx-n">${hasBm?4:3}</span>Other investigations</h2>
       ${d.cyto.length?`<h3>Cytochemistry</h3>${dxUl(d.cyto)}`:''}
-      ${flow||d.fnote?`<h3>Flow cytometry (CD markers)</h3>${flow}${d.fnote?`<p class="note">${d.fnote}</p>`:''}`:''}${dxCy(d.id)}
+      ${flow||d.fnote?`<h3>Flow cytometry (CD markers)</h3>${flow}${d.fnote?`<p class="note">${d.fnote}</p>`:''}`:''}${dxCy(d.id)}${dxHl(d.id)}
       ${d.gen.length?`<h3>Cytogenetics and molecular</h3>${dxUl(d.gen)}`:''}
       ${d.oth.length?`<h3>Other tests</h3>${dxUl(d.oth)}`:''}
       ${dxThumbs(d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='lab'}))}</div>
@@ -2140,11 +2145,12 @@ function practicalPage(){
    ['#flowedu','flow','ok','Flow cytometry','قياس التدفق الخلوي','FlowEdu course: gating, singlets, compensation, marker glossary and clinical cases, plus the Virtual cytometer that runs narrated samples.',[['#flowedu','Open FlowEdu'],['#flowedu/cytometer','Virtual cytometer']]],
    ['#ch43/sec-8','dna','haem','Cytogenetics and molecular genetics','الوراثة الخلوية والجزيئية','Karyotype, FISH, PCR, sequencing and minimal residual disease from the book, with the PCR stepper and the CML t(9;22) 3D scene.',[['#ch43/sec-8','Cytogenetics'],['#ch43/sec-9','Molecular techniques'],['#ch43/pcrlab','PCR stepper'],['#ch43/sec-10','Minimal residual disease'],['#ch13','CML t(9;22) in 3D']]],
    ['#hb-lab','hb','intr','Haemoglobin lab','معمل الهيموجلوبين','Alkaline and acid electrophoresis and HPLC on 16 unknown samples, with narrated worked examples in English and Egyptian Arabic.',[['#hb-lab','Open the Hb lab']]],
+   ['#haemolysis-lab','hb','plasma','Haemolysis lab','معمل الانحلال','Start from the blood count, read the film, decide whether there is haemolysis and where, order the DAT, membrane, enzyme, PNH and other tests, then diagnose. 18 cases.',[['#haemolysis-lab','Open the haemolysis lab'],['#haemolysis-lab/waiha','Warm autoimmune case'],['#haemolysis-lab/hs','Spherocytosis case']]],
    ['#coag-lab','clot','haem','Haemostasis lab','معمل التجلط','Choose the right tube, run PT, APTT, TT, fibrinogen and platelets, do the 1:1 mixing study at 0 h and 2 h, order factor, VWF, inhibitor, anticoagulant and platelet aggregation tests, then diagnose. 20 cases.',[['#coag-lab','Open the haemostasis lab'],['#coag-lab/haemA','Haemophilia A case'],['#coag-lab/la','Lupus anticoagulant case'],['#ch29','Read chapter 29']]]];
   view.innerHTML=`<div class="wide pg-hero pr-hero"><div class="pg-hero-tx"><div class="eyebrow">Practical · المعمل الافتراضي</div><h1>Virtual Haematology Lab</h1>
     <p>Every hands-on, virtual laboratory in the book gathered in one practical part: run the instrument, read the result, make the diagnosis. Chapters keep their numbers; this page links to the labs.</p>
     <p class="pr-ar" dir="rtl" lang="ar">كل المعامل الافتراضية في مكان واحد: شغّل الجهاز، اقرأ النتيجة، واكتب التشخيص.</p></div>
-    <div class="pg-stats"><div><b>8</b><span>practical areas ready</span></div><div><b>16</b><span>Hb lab samples</span></div><div><b>20</b><span>haemostasis lab cases</span></div><div><b>EN · ع</b><span>voice in the labs</span></div></div></div>
+    <div class="pg-stats"><div><b>9</b><span>practical areas ready</span></div><div><b>16</b><span>Hb lab samples</span></div><div><b>20</b><span>haemostasis lab cases</span></div><div><b>EN · ع</b><span>voice in the labs</span></div></div></div>
    <section class="wide pr-grid">${L.map(([h,ic,tone,t,ar,d,B])=>`<article class="pr-card t-${tone}"><a class="pr-top" href="${h}"><span class="hm-ic">${hIco(ic)}</span><span><b>${t}</b><small dir="rtl" lang="ar">${ar}</small></span></a><p>${d}</p><div class="pr-acts">${B.map(([bh,bt,at],k)=>`<a class="btn${k?'':' primary'}" href="${bh}"${at?` data-at="${at}"`:''}>${bt}</a>`).join('')}</div></article>`).join('')}
     </section>`+footer();
   view.querySelectorAll('a[data-at]').forEach(a=>a.addEventListener('click',()=>{AT.type=a.dataset.at;AT.sys='all';AT.src='all';AT.q='';AT.mode='browse';AT.quiz=null}));
@@ -2168,6 +2174,16 @@ function coagLab(cs){
     <section class="wide hb-host" id="clHost" style="margin-bottom:2rem"></section>`+footer();
   loadJS('coaglab.js').then(()=>window.CoagLab.mount($('#clHost'),{caseId:cs})).catch(()=>{$('#clHost').innerHTML='<p class="note col">The lab could not load. Open this page once while online so it is saved for offline use.</p>'});
   document.title='Virtual haemostasis lab · Interactive Haematology Diagnosis';buildToc('coaglab');scrollTo(0,0)}
+function haemLab(cs){
+  const ST=[['1','CBC','Read the blood count'],['2','Film','What the red cells show'],['3','Haemolysis?','Is it, and where'],['4','Specific tests','DAT, membrane, enzymes, PNH and more'],['5','Diagnose','100-point report']];
+  view.innerHTML=`<div class="wide pg-hero hb-hero"><div class="pg-hero-tx"><div class="eyebrow">Virtual lab · Haemolysis</div><h1>Virtual haemolysis lab</h1>
+    <p>Work up an anaemia the way a laboratory does when red cells may be breaking down: the blood count, the film, the haemolysis screen, then only the tests that find the cause. 14 core cases and 4 advanced traps.</p></div>
+    <div class="pg-stats"><div><b>18</b><span>cases</span></div><div><b>17</b><span>specific tests</span></div><div><b>16</b><span>answers to choose from</span></div><div><b>100</b><span>points per report</span></div></div>
+    <ol class="hb-flow cl-flow">${ST.map(([n,t,d])=>`<li><b>${n}</b><span>${t}<small>${d}</small></span></li>`).join('')}</ol>
+    <div class="meta pg-meta"><span>Ranges and patterns from Dacie and Lewis 12th ed. (ch. 2, 11–14), with pages on screen</span><span>Patient values are illustrative</span><span>Blood films and graphics are drawn, not photographs</span><span>Works offline</span><span>Awaiting review by Ass. Prof. Abeer Mohammed</span></div></div>
+    <section class="wide hb-host" id="hmHost" style="margin-bottom:2rem"></section>`+footer();
+  loadJS('haemlab.js').then(()=>window.HaemLab.mount($('#hmHost'),{caseId:cs})).catch(()=>{$('#hmHost').innerHTML='<p class="note col">The lab could not load. Open this page once while online so it is saved for offline use.</p>'});
+  document.title='Virtual haemolysis lab · Interactive Haematology Diagnosis';buildToc('haemlab');scrollTo(0,0)}
 function hbLab(cs){
   const ST=[['1','Load the sample','Pipette, cathode or anode'],['2','Alkaline strip','Cellulose acetate, pH 8.4'],['3','Acid gel','Citrate agar, pH 6.0'],['4','HPLC','Cation-exchange chromatogram'],['5','Compare','Patient against controls'],['6','Diagnose','100-point report']];
   view.innerHTML=`<div class="wide pg-hero hb-hero"><div class="pg-hero-tx"><div class="eyebrow">Virtual lab · Haemoglobinopathies</div><h1>Haemoglobin electrophoresis and HPLC</h1>
