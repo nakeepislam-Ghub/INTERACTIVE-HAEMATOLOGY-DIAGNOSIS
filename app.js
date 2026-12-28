@@ -617,12 +617,14 @@ async function dxPage(id){
 /* ---------- CBC first: guess the diagnosis (built only from dx.json; no new clinical content) ----------
    Options: the right disease + look-alikes. Look-alike names below are taken word for word from each disease's
    own "Look-alikes and teaching points" list (dx.json pit) or are other diseases of the same pilot. */
-const CQORD=['cml','sickle','aml-m2','cll','thal','apl','hcl','he','all','aml-m5','plasma','aml-m6','aml-m7','hs','megaloblastic','pnh','ida','ttp','aiha','pkd','cad','g6pd'];
+const CQORD=['cml','sickle','aml-m2','cll','thal','apl','hcl','he','all','aml-m5','plasma','aml-m6','aml-m7','hs','megaloblastic','pnh','ida','ttp','aiha','pkd','cad','g6pd','pv','burkitt','aplastic','et','mds','mcl','cmml','pmf'];
 const CQLA={'aml-m2':['MDS','AML M4'],apl:['all','aml-m5'],'aml-m5':['Burkitt leukaemia'],'aml-m6':['Severe megaloblastic anaemia','aml-m7'],'aml-m7':['aml-m5','apl'],
   all:['cll'],cll:['all','Leukaemic mantle cell lymphoma'],plasma:['Reactive plasmacytosis'],hcl:['Splenic marginal zone lymphoma'],
   cml:['Leukaemoid reaction','Atypical CML and CNL'],sickle:['thal','he'],thal:['Iron deficiency','sickle'],he:['Iron deficiency','Megaloblastic anaemia'],
   ida:['thal','Anaemia of chronic disease'],megaloblastic:['Myelodysplastic syndrome','aiha'],hs:['aiha','he'],g6pd:['Unstable haemoglobin','Oxidant drug haemolysis'],pkd:['hs','g6pd'],
-  aiha:['hs','cad'],cad:['aiha','Paroxysmal cold haemoglobinuria'],pnh:['Paroxysmal cold haemoglobinuria','Mechanical (prosthetic valve) haemolysis'],ttp:['Mechanical (prosthetic valve) haemolysis','aiha']};
+  aiha:['hs','cad'],cad:['aiha','Paroxysmal cold haemoglobinuria'],pnh:['Paroxysmal cold haemoglobinuria','Mechanical (prosthetic valve) haemolysis'],ttp:['Mechanical (prosthetic valve) haemolysis','aiha'],
+  pv:['et','pmf'],et:['Reactive thrombocytosis','pmf'],pmf:['cml','et'],mds:['megaloblastic','aplastic'],cmml:['cml','aml-m5'],aplastic:['mds','megaloblastic'],
+  burkitt:['all','High-grade B-cell lymphoma'],mcl:['cll','hcl']};
 const CQK='quiz-cbcfirst';
 const cqRd=()=>{try{return JSON.parse(lsGet(CQK,'{}'))||{}}catch(e){return {}}};
 function cqOpts(d,I){const pool=[...(CQLA[d.id]||[])];I.filter(x=>x.g===d.g&&x.id!==d.id).sort(()=>Math.random()-.5).forEach(x=>pool.push(x.id));I.filter(x=>x.g!==d.g&&x.id!==d.id).forEach(x=>pool.push(x.id));
