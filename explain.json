@@ -25640,11 +25640,11 @@
    ]
   },
   "ar": {
-   "audio": "audio/ex/cc-p-thal-major-ar.mp3",
+   "audio": "audio/ex/cc-p-thal-major-ar2.mp3",
    "steps": [
     {
      "t": 0.05,
-     "say": "الـ red cells مختلفة جدًا في الحجم والشكل.",
+     "say": "الـ red cells مختلفة جدًا في الحجم والشكل، وده marked anisopoikilocytosis.",
      "x": 0.5,
      "y": 0.5,
      "box": [
@@ -25652,6 +25652,30 @@
       0.5,
       0.9,
       0.9
+     ]
+    },
+    {
+     "t": 6.36,
+     "say": "خلايا كتير صغيرة وباهتة، يعني hypochromic microcytes.",
+     "x": 0.5,
+     "y": 0.6,
+     "box": [
+      0.5,
+      0.6,
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "t": 11.63,
+     "say": "وفيه كمان teardrop cells و fragments. المريض عنده suspected β thalassaemia major، وشايل كمان haemoglobin E.",
+     "x": 0.099,
+     "y": 0.32,
+     "box": [
+      0.099,
+      0.32,
+      0.09,
+      0.12
      ]
     }
    ]
