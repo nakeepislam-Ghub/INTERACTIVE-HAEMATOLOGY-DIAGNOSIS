@@ -671,90 +671,6 @@
    ]
   }
  },
- "img/gal-thal-major.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-thal-major-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "This arrow points to anisopoikilocytosis: the red cells vary widely in size and shape.",
-     "x": 0.5,
-     "y": 0.68,
-     "box": [
-      0.5,
-      0.68,
-      0.12,
-      0.14
-     ]
-    },
-    {
-     "t": 6.39,
-     "say": "This cell is full of dark inclusions.",
-     "x": 0.52,
-     "y": 0.47,
-     "box": [
-      0.52,
-      0.47,
-      0.12,
-      0.15
-     ]
-    },
-    {
-     "t": 9.02,
-     "say": "Another inclusion-laden cell lies here. This is β thalassaemia major.",
-     "x": 0.18,
-     "y": 0.76,
-     "box": [
-      0.18,
-      0.76,
-      0.12,
-      0.15
-     ]
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-thal-major-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "السهم ده بيشاور على anisopoikilocytosis: الـ red cells مختلفة جدًا في الحجم والشكل.",
-     "x": 0.5,
-     "y": 0.68,
-     "box": [
-      0.5,
-      0.68,
-      0.12,
-      0.14
-     ]
-    },
-    {
-     "t": 10.34,
-     "say": "والـ cell دي مليانة inclusions غامقة.",
-     "x": 0.52,
-     "y": 0.47,
-     "box": [
-      0.52,
-      0.47,
-      0.12,
-      0.15
-     ]
-    },
-    {
-     "t": 13.31,
-     "say": "وهنا cell تانية مليانة inclusions. ده β thalassaemia major.",
-     "x": 0.18,
-     "y": 0.76,
-     "box": [
-      0.18,
-      0.76,
-      0.12,
-      0.15
-     ]
-    }
-   ]
-  }
- },
  "img/gal-thal-splenectomy.jpg": {
   "en": {
    "audio": "audio/ex/gal-thal-splenectomy-en.mp3",
@@ -5279,50 +5195,6 @@
    ]
   }
  },
- "img/gal-sf3b1t-trephine.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-sf3b1t-trephine-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "ده trephine في MDS/MPN-SF3B1-T. الخلية الكبيرة دي megakaryocyte كبيرة شبه اللي بنشوفها في MPN.",
-     "x": 0.62,
-     "y": 0.62,
-     "box": [
-      0.62,
-      0.62,
-      0.2,
-      0.3
-     ]
-    },
-    {
-     "t": 10.68,
-     "say": "والـ marrow حواليها hypercellular."
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-sf3b1t-trephine-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is a trephine in MDS/MPN-SF3B1-T. This large cell is a large megakaryocyte, like those we see in MPN.",
-     "x": 0.62,
-     "y": 0.62,
-     "box": [
-      0.62,
-      0.62,
-      0.2,
-      0.3
-     ]
-    },
-    {
-     "t": 10.56,
-     "say": "The marrow around it is hypercellular."
-    }
-   ]
-  }
- },
  "img/cc-sf3b1t-perls.jpg": {
   "ar": {
    "audio": "audio/ex/cc-sf3b1t-perls-ar.mp3",
@@ -7190,66 +7062,6 @@
       0.54,
       0.1,
       0.15
-     ]
-    }
-   ]
-  }
- },
- "img/gal-myeloma-lpc.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-myeloma-lpc-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "دي lymphoplasmacytoid myeloma cell، يعني small-cell myeloma.",
-     "x": 0.5,
-     "y": 0.4,
-     "box": [
-      0.5,
-      0.4,
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "t": 5.08,
-     "say": "خلية صغيرة وفيها نواة كبيرة غامقة.",
-     "x": 0.5,
-     "y": 0.5,
-     "box": [
-      0.5,
-      0.5,
-      0.6,
-      0.7
-     ]
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-myeloma-lpc-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is a lymphoplasmacytoid myeloma cell, in small-cell myeloma.",
-     "x": 0.5,
-     "y": 0.4,
-     "box": [
-      0.5,
-      0.4,
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "t": 4.94,
-     "say": "It is a small cell with a large dark nucleus.",
-     "x": 0.5,
-     "y": 0.5,
-     "box": [
-      0.5,
-      0.5,
-      0.6,
-      0.7
      ]
     }
    ]
@@ -25826,6 +25638,210 @@
       0.55,
       0.14,
       0.6
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-myeloma-lpc.jpg": {
+  "ar": {
+   "audio": "audio/ex/cc-p-myeloma-lpc-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "دي lymphoplasmacytoid myeloma cell، يعني small-cell myeloma.",
+     "x": 0.49,
+     "y": 0.207,
+     "box": [
+      0.49,
+      0.207,
+      0.12,
+      0.1
+     ]
+    },
+    {
+     "t": 5.08,
+     "say": "خلية صغيرة وفيها نواة كبيرة غامقة.",
+     "x": 0.49,
+     "y": 0.207,
+     "box": [
+      0.49,
+      0.207,
+      0.12,
+      0.1
+     ]
+    }
+   ]
+  },
+  "en": {
+   "audio": "audio/ex/cc-p-myeloma-lpc-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a lymphoplasmacytoid myeloma cell, in small-cell myeloma.",
+     "x": 0.49,
+     "y": 0.207,
+     "box": [
+      0.49,
+      0.207,
+      0.12,
+      0.1
+     ]
+    },
+    {
+     "t": 4.94,
+     "say": "It is a small cell with a large dark nucleus.",
+     "x": 0.49,
+     "y": 0.207,
+     "box": [
+      0.49,
+      0.207,
+      0.12,
+      0.1
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-sf3b1t-trephine.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-sf3b1t-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "This is a trephine in MDS/MPN-SF3B1-T.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 4.68,
+     "say": "This large cell is a megakaryocyte.",
+     "x": 0.139,
+     "y": 0.424,
+     "box": [
+      0.139,
+      0.424,
+      0.11,
+      0.15
+     ]
+    },
+    {
+     "t": 7.41,
+     "say": "The marrow around it is hypercellular.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-p-sf3b1t-trephine-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "ده trephine في MDS/MPN-SF3B1-T.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 4.85,
+     "say": "الخلية الكبيرة دي megakaryocyte.",
+     "x": 0.139,
+     "y": 0.424,
+     "box": [
+      0.139,
+      0.424,
+      0.11,
+      0.15
+     ]
+    },
+    {
+     "t": 8.45,
+     "say": "والـ marrow حواليها hypercellular.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    }
+   ]
+  }
+ },
+ "img/cc-p-thal-major.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-p-thal-major-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "There is marked anisopoikilocytosis: the red cells vary widely in size and shape.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
+     ]
+    },
+    {
+     "t": 5.79,
+     "say": "Many red cells are small and pale: hypochromic microcytes.",
+     "x": 0.5,
+     "y": 0.6,
+     "box": [
+      0.5,
+      0.6,
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "t": 10.17,
+     "say": "Teardrop cells and fragments are also seen. The patient has suspected β thalassaemia major, and also carries haemoglobin E.",
+     "x": 0.099,
+     "y": 0.32,
+     "box": [
+      0.099,
+      0.32,
+      0.09,
+      0.12
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-p-thal-major-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "الـ red cells مختلفة جدًا في الحجم والشكل.",
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.9,
+      0.9
      ]
     }
    ]
