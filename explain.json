@@ -671,114 +671,6 @@
    ]
   }
  },
- "img/gal-thal-splenectomy.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-thal-splenectomy-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "After splenectomy in thalassaemia you see target cells, here at the lower left.",
-     "x": 0.3,
-     "y": 0.7,
-     "box": [
-      0.3,
-      0.7,
-      0.28,
-      0.3
-     ]
-    },
-    {
-     "t": 5.11,
-     "say": "A Howell–Jolly body lies here.",
-     "x": 0.65,
-     "y": 0.54,
-     "box": [
-      0.65,
-      0.54,
-      0.12,
-      0.14
-     ]
-    },
-    {
-     "t": 7.57,
-     "say": "These are spherocytes.",
-     "x": 0.8,
-     "y": 0.42,
-     "box": [
-      0.8,
-      0.42,
-      0.3,
-      0.25
-     ]
-    },
-    {
-     "t": 9.33,
-     "say": "And this is a nucleated red cell, NRC. A second one is at the bottom.",
-     "x": 0.34,
-     "y": 0.2,
-     "box": [
-      0.34,
-      0.2,
-      0.1,
-      0.15
-     ]
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-thal-splenectomy-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "بعد splenectomy في الـ thalassaemia بنشوف target cells، هنا تحت على الشمال.",
-     "x": 0.3,
-     "y": 0.7,
-     "box": [
-      0.3,
-      0.7,
-      0.28,
-      0.3
-     ]
-    },
-    {
-     "t": 5.61,
-     "say": "وهنا Howell–Jolly body.",
-     "x": 0.65,
-     "y": 0.54,
-     "box": [
-      0.65,
-      0.54,
-      0.12,
-      0.14
-     ]
-    },
-    {
-     "t": 7.98,
-     "say": "ودي spherocytes.",
-     "x": 0.8,
-     "y": 0.42,
-     "box": [
-      0.8,
-      0.42,
-      0.3,
-      0.25
-     ]
-    },
-    {
-     "t": 9.9,
-     "say": "وده nucleated red cell، يعني NRC. وفيه واحدة تانية تحت.",
-     "x": 0.34,
-     "y": 0.2,
-     "box": [
-      0.34,
-      0.2,
-      0.1,
-      0.15
-     ]
-    }
-   ]
-  }
- },
  "img/lab-sickling-test.svg": {
   "en": {
    "audio": "audio/ex/lab-sickling-test-en.mp3",
@@ -966,66 +858,6 @@
       0.93,
       0.85,
       0.1
-     ]
-    }
-   ]
-  }
- },
- "img/gal-hbc-crystals.jpg": {
-  "en": {
-   "audio": "audio/ex/gal-hbc-crystals-en.mp3",
-   "steps": [
-    {
-     "t": 0,
-     "say": "The upper arrow points to an HbC crystal inside a red cell. It is a dense, rod-shaped structure.",
-     "x": 0.63,
-     "y": 0.42,
-     "box": [
-      0.63,
-      0.42,
-      0.2,
-      0.2
-     ]
-    },
-    {
-     "t": 7.24,
-     "say": "The lower arrow points to a second crystal, again inside a red cell.",
-     "x": 0.55,
-     "y": 0.58,
-     "box": [
-      0.55,
-      0.58,
-      0.2,
-      0.2
-     ]
-    }
-   ]
-  },
-  "ar": {
-   "audio": "audio/ex/gal-hbc-crystals-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "السهم اللي فوق بيشاور على HbC crystal جوه red cell. شكله كثيف زي العصاية.",
-     "x": 0.63,
-     "y": 0.42,
-     "box": [
-      0.63,
-      0.42,
-      0.2,
-      0.2
-     ]
-    },
-    {
-     "t": 6.31,
-     "say": "والسهم اللي تحت بيشاور على crystal تاني، برضه جوه red cell.",
-     "x": 0.55,
-     "y": 0.58,
-     "box": [
-      0.55,
-      0.58,
-      0.2,
-      0.2
      ]
     }
    ]
@@ -9006,66 +8838,6 @@
       0.65,
       0.3,
       0.15
-     ]
-    }
-   ]
-  }
- },
- "img/gal-t69-basophils.jpg": {
-  "ar": {
-   "audio": "audio/ex/gal-t69-basophils-ar.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "ده AML with t(6;9). الخلايا دي basophils، وعددها زايد في marrow.",
-     "x": 0.45,
-     "y": 0.35,
-     "box": [
-      0.45,
-      0.35,
-      0.5,
-      0.35
-     ]
-    },
-    {
-     "t": 6.21,
-     "say": "وجنبها الـ blasts.",
-     "x": 0.3,
-     "y": 0.68,
-     "box": [
-      0.3,
-      0.68,
-      0.4,
-      0.3
-     ]
-    }
-   ]
-  },
-  "en": {
-   "audio": "audio/ex/gal-t69-basophils-en.mp3",
-   "steps": [
-    {
-     "t": 0.05,
-     "say": "This is AML with t(6;9). These cells are basophils, and they are increased in the marrow.",
-     "x": 0.45,
-     "y": 0.35,
-     "box": [
-      0.45,
-      0.35,
-      0.5,
-      0.35
-     ]
-    },
-    {
-     "t": 6.61,
-     "say": "And next to them are the blasts.",
-     "x": 0.3,
-     "y": 0.68,
-     "box": [
-      0.3,
-      0.68,
-      0.4,
-      0.3
      ]
     }
    ]
@@ -25842,6 +25614,234 @@
       0.5,
       0.9,
       0.9
+     ]
+    }
+   ]
+  }
+ },
+ "img/sim-hbc-crystals.jpg": {
+  "en": {
+   "audio": "audio/ex/sim-hbc-crystals-en.mp3",
+   "steps": [
+    {
+     "t": 0,
+     "say": "The upper arrow points to an HbC crystal inside a red cell. It is a dense, rod-shaped structure.",
+     "x": 0.349,
+     "y": 0.35,
+     "box": [
+      0.349,
+      0.35,
+      0.13,
+      0.16
+     ]
+    },
+    {
+     "t": 7.24,
+     "say": "The lower arrow points to a second crystal, again inside a red cell.",
+     "x": 0.625,
+     "y": 0.65,
+     "box": [
+      0.625,
+      0.65,
+      0.13,
+      0.16
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/sim-hbc-crystals-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "السهم اللي فوق بيشاور على HbC crystal جوه red cell. شكله كثيف زي العصاية.",
+     "x": 0.349,
+     "y": 0.35,
+     "box": [
+      0.349,
+      0.35,
+      0.13,
+      0.16
+     ]
+    },
+    {
+     "t": 6.31,
+     "say": "والسهم اللي تحت بيشاور على crystal تاني، برضه جوه red cell.",
+     "x": 0.625,
+     "y": 0.65,
+     "box": [
+      0.625,
+      0.65,
+      0.13,
+      0.16
+     ]
+    }
+   ]
+  }
+ },
+ "img/sim-t69-basophils.jpg": {
+  "en": {
+   "audio": "audio/ex/sim-t69-basophils-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "These cells are basophils. Increased marrow basophils are seen in AML with t(6;9).",
+     "x": 0.68,
+     "y": 0.62,
+     "box": [
+      0.68,
+      0.62,
+      0.38,
+      0.5
+     ]
+    },
+    {
+     "t": 6.35,
+     "say": "And next to them are the blasts.",
+     "x": 0.2,
+     "y": 0.45,
+     "box": [
+      0.2,
+      0.45,
+      0.34,
+      0.7
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/sim-t69-basophils-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "الخلايا دي basophils، وعددها زايد في marrow.",
+     "x": 0.68,
+     "y": 0.62,
+     "box": [
+      0.68,
+      0.62,
+      0.38,
+      0.5
+     ]
+    },
+    {
+     "t": 3.76,
+     "say": "وجنبها الـ blasts.",
+     "x": 0.2,
+     "y": 0.45,
+     "box": [
+      0.2,
+      0.45,
+      0.34,
+      0.7
+     ]
+    }
+   ]
+  }
+ },
+ "img/sim-thal-splenectomy.jpg": {
+  "en": {
+   "audio": "audio/ex/sim-thal-splenectomy-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "After splenectomy in thalassaemia you see target cells.",
+     "x": 0.5,
+     "y": 0.38,
+     "box": [
+      0.5,
+      0.38,
+      0.18,
+      0.28
+     ]
+    },
+    {
+     "t": 3.76,
+     "say": "A Howell–Jolly body lies here.",
+     "x": 0.62,
+     "y": 0.7,
+     "box": [
+      0.62,
+      0.7,
+      0.09,
+      0.14
+     ]
+    },
+    {
+     "t": 6.13,
+     "say": "These are spherocytes.",
+     "x": 0.233,
+     "y": 0.225,
+     "box": [
+      0.233,
+      0.225,
+      0.18,
+      0.2
+     ]
+    },
+    {
+     "t": 7.82,
+     "say": "And this is a nucleated red cell, NRC. A second one is lower down.",
+     "x": 0.733,
+     "y": 0.218,
+     "box": [
+      0.733,
+      0.218,
+      0.13,
+      0.2
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/sim-thal-splenectomy-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "say": "بعد splenectomy في الـ thalassaemia بنشوف target cells.",
+     "x": 0.5,
+     "y": 0.38,
+     "box": [
+      0.5,
+      0.38,
+      0.18,
+      0.28
+     ]
+    },
+    {
+     "t": 4.11,
+     "say": "وهنا Howell–Jolly body.",
+     "x": 0.62,
+     "y": 0.7,
+     "box": [
+      0.62,
+      0.7,
+      0.09,
+      0.14
+     ]
+    },
+    {
+     "t": 6.48,
+     "say": "ودي spherocytes.",
+     "x": 0.233,
+     "y": 0.225,
+     "box": [
+      0.233,
+      0.225,
+      0.18,
+      0.2
+     ]
+    },
+    {
+     "t": 8.4,
+     "say": "وده nucleated red cell، يعني NRC. وفيه واحدة تانية تحت.",
+     "x": 0.733,
+     "y": 0.218,
+     "box": [
+      0.733,
+      0.218,
+      0.13,
+      0.2
      ]
     }
    ]
