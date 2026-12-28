@@ -1473,6 +1473,36 @@ a{text-underline-offset:.18em}
 #clHost .cl-ans button.ok,#clHost .cl-tube.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
 #clHost .cl-ans button.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card))}
 #clHost .cl-tl button[aria-pressed=true]{background:color-mix(in srgb,var(--haem) 14%,var(--card));border-color:var(--haem)}
+/* virtual haemolysis lab: same skin as the haemostasis lab */
+#hmHost .cl{--b:var(--paper);--p:var(--card);--q:var(--paper-2);--l:var(--rule);--t:var(--ink);--m:var(--ink-2);--g:var(--ok);--r:var(--bad);--y:var(--plasma);--a:var(--haem);
+  background:var(--paper);border:1px solid var(--rule);border-radius:20px;box-shadow:0 18px 50px -32px rgba(60,10,30,.5)}
+#hmHost .cl.fs{border-radius:0}
+#hmHost .cl-top{background:linear-gradient(90deg,var(--haem),var(--stain));color:#fff;border:0;padding:12px 14px}
+#hmHost .cl-top h2{font:1.15rem/1.2 var(--display)}#hmHost .cl-top h2 small{color:rgba(255,255,255,.85);font-family:var(--body)}
+#hmHost .cl-top .cl-ib{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+#hmHost .cl-top .cl-ib[aria-pressed=true]{background:#fff;color:var(--haem);border-color:#fff}
+#hmHost .cl-btn{color:#fff!important}#hmHost .cl-btn.ghost{color:var(--ink)!important;background:var(--card)}
+#hmHost .cl-st.on{color:#fff}
+#hmHost .cl-task{background:color-mix(in srgb,var(--stain) 9%,var(--card));border-color:color-mix(in srgb,var(--stain) 30%,var(--rule))}
+#hmHost .cl-task b{color:var(--haem)}
+#hmHost .cl-case{border-radius:14px;border-left:4px solid var(--haem);box-shadow:0 6px 18px -16px rgba(0,0,0,.6)}
+#hmHost .cl-case.tr{border-left-color:var(--plasma)}
+#hmHost .cl-case:hover{transform:translateY(-1px)}
+#hmHost .cl h3[style]{color:var(--ink)!important;font:1.1rem var(--display)!important;margin:16px 14px 0!important}
+#hmHost .cl-ib[aria-pressed=true],#hmHost .cl-chip[aria-pressed=true]{background:color-mix(in srgb,var(--haem) 14%,var(--card))}
+#hmHost .cl-chip.ok,#hmHost .cl-dx button.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+#hmHost .cl-chip.bad,#hmHost .cl-dx button.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+#hmHost .cl-tbl th,#hmHost .cl-tbl td{border-bottom-color:var(--rule)}
+#hmHost .cl-src{color:var(--intr)}
+#hmHost .cl-hypo{color:var(--ink);background:color-mix(in srgb,var(--plasma) 12%,var(--card));border-color:var(--plasma)}
+#hmHost .cl-hypo b{color:var(--plasma)}
+#hmHost .cl-ctrl{background:var(--paper-2)}
+#hmHost .cl-cap,#hmHost .cl-tip{color:#e8eefc}
+#hmHost .cl-stage{border-color:#1e2c47}
+#hmHost .cl [style*="#3ddc84"]{color:var(--ok)!important}#hmHost .cl [style*="#ff5d73"]{color:var(--bad)!important}
+#hmHost .cl-ans button.ok,#hmHost .cl-tube.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+#hmHost .cl-ans button.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+#hmHost .cl-tl button[aria-pressed=true]{background:color-mix(in srgb,var(--haem) 14%,var(--card));border-color:var(--haem)}
 .cl-flow{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:900px){.cl-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.cl-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
