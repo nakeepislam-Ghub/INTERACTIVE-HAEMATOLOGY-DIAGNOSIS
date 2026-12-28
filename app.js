@@ -588,19 +588,20 @@ async function dxPage(id){
   const I=DXD.items,d=id&&I.find(x=>x.id===id);
   if(!d){const gs=[...new Set(I.map(x=>x.g))];
     view.innerHTML=`<article class="col chead"><div class="eyebrow">Integrated diagnosis</div><h1>From the blood count to the diagnosis</h1>
-      <p>Each disease brought together in one place: a virtual blood count, the peripheral blood film, the bone marrow and the other investigations (cytochemistry, flow cytometry, cytogenetics and molecular tests), with Ass. Prof. Abeer Mohammed's teaching slides and links to the chapters, atlas and animations.</p>
-      <p class="note">Pilot: ${I.length} diseases built from Ass. Prof. Abeer's slide table. Blood count values are hypothetical, for teaching only, not real patient data.</p><a class="at-cta cq-cta" href="#cbc-quiz"><span class="eyebrow">New · Interactive</span><b>CBC first: guess the diagnosis</b><span>See only the blood count, make your guess, then open the film, the marrow and the tests clue by clue.</span></a></article>
-      <section class="wide dx-idx">${gs.map(g=>`<h2>${g}</h2><div class="dx-cards">${I.filter(x=>x.g===g).map(x=>`<a class="dx-card" href="#diagnosis/${x.id}"><img src="img/ab-s${x.slides[0]}.jpg" alt="" loading="lazy" width="120" height="120"><div><b>${x.name}</b><span dir="rtl" lang="ar">${x.ar}</span><small>${x.sum}</small></div></a>`).join('')}</div>`).join('')}</section>`+footer();
+      <p>Each disease brought together in one place: a virtual blood count, the peripheral blood film, the bone marrow and the other investigations (cytochemistry, flow cytometry, cytogenetics and molecular tests), with teaching slides, atlas images and links to the chapters and animations.</p>
+      <p class="note">${I.length} diseases. Those with teaching slides are built from Ass. Prof. Abeer's slide table; the others give their textbook sources under the blood count. Blood count values are hypothetical, for teaching only, not real patient data.</p><a class="at-cta cq-cta" href="#cbc-quiz"><span class="eyebrow">New · Interactive</span><b>CBC first: guess the diagnosis</b><span>See only the blood count, make your guess, then open the film, the marrow and the tests clue by clue.</span></a></article>
+      <section class="wide dx-idx">${gs.map(g=>`<h2>${g}</h2><div class="dx-cards">${I.filter(x=>x.g===g).map(x=>`<a class="dx-card" href="#diagnosis/${x.id}"><img src="${x.slides[0]?`img/ab-s${x.slides[0]}.jpg`:x.atlas[0]}" alt="" loading="lazy" width="120" height="120"><div><b>${x.name}</b><span dir="rtl" lang="ar">${x.ar}</span><small>${x.sum}</small></div></a>`).join('')}</div>`).join('')}</section>`+footer();
     document.title='Integrated diagnosis · Interactive Haematology Diagnosis';buildToc('dx');scrollTo(0,0);return}
   const k=I.indexOf(d),pv=I[k-1],nx=I[k+1];
   const flow=(d.fpos.length||d.fneg.length)?`<div class="dx-mk">${d.fpos.map(m=>`<span class="mk pos">${m} <b>+</b></span>`).join('')}${d.fneg.map(m=>`<span class="mk neg">${m} <b>−</b></span>`).join('')}</div>`:'';
+  const bm=dxThumbs(d.slides.map(n=>'img/ab-s'+n+'.jpg').concat(d.atlas).filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='marrow'})),hasBm=d.bm.length||bm.includes('<button');
   view.innerHTML=`<article class="col chead"><div class="eyebrow">Integrated diagnosis · ${d.g}</div><h1>${d.name}</h1><p class="dx-ar" dir="rtl" lang="ar">${d.ar}</p><p class="lede">${d.sum}</p>
-    <nav class="dx-jump" aria-label="On this page"><a href="#dx-cbc">1 Blood count</a><a href="#dx-pb">2 Blood film</a><a href="#dx-bm">3 Bone marrow</a><a href="#dx-tests">4 Other tests</a><a href="#dx-pit">Look-alikes</a><a href="#dx-more">Learn more</a></nav></article>
+    <nav class="dx-jump" aria-label="On this page"><a href="#dx-cbc">1 Blood count</a><a href="#dx-pb">2 Blood film</a>${hasBm?'<a href="#dx-bm">3 Bone marrow</a>':''}<a href="#dx-tests">${hasBm?4:3} Other tests</a><a href="#dx-pit">Look-alikes</a><a href="#dx-more">Learn more</a></nav></article>
     <section class="wide dx-grid">
     <div class="dx-box" id="dx-cbc"><h2><span class="dx-n">1</span>Virtual blood count</h2><p class="dx-ill">Hypothetical values for teaching · not real patient data</p>${dxLab(d.cbc,'Test')}${d.diff.length?dxLab(d.diff.map(([t,v,f])=>[t,v,'','',f]),'Differential and film count').replace(/<th>Unit<\/th><th>Reference<\/th>/,'<th></th><th></th>'):''}${d.coag?`<h3>Coagulation screen (urgent)</h3>`+dxLab(d.coag,'Test'):''}<p class="note">${d.cbcn}</p></div>
     <div class="dx-box" id="dx-pb"><h2><span class="dx-n">2</span>Peripheral blood film</h2>${dxUl(d.pb)}${dxThumbs(d.slides.map(n=>'img/ab-s'+n+'.jpg').concat(d.atlas).filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type!=='marrow'&&a.type!=='lab'}))}</div>
-    <div class="dx-box" id="dx-bm"><h2><span class="dx-n">3</span>Bone marrow</h2>${dxUl(d.bm)}${dxThumbs(d.slides.map(n=>'img/ab-s'+n+'.jpg').concat(d.atlas).filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='marrow'}))}</div>
-    <div class="dx-box" id="dx-tests"><h2><span class="dx-n">4</span>Other investigations</h2>
+    ${hasBm?`<div class="dx-box" id="dx-bm"><h2><span class="dx-n">3</span>Bone marrow</h2>${dxUl(d.bm)}${bm}</div>`:''}
+    <div class="dx-box" id="dx-tests"><h2><span class="dx-n">${hasBm?4:3}</span>Other investigations</h2>
       ${d.cyto.length?`<h3>Cytochemistry</h3>${dxUl(d.cyto)}`:''}
       ${flow||d.fnote?`<h3>Flow cytometry (CD markers)</h3>${flow}${d.fnote?`<p class="note">${d.fnote}</p>`:''}`:''}${dxCy(d.id)}
       ${d.gen.length?`<h3>Cytogenetics and molecular</h3>${dxUl(d.gen)}`:''}
@@ -616,13 +617,15 @@ async function dxPage(id){
 /* ---------- CBC first: guess the diagnosis (built only from dx.json; no new clinical content) ----------
    Options: the right disease + look-alikes. Look-alike names below are taken word for word from each disease's
    own "Look-alikes and teaching points" list (dx.json pit) or are other diseases of the same pilot. */
-const CQORD=['cml','sickle','aml-m2','cll','thal','apl','hcl','he','all','aml-m5','plasma','aml-m6','aml-m7'];
+const CQORD=['cml','sickle','aml-m2','cll','thal','apl','hcl','he','all','aml-m5','plasma','aml-m6','aml-m7','hs','megaloblastic','pnh','ida','ttp','aiha','pkd','cad','g6pd'];
 const CQLA={'aml-m2':['MDS','AML M4'],apl:['all','aml-m5'],'aml-m5':['Burkitt leukaemia'],'aml-m6':['Severe megaloblastic anaemia','aml-m7'],'aml-m7':['aml-m5','apl'],
   all:['cll'],cll:['all','Leukaemic mantle cell lymphoma'],plasma:['Reactive plasmacytosis'],hcl:['Splenic marginal zone lymphoma'],
-  cml:['Leukaemoid reaction','Atypical CML and CNL'],sickle:['thal','he'],thal:['Iron deficiency','sickle'],he:['Iron deficiency','Megaloblastic anaemia']};
+  cml:['Leukaemoid reaction','Atypical CML and CNL'],sickle:['thal','he'],thal:['Iron deficiency','sickle'],he:['Iron deficiency','Megaloblastic anaemia'],
+  ida:['thal','Anaemia of chronic disease'],megaloblastic:['Myelodysplastic syndrome','aiha'],hs:['aiha','he'],g6pd:['Unstable haemoglobin','Oxidant drug haemolysis'],pkd:['hs','g6pd'],
+  aiha:['hs','cad'],cad:['aiha','Paroxysmal cold haemoglobinuria'],pnh:['Paroxysmal cold haemoglobinuria','Mechanical (prosthetic valve) haemolysis'],ttp:['Mechanical (prosthetic valve) haemolysis','aiha']};
 const CQK='quiz-cbcfirst';
 const cqRd=()=>{try{return JSON.parse(lsGet(CQK,'{}'))||{}}catch(e){return {}}};
-function cqOpts(d,I){const pool=[...(CQLA[d.id]||[])];I.filter(x=>x.g===d.g&&x.id!==d.id).forEach(x=>pool.push(x.id));I.filter(x=>x.g!==d.g&&x.id!==d.id).forEach(x=>pool.push(x.id));
+function cqOpts(d,I){const pool=[...(CQLA[d.id]||[])];I.filter(x=>x.g===d.g&&x.id!==d.id).sort(()=>Math.random()-.5).forEach(x=>pool.push(x.id));I.filter(x=>x.g!==d.g&&x.id!==d.id).forEach(x=>pool.push(x.id));
   const o=[d.id];pool.forEach(p=>{if(o.length<4&&!o.includes(p))o.push(p)});
   for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
 async function cbcQuiz(n){
