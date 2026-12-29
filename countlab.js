@@ -75,8 +75,10 @@ let DATA=null;
 function load(){
   if(DATA)return DATA;
   const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
-  return DATA=Promise.all([fetch('img/count/cells-v1.json').then(r=>r.json()),img('img/count/cells-wbc-v1.webp'),img('img/count/cells-rbc-v1.webp')])
-    .then(([J,wbc,rbc])=>({J,wbc,rbc})).catch(e=>{DATA=null;throw e});
+  /* white-cell rects are [x,y,w,h,sheet]; the list of sheet files is in the JSON */
+  return DATA=fetch('img/count/cells-v2.json').then(r=>r.json()).then(J=>
+      Promise.all([J.files.rbc,...J.files.wbc].map(f=>img('img/count/'+f))).then(([rbc,...wbc])=>({J,rbc,wbc})))
+    .catch(e=>{DATA=null;throw e});
 }
 
 /* spread the per-100 mix over n cells (largest remainder), so the field contents equal the case values */
@@ -108,7 +110,7 @@ function makeField(D,kinds,nPlt){
       if(this.plts.some(p=>Math.hypot(x-p.x,y-p.y)<34))continue;
       this.plts.push({rc:pick(D.J.sheets.rbc.plt),sh:'rbc',x,y,a:rnd(0,6.283),fl:false,mark:false})}return this}}.addPlt(nPlt);
 }
-function sprite(g,D,o){const[sx,sy,w,h]=o.rc;g.save();g.translate(o.x,o.y);g.rotate(o.a);if(o.fl)g.scale(-1,1);g.drawImage(D[o.sh],sx,sy,w,h,-w/2,-h/2,w,h);g.restore()}
+function sprite(g,D,o){const[sx,sy,w,h]=o.rc;g.save();g.translate(o.x,o.y);g.rotate(o.a);if(o.fl)g.scale(-1,1);g.drawImage(o.sh==='rbc'?D.rbc:D.wbc[o.rc[4]],sx,sy,w,h,-w/2,-h/2,w,h);g.restore()}
 function paint(cv,D,F){
   const g=cv.getContext('2d'),c=W/2;g.fillStyle='#0d0b10';g.fillRect(0,0,W,H);
   g.save();g.beginPath();g.arc(c,c,FR,0,6.283);g.clip();g.fillStyle=`rgb(${D.J.bg})`;g.fillRect(0,0,W,W);
