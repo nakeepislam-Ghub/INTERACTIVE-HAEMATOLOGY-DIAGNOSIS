@@ -1172,6 +1172,8 @@ a{text-underline-offset:.18em}
 @media (max-width:640px){.cq-ask .opts{grid-template-columns:1fr}}
 .cq-pics{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
 .cq-pics img{width:calc(50% - .25rem);max-width:220px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--rule)}
+.cq-pics img{cursor:zoom-in}
+.cq-pics img.big{width:100%;max-width:640px;aspect-ratio:auto;object-fit:contain;cursor:zoom-out}
 .cq-res .verdict{margin-bottom:var(--s3)}
 .cq-res .fc-nav{flex-wrap:wrap;gap:.5rem;margin-top:var(--s3)}.cq-res .fc-nav .btn{text-decoration:none}
 
