@@ -134,7 +134,7 @@ function mount(host,opt){
     S={i,c,n,fields,f:0,F:null,sel:null,done:[],plt:null,cw:null,tries:0};
     showField();top();
   }
-  const cbc=()=>{const c=S.c,nr=c.mix.nrbc;return `<div class="kl-cbc"><span><small>${nr?'WBC on analyser (includes any nucleated cells)':'WBC'}</small><b>${c.wbc}</b> ×10⁹/L</span><span><small>RBC</small><b>${c.rcc}</b> ×10¹²/L</span><span><small>Hb</small><b>${c.hb}</b> g/L</span><span><small>Platelets</small><b>?</b> you estimate</span></div>`};
+  const cbc=()=>{const c=S.c,nr=c.mix.nrbc;return `<div class="kl-cbc"><span><small>${nr?'WBC on analyser (includes any nucleated cells)':'WBC'}</small><b>${c.wbc}</b> ×10⁹/L</span><span><small>RBC</small><b>${c.rcc}</b> ×10¹²/L</span><span><small>Hb</small><b>${c.hb}</b> g/L (${+(c.hb/10).toFixed(1)} g/dL)</span><span><small>Platelets</small><b>?</b> you estimate</span></div>`};
   function tally(){
     const t={};S.done.concat(S.F?S.F.whites:[]).forEach(w=>{if(w.lab)t[w.lab]=(t[w.lab]||0)+1});
     return t;
