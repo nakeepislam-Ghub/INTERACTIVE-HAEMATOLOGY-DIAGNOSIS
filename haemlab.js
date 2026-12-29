@@ -34,9 +34,9 @@ const FEAT={sph:'Spherocytes',poly:'Polychromasia (young red cells)',schi:'Fragm
 
 /* ---------- haemolysis screen ---------- */
 const SCR={
-  bili:{n:'Bilirubin (mostly unconjugated)',ref:'<17 µmol/L',src:'D&L p221–222',d:'9 µmol/L'},
+  bili:{n:'Bilirubin (mostly unconjugated)',ref:'<17 µmol/L (<0.99 mg/dL)',src:'D&L p221–222',d:'9 µmol/L (0.53 mg/dL)'},
   ldh:{n:'LDH',ref:'laboratory upper limit (ULN)',src:'not in the D&L scheme (p215–216); illustrative',d:'0.8 × ULN'},
-  hapt:{n:'Haptoglobin',ref:'0.8–2.7 g/L (RID)',src:'D&L p219',d:'1.4 g/L'},
+  hapt:{n:'Haptoglobin',ref:'0.8–2.7 g/L (80–270 mg/dL) (RID)',src:'D&L p219',d:'1.4 g/L (140 mg/dL)'},
   phb:{n:'Plasma haemoglobin',ref:'10–40 mg/L',src:'D&L p216–217',d:'20 mg/L'},
   uhs:{n:'Urine haemosiderin (Perls)',ref:'negative',src:'D&L p221',d:'negative'},
   malb:{n:'Methaemalbumin (Schumm)',ref:'absent',src:'D&L p220',d:'absent'}};
@@ -52,7 +52,7 @@ const TESTS=[
   ['drug','Drug-dependent antibody (penicillin-coated cells)','negative','negative','D&L p269–270']]],
  ['Red cell membrane',[
   ['ema','EMA binding (flow cytometry)','MFI ratio 1.02','0.83–1.17; HS <0.8 (each laboratory sets its own)','D&L p233–234'],
-  ['of','Osmotic fragility','within the normal range','median corpuscular fragility 4.0–4.45 g/L NaCl (fresh)','D&L p11, p229–233']]],
+  ['of','Osmotic fragility','within the normal range','median corpuscular fragility 4.0–4.45 g/L (0.40–0.445%) NaCl (fresh)','D&L p11, p229–233']]],
  ['Enzymes and haemoglobin',[
   ['g6s','G6PD fluorescent spot screen','fluorescence present (normal)','no fluorescence if activity <20%','D&L p238–239'],
   ['g6a','G6PD quantitative assay','8.6 eu/g Hb','8.83 ± 1.59 eu/g Hb at 30 °C','D&L p244–245'],
@@ -79,75 +79,75 @@ const DXG=[['Immune',['waiha','cad','pch','mixed','drug','dhtr']],['Inherited',[
 const hb=(h,m,c,r,w,p)=>({hb:h,mcv:m,mchc:c,ret:r,wbc:w,plt:p});
 const CASES=[
  {id:'waiha',sex:'f',title:'Woman, 46 · tired and yellow',story:'A 46-year-old woman has had two weeks of fatigue, breathlessness and yellow eyes. The spleen tip is palpable. No transfusion and no new drugs.',
-  cbc:hb(74,106,352,310,9.8,265),film:{sph:28,poly:12,nrbc:1},feat:['sph','poly','nrbc'],s:{bili:'52 µmol/L',ldh:'2.4 × ULN',hapt:'<0.1 g/L',phb:'55 mg/L'},site:'extra',
+  cbc:hb(74,106,352,310,9.8,265),film:{sph:28,poly:12,nrbc:1},feat:['sph','poly','nrbc'],s:{bili:'52 µmol/L (3.04 mg/dL)',ldh:'2.4 × ULN',hapt:'<0.1 g/L (<10 mg/dL)',phb:'55 mg/L'},site:'extra',
   t:{dat:'POSITIVE: anti-IgG 3+, anti-C3d +',elu:'panreactive warm IgG autoantibody',of:'tail of fragile cells'},key:['dat','elu'],dx:'waiha',near:['hs','mixed'],
   why:'Spherocytes with reticulocytosis and a positive DAT for IgG (with or without C3d) point to warm autoimmune haemolysis (D&L p256, p269). The spherocytes make osmotic fragility abnormal too, so that test cannot separate it from hereditary spherocytosis (D&L p232–233); the DAT does.'},
  {id:'cad',sex:'m',title:'Man, 68 · blue fingers in winter',story:'A 68-year-old man has painful blue fingertips in cold weather and passes dark urine on cold days. The counter gives strange red cell indices.',
-  cbc:hb(91,118,382,170,7.6,240),film:{agg:9,sph:5,poly:7},feat:['agg','poly','sph'],s:{bili:'34 µmol/L',ldh:'2.1 × ULN',hapt:'<0.1 g/L',phb:'180 mg/L',uhs:'positive',malb:'present'},site:'intra',
+  cbc:hb(91,118,382,170,7.6,240),film:{agg:9,sph:5,poly:7},feat:['agg','poly','sph'],s:{bili:'34 µmol/L (1.99 mg/dL)',ldh:'2.1 × ULN',hapt:'<0.1 g/L (<10 mg/dL)',phb:'180 mg/L',uhs:'positive',malb:'present'},site:'intra',
   t:{dat:'POSITIVE: anti-C3d 3+, anti-IgG −',cold:'titre 2048 at 4 °C; still reacting at 30 °C'},key:['dat','cold'],dx:'cad',near:['pch','mixed'],
   why:'Agglutination on the film, a DAT positive with complement only and a high-titre cold agglutinin with a wide thermal range: cold haemagglutinin disease (D&L p266, p269). Cold agglutinin syndromes can cause marked haemoglobinaemia (D&L p217). The high MCV is factitious because clumps are sized as single cells (D&L p35), and the MCHC is unreliable for the same reason.'},
  {id:'pch',sex:'m',title:'Young man, 19 · dark urine after a cold',story:'A 19-year-old man had a viral illness last week. After walking in the cold he developed back pain, fever and very dark urine.',
-  cbc:hb(72,99,335,160,13.2,280),film:{sph:9,poly:6,phago:3},feat:['phago','sph','poly'],s:{bili:'46 µmol/L',ldh:'4.5 × ULN',hapt:'<0.1 g/L',phb:'900 mg/L (pink plasma)',uhs:'positive',malb:'present'},site:'intra',
+  cbc:hb(72,99,335,160,13.2,280),film:{sph:9,poly:6,phago:3},feat:['phago','sph','poly'],s:{bili:'46 µmol/L (2.69 mg/dL)',ldh:'4.5 × ULN',hapt:'<0.1 g/L (<10 mg/dL)',phb:'900 mg/L (pink plasma)',uhs:'positive',malb:'present'},site:'intra',
   t:{dat:'POSITIVE: anti-C3d 2+, anti-IgG −',dl:'POSITIVE: lysis only in the sample chilled then warmed'},key:['dat','dl'],dx:'pch',near:['cad','pnh'],
   why:'Sudden intravascular haemolysis after cold exposure, red cells eaten by neutrophils on the film, DAT positive with complement only and a positive Donath–Landsteiner (biphasic) test: paroxysmal cold haemoglobinuria (D&L p255, p266–269). The antibody is IgG and usually has anti-P specificity (p268).'},
  {id:'mixed',sex:'f',title:'Woman, 34 · lupus and severe anaemia',story:'A 34-year-old woman with systemic lupus erythematosus is admitted with severe anaemia and jaundice.',
-  cbc:hb(52,112,362,260,11.4,190),film:{sph:18,agg:5,poly:12,nrbc:2},feat:['sph','agg','poly','nrbc'],s:{bili:'68 µmol/L',ldh:'3.6 × ULN',hapt:'<0.1 g/L',phb:'260 mg/L',uhs:'positive',malb:'present'},site:'both',
+  cbc:hb(52,112,362,260,11.4,190),film:{sph:18,agg:5,poly:12,nrbc:2},feat:['sph','agg','poly','nrbc'],s:{bili:'68 µmol/L (3.98 mg/dL)',ldh:'3.6 × ULN',hapt:'<0.1 g/L (<10 mg/dL)',phb:'260 mg/L',uhs:'positive',malb:'present'},site:'both',
   t:{dat:'POSITIVE: anti-IgG 3+, anti-C3d 3+',elu:'warm IgG autoantibody',cold:'cold IgM, titre 128, reacting at 30 °C'},key:['dat','cold'],dx:'mixed',near:['waiha','cad'],
   why:'Both a warm IgG autoantibody and a cold IgM antibody of high thermal amplitude (reacting at or above 30 °C): mixed-type autoimmune haemolytic anaemia, often with SLE or lymphoma (D&L p256, p259).'},
  {id:'drug',sex:'m',title:'Man, 52 · long antibiotic course',story:'A 52-year-old man has had very high-dose intravenous penicillin for three weeks for endocarditis of a native valve. His haemoglobin is now falling.',
-  cbc:hb(86,103,348,240,8.9,310),film:{sph:16,poly:9},feat:['sph','poly'],s:{bili:'33 µmol/L',ldh:'1.9 × ULN',hapt:'0.2 g/L'},site:'extra',
+  cbc:hb(86,103,348,240,8.9,310),film:{sph:16,poly:9},feat:['sph','poly'],s:{bili:'33 µmol/L (1.93 mg/dL)',ldh:'1.9 × ULN',hapt:'0.2 g/L (20 mg/dL)'},site:'extra',
   t:{dat:'POSITIVE (strong): anti-IgG 4+, anti-C3d −',elu:'eluate does not react with normal red cells',drug:'POSITIVE: reacts only with penicillin-coated cells'},key:['dat','drug'],dx:'drug',near:['waiha','dhtr'],
   why:'High-dose penicillin for weeks, strongly positive DAT with anti-IgG, and an antibody that reacts only with penicillin-treated cells (D&L p268–269). It stops when the drug is withdrawn.'},
  {id:'dhtr',sex:'f',title:'Woman, 38 · falling Hb after transfusion',story:'A 38-year-old woman with two previous pregnancies was transfused nine days ago after surgery. Her haemoglobin has dropped again and she is jaundiced.',
-  cbc:hb(79,98,340,205,10.6,260),film:{sph:14,poly:8},feat:['sph','poly'],s:{bili:'41 µmol/L',ldh:'2 × ULN',hapt:'0.1 g/L'},site:'extra',
+  cbc:hb(79,98,340,205,10.6,260),film:{sph:14,poly:8},feat:['sph','poly'],s:{bili:'41 µmol/L (2.4 mg/dL)',ldh:'2 × ULN',hapt:'0.1 g/L (10 mg/dL)'},site:'extra',
   t:{dat:'POSITIVE (mixed field): anti-IgG 2+, anti-C3d +',elu:'alloantibody against a transfused antigen (illustrative: anti-Jk(a))'},key:['dat','elu'],dx:'dhtr',near:['waiha','drug'],
   why:'A recent transfusion changes the meaning of a positive DAT: it may be an alloantibody on the donor cells. The eluate identifies it; an eluate is needed if the patient was transfused in the last month (D&L p256, p259). The antibody specificity is illustrative.'},
  {id:'hs',sex:'m',title:'Boy, 16 · jaundice and gallstones',story:'A 16-year-old boy has gallstones, a palpable spleen and intermittent jaundice. His mother had her spleen removed.',
-  cbc:hb(112,84,368,230,7.2,290),film:{sph:30,poly:9},feat:['sph','poly'],s:{bili:'38 µmol/L',ldh:'1.4 × ULN',hapt:'0.2 g/L'},site:'extra',
+  cbc:hb(112,84,368,230,7.2,290),film:{sph:30,poly:9},feat:['sph','poly'],s:{bili:'38 µmol/L (2.22 mg/dL)',ldh:'1.4 × ULN',hapt:'0.2 g/L (20 mg/dL)'},site:'extra',
   t:{ema:'MFI ratio 0.66',of:'increased: tail of fragile cells'},key:['dat','ema'],dx:'hs',near:['waiha','unst'],
   why:'Spherocytes, a raised MCHC, a family history and a NEGATIVE DAT, with EMA binding below 0.8: hereditary spherocytosis (D&L p232–234). Haemolysis is mainly in the spleen, so plasma haemoglobin is normal or only slightly raised (p217).'},
  {id:'g6pd',sex:'m',title:'Boy, 8 · dark urine after a meal',story:'An 8-year-old boy turned pale two days after eating fresh fava beans and passes urine the colour of cola. (Adult reference ranges are shown.)',
-  cbc:hb(66,92,350,120,14.5,330),film:{bite:14,icc:12,poly:4,sph:3},feat:['bite','icc','poly'],s:{bili:'58 µmol/L',ldh:'3.8 × ULN',hapt:'<0.1 g/L',phb:'700 mg/L (pink plasma)',uhs:'negative (too early)',malb:'present'},site:'intra',
+  cbc:hb(66,92,350,120,14.5,330),film:{bite:14,icc:12,poly:4,sph:3},feat:['bite','icc','poly'],s:{bili:'58 µmol/L (3.39 mg/dL)',ldh:'3.8 × ULN',hapt:'<0.1 g/L (<10 mg/dL)',phb:'700 mg/L (pink plasma)',uhs:'negative (too early)',malb:'present'},site:'intra',
   t:{g6s:'NO fluorescence (deficient)',g6a:'1.4 eu/g Hb',heinz:'Heinz bodies present'},key:['g6s','g6a'],dx:'g6pd',near:['oxid','unst'],
   why:'Acute haemolysis after fava beans with bite and irregularly contracted cells: the fluorescent screen shows no fluorescence and the assay is far below normal, so G6PD deficiency (D&L p238–245). The intravascular site and the age-adjusted ranges are for Dr Abeer to confirm.'},
  {id:'pkd',sex:'f',title:'Woman, 21 · anaemic since childhood',story:'A 21-year-old woman has been anaemic and mildly jaundiced since childhood. Her parents are cousins. Splenomegaly is present.',
-  cbc:hb(84,104,328,340,7.9,330),film:{poly:14,icc:2,nrbc:1},feat:['poly','nrbc'],s:{bili:'44 µmol/L',ldh:'1.8 × ULN',hapt:'0.2 g/L'},site:'extra',
+  cbc:hb(84,104,328,340,7.9,330),film:{poly:14,icc:2,nrbc:1},feat:['poly','nrbc'],s:{bili:'44 µmol/L (2.57 mg/dL)',ldh:'1.8 × ULN',hapt:'0.2 g/L (20 mg/dL)'},site:'extra',
   t:{pk:'3.9 eu/g Hb',of:'normal when fresh'},key:['dat','pk'],dx:'pkd',near:['hs','g6pd'],
   why:'Lifelong non-spherocytic haemolysis, negative DAT and low pyruvate kinase activity (D&L p246–247). A PK activity that is only "normal" with marked reticulocytosis would still be suspicious, because young cells have more enzyme (p247).'},
  {id:'pnh',sex:'m',title:'Man, 29 · dark morning urine',story:'A 29-year-old man passes dark urine some mornings, has attacks of abdominal pain and had a deep vein thrombosis last year.',
-  cbc:hb(82,101,330,175,2.9,96),film:{poly:9},feat:['poly'],s:{bili:'31 µmol/L',ldh:'7 × ULN',hapt:'<0.1 g/L',phb:'420 mg/L',uhs:'positive',malb:'present'},site:'intra',
+  cbc:hb(82,101,330,175,2.9,96),film:{poly:9},feat:['poly'],s:{bili:'31 µmol/L (1.81 mg/dL)',ldh:'7 × ULN',hapt:'<0.1 g/L (<10 mg/dL)',phb:'420 mg/L',uhs:'positive',malb:'present'},site:'intra',
   t:{pnh:'GPI-deficient clone: red cells (type III) and neutrophils lack CD59 and FLAER'},key:['dat','pnh'],dx:'pnh',near:['pch','mech'],
   why:'Intravascular haemolysis with haemosiderinuria, cytopenias and thrombosis, a negative DAT, and loss of GPI-linked proteins on flow: PNH. Flow cytometry is the gold standard (D&L p271, p274–278). Red cell clones are smaller than neutrophil clones because PNH cells are destroyed (p278).'},
  {id:'ttp',sex:'f',title:'Woman, 31 · confusion and bruises',story:'A 31-year-old woman is confused and feverish, with bruises and petechiae. Creatinine is mildly raised.',
-  cbc:hb(76,94,338,225,11.2,14),film:{schi:18,poly:10,nrbc:2,sph:3},feat:['schi','poly','nrbc'],s:{bili:'39 µmol/L',ldh:'6 × ULN',hapt:'<0.1 g/L',phb:'300 mg/L',uhs:'positive'},site:'intra',
+  cbc:hb(76,94,338,225,11.2,14),film:{schi:18,poly:10,nrbc:2,sph:3},feat:['schi','poly','nrbc'],s:{bili:'39 µmol/L (2.28 mg/dL)',ldh:'6 × ULN',hapt:'<0.1 g/L (<10 mg/dL)',phb:'300 mg/L',uhs:'positive'},site:'intra',
   t:{adamts:'severely reduced (illustrative: <10%)',coag:'PT, APTT, fibrinogen near normal; D-dimer slightly raised'},key:['coag','adamts'],dx:'ttp',near:['mech'],
   why:'Fragments with severe thrombocytopenia and a near-normal coagulation screen: thrombotic microangiopathy; ADAMTS13 is indicated for suspected TTP (D&L p255, p271). The ADAMTS13 value is illustrative: these chapters give no cut-off.'},
  {id:'mech',sex:'m',title:'Man, 61 · new valve, new anaemia',story:'A 61-year-old man had a mechanical aortic valve a year ago. He is now breathless; a new murmur suggests a leak around the valve.',
-  cbc:hb(92,90,334,190,7.4,188),film:{schi:11,poly:7},feat:['schi','poly'],s:{bili:'27 µmol/L',ldh:'3.5 × ULN',hapt:'<0.1 g/L',phb:'190 mg/L',uhs:'positive'},site:'intra',
+  cbc:hb(92,90,334,190,7.4,188),film:{schi:11,poly:7},feat:['schi','poly'],s:{bili:'27 µmol/L (1.58 mg/dL)',ldh:'3.5 × ULN',hapt:'<0.1 g/L (<10 mg/dL)',phb:'190 mg/L',uhs:'positive'},site:'intra',
   t:{},key:['coag','dat'],dx:'mech',near:['ttp'],
   why:'Fragments in a patient with a prosthetic valve and a leak, haemosiderinuria and a normal coagulation screen: mechanical haemolysis (D&L p254, p271). The platelet count is not strongly reduced.'},
  {id:'unst',sex:'f',title:'Girl, 12 · jaundice with every fever',story:'A 12-year-old girl gets jaundiced and passes dark urine with every infection. Her G6PD was reported normal. (Adult reference ranges are shown.)',
-  cbc:hb(94,88,310,210,6.8,270),film:{icc:12,bite:5,poly:8},feat:['icc','bite','poly'],s:{bili:'45 µmol/L',ldh:'1.9 × ULN',hapt:'<0.1 g/L',phb:'60 mg/L'},site:'extra',
+  cbc:hb(94,88,310,210,6.8,270),film:{icc:12,bite:5,poly:8},feat:['icc','bite','poly'],s:{bili:'45 µmol/L (2.63 mg/dL)',ldh:'1.9 × ULN',hapt:'<0.1 g/L (<10 mg/dL)',phb:'60 mg/L'},site:'extra',
   t:{heinz:'Heinz bodies present',stab:'UNSTABLE: early heavy precipitate (heat and isopropanol)'},key:['heinz','stab'],dx:'unst',near:['g6pd','oxid'],
   why:'Irregularly contracted cells and Heinz bodies with a normal G6PD: think of an unstable haemoglobin; the heat or isopropanol stability test shows early precipitation (D&L p255, p299–300). The mainly extravascular site is for Dr Abeer to confirm.'},
  {id:'oxid',sex:'m',title:'Man, 44 · new tablets, grey lips',story:'A 44-year-old man started dapsone for a skin disease a month ago. His lips look grey-blue and he is anaemic.',
-  cbc:hb(98,104,344,230,8.1,285),film:{bite:13,icc:9,poly:8},feat:['bite','icc','poly'],s:{bili:'30 µmol/L',ldh:'2 × ULN',hapt:'0.1 g/L',phb:'90 mg/L'},site:'both',
+  cbc:hb(98,104,344,230,8.1,285),film:{bite:13,icc:9,poly:8},feat:['bite','icc','poly'],s:{bili:'30 µmol/L (1.75 mg/dL)',ldh:'2 × ULN',hapt:'0.1 g/L (10 mg/dL)',phb:'90 mg/L'},site:'both',
   t:{heinz:'Heinz bodies present',g6a:'12.4 eu/g Hb (young cells)'},key:['heinz','g6a'],dx:'oxid',near:['g6pd','unst'],
   why:'An oxidant drug, irregularly contracted cells and Heinz bodies (with methaemoglobinaemia possible) with normal G6PD activity: oxidant-induced haemolysis (D&L p270–271). The "both" site is for Dr Abeer to confirm.'},
  {id:'g6trap',trap:1,sex:'m',title:'Man, 27 · "G6PD screen is normal"',story:'A 27-year-old man passed dark urine after an antimalarial tablet six days ago. The ward says G6PD deficiency is excluded because the screen was normal.',
-  cbc:hb(96,108,340,320,11.8,340),film:{poly:15,bite:4,icc:3},feat:['poly','bite','icc'],s:{bili:'36 µmol/L',ldh:'2.2 × ULN',hapt:'0.1 g/L',uhs:'positive'},site:'intra',
+  cbc:hb(96,108,340,320,11.8,340),film:{poly:15,bite:4,icc:3},feat:['poly','bite','icc'],s:{bili:'36 µmol/L (2.11 mg/dL)',ldh:'2.2 × ULN',hapt:'0.1 g/L (10 mg/dL)',uhs:'positive'},site:'intra',
   t:{g6s:'fluorescence present (reads as normal)',g6a:'6.9 eu/g Hb (low-normal despite marked reticulocytosis)',g6c:'many unstained red cells left',heinz:'few Heinz bodies'},key:['g6a','g6s'],dx:'g6pd',near:['oxid'],
   why:'Young red cells have more G6PD, so during recovery a deficient patient can screen as normal. A low-normal assay in the face of reticulocytosis should raise suspicion: repeat when the reticulocytes have settled (D&L p239, p245).'},
  {id:'het',trap:1,sex:'f',title:'Woman, 33 · normal screen, but…',story:'A 33-year-old woman had an episode of dark urine after fava beans last week. Her brother is known to be G6PD deficient. Her screen is normal.',
-  cbc:hb(101,96,342,150,8.4,300),film:{bite:5,icc:4,poly:7},feat:['bite','icc','poly'],s:{bili:'29 µmol/L',ldh:'1.7 × ULN',hapt:'0.2 g/L',uhs:'positive'},site:'intra',
+  cbc:hb(101,96,342,150,8.4,300),film:{bite:5,icc:4,poly:7},feat:['bite','icc','poly'],s:{bili:'29 µmol/L (1.7 mg/dL)',ldh:'1.7 × ULN',hapt:'0.2 g/L (20 mg/dL)',uhs:'positive'},site:'intra',
   t:{g6c:'mosaic: about 45% of red cells unstained',g6a:'5.8 eu/g Hb',heinz:'few Heinz bodies'},key:['g6c'],dx:'g6pd',near:['oxid'],
   why:'Screening tests miss most heterozygous women because of their two red cell populations; the cytochemical stain shows the mosaic (D&L p240–241, p245). The assay value is illustrative.'},
  {id:'datpos',trap:1,sex:'m',title:'Man, 72 · "DAT positive, start steroids?"',story:'A 72-year-old man in hospital with pneumonia and kidney disease has mild anaemia. Someone ordered a DAT and it is positive.',
-  cbc:hb(112,89,330,55,13.6,390),film:{},feat:['none'],s:{bili:'8 µmol/L',hapt:'3.1 g/L'},site:'none',
+  cbc:hb(112,89,330,55,13.6,390),film:{},feat:['none'],s:{bili:'8 µmol/L (0.47 mg/dL)',hapt:'3.1 g/L (310 mg/dL)'},site:'none',
   t:{dat:'weakly POSITIVE: anti-C3d +, anti-IgG −'},key:['dat','elu'],dx:'datpos',near:['waiha','cad'],
   why:'No reticulocytosis, normal bilirubin and a high haptoglobin: no haemolysis. Weak complement-only positive DATs are common in hospital patients (about 8%) and do not make a diagnosis of AIHA (D&L p260–261).'},
  {id:'liver',trap:1,sex:'f',title:'Woman, 50 · "no haptoglobin"',story:'A 50-year-old woman with cirrhosis has an undetectable haptoglobin and raised bilirubin. Is she haemolysing?',
-  cbc:hb(108,103,328,62,4.6,104),film:{},feat:['none'],s:{bili:'38 µmol/L (much of it conjugated)',ldh:'1.1 × ULN',hapt:'<0.1 g/L'},site:'none',
+  cbc:hb(108,103,328,62,4.6,104),film:{},feat:['none'],s:{bili:'38 µmol/L (2.22 mg/dL) (much of it conjugated)',ldh:'1.1 × ULN',hapt:'<0.1 g/L (<10 mg/dL)'},site:'none',
   t:{},key:['dat'],dx:'liver',near:[],
   why:'Haptoglobin is made in the liver: a low level without other evidence of haemolysis may simply be liver disease (D&L p219). Reticulocytes and plasma haemoglobin are normal. Target cells are not drawn here.'}];
 
@@ -304,7 +304,7 @@ function vFilm(){const c=st.c,D=st.featDone;task(D?'Film read. Next: is this hae
 /* ---------- step 3: haemolysis screen ---------- */
 const sv=(c,k)=>c.s[k]||SCR[k].d;
 function vScreen(){const c=st.c;task(!st.run?'Run the haemolysis screen.':st.site?'Now order the tests that find the cause.':'Is there haemolysis, and where is it happening?');
-  side((st.run?`<div class="cl-card"><h3>Haemolysis screen</h3><table class="cl-tbl cl-res"><tr><td>Reticulocytes</td><td>${c.cbc.ret} ×10⁹/L<div class="cl-src">ref 50–100 · D&amp;L p11</div></td></tr>${Object.entries(SCR).map(([k,S])=>`<tr><td>${S.n}</td><td>${esc(sv(c,k))}<div class="cl-src">ref ${esc(S.ref)} · ${esc(S.src)}</div></td></tr>`).join('')}</table></div>
+  side((st.run?`<div class="cl-card"><h3>Haemolysis screen</h3><table class="cl-tbl cl-res"><tr><td>Reticulocytes</td><td>${c.cbc.ret} ×10⁹/L<div class="cl-src">ref 50–100 (0.5–2.5%) · D&amp;L p11</div></td></tr>${Object.entries(SCR).map(([k,S])=>`<tr><td>${S.n}</td><td>${esc(sv(c,k))}<div class="cl-src">ref ${esc(S.ref)} · ${esc(S.src)}</div></td></tr>`).join('')}</table></div>
    <div class="cl-card"><h3>Your reading</h3><div class="cl-ans" id="hmSite" style="flex-direction:column;align-items:stretch">${SITE.map(([k,t])=>`<button data-v="${k}" style="text-align:left" class="${ansClass(st.site,c.site,k)}" ${st.site?'disabled':''}>${t}</button>`).join('')}</div>${st.site?`<p class="${st.site===c.site?'':'cl-flag'}">${st.site===c.site?'✓ Right.':'✗ The better reading is: '+SITE.find(x=>x[0]===c.site)[1]+'.'}</p><p class="cl-sub">Haptoglobin falls with haemolysis at either site; marked haemoglobinaemia and haemosiderin in urine point to intravascular destruction (D&amp;L p217–221).</p>`:''}</div>`:story()));
   if(!st.run){ctrl('<button class="cl-btn" id="hmRun">▶ Run the screen</button>');$('#hmRun',root).onclick=()=>{st.run=true;vScreen();draw()}}
   else next('tests',st.site?'Next: specific tests':'Give your reading.',!!st.site);
@@ -339,7 +339,7 @@ function vDx(){const c=st.c;task(st.dxPick?'Read your report. Try another case f
 
 /* ---------- book values card ---------- */
 function refCard(){const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px';
-  const rows=[['Haemoglobin','men 13.0–17.0, women 12.0–15.0 g/dL','D&L p11'],['MCV · MCHC','83–101 fL · 31.5–34.5 g/dL','D&L p11'],['Reticulocytes','50–100 ×10⁹/L','D&L p11']].concat(Object.values(SCR).map(S=>[S.n,S.ref,S.src]),TESTS.flatMap(g=>g[1].map(t=>[t[1],t[3],t[4]])));
+  const rows=[['Haemoglobin','men 13.0–17.0, women 12.0–15.0 g/dL','D&L p11'],['MCV · MCHC','83–101 fL · 31.5–34.5 g/dL','D&L p11'],['Reticulocytes','50–100 ×10⁹/L (0.5–2.5%)','D&L p11']].concat(Object.values(SCR).map(S=>[S.n,S.ref,S.src]),TESTS.flatMap(g=>g[1].map(t=>[t[1],t[3],t[4]])));
   ov.innerHTML=`<div class="cl" style="max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:14px"><div class="cl-row" style="justify-content:space-between"><h3 style="margin:0">Book values</h3><button class="cl-btn ghost" data-x="1">✕ Close</button></div>
    <table class="cl-tbl"><tr><th>Test</th><th>Reference or rule</th><th>Source</th></tr>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="cl-src">${esc(r[2])}</td></tr>`).join('')}</table></div>`;
   document.body.appendChild(ov);ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-x]'))ov.remove()})}
@@ -366,7 +366,7 @@ function draw(){const cv=root&&$('#hmCv',root);if(!cv||!st)return;const c=st.c,W
   else if(k==='ema'){axes();const m=parseFloat(res(c,k).replace('MFI ratio ',''))||1;const curve=(mu,col,fill)=>{x.beginPath();for(let i=0;i<=100;i++){const X=P+24+(W-2*P-24)*i/100,v=Math.exp(-Math.pow((i-mu)/9,2));x[i?'lineTo':'moveTo'](X,H-36-v*(H-90))}x.strokeStyle=col;x.lineWidth=2;x.stroke();if(fill){x.fillStyle=fill;x.fill()}x.lineWidth=1};
     curve(64,'#6fb3ff');curve(64*m,'#ffc24b','rgba(255,194,75,.18)');T(x,'blue: normal controls · amber: patient · EMA fluorescence →',P+24,H-14,'#9fb0d0','12px system-ui')}
   else if(k==='of'){axes();const inc=/fragile/.test(res(c,k));const curve=(mu,col,tail)=>{x.beginPath();for(let i=0;i<=100;i++){const s=2+i/100*5,v=Math.min(1,1/(1+Math.exp((s-mu)*5))*(1-tail)+tail/(1+Math.exp((s-5.6)*4))),X=P+24+(W-2*P-24)*i/100;x[i?'lineTo':'moveTo'](X,H-36-v*(H-90))}x.strokeStyle=col;x.lineWidth=2;x.stroke();x.lineWidth=1};
-    curve(4.2,'#6fb3ff',0);curve(4.2+(inc?.35:0),'#ffc24b',inc?.25:0);T(x,'lysis % against NaCl 2 → 7 g/L · blue: normal · amber: patient',P+24,H-14,'#9fb0d0','12px system-ui')}
+    curve(4.2,'#6fb3ff',0);curve(4.2+(inc?.35:0),'#ffc24b',inc?.25:0);T(x,'lysis % against NaCl 2 → 7 g/L (0.2 → 0.7%) · blue: normal · amber: patient',P+24,H-14,'#9fb0d0','12px system-ui')}
   else if(k==='pnh'){axes();const pos=/clone:/.test(res(c,k)),R=rnd(c.id+'pnh');for(let i=0;i<700;i++){const bad=pos&&i<280,X=P+24+(W-2*P-24)*(bad?.18:.72)+(R()+R()+R()-1.5)*W*.07,Y=40+(H-76)*.45+(R()+R()+R()-1.5)*H*.13;x.fillStyle=bad?'#ffc24b':'#6fb3ff';x.fillRect(X,Y,2,2)}
     T(x,'CD59 →  (amber: GPI-deficient cells)',P+24,H-14,'#9fb0d0','12px system-ui')}}
 
