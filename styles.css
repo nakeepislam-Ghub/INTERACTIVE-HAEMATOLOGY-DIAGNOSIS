@@ -1634,7 +1634,8 @@ a{text-underline-offset:.18em}
 .kl-cbc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .kl-cbc span{background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;padding:4px 10px}.kl-cbc small{display:block;color:var(--ink-2);font-size:.75rem}
 .kl-task{margin:6px 0}
-.kl-view canvas{display:block;width:100%;max-width:1200px;height:auto;margin:auto;touch-action:manipulation;cursor:crosshair}
+.kl-view{background:#0d0b10;scroll-margin-top:max(0px,var(--hdr,6.5rem) - 5.5rem)}
+.kl-view canvas{display:block;width:100%;max-width:min(1100px,max(360px,calc((100vh - 250px) * .95)));height:auto;margin:auto;touch-action:manipulation;cursor:crosshair}
 .kl-bar{position:sticky;bottom:var(--kl-bottom,0px);z-index:4;display:flex;gap:10px;align-items:center;padding:8px 10px;background:var(--card);border-block:1px solid var(--rule)}
 .kl-eye{width:112px;height:112px;flex:none;border-radius:50%;border:2px solid var(--rule);background:var(--paper-2)}
 .kl-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1}
