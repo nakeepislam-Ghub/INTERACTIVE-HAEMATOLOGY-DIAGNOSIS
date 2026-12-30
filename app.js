@@ -63,7 +63,7 @@ function partOf(n){return BOOK.findIndex(b=>b.items.some(x=>x.n===n))}
 function buildToc(cur){const isCh=typeof cur==='number'&&cur>0;
   if(isCh)lsSet('lastpos',JSON.stringify({h:'#ch'+cur,t:`${LABEL[cur]} · ${TITLES[cur]}`}));
   const lp=lastPos(),lpN=lp&&/^#ch(\d+)$/.exec(lp.h),openP=isCh?partOf(cur):lpN?partOf(+lpN[1]):-1;
-  const LABS=['practical','hblab','coaglab','haemlab','countlab','flowedu'],isK=k=>cur===k||(k==='practical'&&LABS.includes(cur));
+  const LABS=['practical','marrowcards','hblab','coaglab','haemlab','countlab','flowedu'],isK=k=>cur===k||(k==='practical'&&LABS.includes(cur));
   const nv=(k,h,t)=>`<a class="nv${isK(k)?' cur':''}" href="${h}"${cur===k?' aria-current="page"':''}>${nvi(typeof k==='string'?k:'home')}<span>${t}</span></a>`;
   let html='<div class="nv-main">'+nv(0,'#home','Cover and contents')+nv('start','#start','Start here')+nv('documentary','#documentary','Documentary')+nv('book','#book','Original book')+nv('atlas','#atlas','Atlas')+nv('dx','#diagnosis','Integrated diagnosis')+nv('practical','#practical','Virtual Haematology Lab')+nv('practice','#practice','Practice')+nv('exam','#exam','Mock exam')+nv('progress','#progress','My progress')+'</div>';
   if(lp&&!(isCh&&lp.h==='#ch'+cur))html+=`<a class="nv-last" href="${lp.h}"><small>Continue where you stopped</small><span>${esc(lp.t)}</span></a>`;
@@ -401,6 +401,7 @@ function route(){const h=location.hash.slice(1);
   else if(/^coag-lab(\/[\w-]+)?$/.test(h))coagLab(h.split('/')[1]);
   else if(/^haemolysis-lab(\/[\w-]+)?$/.test(h))haemLab(h.split('/')[1]);
   else if(/^count-lab(\/\d+)?$/.test(h))countLab(h.split('/')[1]);
+  else if(/^marrow-cards(\/\d+)?$/.test(h))marrowCards(h.split('/')[1]);
   else if(h==='practical'||h==='virtual-lab')practicalPage();
   else if(h==='atlas')atlas();
   else if(/^diagnosis(\/[\w-]+)?$/.test(h))dxPage(h.split('/')[1]);
@@ -2154,7 +2155,7 @@ function practicalPage(){
    ['#cbc-quiz','cbc','plasma','CBC first','الصورة الدموية أولًا','See the blood count with the blood film, guess the diagnosis, then open the marrow and the other tests if you need them.',[['#cbc-quiz','Start a case'],['#diagnosis','Integrated diagnosis']]],
    ['#diagnosis','dx','haem','Integrated diagnosis','التشخيص المتكامل','Put it all together for each disease: the blood count, the film, the marrow and the special tests, step by step.',[['#diagnosis','Open integrated diagnosis'],['#cbc-quiz','Try CBC first']]],
    ['#count-lab','atlas','plasma','Cell counting lab','معمل عدّ الخلايا','Name every cell on a simulated blood film built from real cell photographs, estimate the platelets and name the pattern. New fields every time. 8 cases.',[['#count-lab','Start counting']]],
-   ['#ch49','marrow','stain','Bone marrow examination','فحص نخاع العظم','Aspirate and trephine: what the book already teaches, the marrow images in the Atlas and the marrow step of each integrated diagnosis.',[['#ch49','Marrow structure and examination'],['#ch43/sec-5','Marrow examination in malignancy'],['#atlas','Marrow images in the Atlas','marrow'],['#diagnosis','Integrated diagnosis']]],
+   ['#ch49','marrow','stain','Bone marrow examination','فحص نخاع العظم','Aspirate and trephine: 12 short study cards on normal marrow and the biopsy, then the chapter, the marrow images in the Atlas and the marrow step of each integrated diagnosis.',[['#marrow-cards','Study cards'],['#ch49','Marrow structure and examination'],['#ch43/sec-5','Marrow examination in malignancy'],['#atlas','Marrow images in the Atlas','marrow'],['#diagnosis','Integrated diagnosis']]],
    ['#flowedu','flow','ok','Flow cytometry','قياس التدفق الخلوي','FlowEdu course: gating, singlets, compensation, marker glossary and clinical cases, plus the Virtual cytometer that runs narrated samples.',[['#flowedu','Open FlowEdu'],['#flowedu/cytometer','Virtual cytometer']]],
    ['#ch43/sec-8','dna','haem','Cytogenetics and molecular genetics','الوراثة الخلوية والجزيئية','Karyotype, FISH, PCR, sequencing and minimal residual disease from the book, with the PCR stepper and the CML t(9;22) 3D scene.',[['#ch43/sec-8','Cytogenetics'],['#ch43/sec-9','Molecular techniques'],['#ch43/pcrlab','PCR stepper'],['#ch43/sec-10','Minimal residual disease'],['#ch13','CML t(9;22) in 3D']]],
    ['#hb-lab','hb','intr','Haemoglobin lab','معمل الهيموجلوبين','Alkaline and acid electrophoresis and HPLC on 16 unknown samples, with narrated worked examples in English and Egyptian Arabic.',[['#hb-lab','Open the Hb lab']]],
@@ -2169,6 +2170,13 @@ function practicalPage(){
   view.querySelectorAll('a[data-at]').forEach(a=>a.addEventListener('click',()=>{AT.type=a.dataset.at;AT.sys='all';AT.src='all';AT.q='';AT.mode='browse';AT.quiz=null}));
   document.title="Practical · Virtual Haematology Lab · Interactive Haematology Diagnosis";buildToc('practical');
   crumbs([['Contents','#home'],['Practical · Virtual Haematology Lab']]);scrollTo(0,0)}
+function marrowCards(card){
+  view.innerHTML=`<div class="wide pg-hero pr-hero"><div class="pg-hero-tx"><div class="eyebrow">Bone marrow examination · Pilot</div><h1>Study cards: normal marrow and the biopsy</h1>
+    <p>Twelve short cards on aspiration and trephine biopsy. Each has key points, a pearl, a pitfall and two questions.</p></div>
+    <div class="meta pg-meta"><span>Facts from Dacie and Lewis 12th ed., chapter 7, with the page on every card</span><span>Openly licensed images and our own schematics</span><span>Awaiting review by Ass. Prof. Abeer Mohammed</span></div></div>
+    <section class="wide" id="mcHost" style="margin-bottom:2rem"></section>`+footer();
+  loadJS('marrowcards.js').then(()=>window.MarrowCards.mount($('#mcHost'),{card})).catch(()=>{$('#mcHost').innerHTML='<p class="note col">The cards could not load. Open this page once while online so they are saved for offline use.</p>'});
+  document.title='Bone marrow study cards · Interactive Haematology Diagnosis';buildToc('marrowcards');crumbs([['Contents','#home'],['Practical · Virtual Haematology Lab','#practical'],['Bone marrow study cards']]);scrollTo(0,0)}
 function countLab(cs){
   view.innerHTML=`<div class="wide pg-hero hb-hero"><div class="pg-hero-tx"><div class="eyebrow">Virtual lab · Blood film</div><h1>Cell counting lab</h1>
     <p>Count a simulated blood film the way you count a real one: name every white cell, estimate the platelets from their ratio to red cells, correct for nucleated red cells when needed, then name the pattern. New fields every time.</p></div>

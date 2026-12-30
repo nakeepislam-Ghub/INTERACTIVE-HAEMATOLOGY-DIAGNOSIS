@@ -1700,3 +1700,47 @@ a.inst-go{text-decoration:none}
 @media (max-width:640px){.mt-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.mt-flow img{transition:none}}
 .mt-flow span::first-letter{text-transform:uppercase}
+
+/* Bone marrow study cards */
+.mc{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:var(--s5);align-items:start}
+.mc-nav ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mc-nav button{display:flex;gap:var(--s2);width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:var(--s2);color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+.mc-nav button span{flex:0 0 1.6rem;font-family:var(--mono);color:var(--ink-2)}
+.mc-nav button[aria-current]{background:var(--paper-2);color:var(--haem)}
+.mc-count{font-size:.85rem;color:var(--ink-2);margin:0 0 var(--s2)}
+.mc-card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:var(--s5);display:grid;gap:var(--s4);min-width:0;scroll-margin-top:5rem}
+.mc-card h2{margin:0;font-family:var(--display)}
+.mc-card h3{margin:0 0 var(--s2);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.mc-card p{margin:0}
+.mc-card ul{margin:0;padding-left:1.2rem}
+.mc-n{font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
+.mc-card .mc-take{margin-top:var(--s2);font-size:1.12rem;color:var(--stain)}
+.mc-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s3)}
+.mc-fig{margin:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.mc-fig button{display:block;width:100%;padding:0;border:0;background:var(--paper-2);cursor:zoom-in}
+.mc-fig img{display:block;width:100%;height:210px;object-fit:contain}
+.mc-fig svg{display:block;width:100%;max-width:460px;margin:0 auto;padding:var(--s3)}
+.mc-fig figcaption{padding:var(--s2) var(--s3);font-size:.85rem;color:var(--ink-2)}
+.mc-svg{grid-column:1/-1}
+.mc-tb{border-collapse:collapse;width:100%;max-width:26rem;font-variant-numeric:tabular-nums}
+.mc-tb caption{text-align:left;font-size:.85rem;color:var(--ink-2)}
+.mc-tb th,.mc-tb td{text-align:left;padding:3px var(--s2);border-bottom:1px solid var(--rule)}
+.mc-pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s3)}
+.mc-pearl,.mc-pit,.mc-differ{border-left:3px solid var(--ok);background:var(--paper-2);border-radius:8px;padding:var(--s3)}
+.mc-pit{border-left-color:var(--bad)}
+.mc-differ{border-left-color:var(--plasma)}
+.mc-pearl b,.mc-pit b,.mc-differ b{display:block}
+.mc-q{border:1px solid var(--rule);border-radius:10px;padding:var(--s3);margin:0 0 var(--s3);display:grid;gap:var(--s2);min-width:0}
+.mc-q legend{font-weight:600;padding:0 var(--s1)}
+.mc-q button{text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:var(--s2) var(--s3);cursor:pointer}
+.mc-q button.yes{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.mc-q button.no{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.mc-why:empty{display:none}
+.mc-src{font-size:.85rem;color:var(--ink-2)}
+.mc-act{display:flex;gap:var(--s2);justify-content:space-between;flex-wrap:wrap}
+.mc-act .btn:disabled{opacity:.4}
+.mc-lb{border:1px solid var(--rule);border-radius:12px;padding:var(--s3);width:min(960px,94vw);background:var(--card);color:var(--ink)}
+.mc-lb::backdrop{background:rgba(10,8,20,.75)}
+.mc-lb img{display:block;width:100%;max-height:70vh;object-fit:contain}
+.mc-cap{font-size:.9rem;margin:var(--s2) 0}
+@media (max-width:820px){.mc{grid-template-columns:minmax(0,1fr)}.mc-nav ol{display:flex;overflow-x:auto}.mc-nav button{width:auto;font-size:0;gap:0;justify-content:center;border:1px solid var(--rule);min-width:2.4rem}.mc-nav button span{font-size:.9rem;flex:none}.mc-card{padding:var(--s4)}}
