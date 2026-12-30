@@ -5,4 +5,5 @@ images for development of automatic recognition systems", Mendeley Data, V1, doi
 Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Changes made: cells cut out from their frames, colour-matched to one background, resized, packed into sheets and
 rearranged by the app into simulated composite fields. No endorsement by the authors is implied.
-Copy used: https://huggingface.co/datasets/nirschl-lab/acevedo_et_al_2020 (test split).
+Copy used: the authors' full archive from the Mendeley Data page above (PBC_dataset_normal_DIB.zip, SHA-256
+6c50b82d1ab499b0b5a6beda0d0f75e6013df4a7233f116da354351ac10ca4f8, matching the hash published there).

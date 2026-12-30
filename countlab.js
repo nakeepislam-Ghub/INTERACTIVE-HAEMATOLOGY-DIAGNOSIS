@@ -56,15 +56,29 @@ const CASES=[
 ];
 
 const PXUM=7.5;
-/* wide screens: 1200×900 with up to 10 cells; phones: a taller, narrower field with up to 8, so cells stay tappable */
-let W=1200,H=900,COLS=4,ROWS=3,PER=10,CW=300,RH=300;
-function shape(narrow){[W,H,COLS,ROWS,PER]=narrow?[780,1080,2,4,8]:[1200,900,4,3,10];CW=W/COLS;RH=H/ROWS}
+/* The field is round, like the view down a microscope eyepiece: a circle of radius FR inside a W×W square, with a
+   caption strip under it. Phones get a smaller circle with fewer cells, so they stay large enough to tap. */
+let W=1100,H=1158,FR=540,PER=8;
+function shape(narrow){[W,H,FR,PER]=narrow?[860,918,420,6]:[1100,1158,540,8]}
+const off=(x,y)=>Math.hypot(x-W/2,y-W/2);
+/* a random point inside the circle, at least m from its edge */
+const spot=m=>{const d=(FR-m)*Math.sqrt(Math.random()),t=rnd(0,6.283);return{x:W/2+d*Math.cos(t),y:W/2+d*Math.sin(t)}};
+/* white cells whole inside the field and clear of each other; start again if the random layout gets stuck */
+function place(rs){
+  for(let go=0;go<200;go++){const out=[];
+    for(const r of rs){let p=null;for(let t=0;t<80&&!p;t++){const c=spot(r+34);if(out.every(o=>Math.hypot(c.x-o.x,c.y-o.y)>r+o.r+46))p=c}
+      if(!p)break;out.push({x:p.x,y:p.y,r})}
+    if(out.length===rs.length)return out}
+  return rs.map((r,i)=>({x:W/2+(FR-r-34)*Math.cos(i*6.283/rs.length),y:W/2+(FR-r-34)*Math.sin(i*6.283/rs.length),r}));
+}
 let DATA=null;
 function load(){
   if(DATA)return DATA;
   const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
-  return DATA=Promise.all([fetch('img/count/cells-v1.json').then(r=>r.json()),img('img/count/cells-wbc-v1.webp'),img('img/count/cells-rbc-v1.webp')])
-    .then(([J,wbc,rbc])=>({J,wbc,rbc})).catch(e=>{DATA=null;throw e});
+  /* white-cell rects are [x,y,w,h,sheet]; the list of sheet files is in the JSON */
+  return DATA=fetch('img/count/cells-v2.json').then(r=>r.json()).then(J=>
+      Promise.all([J.files.rbc,...J.files.wbc].map(f=>img('img/count/'+f))).then(([rbc,...wbc])=>({J,rbc,wbc})))
+    .catch(e=>{DATA=null;throw e});
 }
 
 /* spread the per-100 mix over n cells (largest remainder), so the field contents equal the case values */
@@ -77,39 +91,46 @@ function deck(mix,n){
 
 /* make one field: white cells (or platelets) plus a monolayer of red cells */
 function makeField(D,kinds,nPlt){
-  const whites=[],slots=shuffle([...Array(COLS*ROWS).keys()]);
   const bags={};
-  kinds.forEach((k,i)=>{const s=slots[i],r=D.J.sheets.wbc[k];if(!bags[k]||!bags[k].length)bags[k]=shuffle(r.slice());const rc=bags[k].pop();
-    whites.push({k,rc,sh:'wbc',x:CW/2+(s%COLS)*CW+rnd(-.2,.2)*CW,y:RH/2+(s/COLS|0)*RH+rnd(-.18,.18)*RH,a:rnd(0,6.283),fl:Math.random()<.5,r:Math.max(rc[2],rc[3])/2,lab:null})});
+  const chosen=kinds.map(k=>{if(!bags[k]||!bags[k].length)bags[k]=shuffle(D.J.sheets.wbc[k].slice());const rc=bags[k].pop();return{k,rc,r:Math.max(rc[2],rc[3])/2}});
+  const at=place(chosen.map(c=>c.r));
+  const whites=chosen.map((c,i)=>({k:c.k,rc:c.rc,sh:'wbc',x:at[i].x,y:at[i].y,a:rnd(0,6.283),fl:Math.random()<.5,r:c.r,lab:null}));
   const reds=[],step=8.3*PXUM;
-  for(let row=0;row*step*.9<H;row++)for(let c=0;c*step<W;c++){
+  /* red cells run past the edge and are clipped by it, as in a real field */
+  for(let row=0;row*step*.9<W;row++)for(let c=0;c*step<W;c++){
     const x=c*step+(row%2)*step/2+rnd(-12,12)+22,y=row*step*.9+rnd(-12,12)+24;
-    if(Math.random()<.1||x<26||y<26||x>W-26||y>H-26)continue;
+    if(Math.random()<.1||off(x,y)>FR+22)continue;
     if(whites.some(w=>Math.hypot(x-w.x,y-w.y)<w.r+30))continue;
     reds.push({rc:pick(D.J.sheets.rbc.rbc),sh:'rbc',x,y,a:rnd(0,6.283),fl:Math.random()<.5});
   }
   shuffle(reds);
-  return {whites,reds,plts:[],addPlt(n){
-    while(this.plts.length<n){const x=rnd(30,W-30),y=rnd(30,H-78);
+  /* "red cells in the field" = those whose centre is inside the circle */
+  return {whites,reds,nRed:reds.filter(o=>off(o.x,o.y)<=FR).length,plts:[],addPlt(n){
+    while(this.plts.length<n){const{x,y}=spot(30);
       if(this.plts.some(p=>Math.hypot(x-p.x,y-p.y)<34))continue;
       this.plts.push({rc:pick(D.J.sheets.rbc.plt),sh:'rbc',x,y,a:rnd(0,6.283),fl:false,mark:false})}return this}}.addPlt(nPlt);
 }
-function sprite(g,D,o){const[sx,sy,w,h]=o.rc;g.save();g.translate(o.x,o.y);g.rotate(o.a);if(o.fl)g.scale(-1,1);g.drawImage(D[o.sh],sx,sy,w,h,-w/2,-h/2,w,h);g.restore()}
+function sprite(g,D,o){const[sx,sy,w,h]=o.rc;g.save();g.translate(o.x,o.y);g.rotate(o.a);if(o.fl)g.scale(-1,1);g.drawImage(o.sh==='rbc'?D.rbc:D.wbc[o.rc[4]],sx,sy,w,h,-w/2,-h/2,w,h);g.restore()}
 function paint(cv,D,F){
-  const g=cv.getContext('2d');g.fillStyle=`rgb(${D.J.bg})`;g.fillRect(0,0,W,H);
+  const g=cv.getContext('2d'),c=W/2;g.fillStyle='#0d0b10';g.fillRect(0,0,W,H);
+  g.save();g.beginPath();g.arc(c,c,FR,0,6.283);g.clip();g.fillStyle=`rgb(${D.J.bg})`;g.fillRect(0,0,W,W);
   F.reds.forEach(o=>sprite(g,D,o));F.whites.forEach(o=>sprite(g,D,o));F.plts.forEach(o=>sprite(g,D,o));
+  const v=g.createRadialGradient(c,c,FR*.86,c,c,FR);v.addColorStop(0,'rgba(25,10,20,0)');v.addColorStop(1,'rgba(25,10,20,.4)');g.fillStyle=v;g.fillRect(0,0,W,W);g.restore();
   F.base=F.base||g.getImageData(0,0,W,H);
 }
 function overlay(cv,F,sel){
   const g=cv.getContext('2d');g.putImageData(F.base,0,0);g.lineWidth=3;g.textAlign='center';g.textBaseline='middle';
   F.whites.forEach(w=>{
     if(w===sel){g.strokeStyle='#d97706';g.lineWidth=5;g.setLineDash([12,8]);g.beginPath();g.arc(w.x,w.y,w.r+10,0,6.283);g.stroke();g.setLineDash([])}
-    if(w.lab){g.font='600 22px sans-serif';const t=NAME[w.lab],tw=g.measureText(t).width+16,y=w.y+w.r+14>H-80?w.y-w.r-18:w.y+w.r+14,x=Math.max(tw/2+4,Math.min(W-tw/2-4,w.x));
+    if(w.lab){g.font='600 22px sans-serif';const t=NAME[w.lab],tw=g.measureText(t).width+16;
+      /* keep the name inside the circle */
+      let y=w.y+w.r+14;if(off(w.x,y+15)>FR-6)y=w.y-w.r-18;
+      const half=Math.sqrt(Math.max(0,FR*FR-(Math.abs(y-W/2)+15)**2)),x=Math.max(W/2-half+tw/2,Math.min(W/2+half-tw/2,w.x));
       g.fillStyle='rgba(30,20,50,.85)';g.fillRect(x-tw/2,y-15,tw,30);g.fillStyle='#fff';g.fillText(t,x,y+1)}
   });
   F.plts.forEach(p=>{if(p.mark){g.strokeStyle='#d97706';g.lineWidth=3;g.beginPath();g.arc(p.x,p.y,22,0,6.283);g.stroke()}});
   const L=W<1000?['Composite simulation, not a patient film','Real cells: Acevedo et al., CC BY 4.0 (modified)']:['Composite simulation · real cells: Acevedo et al., CC BY 4.0 (modified) · not a patient film'];
-  g.font='600 19px sans-serif';g.textAlign='left';L.forEach((s,i)=>{const y=H-20-(L.length-1-i)*27,tw=g.measureText(s).width;g.fillStyle='rgba(255,255,255,.88)';g.fillRect(6,y-14,tw+16,27);g.fillStyle='#3b1a4a';g.fillText(s,14,y)});
+  g.font='600 19px sans-serif';g.fillStyle='#e9e4ef';L.forEach((t,i)=>g.fillText(t,W/2,H-16-(L.length-1-i)*26));
 }
 
 function mount(host,opt){
@@ -174,9 +195,9 @@ function mount(host,opt){
     S.F=null;
   }
   function platelet(){
-    const F=makeField(D,[],0),R=F.reds.length,n=Math.max(1,Math.round(S.c.plt*R/(S.c.rcc*1000)));F.addPlt(n);S.F=F;S.R=R;S.P=n;
+    const F=makeField(D,[],0),R=F.nRed,n=Math.max(1,Math.round(S.c.plt*R/(S.c.rcc*1000)));F.addPlt(n);S.F=F;S.R=R;S.P=n;
     root.innerHTML=`<div class="kl-pad"><div class="kl-head"><b>Case ${S.i+1}</b> · platelet estimate</div>${cbc()}
-      <p class="kl-task">Count the platelets in this thin area (tap each one to mark it). Then estimate the count from the platelet : red cell ratio: <b>platelets ÷ red cells × RBC count × 1000 = ×10⁹/L</b> (method: Dacie and Lewis p.27). This field holds <b>${R} red cells</b> (counted for you).</p></div>
+      <p class="kl-task">Count the platelets in this field (tap each one to mark it). Then estimate the count from the platelet : red cell ratio: <b>platelets ÷ red cells × RBC count × 1000 = ×10⁹/L</b> (method: Dacie and Lewis p.27). This field holds <b>${R} red cells</b> (counted for you).</p></div>
       <div class="kl-view"><canvas width="${W}" height="${H}" aria-label="Simulated field for platelet counting" tabindex="0"></canvas></div>
       <div class="kl-pad"><p class="kl-tally"><b>Platelets marked: <span data-k="marked">0</span></b></p>
       <form class="kl-form"><label>Your platelet estimate (×10⁹/L) <input type="number" min="0" max="3000" step="1" required inputmode="numeric" name="plt"></label>
@@ -231,7 +252,7 @@ function mount(host,opt){
       else if(b.dataset.lab)label(b.dataset.lab);
       else if(b.dataset.dx!=null)answer(b);
       else if(b.dataset.act==='menu'){menu();top()}
-      else if(b.dataset.act==='next'){keep();S.f++;if(S.f<S.fields.length)showField();else platelet();top()}
+      else if(b.dataset.act==='next'){keep();S.f++;if(S.f<S.fields.length)showField();else platelet();q('.kl-view').scrollIntoView()}
       return;
     }
     const cv=e.target.closest('.kl-view canvas');if(!cv||!S||!S.F)return;
