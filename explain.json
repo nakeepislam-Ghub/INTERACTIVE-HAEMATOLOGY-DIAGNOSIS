@@ -26004,5 +26004,285 @@
     }
    ]
   }
+ },
+ "img/cc-nm-ida-erythroid.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-nm-ida-erythroid-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.45,
+     "y": 0.55,
+     "box": [
+      0.45,
+      0.55,
+      0.46,
+      0.36
+     ],
+     "say": "This is a marrow aspirate from iron deficiency anaemia. In the centre there is a cluster of erythroblasts."
+    },
+    {
+     "t": 7.2,
+     "x": 0.36,
+     "y": 0.48,
+     "box": [
+      0.36,
+      0.48,
+      0.2,
+      0.2
+     ],
+     "say": "Many of them are small late erythroblasts with dark nuclei. This is called micronormoblastic erythropoiesis."
+    },
+    {
+     "t": 15.39,
+     "say": "You do not need a marrow to diagnose iron deficiency. A blood count, a film and a low serum ferritin are usually enough. It is shown here for teaching."
+    }
+   ]
+  }
+ },
+ "img/cc-nm-ida-iron.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-nm-ida-iron-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.4,
+     "y": 0.56,
+     "box": [
+      0.4,
+      0.56,
+      0.36,
+      0.4
+     ],
+     "say": "This is a Perls stain of a marrow particle. Iron stores would appear as blue deposits inside macrophages."
+    },
+    {
+     "t": 7.22,
+     "x": 0.4,
+     "y": 0.56,
+     "box": [
+      0.4,
+      0.56,
+      0.24,
+      0.26
+     ],
+     "say": "Here there is no blue staining. The small dark brown specks are not blue, so they are not counted as stainable iron."
+    },
+    {
+     "t": 14.5,
+     "say": "Absent marrow iron proves iron deficiency, but a low serum ferritin usually gives the answer without a marrow."
+    }
+   ]
+  }
+ },
+ "img/cc-nm-itp-megas.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-nm-itp-megas-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.66,
+     "y": 0.43,
+     "box": [
+      0.66,
+      0.43,
+      0.18,
+      0.2
+     ],
+     "say": "The yellow arrows point to megakaryocytes. This is the largest one, with its big dark nucleus."
+    },
+    {
+     "t": 6.45,
+     "x": 0.34,
+     "y": 0.3,
+     "box": [
+      0.34,
+      0.3,
+      0.14,
+      0.2
+     ],
+     "say": "More megakaryocytes are seen across the field. The marrow is making platelet precursors, but the platelets are being destroyed in the blood."
+    },
+    {
+     "t": 14.99,
+     "say": "In typical immune thrombocytopenia a marrow is not needed. It is considered when the picture is atypical. This patient also had smouldering myeloma."
+    }
+   ]
+  }
+ },
+ "img/cc-nm-aiha-erythroid.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-nm-aiha-erythroid-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.8,
+      0.8
+     ],
+     "say": "This is a marrow aspirate from autoimmune haemolytic anaemia. The red arrows mark erythroblasts."
+    },
+    {
+     "t": 6.73,
+     "x": 0.3,
+     "y": 0.57,
+     "box": [
+      0.3,
+      0.57,
+      0.2,
+      0.22
+     ],
+     "say": "Erythroblasts, small round cells with dark nuclei, are very numerous and often in groups. This is erythroid hyperplasia, the marrow's answer to red cell destruction."
+    },
+    {
+     "t": 18.1,
+     "say": "The diagnosis does not need a marrow. It rests on the signs of haemolysis and a positive direct antiglobulin test."
+    }
+   ]
+  }
+ },
+ "img/cc-nm-thal-gaucher.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-nm-thal-gaucher-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.41,
+     "y": 0.5,
+     "box": [
+      0.41,
+      0.5,
+      0.24,
+      0.34
+     ],
+     "say": "The open arrow points to a large cell with pale blue, granular cytoplasm and a small nucleus pushed to one side. It is a Gaucher-like cell."
+    },
+    {
+     "t": 9.59,
+     "x": 0.72,
+     "y": 0.6,
+     "box": [
+      0.72,
+      0.6,
+      0.3,
+      0.4
+     ],
+     "say": "All around it the field is crowded with erythroblasts. This is erythroid hyperplasia from ineffective erythropoiesis."
+    },
+    {
+     "t": 17.8,
+     "say": "Gaucher-like cells come from heavy cell turnover. They are not Gaucher disease. Thalassaemia is diagnosed by haemoglobin analysis and DNA testing, not by marrow."
+    }
+   ]
+  }
+ },
+ "img/cc-nm-parvo-aspirate.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-nm-parvo-aspirate-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.41,
+     "box": [
+      0.5,
+      0.41,
+      0.4,
+      0.48
+     ],
+     "say": "The arrow points to a giant pronormoblast: a very large early red cell precursor with deep blue cytoplasm."
+    },
+    {
+     "t": 7.77,
+     "x": 0.5,
+     "y": 0.41,
+     "box": [
+      0.5,
+      0.41,
+      0.3,
+      0.34
+     ],
+     "say": "Parvovirus B19 infects red cell precursors and stops their maturation, so later erythroblasts are missing."
+    },
+    {
+     "t": 15.99,
+     "say": "A marrow is usually not needed. PCR for parvovirus DNA, with serology, gives the diagnosis."
+    }
+   ]
+  }
+ },
+ "img/cc-nm-parvo-trephine.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-nm-parvo-trephine-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.42,
+     "y": 0.65,
+     "box": [
+      0.42,
+      0.65,
+      0.14,
+      0.18
+     ],
+     "say": "These very large cells with pale nuclei and prominent nucleoli are giant proerythroblasts."
+    },
+    {
+     "t": 6.52,
+     "x": 0.63,
+     "y": 0.1,
+     "box": [
+      0.63,
+      0.1,
+      0.18,
+      0.18
+     ],
+     "say": "Some of them carry pink inclusions in the nucleus, the mark of parvovirus. Maturing erythroid cells are very few."
+    },
+    {
+     "t": 14.37,
+     "say": "The diagnosis does not require a marrow. PCR for parvovirus DNA is the key test, especially in immunosuppressed patients who may make no antibody."
+    }
+   ]
+  }
+ },
+ "img/cc-nm-gcsf.jpg": {
+  "en": {
+   "audio": "audio/ex/cc-nm-gcsf-en.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.8,
+      0.8
+     ],
+     "say": "This is a marrow aspirate after treatment with G-CSF. Myeloid cells dominate the field."
+    },
+    {
+     "t": 6.32,
+     "x": 0.19,
+     "y": 0.43,
+     "box": [
+      0.19,
+      0.43,
+      0.18,
+      0.24
+     ],
+     "say": "Large early myeloid cells with many granules show a shift to immaturity. Maturing forms are still present, so maturation is not arrested."
+    },
+    {
+     "t": 16.18,
+     "say": "This is a reactive change, not leukaemia. Usually no marrow is needed: ask about G-CSF and follow the blood count."
+    }
+   ]
+  }
  }
 }
