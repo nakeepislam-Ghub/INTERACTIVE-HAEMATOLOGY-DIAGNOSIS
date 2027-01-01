@@ -1268,7 +1268,7 @@ html.lbfull body #lb:not([hidden]){z-index:100}
 .seg .btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;text-decoration:none;border-radius:12px;padding:.5rem 1rem}
 .seg a.btn{background:transparent;border-style:dashed}
 .at-hero{margin-bottom:var(--s4)}
-.at-panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 112px);z-index:3;padding:var(--s4);border-radius:18px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(8px);border:1px solid var(--rule);box-shadow:0 10px 30px -22px rgba(0,0,0,.5);gap:.55rem}
+.at-panel{position:static;scroll-margin-top:calc(var(--hdr,5.7rem) + .6rem);z-index:3;padding:var(--s4);border-radius:18px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(8px);border:1px solid var(--rule);box-shadow:0 10px 30px -22px rgba(0,0,0,.5);gap:.55rem}
 .at-search{display:flex;align-items:center;gap:.5rem;padding:0 .3rem 0 .8rem;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink-2)}
 .at-search input{border:0!important;background:transparent!important;max-width:none!important;padding:.65rem .2rem!important;outline:0}
 .at-search .btn{min-height:36px;padding:.3rem .8rem}
@@ -1567,7 +1567,7 @@ html.lbfull body #lb:not([hidden]){z-index:100}
   body[data-pg="atlas"] .toc{display:none}
   body[data-pg="atlas"] #view > .wide{max-width:1760px}
   body[data-pg="atlas"]:not(.focus) .at{display:grid;grid-template-columns:270px minmax(0,1fr);gap:var(--s5);align-items:start}
-  body[data-pg="atlas"]:not(.focus) .at-panel{top:calc(var(--hdr,5.7rem) + .5rem);max-height:calc(100vh - var(--hdr,5.7rem) - 1rem);overflow:auto;margin:0}
+  body[data-pg="atlas"]:not(.focus) .at-panel{position:sticky;top:calc(var(--hdr,5.7rem) + .5rem);max-height:calc(100vh - var(--hdr,5.7rem) - 1rem);overflow:auto;margin:0}
   body[data-pg="atlas"]:not(.focus) .at-row{grid-template-columns:minmax(0,1fr);gap:.35rem}
   body[data-pg="atlas"]:not(.focus) .at-count{margin-top:0}
 
@@ -1751,3 +1751,8 @@ a.inst-go{text-decoration:none}
 .mc-lb img{display:block;width:100%;max-height:70vh;object-fit:contain}
 .mc-cap{font-size:.9rem;margin:var(--s2) 0}
 @media (max-width:820px){.mc{grid-template-columns:minmax(0,1fr)}.mc-nav ol{display:flex;overflow-x:auto}.mc-nav button{width:auto;font-size:0;gap:0;justify-content:center;border:1px solid var(--rule);min-width:2.4rem}.mc-nav button span{font-size:.9rem;flex:none}.mc-card{padding:var(--s4)}}
+
+/* Atlas: the filter bar scrolls away with the page; this button brings it back */
+.at-back{position:fixed;left:.75rem;bottom:1rem;z-index:6;min-height:44px;padding:.45rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:var(--haem);color:#fff;font:600 .9rem var(--body);box-shadow:0 8px 20px -8px rgba(0,0,0,.6);cursor:pointer}
+.at-back[hidden]{display:none}
+@media (max-width:900px){.at-back{bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}}

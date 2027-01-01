@@ -70,3 +70,12 @@ new MutationObserver(()=>{if(!lb.hidden){if(trig&&Date.now()-trig.t>1500)trig=nu
 new MutationObserver(navDraw).observe(img,{attributes:true,attributeFilter:['src']});
 window.LBV={stage,xv,xi,setCmp,clearCmp,pairsOf,src:()=>src0,name:nm,go,canGo:()=>!nv.hidden};
 })();
+
+/* Atlas: "Search & filters" button, shown once the filter bar has scrolled out of view */
+(function(){
+const b=document.createElement('button');b.type='button';b.className='at-back';b.hidden=true;b.textContent='\u2315 Search & filters';document.body.appendChild(b);
+const panel=()=>document.querySelector('.at-panel');
+const sync=()=>{const p=panel();b.hidden=!(p&&p.offsetParent&&p.getBoundingClientRect().bottom<80)};
+b.onclick=()=>{const p=panel();if(p)p.scrollIntoView({behavior:'smooth',block:'start'})};
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);addEventListener('hashchange',()=>setTimeout(sync,300));
+})();
