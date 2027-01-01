@@ -56,7 +56,7 @@ if(window.ResizeObserver){new ResizeObserver(()=>window.dispatchEvent(new Event(
 /* Prev / Next through the images of the page that opened the viewer (ported from the Marrow Course viewer).
    It clicks the neighbouring thumbnail, so every opener (Atlas, diagnosis grid, gallery, chapter figures) keeps its own logic. */
 let trig=null;
-const KIND=[['button[data-src]',el=>el.closest('#view')],['button[data-i]',el=>el.parentElement],['.lec figure img',el=>el.closest('#view')]];
+const KIND=[['button[data-fig]',el=>el.closest('.dx-figs')],['button[data-src]',el=>el.closest('#view')],['button[data-i]',el=>el.parentElement],['.lec figure img',el=>el.closest('#view')]];
 document.addEventListener('click',e=>{if(e.target.closest('#lb'))return;for(const[q,root]of KIND){const t=e.target.closest(q);if(t){trig={q,root:root(t)||document,el:t,t:Date.now()};break}}},true);
 const sibs=()=>trig&&trig.root?[...trig.root.querySelectorAll(trig.q)].filter(x=>x.getClientRects().length&&!x.closest('#lb')):[];
 const nv=document.createElement('div');nv.className='lbnav';nv.innerHTML='<button type="button" class="lbnv lbprev" data-d="-1" aria-label="Previous image">‹</button><button type="button" class="lbnv lbnext" data-d="1" aria-label="Next image">›</button>';stage.appendChild(nv);
