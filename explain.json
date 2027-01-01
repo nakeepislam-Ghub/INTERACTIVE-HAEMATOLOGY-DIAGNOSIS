@@ -22964,7 +22964,7 @@
    ]
   },
   "ar": {
-   "audio": "audio/ex/cc-b3-cml-reticulin-mf0-ar.mp3",
+   "audio": "audio/ex/cc-b3-cml-reticulin-mf0-ar2.mp3",
    "steps": [
     {
      "t": 0.05,
@@ -22979,7 +22979,7 @@
      "say": "الجزء A: trephine biopsy لـ chronic myeloid leukaemia. الـ marrow hypercellular، وفيه granulocytic hyperplasia، بصبغة H&E."
     },
     {
-     "t": 10.5,
+     "t": 10.59,
      "x": 0.75,
      "y": 0.5,
      "box": [
@@ -23492,7 +23492,7 @@
    ]
   },
   "ar": {
-   "audio": "audio/ex/cc-b3-trephine-panorama-ar.mp3",
+   "audio": "audio/ex/cc-b3-trephine-panorama-ar2.mp3",
    "steps": [
     {
      "t": 0.05,
@@ -23507,7 +23507,7 @@
      "say": "ده trephine core كامل على low power بصبغة H&E، ومعروض على نصّين. بنشوف الـ bony trabeculae باللون البمبي، وما بينها haematopoietic marrow ومساحات دهون."
     },
     {
-     "t": 10.12,
+     "t": 10.21,
      "x": 0.4,
      "y": 0.7,
      "box": [
@@ -23564,7 +23564,7 @@
    ]
   },
   "ar": {
-   "audio": "audio/ex/cc-b2-megaloblastic-vs-normal-ar.mp3",
+   "audio": "audio/ex/cc-b2-megaloblastic-vs-normal-ar2.mp3",
    "steps": [
     {
      "t": 0.05,
@@ -23591,7 +23591,7 @@
      "say": "على اليمين: megaloblastic marrow. فيه erythroid hyperplasia والـ chromatin مفتوح، دي اللي عليها الأسهم البمبي والحمرا."
     },
     {
-     "t": 12.17,
+     "t": 12.26,
      "x": 0.645,
      "y": 0.93,
      "box": [
@@ -23744,7 +23744,7 @@
    ]
   },
   "ar": {
-   "audio": "audio/ex/cc-b2-plasmablast-ar.mp3",
+   "audio": "audio/ex/cc-b2-plasmablast-ar2.mp3",
    "steps": [
     {
      "t": 0.05,
