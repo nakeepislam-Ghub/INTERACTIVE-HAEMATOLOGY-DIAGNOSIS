@@ -1077,6 +1077,10 @@ a{text-underline-offset:.18em}
 .lbfs{position:absolute;top:.5rem;left:.5rem;z-index:9;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;width:2.2rem;height:2.2rem;cursor:pointer;font-size:1.1rem}
 .lbstage.full{position:fixed!important;inset:0;z-index:60;height:auto!important;border-radius:0;background:#000}
 .lbfull{overflow:hidden}
+/* full-screen image: nothing may paint over it. The sticky image column and the docked viewer each trap the
+   stage's z-index, so release the first and raise the second above the app header while full screen. */
+html.lbfull .lbfig .lbpanes{position:static}
+html.lbfull body #lb:not([hidden]){z-index:100}
 .exbar .exgo2{background:#0e5a73;border-color:#7fdcff;color:#fff}
 @media (min-width:900px){
  .lb figure.lbfig{grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);
@@ -1616,6 +1620,9 @@ a{text-underline-offset:.18em}
   body[data-pg="atlas"] #lb:not([hidden]){inset:var(--hdr,5.7rem) 0 0 auto;width:var(--dock);z-index:4;border-left:1px solid #3a3342;box-shadow:-18px 0 40px -20px rgba(0,0,0,.6)}
   body[data-pg="atlas"] #lb figure.lbfig{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:none}
   body[data-pg="atlas"] #lb figure.lbfig > *{grid-area:auto;grid-column:1}
+  /* docked viewer is one column: the image scrolls with the page, so controls and text never slide over it */
+  body[data-pg="atlas"] #lb .lbfig .lbpanes{position:static}
+  body[data-pg="atlas"] #lb .lbfig .lbstage:not(.full){height:min(58vh,640px)}
   body[data-pg="atlas"]{--dock:clamp(500px,36vw,720px)}
   body[data-pg="atlas"]:has(#lb:not([hidden])) main{padding-right:calc(var(--dock) + 16px)}
   body[data-pg="atlas"] .at-grid figure.on{outline:3px solid var(--haem);outline-offset:2px}
