@@ -22935,7 +22935,7 @@
  },
  "img/cc-b3-cml-reticulin-mf0.jpg": {
   "en": {
-   "audio": "audio/ex/cc-b3-cml-reticulin-mf0-en.mp3",
+   "audio": "audio/ex/cc-b3-cml-reticulin-mf0-en2.mp3",
    "steps": [
     {
      "t": 0.05,
@@ -22950,7 +22950,7 @@
      "say": "Panel A: a trephine biopsy in chronic myeloid leukaemia. The marrow is hypercellular with granulocytic hyperplasia, on H&E stain."
     },
     {
-     "t": 9.96,
+     "t": 10.01,
      "x": 0.75,
      "y": 0.5,
      "box": [
@@ -22959,7 +22959,7 @@
       0.48,
       0.95
      ],
-     "say": "Panel B: Gomori reticulin stain. There are only a few scattered fibres, which is myelofibrosis grade MF-0. Keep this image as your reference for grade zero reticulin."
+     "say": "Panel B: Gomori reticulin stain. There are only a few scattered fibres, which is myelofibrosis grade MF-0, the normal grade. Keep this image as your reference for grade zero reticulin. This is the grade found in normal individuals."
     }
    ]
   },
@@ -22988,7 +22988,7 @@
       0.48,
       0.95
      ],
-     "say": "الجزء B: صبغة Gomori reticulin. بنشوف ألياف قليلة متفرقة بس، يعني myelofibrosis grade MF-0. خلّي الصورة دي مرجع لشكل الـ reticulin في grade صفر."
+     "say": "الجزء B: صبغة Gomori reticulin. بنشوف ألياف قليلة متفرقة بس، يعني myelofibrosis grade MF-0. خلّي الصورة دي مرجع لشكل الـ reticulin في grade صفر. وده الـ grade الموجود في الـ normal individuals."
     }
    ]
   }
@@ -23463,7 +23463,7 @@
  },
  "img/cc-b3-trephine-panorama.jpg": {
   "en": {
-   "audio": "audio/ex/cc-b3-trephine-panorama-en.mp3",
+   "audio": "audio/ex/cc-b3-trephine-panorama-en2.mp3",
    "steps": [
     {
      "t": 0.05,
@@ -23478,7 +23478,7 @@
      "say": "This is a whole trephine core at low power on H&E, shown in two halves. The pink structures are bony trabeculae, with haematopoietic marrow and fat spaces between them."
     },
     {
-     "t": 11.65,
+     "t": 11.72,
      "x": 0.4,
      "y": 0.7,
      "box": [
@@ -23487,7 +23487,7 @@
       1,
       1
      ],
-     "say": "Use this image to learn how to scan a core: its length, cellularity and architecture. The source does not give the diagnosis, so do not take it as normal marrow."
+     "say": "Use this image to learn how to scan a core: its length, cellularity and architecture."
     }
    ]
   },
@@ -23516,14 +23516,14 @@
       1,
       1
      ],
-     "say": "استخدم الصورة دي عشان تتعلم إزاي تمسح الـ core: طوله، والـ cellularity، والـ architecture. والمصدر مش ذاكر التشخيص، فمتعتبرهاش marrow طبيعي."
+     "say": "استخدم الصورة دي عشان تتعلم إزاي تمسح الـ core: طوله، والـ cellularity، والـ architecture."
     }
    ]
   }
  },
  "img/cc-b2-megaloblastic-vs-normal.jpg": {
   "en": {
-   "audio": "audio/ex/cc-b2-megaloblastic-vs-normal-en.mp3",
+   "audio": "audio/ex/cc-b2-megaloblastic-vs-normal-en2.mp3",
    "steps": [
     {
      "t": 0.05,
@@ -23538,7 +23538,7 @@
      "say": "On the left: normocellular marrow, Leishman stain, with the 100 times objective."
     },
     {
-     "t": 5.68,
+     "t": 5.73,
      "x": 0.83,
      "y": 0.26,
      "box": [
@@ -23550,16 +23550,16 @@
      "say": "On the right: megaloblastic marrow. There is erythroid hyperplasia with open chromatin, marked by the pink and red arrows."
     },
     {
-     "t": 13.71,
-     "x": 0.61,
-     "y": 0.47,
+     "t": 13.81,
+     "x": 0.645,
+     "y": 0.93,
      "box": [
-      0.66,
-      0.72,
-      0.3,
-      0.55
+      0.64,
+      0.92,
+      0.13,
+      0.14
      ],
-     "say": "The black arrow is on a giant metamyelocyte, and the green arrow on band forms."
+     "say": "The green arrow is on band forms."
     }
    ]
   },
@@ -23592,15 +23592,15 @@
     },
     {
      "t": 12.17,
-     "x": 0.61,
-     "y": 0.47,
+     "x": 0.645,
+     "y": 0.93,
      "box": [
-      0.66,
-      0.72,
-      0.3,
-      0.55
+      0.64,
+      0.92,
+      0.13,
+      0.14
      ],
-     "say": "السهم الأسود على giant metamyelocyte، والسهم الأخضر على band forms."
+     "say": "السهم الأخضر على band forms."
     }
    ]
   }
@@ -23727,7 +23727,7 @@
  },
  "img/cc-b2-plasmablast.jpg": {
   "en": {
-   "audio": "audio/ex/cc-b2-plasmablast-en.mp3",
+   "audio": "audio/ex/cc-b2-plasmablast-en2.mp3",
    "steps": [
     {
      "t": 0.05,
@@ -23739,7 +23739,7 @@
       0.34,
       0.5
      ],
-     "say": "This is a plasmablast from a case of plasmablastic multiple myeloma, on Wright stain."
+     "say": "This is a plasmablast from a case of multiple myeloma, on Wright stain."
     }
    ]
   },
@@ -23756,7 +23756,7 @@
       0.34,
       0.5
      ],
-     "say": "ده plasmablast من حالة multiple myeloma من النوع الـ plasmablastic، بصبغة Wright."
+     "say": "ده plasmablast من حالة multiple myeloma، بصبغة Wright."
     }
    ]
   }
@@ -23779,13 +23779,25 @@
     },
     {
      "t": 6.02,
-     "x": 0.75,
-     "y": 0.25,
+     "x": 0.551,
+     "y": 0.242,
      "box": [
-      0.75,
-      0.25,
-      0.5,
-      0.5
+      0.551,
+      0.242,
+      0.07,
+      0.1
+     ],
+     "say": "Panel B: pseudo-signet ring cells."
+    },
+    {
+     "t": 7.4,
+     "x": 0.793,
+     "y": 0.233,
+     "box": [
+      0.793,
+      0.233,
+      0.07,
+      0.1
      ],
      "say": "Panel B: pseudo-signet ring cells."
     },
@@ -23832,13 +23844,25 @@
     },
     {
      "t": 6.13,
-     "x": 0.75,
-     "y": 0.25,
+     "x": 0.551,
+     "y": 0.242,
      "box": [
-      0.75,
-      0.25,
-      0.5,
-      0.5
+      0.551,
+      0.242,
+      0.07,
+      0.1
+     ],
+     "say": "الجزء B: pseudo-signet ring cells."
+    },
+    {
+     "t": 7.6,
+     "x": 0.793,
+     "y": 0.233,
+     "box": [
+      0.793,
+      0.233,
+      0.07,
+      0.1
      ],
      "say": "الجزء B: pseudo-signet ring cells."
     },
@@ -24499,12 +24523,48 @@
    "steps": [
     {
      "t": 0.05,
-     "x": 0.4,
-     "y": 0.5,
+     "x": 0.5,
+     "y": 0.65,
      "box": [
-      0.4,
-      0.52,
-      0.2,
+      0.5,
+      0.66,
+      0.9,
+      0.6
+     ],
+     "say": "Haemophagocytic lymphohistiocytosis in a trephine biopsy, H&E at 400 times. The black arrows are on activated histiocytes that have engulfed blood cells, among fat cells and marrow elements."
+    },
+    {
+     "t": 7.07,
+     "x": 0.31,
+     "y": 0.545,
+     "box": [
+      0.31,
+      0.545,
+      0.16,
+      0.2
+     ],
+     "say": "Haemophagocytic lymphohistiocytosis in a trephine biopsy, H&E at 400 times. The black arrows are on activated histiocytes that have engulfed blood cells, among fat cells and marrow elements."
+    },
+    {
+     "t": 8.6,
+     "x": 0.315,
+     "y": 0.785,
+     "box": [
+      0.315,
+      0.785,
+      0.16,
+      0.2
+     ],
+     "say": "Haemophagocytic lymphohistiocytosis in a trephine biopsy, H&E at 400 times. The black arrows are on activated histiocytes that have engulfed blood cells, among fat cells and marrow elements."
+    },
+    {
+     "t": 10.1,
+     "x": 0.7,
+     "y": 0.755,
+     "box": [
+      0.7,
+      0.755,
+      0.16,
       0.2
      ],
      "say": "Haemophagocytic lymphohistiocytosis in a trephine biopsy, H&E at 400 times. The black arrows are on activated histiocytes that have engulfed blood cells, among fat cells and marrow elements."
@@ -24516,12 +24576,48 @@
    "steps": [
     {
      "t": 0.05,
-     "x": 0.4,
-     "y": 0.5,
+     "x": 0.5,
+     "y": 0.65,
      "box": [
-      0.4,
-      0.52,
-      0.2,
+      0.5,
+      0.66,
+      0.9,
+      0.6
+     ],
+     "say": "haemophagocytic lymphohistiocytosis في trephine biopsy، بصبغة H&E على ×400. الأسهم السودا على activated histiocytes بالعة blood cells، وسط fat cells وعناصر الـ marrow."
+    },
+    {
+     "t": 6.09,
+     "x": 0.31,
+     "y": 0.545,
+     "box": [
+      0.31,
+      0.545,
+      0.16,
+      0.2
+     ],
+     "say": "haemophagocytic lymphohistiocytosis في trephine biopsy، بصبغة H&E على ×400. الأسهم السودا على activated histiocytes بالعة blood cells، وسط fat cells وعناصر الـ marrow."
+    },
+    {
+     "t": 8.2,
+     "x": 0.315,
+     "y": 0.785,
+     "box": [
+      0.315,
+      0.785,
+      0.16,
+      0.2
+     ],
+     "say": "haemophagocytic lymphohistiocytosis في trephine biopsy، بصبغة H&E على ×400. الأسهم السودا على activated histiocytes بالعة blood cells، وسط fat cells وعناصر الـ marrow."
+    },
+    {
+     "t": 10.49,
+     "x": 0.7,
+     "y": 0.755,
+     "box": [
+      0.7,
+      0.755,
+      0.16,
       0.2
      ],
      "say": "haemophagocytic lymphohistiocytosis في trephine biopsy، بصبغة H&E على ×400. الأسهم السودا على activated histiocytes بالعة blood cells، وسط fat cells وعناصر الـ marrow."
