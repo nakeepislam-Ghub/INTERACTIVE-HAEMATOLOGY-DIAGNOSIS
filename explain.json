@@ -26038,6 +26038,39 @@
      "say": "You do not need a marrow to diagnose iron deficiency. A blood count, a film and a low serum ferritin are usually enough. It is shown here for teaching."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-nm-ida-erythroid-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.45,
+     "y": 0.55,
+     "box": [
+      0.45,
+      0.55,
+      0.46,
+      0.36
+     ],
+     "say": "دي marrow aspirate من حالة iron deficiency anaemia. في النص فيه cluster من الـ erythroblasts."
+    },
+    {
+     "t": 6.44,
+     "x": 0.36,
+     "y": 0.48,
+     "box": [
+      0.36,
+      0.48,
+      0.2,
+      0.2
+     ],
+     "say": "أغلبها late erythroblasts صغيرة بنواة غامقة، وده اسمه micronormoblastic erythropoiesis."
+    },
+    {
+     "t": 13.19,
+     "say": "مش محتاج bone marrow عشان تشخص iron deficiency. الـ CBC والـ blood film وserum ferritin واطي كفاية في الغالب. الصورة هنا للتعليم بس."
+    }
+   ]
   }
  },
  "img/cc-nm-ida-iron.jpg": {
@@ -26071,6 +26104,39 @@
     {
      "t": 14.5,
      "say": "Absent marrow iron proves iron deficiency, but a low serum ferritin usually gives the answer without a marrow."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-nm-ida-iron-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.4,
+     "y": 0.56,
+     "box": [
+      0.4,
+      0.56,
+      0.36,
+      0.4
+     ],
+     "say": "دي Perls stain لـ marrow particle. مخزون الحديد لو موجود بيبان deposits زرقا جوه الـ macrophages."
+    },
+    {
+     "t": 7.68,
+     "x": 0.4,
+     "y": 0.56,
+     "box": [
+      0.4,
+      0.56,
+      0.24,
+      0.26
+     ],
+     "say": "هنا مفيش أي لون أزرق. النقط البني الغامقة الصغيرة مش زرقا، فمبنحسبهاش stainable iron."
+    },
+    {
+     "t": 14.31,
+     "say": "غياب الـ marrow iron بيثبت الـ iron deficiency، بس serum ferritin الواطي بيجاوب غالبًا من غير bone marrow."
     }
    ]
   }
@@ -26108,6 +26174,39 @@
      "say": "In typical immune thrombocytopenia a marrow is not needed. It is considered when the picture is atypical. This patient also had smouldering myeloma."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-nm-itp-megas-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.66,
+     "y": 0.43,
+     "box": [
+      0.66,
+      0.43,
+      0.18,
+      0.2
+     ],
+     "say": "الأسهم الصفرا بتشاور على الـ megakaryocytes. دي أكبر واحدة، بنواتها الكبيرة الغامقة."
+    },
+    {
+     "t": 6.82,
+     "x": 0.34,
+     "y": 0.3,
+     "box": [
+      0.34,
+      0.3,
+      0.14,
+      0.2
+     ],
+     "say": "فيه megakaryocytes تانية في الـ field. الـ marrow شغال وبيطلع precursors للـ platelets، لكن الـ platelets بتتكسر في الدم."
+    },
+    {
+     "t": 15.11,
+     "say": "في الـ ITP الـ typical مش محتاجين bone marrow، وبنفكر فيه لو الصورة atypical. المريض ده كان عنده كمان smouldering myeloma."
+    }
+   ]
   }
  },
  "img/cc-nm-aiha-erythroid.jpg": {
@@ -26141,6 +26240,39 @@
     {
      "t": 18.1,
      "say": "The diagnosis does not need a marrow. It rests on the signs of haemolysis and a positive direct antiglobulin test."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-nm-aiha-erythroid-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.8,
+      0.8
+     ],
+     "say": "دي marrow aspirate من حالة autoimmune haemolytic anaemia. الأسهم الحمرا على الـ erythroblasts."
+    },
+    {
+     "t": 6.5,
+     "x": 0.3,
+     "y": 0.57,
+     "box": [
+      0.3,
+      0.57,
+      0.2,
+      0.22
+     ],
+     "say": "الـ erythroblasts، خلايا صغيرة مدورة بنواة غامقة، كتيرة جدًا وكتير منها في مجموعات. دي erythroid hyperplasia، رد الـ marrow على تكسير الـ red cells."
+    },
+    {
+     "t": 18.59,
+     "say": "التشخيص مش محتاج bone marrow. بيعتمد على علامات الـ haemolysis وdirect antiglobulin test إيجابي."
     }
    ]
   }
@@ -26178,6 +26310,39 @@
      "say": "Gaucher-like cells come from heavy cell turnover. They are not Gaucher disease. Thalassaemia is diagnosed by haemoglobin analysis and DNA testing, not by marrow."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-nm-thal-gaucher-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.41,
+     "y": 0.5,
+     "box": [
+      0.41,
+      0.5,
+      0.24,
+      0.34
+     ],
+     "say": "السهم المفتوح على خلية كبيرة، الـ cytoplasm بتاعها أزرق فاتح granular ونواتها صغيرة مزقوقة على جنب. دي Gaucher-like cell."
+    },
+    {
+     "t": 10.66,
+     "x": 0.72,
+     "y": 0.6,
+     "box": [
+      0.72,
+      0.6,
+      0.3,
+      0.4
+     ],
+     "say": "حواليها الـ field مليان erythroblasts. دي erythroid hyperplasia بسبب الـ ineffective erythropoiesis."
+    },
+    {
+     "t": 18.47,
+     "say": "الـ Gaucher-like cells سببها الـ cell turnover العالي، ومش معناها Gaucher disease. الـ thalassaemia بتتشخص بـ haemoglobin analysis وDNA testing مش بالـ marrow."
+    }
+   ]
   }
  },
  "img/cc-nm-parvo-aspirate.jpg": {
@@ -26211,6 +26376,39 @@
     {
      "t": 15.99,
      "say": "A marrow is usually not needed. PCR for parvovirus DNA, with serology, gives the diagnosis."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-nm-parvo-aspirate-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.41,
+     "box": [
+      0.5,
+      0.41,
+      0.4,
+      0.48
+     ],
+     "say": "السهم على giant pronormoblast: erythroid precursor بدري وكبير جدًا والـ cytoplasm بتاعه أزرق غامق."
+    },
+    {
+     "t": 8.8,
+     "x": 0.5,
+     "y": 0.41,
+     "box": [
+      0.5,
+      0.41,
+      0.3,
+      0.34
+     ],
+     "say": "الـ parvovirus B19 بيصيب الـ red cell precursors ويوقف الـ maturation، فالـ erythroblasts المتأخرة بتختفي."
+    },
+    {
+     "t": 17.29,
+     "say": "غالبًا مش محتاجين bone marrow. الـ PCR لـ parvovirus DNA مع الـ serology بيشخصوا الحالة."
     }
    ]
   }
@@ -26248,6 +26446,39 @@
      "say": "The diagnosis does not require a marrow. PCR for parvovirus DNA is the key test, especially in immunosuppressed patients who may make no antibody."
     }
    ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-nm-parvo-trephine-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.42,
+     "y": 0.65,
+     "box": [
+      0.42,
+      0.65,
+      0.14,
+      0.18
+     ],
+     "say": "الخلايا الكبيرة جدًا دي، بنواة فاتحة وnucleoli واضحة، هي giant proerythroblasts."
+    },
+    {
+     "t": 7.28,
+     "x": 0.63,
+     "y": 0.1,
+     "box": [
+      0.63,
+      0.1,
+      0.18,
+      0.18
+     ],
+     "say": "بعضها فيه inclusions بينك جوه النواة، ودي علامة الـ parvovirus. والـ erythroid cells اللي بتنضج قليلة جدًا."
+    },
+    {
+     "t": 15.61,
+     "say": "التشخيص مش لازم له bone marrow. أهم تحليل هو PCR لـ parvovirus DNA، خصوصًا في مرضى الـ immunosuppression اللي ممكن ما يعملوش antibodies."
+    }
+   ]
   }
  },
  "img/cc-nm-gcsf.jpg": {
@@ -26281,6 +26512,39 @@
     {
      "t": 16.18,
      "say": "This is a reactive change, not leukaemia. Usually no marrow is needed: ask about G-CSF and follow the blood count."
+    }
+   ]
+  },
+  "ar": {
+   "audio": "audio/ex/cc-nm-gcsf-ar.mp3",
+   "steps": [
+    {
+     "t": 0.05,
+     "x": 0.5,
+     "y": 0.5,
+     "box": [
+      0.5,
+      0.5,
+      0.8,
+      0.8
+     ],
+     "say": "دي marrow aspirate بعد علاج بـ G-CSF. الـ myeloid cells مالية الـ field."
+    },
+    {
+     "t": 6.38,
+     "x": 0.19,
+     "y": 0.43,
+     "box": [
+      0.19,
+      0.43,
+      0.18,
+      0.24
+     ],
+     "say": "فيه خلايا myeloid بدرية كبيرة ومليانة granules، يعني فيه left shift. لكن المراحل الناضجة لسه موجودة، فمفيش maturation arrest."
+    },
+    {
+     "t": 16.37,
+     "say": "ده reactive change مش leukaemia. غالبًا مش محتاجين bone marrow: اسأل عن الـ G-CSF وتابع الـ CBC."
     }
    ]
   }
