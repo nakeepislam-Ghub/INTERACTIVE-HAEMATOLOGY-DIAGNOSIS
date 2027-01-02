@@ -11,7 +11,20 @@ const panes=document.createElement('div');panes.className='lbpanes';img.before(p
 const stage=document.createElement('div');stage.className='lbstage lbbox';panes.appendChild(stage);stage.appendChild(img);
 const pl=document.createElement('div');pl.className='lbpl lbpl-a';pl.hidden=true;stage.appendChild(pl);
 const fs=document.createElement('button');fs.type='button';fs.className='lbfs';fs.setAttribute('aria-label','Full screen image');fs.textContent='⤢';stage.appendChild(fs);
-fs.onclick=()=>{const on=!stage.classList.contains('full');stage.classList.toggle('full',on);document.documentElement.classList.toggle('lbfull',on);fs.textContent=on?'✕':'⤢';fs.setAttribute('aria-label',on?'Exit full screen':'Full screen image');window.dispatchEvent(new Event('resize'))};
+fs.onclick=()=>{const on=!stage.classList.contains('full');stage.classList.toggle('full',on);document.documentElement.classList.toggle('lbfull',on);fs.textContent=on?'✕':'⤢';fs.setAttribute('aria-label',on?'Exit full screen':'Full screen image');dockCtl(on);window.dispatchEvent(new Event('resize'))};
+/* full screen keeps the narration controls: they move into a strip beside the picture (bottom, or right on a phone
+   held sideways) and the picture shrinks by the strip's size, so nothing is ever on top of it */
+const dock=document.createElement('div');dock.className='lbdock';dock.hidden=true;fig.appendChild(dock);
+let moved=[];
+const row=document.createElement('div');row.className='lbrow';dock.appendChild(row);
+const side=matchMedia('(orientation:landscape) and (max-height:500px)');
+function fit(){if(dock.hidden)return;const s=side.matches;stage.style.setProperty('--fsr',s?dock.offsetWidth+'px':'0px');stage.style.setProperty('--fsb',s?'0px':dock.offsetHeight+'px');window.dispatchEvent(new Event('resize'))}
+function dockCtl(on){
+  if(on){const put=(q,to)=>{const el=fig.querySelector(q);if(!el)return null;const m=document.createComment('ex');el.before(m);to.appendChild(el);return[el,m]};
+    /* one row for previous/next, zoom and exit, then the narration bar and its text */
+    moved=[put('.lbnav',row),put('.exzc',row),put('.lbfs',row),put('.exbar',dock),put('.exsay:not(.exsay-on)',dock)].filter(Boolean);dock.hidden=false;fit()}
+  else{moved.forEach(([el,m])=>m.replaceWith(el));moved=[];dock.hidden=true;stage.style.removeProperty('--fsr');stage.style.removeProperty('--fsb')}}
+new ResizeObserver(fit).observe(dock);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('full')){e.stopPropagation();fs.click()}},true);
 const xv=document.createElement('div');xv.className='lbxv lbbox';xv.hidden=true;xv.innerHTML='<img alt=""><div class="lbpl lbpl-b"></div><button type="button" class="lbxx" aria-label="Close comparison">✕</button>';panes.appendChild(xv);
 const xi=xv.querySelector('img'),xl=xv.querySelector('.lbpl-b');
@@ -69,4 +82,13 @@ addEventListener('keydown',e=>{if(lb.hidden||e.altKey||e.ctrlKey||e.metaKey||/^(
 new MutationObserver(()=>{if(!lb.hidden){if(trig&&Date.now()-trig.t>1500)trig=null;navDraw()}}).observe(lb,{attributes:true,attributeFilter:['hidden']});
 new MutationObserver(navDraw).observe(img,{attributes:true,attributeFilter:['src']});
 window.LBV={stage,xv,xi,setCmp,clearCmp,pairsOf,src:()=>src0,name:nm,go,canGo:()=>!nv.hidden};
+})();
+
+/* Atlas: "Search & filters" button, shown once the filter bar has scrolled out of view */
+(function(){
+const b=document.createElement('button');b.type='button';b.className='at-back';b.hidden=true;b.textContent='\u2315 Search & filters';document.body.appendChild(b);
+const panel=()=>document.querySelector('.at-panel');
+const sync=()=>{const p=panel();b.hidden=!(p&&p.offsetParent&&p.getBoundingClientRect().bottom<80)};
+b.onclick=()=>{const p=panel();if(p)p.scrollIntoView({behavior:'smooth',block:'start'})};
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);addEventListener('hashchange',()=>setTimeout(sync,300));
 })();

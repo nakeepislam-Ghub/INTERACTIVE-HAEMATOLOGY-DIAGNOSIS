@@ -1349,7 +1349,7 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9852202/",
-   "changes": "unchanged (re-saved as JPEG)",
+   "changes": "two arrows added in panel B",
    "refs": 1,
    "batch": "open-atlas batch 3 (2026-12-19)"
   },
@@ -1375,7 +1375,7 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453146/",
-   "changes": "unchanged (re-saved as JPEG)",
+   "changes": "arrows repositioned onto the target cells",
    "refs": 1,
    "batch": "open-atlas batch 3 (2026-12-19)"
   },
@@ -1632,6 +1632,94 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8285198/",
    "changes": "cropped and enlarged",
+   "refs": 1
+  },
+  {
+   "file": "img/cc-nm-ida-erythroid.jpg",
+   "subject": "Iron deficiency: micronormoblastic marrow",
+   "title": "Iron Deficiency Anemia Presenting With Pancytopenia: A Study From India, Figure 1B",
+   "author": "Meena, Khichar et al.",
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10566395/",
+   "changes": "cropped to panel B and enlarged",
+   "refs": 1
+  },
+  {
+   "file": "img/cc-nm-ida-iron.jpg",
+   "subject": "Iron deficiency: no stainable marrow iron (Perls)",
+   "title": "Iron Deficiency Anemia Presenting With Pancytopenia: A Study From India, Figure 1C",
+   "author": "Meena, Khichar et al.",
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10566395/",
+   "changes": "cropped to panel C",
+   "refs": 1
+  },
+  {
+   "file": "img/cc-nm-itp-megas.jpg",
+   "subject": "ITP: increased megakaryocytes in the marrow",
+   "title": "Corticosteroid-Resistant Secondary Immune Thrombocytopenia in Smoldering Multiple Myeloma Successfully Treated With Eltrombopag, Figure 1A",
+   "author": "Tominaga, Kobayashi",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13040506/",
+   "changes": "cropped to panel A",
+   "refs": 1
+  },
+  {
+   "file": "img/cc-nm-aiha-erythroid.jpg",
+   "subject": "Haemolysis: erythroid hyperplasia (immune haemolytic anaemia)",
+   "title": "Immunotherapy-associated autoimmune hemolytic anemia induced by anti-PD-1 therapy in esophageal cancer, Figure 1A",
+   "author": "Qiu, Sun et al.",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11999398/",
+   "changes": "cropped to panel A and enlarged",
+   "refs": 1
+  },
+  {
+   "file": "img/cc-nm-thal-gaucher.jpg",
+   "subject": "Thalassaemia intermedia: Gaucher-like cell and erythroid hyperplasia",
+   "title": "Gaucher-like Cells in Thalassemia Intermedia: Is It a Challenge?, Figure 2(i)",
+   "author": "Komninaka, Flevari et al.",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10660717/",
+   "changes": "cropped to panel (i)",
+   "refs": 1
+  },
+  {
+   "file": "img/cc-nm-parvo-aspirate.jpg",
+   "subject": "Parvovirus B19: giant pronormoblast (aspirate)",
+   "title": "Parvovirus B19-Associated Hematological Complications: Two Case Scenarios of Pure Red Cell Aplasia and Hemophagocytic Lymphohistiocytosis, Figure 2",
+   "author": "Yadav, Kulkarni et al.",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13394058/",
+   "changes": "cropped slightly",
+   "refs": 1
+  },
+  {
+   "file": "img/cc-nm-parvo-trephine.jpg",
+   "subject": "Parvovirus B19: giant proerythroblasts (trephine)",
+   "title": "Case Report: Pure Red Cell Aplasia Caused by Refractory Parvovirus B19 Infection After Pancreas Transplantation Alone, Figure 2",
+   "author": "Lindahl, Barlinn et al.",
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8966125/",
+   "changes": "none (resized by the publisher's repository)",
+   "refs": 1
+  },
+  {
+   "file": "img/cc-nm-gcsf.jpg",
+   "subject": "Reactive marrow: G-CSF effect",
+   "title": "Allogeneic Transplant in ELANE and MEFV Mutation Positive Severe Cyclic Neutropenia, Figure 1b",
+   "author": "Okolo, Katsanis et al.",
+   "licence": "CC BY",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5286543/",
+   "changes": "cropped to panel (b) and enlarged",
    "refs": 1
   },
   {
