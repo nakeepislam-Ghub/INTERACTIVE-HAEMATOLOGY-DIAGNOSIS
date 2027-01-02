@@ -588,6 +588,15 @@ const dxCy=id=>DXCY[id]?`<div class="dx-cy"><p><b>Try it yourself.</b> Run a mat
 const DXHL={hs:'hs',pkd:'pkd',g6pd:'g6pd',aiha:'waiha',cad:'cad',pnh:'pnh',ttp:'ttp'};
 const dxHl=id=>DXHL[id]?`<div class="dx-cy"><p><b>Work it up yourself.</b> The same patient in the virtual haemolysis lab: film, haemolysis screen and the tests you choose.</p><a class="btn primary" href="#haemolysis-lab/${DXHL[id]}">Open this case in the haemolysis lab</a></div>`:'';
 const dxUl=l=>l&&l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+/* A real published patient (dx.json "case"). Values and images are the article's; the wording is ours. */
+const dxSrc=c=>`<a href="${c.src.url}" target="_blank" rel="noopener">${c.src.cite}</a>, <a href="${c.src.lurl}" target="_blank" rel="noopener">${c.src.lic}</a>`;
+const dxCase=c=>`<div class="dx-box dx-wide dx-case" id="dx-case"><h2>Real published case</h2><p class="dx-ill dx-real">A real patient from a published report · separate from the virtual blood count above</p>
+  <h3>${c.title}</h3><p><b>${c.who}.</b> ${c.story}</p>
+  <table class="dx-lab"><thead><tr><th>Reported finding</th><th>Value</th></tr></thead><tbody>${c.cbc.map(([t,v])=>`<tr><td>${t}</td><td><b>${v}</b></td></tr>`).join('')}</tbody></table>
+  <div class="dx-figs">${c.img.map(([s,l,t],i)=>`<figure><button type="button" data-fig="${i}" aria-label="Enlarge: ${esc(l)}"><img src="${s}" alt="${esc(l+': '+t)}" loading="lazy"></button><figcaption><b>${l}.</b> ${t}</figcaption></figure>`).join('')}</div>
+  <details><summary>Show the reported diagnosis and teaching points</summary><p>${c.dx}</p><h3>What to learn</h3>${dxUl(c.learn)}<h3>Read with care</h3>${dxUl(c.care)}</details>
+  <p class="note">Images: ${dxSrc(c)}; some are cropped into separate panels. Summary written for this app.</p></div>`;
+function dxFig(c,i){const [s,l,t]=c.img[i];$('#lbImg').src=s;$('#lbImg').alt=l;$('#lbCap').innerHTML=`<span class="lbcap-t" data-src="${s}"><b>${l} · published case</b></span> ${t} <small class="cc">${c.src.cite}, ${c.src.lic}.</small>`;$('#lb').hidden=false;$('#lbX').focus()}
 async function dxPage(id){
   view.innerHTML='<p class="col note" style="padding-top:2rem">Loading…</p>';
   try{await dxLoad()}catch(e){view.innerHTML=`<div class="col"><h1>Not available offline yet</h1><p>Open this page once while online so it is saved for offline use.</p><p><a href="#home">Back to contents</a></p></div>`;return}
@@ -595,14 +604,14 @@ async function dxPage(id){
   if(!d){const gs=[...new Set(I.map(x=>x.g))];
     view.innerHTML=`<article class="col chead"><div class="eyebrow">Integrated diagnosis</div><h1>From the blood count to the diagnosis</h1>
       <p>Each disease brought together in one place: a virtual blood count, the peripheral blood film, the bone marrow and the other investigations (cytochemistry, flow cytometry, cytogenetics and molecular tests), with teaching slides, atlas images and links to the chapters and animations.</p>
-      <p class="note">${I.length} diseases. Those with teaching slides are built from Ass. Prof. Abeer's slide table; the others give their textbook sources under the blood count. Blood count values are hypothetical, for teaching only, not real patient data.</p><a class="at-cta cq-cta" href="#cbc-quiz"><span class="eyebrow">New · Interactive</span><b>CBC first: guess the diagnosis</b><span>See the blood count with the blood film, make your guess, then open the marrow and the tests if you need them.</span></a></article>
+      <p class="note">${I.length} diseases. Those with teaching slides are built from Ass. Prof. Abeer's slide table; the others give their textbook sources under the blood count. Virtual blood count values are hypothetical, for teaching only, not real patient data. ${I.filter(x=>x.case).length} diseases also carry a real published case with its images.</p><a class="at-cta cq-cta" href="#cbc-quiz"><span class="eyebrow">New · Interactive</span><b>CBC first: guess the diagnosis</b><span>See the blood count with the blood film, make your guess, then open the marrow and the tests if you need them.</span></a></article>
       <section class="wide dx-idx">${gs.map(g=>`<h2>${g}</h2><div class="dx-cards">${I.filter(x=>x.g===g).map(x=>`<a class="dx-card" href="#diagnosis/${x.id}"><img src="${x.slides[0]?`img/ab-s${x.slides[0]}.jpg`:x.atlas[0]}" alt="" loading="lazy" width="120" height="120"><div><b>${x.name}</b><span dir="rtl" lang="ar">${x.ar}</span><small>${x.sum}</small></div></a>`).join('')}</div>`).join('')}</section>`+footer();
     document.title='Integrated diagnosis · Interactive Haematology Diagnosis';buildToc('dx');scrollTo(0,0);return}
   const k=I.indexOf(d),pv=I[k-1],nx=I[k+1];
   const flow=(d.fpos.length||d.fneg.length)?`<div class="dx-mk">${d.fpos.map(m=>`<span class="mk pos">${m} <b>+</b></span>`).join('')}${d.fneg.map(m=>`<span class="mk neg">${m} <b>−</b></span>`).join('')}</div>`:'';
   const bm=dxThumbs(d.slides.map(n=>'img/ab-s'+n+'.jpg').concat(d.atlas).filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='marrow'})),hasBm=d.bm.length||bm.includes('<button');
   view.innerHTML=`<article class="col chead"><div class="eyebrow">Integrated diagnosis · ${d.g}</div><h1>${d.name}</h1><p class="dx-ar" dir="rtl" lang="ar">${d.ar}</p><p class="lede">${d.sum}</p>
-    <nav class="dx-jump" aria-label="On this page"><a href="#dx-cbc">1 Blood count</a><a href="#dx-pb">2 Blood film</a>${hasBm?'<a href="#dx-bm">3 Bone marrow</a>':''}<a href="#dx-tests">${hasBm?4:3} Other tests</a><a href="#dx-pit">Look-alikes</a><a href="#dx-more">Learn more</a></nav></article>
+    <nav class="dx-jump" aria-label="On this page"><a href="#dx-cbc">1 Blood count</a><a href="#dx-pb">2 Blood film</a>${hasBm?'<a href="#dx-bm">3 Bone marrow</a>':''}<a href="#dx-tests">${hasBm?4:3} Other tests</a><a href="#dx-pit">Look-alikes</a>${d.case?'<a href="#dx-case">Real case</a>':''}<a href="#dx-more">Learn more</a></nav></article>
     <section class="wide dx-grid">
     <div class="dx-box" id="dx-cbc"><h2><span class="dx-n">1</span>Virtual blood count</h2><p class="dx-ill">Hypothetical values for teaching · not real patient data</p>${dxLab(d.cbc,'Test')}${d.diff.length?dxLab(d.diff.map(([t,v,f])=>[t,v,'','',f]),'Differential and film count').replace(/<th>Unit<\/th><th>Reference<\/th>/,'<th></th><th></th>'):''}${d.coag?`<h3>Coagulation screen (urgent)</h3>`+dxLab(d.coag,'Test'):''}<p class="note">${d.cbcn}</p></div>
     <div class="dx-box" id="dx-pb"><h2><span class="dx-n">2</span>Peripheral blood film</h2>${dxUl(d.pb)}${dxThumbs(d.slides.map(n=>'img/ab-s'+n+'.jpg').concat(d.atlas).filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type!=='marrow'&&a.type!=='lab'}))}</div>
@@ -614,10 +623,11 @@ async function dxPage(id){
       ${d.oth.length?`<h3>Other tests</h3>${dxUl(d.oth)}`:''}
       ${dxThumbs(d.atlas.filter(s=>{const a=ATLAS&&ATLAS.find(x=>x.src===s);return a&&a.type==='lab'}))}</div>
     <div class="dx-box dx-wide" id="dx-pit"><h2>Look-alikes and teaching points</h2>${dxUl(d.pit)}</div>
+    ${d.case?dxCase(d.case):''}
     <div class="dx-box dx-wide" id="dx-more"><h2>Learn more in the book</h2><ul class="dx-links">${d.chs.filter(c=>READY.includes(c)).map(c=>`<li><a href="#ch${c}">Chapter ${LABEL[c]} · ${TITLES[c]}</a></li>`).join('')}${d.more.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}${(DXCY[d.id]||[]).map(([c,t])=>`<li><a href="#flowedu/cytometer/${c}">Virtual cytometer · ${t}</a></li>`).join('')}<li><a href="#cbc-quiz">Test yourself: CBC first, guess the diagnosis</a></li><li><a href="#atlas">All atlas images</a> · <a href="#animations">All animations</a></li></ul></div>
     </section>
     <nav class="wide chnav">${pv?`<a href="#diagnosis/${pv.id}">← ${pv.name}</a>`:'<a href="#diagnosis">← All diseases</a>'}${nx?`<a href="#diagnosis/${nx.id}">${nx.name} →</a>`:'<a href="#diagnosis">All diseases →</a>'}</nav>`+footer();
-  view.querySelector('.dx-grid').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)atOpen(b.dataset.src)});
+  view.querySelector('.dx-grid').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)atOpen(b.dataset.src);const f=e.target.closest('button[data-fig]');if(f)dxFig(d.case,+f.dataset.fig)});
   view.querySelector('.dx-jump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth'})});
   document.title=`${d.name} · Integrated diagnosis`;buildToc('dx');crumbs([['Contents','#home'],['Integrated diagnosis','#diagnosis'],[d.name]]);scrollTo(0,0)}
 /* ---------- CBC first: guess the diagnosis (built only from dx.json; no new clinical content) ----------
